@@ -1,48 +1,39 @@
 # ShelfSEO
 
-**Fixable Google & AI visibility for ecommerce teams** — [https://www.shelfseo.com](https://www.shelfseo.com)
+NYC-based digital growth company website for SEO, websites, ecommerce, mobile apps, custom software, AI solutions, and ongoing maintenance.
 
-ShelfSEO finds what prevents your store from appearing in Google, AI answers, and agentic shopping results, then turns findings into reviewable Shopify/GitHub fixes (Auto-approve OFF).
+**Build better. Rank higher. Grow faster.**
 
-## Public vs product
+## Stack
 
-| Route | Purpose | Indexing |
-| --- | --- | --- |
-| `/` | Marketing homepage (promise, Find→Fix→Prove, CTA) | Index |
-| `/free-url-test` | Primary CTA — free URL scan | Index |
-| `/features`, `/pricing`, `/tools`, `/methodology`, `/solutions/*`, `/compare`, `/integrations`, `/security`, `/privacy` | Public marketing | Index |
-| `/overview` | Execution dashboard control center | **noindex** |
-| `/visibility`, `/audit`, `/fixes`, `/research`, `/content`, `/commerce`, `/reports`, `/workspace`, `/settings` | Product app (sample data labeled) | **noindex** + robots disallow |
-| `/projects` | Redirects to `/overview` | **noindex** |
+- Next.js (App Router) + TypeScript
+- Tailwind CSS + shadcn/ui
+- Server-rendered marketing pages with service catalogs
 
-**Product promise:** Find the visibility problem → explain impact → ship a reviewable fix → prove the result. Headline metric: verified visibility improvements shipped per workspace.
-
-## Quick start
+## Local development
 
 ```bash
 npm install
-npm run dev -- --hostname 127.0.0.1 --port 4317
+npm run dev -- -H 127.0.0.1 -p 3847
 ```
 
-```bash
-npm run build
-npm run lint
-```
+Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
-## Live APIs (optional secrets)
+## Key routes
 
-When `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`, and `OPENROUTER_API_KEY` are set:
+- `/` — marketing homepage
+- `/services`, `/seo`, `/websites`, `/ecommerce`, `/mobile-apps`, `/software-development`, `/ai-solutions`
+- `/industries`, `/pricing`, `/work`, `/resources`, `/contact`
+- `/audit` — free audit intake
+- `/dashboard` — sample customer dashboard (noindex)
+- `/start-project` — project lead form
 
-- `/api/free-url-test` — live On-Page Instant (24h cache, 5/hour IP limit)
-- `/api/agent-ready` — Agent Readiness JSON + code patches
-- `/api/agent/run` — SERP + OpenRouter structured diffs
+## Lead capture
 
-Without secrets, labeled **sample** mode keeps demos working.
+`POST /api/leads` stores inquiries in sample/log mode until CRM or email secrets are bound. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
 
-## Technical SEO (launch P0)
+## Notes
 
-- `robots.txt` — Allow `/`, disallow app routes, sitemap URL
-- `sitemap.xml` — public marketing URLs only (www host)
-- Per-route canonicals via `src/lib/seo/site.ts` (`SITE_HOST = https://www.shelfseo.com`)
-- JSON-LD on the homepage (Organization, SoftwareApplication, WebSite)
-- Real `not-found` page for unknown routes
+- Starting prices are ranges; final quotes depend on scope.
+- No fake logos, awards, reviews, or guaranteed rankings.
+- Dashboard findings are labeled sample until a live project crawl is connected.

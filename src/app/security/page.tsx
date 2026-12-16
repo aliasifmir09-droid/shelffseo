@@ -1,37 +1,29 @@
 import type { Metadata } from "next";
-import { MarketingPage } from "@/components/site/marketing-page";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { legalPages } from "@/lib/content/legal";
 import { pageMetadata } from "@/lib/seo/site";
+
+const page = legalPages["security"];
 
 export const metadata: Metadata = pageMetadata({
   path: "/security",
-  title: "Security & data handling",
-  description:
-    "How ShelfSEO handles scans, secrets, Auto-approve OFF defaults, and third-party API usage.",
+  title: page.title,
+  description: page.description,
 });
 
-export default function SecurityPage() {
+export default function LegalPage() {
   return (
-    <MarketingPage
-      eyebrow="Trust"
-      title="Security & data handling"
-      description="Clear defaults for commerce teams evaluating ShelfSEO: least privilege, reviewable changes, and no invented credentials."
-    >
-      <ul className="space-y-3 text-sm text-[#4A5B73]">
-        <li className="rounded-2xl border border-[#E8EAF2] bg-white p-4">
-          <strong className="text-[#0B1220]">Auto-approve OFF</strong> — deploys
-          require human approval before Shopify/GitHub execution.
-        </li>
-        <li className="rounded-2xl border border-[#E8EAF2] bg-white p-4">
-          <strong className="text-[#0B1220]">Secrets</strong> — DataForSEO /
-          OpenRouter keys stay in environment config; sample mode runs without
-          them.
-        </li>
-        <li className="rounded-2xl border border-[#E8EAF2] bg-white p-4">
-          <strong className="text-[#0B1220]">Scans</strong> — free URL checks are
-          SSRF-safe demos until live APIs are bound; we do not invent payment IDs
-          or credentials in diffs.
-        </li>
-      </ul>
-    </MarketingPage>
+    <MarketingShell>
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container max-w-3xl py-14">
+          <p className="ss-eyebrow">Legal</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight">{page.title}</h1>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+            <p>{page.body}</p>
+            <p>Questions: <a className="font-medium text-[var(--ss-ink)]" href="mailto:hello@shelfseo.com">hello@shelfseo.com</a></p>
+          </div>
+        </div>
+      </section>
+    </MarketingShell>
   );
 }

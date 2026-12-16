@@ -1,0 +1,88 @@
+import { aiServices } from "./ai-services";
+import { brandingServices } from "./branding-services";
+import { ecommerceServices } from "./ecommerce-services";
+import { industries } from "./industries";
+import { maintenanceServices } from "./maintenance-services";
+import { mobileServices } from "./mobile-services";
+import { seoServices } from "./seo-services";
+import { softwareServices } from "./software-services";
+import { websiteServices } from "./website-services";
+import type { ServiceItem } from "./types";
+
+export * from "./types";
+export * from "./company";
+export * from "./services-overview";
+export * from "./seo-services";
+export * from "./website-services";
+export * from "./ecommerce-services";
+export * from "./mobile-services";
+export * from "./software-services";
+export * from "./ai-services";
+export * from "./branding-services";
+export * from "./maintenance-services";
+export * from "./industries";
+export * from "./pricing";
+export * from "./legal";
+
+export const serviceCollections = {
+  seo: { path: "/seo", label: "SEO", items: seoServices },
+  websites: { path: "/websites", label: "Websites", items: websiteServices },
+  ecommerce: { path: "/ecommerce", label: "Ecommerce", items: ecommerceServices },
+  "mobile-apps": { path: "/mobile-apps", label: "Mobile apps", items: mobileServices },
+  "software-development": {
+    path: "/software-development",
+    label: "Software development",
+    items: softwareServices,
+  },
+  "ai-solutions": { path: "/ai-solutions", label: "AI solutions", items: aiServices },
+  branding: { path: "/branding", label: "Branding", items: brandingServices },
+  maintenance: { path: "/maintenance", label: "Maintenance", items: maintenanceServices },
+} as const;
+
+export type ServiceCollectionKey = keyof typeof serviceCollections;
+
+export function getService(collection: ServiceCollectionKey, slug: string): ServiceItem | undefined {
+  return serviceCollections[collection].items.find((item) => item.slug === slug);
+}
+
+export function allMarketingPaths(): string[] {
+  const paths = [
+    "/",
+    "/services",
+    "/seo",
+    "/websites",
+    "/ecommerce",
+    "/mobile-apps",
+    "/software-development",
+    "/ai-solutions",
+    "/branding",
+    "/maintenance",
+    "/industries",
+    "/work",
+    "/pricing",
+    "/resources",
+    "/contact",
+    "/about",
+    "/audit",
+    "/start-project",
+    "/privacy",
+    "/terms",
+    "/cookies",
+    "/security",
+    "/data-processing",
+    "/refund-policy",
+    "/accessibility",
+    "/service-agreement",
+    "/project-change-policy",
+    "/maintenance-policy",
+  ];
+  for (const collection of Object.values(serviceCollections)) {
+    for (const item of collection.items) {
+      paths.push(`${collection.path}/${item.slug}`);
+    }
+  }
+  for (const industry of industries) {
+    paths.push(`/industries/${industry.slug}`);
+  }
+  return paths;
+}

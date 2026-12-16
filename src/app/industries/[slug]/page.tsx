@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { LeadForm } from "@/components/marketing/lead-form";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { getIndustry, industries } from "@/lib/content/industries";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
+
+export async function generateStaticParams() {
+  return industries.map((item) => ({ slug: item.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const item = getIndustry(slug);
+  if (!item) return {};
+  return pageMetadata({ path: `/industries/${item.slug}`, title: item.name, description: item.description });
+}
+
+export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = getIndustry(slug);
+  if (!item) notFound();
+  const jsonLd = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Industries", path: "/industries" },
+    { name: item.name, path: `/industries/${item.slug}` },
+  ]);
+  return (
+    <MarketingShell>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-14">
+          <p className="ss-eyebrow">Industries</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight">{item.name}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">{item.description}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/audit" className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white">Request an audit</Link>
+            <Link href="/contact" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Book a consultation</Link>
+          </div>
+        </div>
+      </section>
+      <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-8">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Common problems</h2>
+            <ul className="mt-4 space-y-2">{item.problems.map((p) => <li key={p} className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm">{p}</li>)}</ul>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Recommended services</h2>
+            <ul className="mt-4 space-y-2">{item.recommendedServices.map((p) => <li key={p} className="text-sm text-[var(--ss-ink-soft)]">• {p}</li>)}</ul>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Relevant examples</h2>
+            <ul className="mt-4 space-y-2">{item.examples.map((p) => <li key={p} className="text-sm text-[var(--ss-ink-soft)]">• {p}</li>)}</ul>
+          </div>
+          <div className="ss-card p-5">
+            <h2 className="text-lg font-semibold">Pricing approach</h2>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{item.pricingNote}</p>
+          </div>
+        </div>
+        <aside className="ss-card h-fit p-6">
+          <h2 className="text-lg font-semibold">Request an industry consultation</h2>
+          <div className="mt-4"><LeadForm intent={item.slug} submitLabel="Book a consultation" compact /></div>
+        </aside>
+      </section>
+    </MarketingShell>
+  );
+}

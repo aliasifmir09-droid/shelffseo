@@ -39,3 +39,60 @@ export function pageMetadata({
       : { index: true, follow: true },
   };
 }
+
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "ShelfSEO",
+    url: SITE_HOST,
+    email: "hello@shelfseo.com",
+    telephone: "+1-212-555-0148",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "New York",
+      addressRegion: "NY",
+      addressCountry: "US",
+    },
+    areaServed: ["New York City", "United States", "Worldwide"],
+    description:
+      "NYC-based digital growth company for SEO, websites, mobile apps, custom software, and AI solutions.",
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: absoluteUrl(path),
+    provider: {
+      "@type": "Organization",
+      name: "ShelfSEO",
+      url: SITE_HOST,
+    },
+    areaServed: ["New York City", "United States", "Worldwide"],
+  };
+}

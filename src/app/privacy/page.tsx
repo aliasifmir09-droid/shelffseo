@@ -1,36 +1,29 @@
 import type { Metadata } from "next";
-import { MarketingPage } from "@/components/site/marketing-page";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { legalPages } from "@/lib/content/legal";
 import { pageMetadata } from "@/lib/seo/site";
+
+const page = legalPages["privacy"];
 
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
-  title: "Privacy",
-  description:
-    "ShelfSEO privacy practices for free URL tests, trial workspaces, and product usage.",
+  title: page.title,
+  description: page.description,
 });
 
-export default function PrivacyPage() {
+export default function LegalPage() {
   return (
-    <MarketingPage
-      eyebrow="Trust"
-      title="Privacy"
-      description="We collect the minimum needed to run scans and product accounts. Sample demo workspaces use fictional brands such as Lumina Digital."
-    >
-      <div className="space-y-3 text-sm leading-relaxed text-[#4A5B73]">
-        <p className="rounded-2xl border border-[#E8EAF2] bg-white p-4">
-          Free URL tests process the URL you submit to return labeled findings.
-          Do not submit secrets or private credentials in scan fields.
-        </p>
-        <p className="rounded-2xl border border-[#E8EAF2] bg-white p-4">
-          When live third-party APIs are enabled, prompts and limited code
-          context may be sent to those providers under your bound keys. Review
-          provider policies before enabling.
-        </p>
-        <p className="rounded-2xl border border-[#E8EAF2] bg-white p-4">
-          Contact support through your ShelfSEO account owner for data deletion
-          requests once billing accounts are live.
-        </p>
-      </div>
-    </MarketingPage>
+    <MarketingShell>
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container max-w-3xl py-14">
+          <p className="ss-eyebrow">Legal</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight">{page.title}</h1>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+            <p>{page.body}</p>
+            <p>Questions: <a className="font-medium text-[var(--ss-ink)]" href="mailto:hello@shelfseo.com">hello@shelfseo.com</a></p>
+          </div>
+        </div>
+      </section>
+    </MarketingShell>
   );
 }
