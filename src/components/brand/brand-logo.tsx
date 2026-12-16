@@ -16,8 +16,9 @@ const sizes = {
 };
 
 /**
- * ShelfSEO mark: rounded navy tile with an “S” path built from page shelves
- * and a teal visibility pulse — designed to read at favicon size.
+ * Technology-transformation mark:
+ * stacked system layers morph into an ascending digital signal —
+ * platforms → visibility → growth.
  */
 export function BrandMark({
   size = 36,
@@ -29,10 +30,12 @@ export function BrandMark({
   tone?: "light" | "dark";
 }) {
   const isDark = tone === "dark";
-  const tile = isDark ? "#FFFFFF" : "#0B1220";
-  const shelf = isDark ? "#0B1220" : "#FFFFFF";
-  const accent = isDark ? "#0F766E" : "#3B82F6";
-  const pulse = isDark ? "#0F766E" : "#14B8A6";
+  const tile = isDark ? "#FFFFFF" : "#07101F";
+  const layerA = isDark ? "#0B1220" : "#E8EEF8";
+  const layerB = isDark ? "#1E293B" : "#93C5FD";
+  const layerC = isDark ? "#0F766E" : "#2563EB";
+  const signal = isDark ? "#0F766E" : "#14B8A6";
+  const node = isDark ? "#0B1220" : "#FFFFFF";
 
   return (
     <svg
@@ -44,37 +47,38 @@ export function BrandMark({
       className={cn("ss-logo-shine shrink-0", className)}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="18" fill={tile} />
-      {/* Soft inner frame */}
-      <rect
-        x="4"
-        y="4"
-        width="56"
-        height="56"
-        rx="14"
-        stroke={isDark ? "rgba(11,18,32,0.08)" : "rgba(255,255,255,0.12)"}
-        strokeWidth="1"
-      />
-      {/* S-curve shelves */}
+      <rect width="64" height="64" rx="16" fill={tile} />
+
+      {/* Base platform layer */}
+      <rect x="12" y="42" width="28" height="6" rx="2" fill={layerA} opacity="0.55" />
+      {/* Mid transformation layer — shifted / evolving */}
+      <rect x="15" y="32" width="28" height="6" rx="2" fill={layerB} opacity="0.9" />
+      {/* Top digital layer */}
+      <rect x="18" y="22" width="28" height="6" rx="2" fill={layerC} />
+
+      {/* Transformation arrow / ascending path */}
       <path
-        d="M44.5 20.5c-2.2-3.4-6.4-5.5-12.1-5.5-8.2 0-13.6 4.1-13.6 10.1 0 4.5 2.9 7.4 10.4 9.1l5.2 1.2c4.8 1.1 6.8 2.6 6.8 5.4 0 3.3-3.1 5.4-8.1 5.4-4.4 0-7.9-1.7-9.9-4.8"
-        stroke={shelf}
-        strokeWidth="5.2"
+        d="M40 44c5.5-4 9.5-9.5 11.5-16.5"
+        stroke={signal}
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M47.2 25.2l5.2-1.4-1.1 5.4"
+        stroke={signal}
+        strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Middle shelf accent bar */}
-      <rect x="18" y="30.5" width="22" height="3.2" rx="1.6" fill={accent} />
-      {/* Visibility pulse */}
-      <circle cx="47" cy="18" r="4.2" fill={pulse} />
-      <circle
-        cx="47"
-        cy="18"
-        r="7.2"
-        stroke={pulse}
-        strokeOpacity="0.35"
-        strokeWidth="2"
-      />
+
+      {/* Digital node / AI visibility pulse */}
+      <circle cx="51.5" cy="23.5" r="4" fill={signal} />
+      <circle cx="51.5" cy="23.5" r="1.6" fill={node} />
+
+      {/* Subtle network ticks — tech system */}
+      <circle cx="18" cy="25" r="1.4" fill={signal} opacity="0.85" />
+      <circle cx="15" cy="35" r="1.2" fill={layerB} opacity="0.9" />
+      <circle cx="12" cy="45" r="1.1" fill={layerA} opacity="0.8" />
     </svg>
   );
 }
@@ -99,7 +103,7 @@ export function BrandLogo({
           )}
         >
           Shelf
-          <span className={tone === "dark" ? "text-teal-300" : "text-[var(--ss-blue)]"}>
+          <span className={tone === "dark" ? "text-sky-300" : "text-[var(--ss-blue)]"}>
             SEO
           </span>
         </span>
