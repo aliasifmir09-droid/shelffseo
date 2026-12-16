@@ -2,127 +2,237 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { dashboardNav } from "@/lib/nav";
 
 type Props = {
   website: string;
   businessType: string;
   location: string;
   services: string[];
+  initialTab?: string;
 };
+
+type IssueStatus = "needs-approval" | "in-progress" | "deployed" | "verified" | "rejected";
 
 type Issue = {
   id: string;
   title: string;
   explanation: string;
+  technicalId: string;
   pages: string[];
   impact: string;
   fix: string;
   effort: string;
   priority: "Critical" | "High" | "Medium";
   owner: string;
-  status: "ready" | "approved" | "deployed" | "rejected";
+  status: IssueStatus;
+  due?: string;
 };
 
-const nav = [
-  "Overview",
-  "Pages",
-  "SEO audit",
-  "Website performance",
-  "Rankings",
-  "AI visibility",
-  "Competitors",
-  "Content",
-  "Fixes",
-  "Reports",
-  "Project progress",
-  "Support",
-] as const;
+type PageRow = {
+  path: string;
+  health: number;
+  issues: number;
+  status: "Needs work" | "In progress" | "Healthy";
+  title: string;
+  meta: string;
+  h1: string;
+  canonical: string;
+  indexable: string;
+  schema: string;
+  speed: string;
+};
 
-const sampleIssues: Issue[] = [
+const issuesSeed: Issue[] = [
   {
     id: "1",
-    title: "Missing meta descriptions on service pages",
-    explanation: "Several money pages lack unique meta descriptions, weakening SERP click potential.",
-    pages: ["/services", "/pricing", "/about"],
-    impact: "Lower click-through from search results",
-    fix: "Write unique meta descriptions tied to each page intent",
-    effort: "2–4 hours",
+    title: "Missing local business schema",
+    explanation:
+      "12 service pages do not clearly identify your business, service area, phone number, or business type.",
+    technicalId: "SCHEMA_LOCAL_BUSINESS",
+    pages: ["/services", "/locations/brooklyn", "/contact"],
+    impact: "May reduce local search understanding.",
+    fix: "Add LocalBusiness schema with NAP, service area, and business type.",
+    effort: "4–6 hours",
     priority: "High",
     owner: "SEO specialist",
-    status: "ready",
+    status: "needs-approval",
   },
   {
     id: "2",
-    title: "Product schema incomplete",
-    explanation: "Offer fields such as price and availability are missing on key product templates.",
-    pages: ["/products/*"],
-    impact: "Weaker rich-result and shopping eligibility",
-    fix: "Bind required Product/Offer properties in the template",
-    effort: "1–2 days",
+    title: "Slow mobile page speed on homepage",
+    explanation:
+      "The homepage largest contentful paint is too slow on mobile, which can hurt both rankings and conversions.",
+    technicalId: "CWV_LCP_MOBILE",
+    pages: ["/"],
+    impact: "Weaker first impression and conversion risk.",
+    fix: "Optimize hero media, defer non-critical scripts, preload key assets.",
+    effort: "1 day",
     priority: "Critical",
-    owner: "Developer",
-    status: "ready",
+    owner: "Web engineer",
+    status: "needs-approval",
   },
   {
     id: "3",
-    title: "Mobile LCP above target on homepage",
-    explanation: "Hero media and render-blocking scripts delay largest contentful paint on mobile.",
-    pages: ["/"],
-    impact: "Slower first impression and conversion risk",
-    fix: "Optimize hero media, defer non-critical JS, preload key asset",
-    effort: "1 day",
-    priority: "High",
-    owner: "Web engineer",
-    status: "ready",
+    title: "Create Brooklyn Invisalign comparison page",
+    explanation:
+      "AI answers and local searchers ask for Brooklyn Invisalign options, but no dedicated page covers reviews, pricing guidance, and local details.",
+    technicalId: "CONTENT_GAP_LOCAL",
+    pages: ["Missing /brooklyn-invisalign"],
+    impact: "Competitors are cited instead for a high-intent local query.",
+    fix: "Publish a Brooklyn Invisalign service page with reviews, pricing guidance, details, and local schema.",
+    effort: "2–3 days",
+    priority: "Critical",
+    owner: "Content + SEO",
+    status: "needs-approval",
   },
   {
     id: "4",
-    title: "Internal links missing to top conversion pages",
-    explanation: "Blog and category pages rarely point to primary service or product URLs.",
-    pages: ["/blog/*", "/collections/*"],
-    impact: "Equity and discoverability stay trapped in content silos",
-    fix: "Add contextual links and hub modules to money pages",
-    effort: "4–6 hours",
+    title: "Deploy product schema updates",
+    explanation: "Offer fields were prepared and are waiting on final approval before live deployment.",
+    technicalId: "SCHEMA_PRODUCT_OFFER",
+    pages: ["/products/*"],
+    impact: "Improves shopping and rich-result eligibility once live.",
+    fix: "Deploy reviewed Product/Offer schema to product templates.",
+    effort: "Same day after approval",
+    priority: "High",
+    owner: "Developer",
+    status: "in-progress",
+    due: "Tomorrow",
+  },
+  {
+    id: "5",
+    title: "Rewrite thin /pricing meta description",
+    explanation: "Pricing page meta is generic and does not match the commercial intent of the page.",
+    technicalId: "ONPAGE_META",
+    pages: ["/pricing"],
+    impact: "Lower click-through from search results.",
+    fix: "Write a unique commercial meta description and title.",
+    effort: "1 hour",
+    priority: "Medium",
+    owner: "SEO specialist",
+    status: "in-progress",
+    due: "Today",
+  },
+  {
+    id: "6",
+    title: "Internal links added to service hubs",
+    explanation: "Blog posts now point to primary service pages so crawlers and users can find money pages.",
+    technicalId: "INTERNAL_LINKS",
+    pages: ["/blog/*", "/services"],
+    impact: "Improved discoverability of conversion pages.",
+    fix: "Contextual links and hub modules shipped.",
+    effort: "Completed",
     priority: "Medium",
     owner: "Content strategist",
-    status: "ready",
+    status: "verified",
+  },
+  {
+    id: "7",
+    title: "Canonical conflicts resolved on collection filters",
+    explanation: "Filtered collection URLs no longer compete with primary collection pages.",
+    technicalId: "CANONICAL_FACETS",
+    pages: ["/collections/*"],
+    impact: "Cleaner indexation and less duplicate dilution.",
+    fix: "Canonical and robots rules updated on facet templates.",
+    effort: "Completed",
+    priority: "High",
+    owner: "Technical SEO",
+    status: "verified",
   },
 ];
 
-export function CustomerDashboard({ website, businessType, location, services }: Props) {
-  const [tab, setTab] = useState<(typeof nav)[number]>("Overview");
-  const [issues, setIssues] = useState(sampleIssues);
+const pagesSeed: PageRow[] = [
+  {
+    path: "/services",
+    health: 42,
+    issues: 8,
+    status: "Needs work",
+    title: "Services | Acme Business",
+    meta: "Missing unique commercial description",
+    h1: "Our services",
+    canonical: "Self-referencing",
+    indexable: "Indexable",
+    schema: "Missing LocalBusiness",
+    speed: "Needs work",
+  },
+  {
+    path: "/pricing",
+    health: 68,
+    issues: 3,
+    status: "In progress",
+    title: "Pricing",
+    meta: "Generic meta in progress",
+    h1: "Simple pricing",
+    canonical: "Self-referencing",
+    indexable: "Indexable",
+    schema: "FAQ present",
+    speed: "Good",
+  },
+  {
+    path: "/blog/seo-guide",
+    health: 91,
+    issues: 1,
+    status: "Healthy",
+    title: "SEO guide for local businesses",
+    meta: "Strong informational meta",
+    h1: "Local SEO guide",
+    canonical: "Self-referencing",
+    indexable: "Indexable",
+    schema: "Article present",
+    speed: "Good",
+  },
+  {
+    path: "/contact",
+    health: 55,
+    issues: 6,
+    status: "Needs work",
+    title: "Contact us",
+    meta: "Thin meta description",
+    h1: "Contact",
+    canonical: "Self-referencing",
+    indexable: "Indexable",
+    schema: "Missing LocalBusiness",
+    speed: "Fair",
+  },
+];
+
+function tabFromLabel(label: string) {
+  return label.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function CustomerDashboard({
+  website,
+  businessType,
+  location,
+  services,
+  initialTab = "overview",
+}: Props) {
+  const [tab, setTab] = useState(initialTab);
+  const [issues, setIssues] = useState(issuesSeed);
+  const [selectedPage, setSelectedPage] = useState<PageRow | null>(null);
+
+  const done = issues.filter((i) => i.status === "deployed" || i.status === "verified");
+  const inProgress = issues.filter((i) => i.status === "in-progress");
+  const next = issues.filter((i) => i.status === "needs-approval");
 
   const stats = useMemo(
     () => [
-      { label: "Pages analyzed", value: "186" },
-      { label: "Healthy pages", value: "128" },
-      { label: "Warning pages", value: "41" },
-      { label: "Critical pages", value: "17" },
-      { label: "SEO health score", value: "72/100" },
-      { label: "Organic visibility", value: "Sample" },
-      { label: "AI mentions", value: "Sample · 3" },
-      { label: "AI citations", value: "Sample · 1" },
-      { label: "Conversion opportunities", value: "14" },
-      { label: "Website speed", value: "1.8s LCP" },
-      { label: "Core Web Vitals", value: "Needs work" },
-      { label: "Broken links", value: "9" },
-      { label: "Missing metadata", value: "23" },
-      { label: "Schema problems", value: "11" },
-      { label: "Duplicate content", value: "6" },
-      { label: "Canonical problems", value: "4" },
-      { label: "Internal-link opportunities", value: "18" },
-      { label: "Competitor gaps", value: "12" },
-      { label: "Fixes ready for review", value: String(issues.filter((i) => i.status === "ready").length) },
-      { label: "Fixes deployed", value: String(issues.filter((i) => i.status === "deployed").length) },
-      { label: "Re-scan results", value: "Pending approval" },
+      { label: "SEO health", value: "72/100" },
+      { label: "Pages analyzed", value: "1,284" },
+      { label: "Critical issues", value: String(next.filter((i) => i.priority === "Critical").length) },
+      { label: "AI mention rate", value: "41%" },
+      { label: "Fixes completed", value: String(done.length) },
+      { label: "Remaining recommendations", value: String(next.length + inProgress.length) },
     ],
-    [issues],
+    [done.length, inProgress.length, next],
   );
 
-  function updateStatus(id: string, status: Issue["status"]) {
+  function updateStatus(id: string, status: IssueStatus) {
     setIssues((prev) => prev.map((issue) => (issue.id === id ? { ...issue, status } : issue)));
   }
+
+  const hostLabel = website.replace(/^https?:\/\//, "") || "Acme Business";
 
   return (
     <div className="min-h-screen bg-[var(--ss-bg)]">
@@ -137,11 +247,17 @@ export function CustomerDashboard({ website, businessType, location, services }:
             </span>
           </div>
           <div className="flex gap-2">
-            <Link href="/contact" className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold">
-              Talk to an expert
+            <Link
+              href="/contact?intent=seo-consultation"
+              className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
+            >
+              Book an SEO consultation
             </Link>
-            <Link href="/start-project" className="rounded-md bg-[var(--ss-blue)] px-3 py-1.5 text-xs font-semibold text-white">
-              Start a project
+            <Link
+              href="/pricing#seo-fix"
+              className="rounded-md bg-[var(--ss-blue)] px-3 py-1.5 text-xs font-semibold text-white"
+            >
+              Get help fixing it
             </Link>
           </div>
         </div>
@@ -153,142 +269,402 @@ export function CustomerDashboard({ website, businessType, location, services }:
             Workspace
           </p>
           <nav className="space-y-0.5">
-            {nav.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setTab(item)}
-                className={`block w-full rounded-md px-2.5 py-2 text-left text-sm ${
-                  tab === item
-                    ? "bg-[var(--ss-muted)] font-semibold text-[var(--ss-ink)]"
-                    : "text-[var(--ss-ink-soft)] hover:bg-[var(--ss-muted)]/70"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
+            {dashboardNav.map((item) => {
+              const key = tabFromLabel(item.label);
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => setTab(key)}
+                  className={`block w-full rounded-md px-2.5 py-2 text-left text-sm ${
+                    tab === key
+                      ? "bg-[var(--ss-muted)] font-semibold text-[var(--ss-ink)]"
+                      : "text-[var(--ss-ink-soft)] hover:bg-[var(--ss-muted)]/70"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
         </aside>
 
         <div className="space-y-5">
           <section className="ss-card p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-              Project context
+              SEO and AI visibility report
             </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight">{website}</h1>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight">{hostLabel}</h1>
             <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-              {businessType} · {location} · {services.join(", ") || "General"}
-            </p>
-            <p className="mt-3 text-xs text-[var(--ss-ink-soft)]">
-              Labeled sample report. Connect Search Console/Analytics after kickoff for live
-              monitoring.
+              Last scan: Today · {location || "US"} · English · Mobile · {businessType}
+              {services.length ? ` · ${services.join(", ")}` : ""}
             </p>
           </section>
 
-          {(tab === "Overview" || tab === "SEO audit" || tab === "Website performance" || tab === "AI visibility" || tab === "Rankings" || tab === "Pages" || tab === "Competitors" || tab === "Content" || tab === "Reports" || tab === "Project progress" || tab === "Support") && (
-            <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {stats.map((stat) => (
-                <div key={stat.label} className="rounded-xl border border-[var(--ss-border)] bg-white p-4">
-                  <p className="text-xs text-[var(--ss-ink-soft)]">{stat.label}</p>
-                  <p className="mt-2 text-lg font-semibold tracking-tight">{stat.value}</p>
-                </div>
-              ))}
-            </section>
+          {(tab === "overview" || tab === "seo-audit" || tab === "reports") && (
+            <>
+              <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {stats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
+                  >
+                    <p className="text-xs text-[var(--ss-ink-soft)]">{stat.label}</p>
+                    <p className="mt-2 text-lg font-semibold tracking-tight">{stat.value}</p>
+                  </div>
+                ))}
+              </section>
+
+              <section className="grid gap-4 lg:grid-cols-3">
+                <Column
+                  title="Done"
+                  subtitle={`${done.length} fixes completed`}
+                  tone="green"
+                  items={[
+                    ...done.map((i) => i.title),
+                    "12 pages improved",
+                    "AI citation increased on 2 prompts",
+                    "Schema successfully detected on hubs",
+                  ]}
+                />
+                <Column
+                  title="In progress"
+                  subtitle={`${inProgress.length} fixes under review`}
+                  tone="blue"
+                  items={inProgress.map(
+                    (i) =>
+                      `${i.title} · ${i.owner}${i.due ? ` · due ${i.due}` : ""}`,
+                  )}
+                />
+                <Column
+                  title="Next to do"
+                  subtitle={`${next.length} recommendations waiting`}
+                  tone="amber"
+                  items={next.map((i) => `${i.priority}: ${i.title}`)}
+                />
+              </section>
+            </>
           )}
 
-          {(tab === "Overview" || tab === "Fixes" || tab === "SEO audit") && (
+          {(tab === "overview" || tab === "fixes" || tab === "seo-audit") && (
             <section className="space-y-4">
-              <div className="flex items-end justify-between gap-3">
-                <h2 className="text-xl font-semibold tracking-tight">Issues & fixes</h2>
-                <p className="text-xs text-[var(--ss-ink-soft)]">Approve → deploy → re-scan</p>
-              </div>
+              <h2 className="text-xl font-semibold tracking-tight">Issue cards</h2>
               {issues.map((issue) => (
-                <article key={issue.id} className="ss-card p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-semibold tracking-tight">{issue.title}</h3>
-                      <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{issue.explanation}</p>
-                    </div>
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
-                        issue.priority === "Critical"
-                          ? "bg-red-50 text-[var(--ss-critical)]"
-                          : issue.priority === "High"
-                            ? "bg-amber-50 text-amber-700"
-                            : "bg-blue-50 text-[var(--ss-blue)]"
-                      }`}
-                    >
-                      {issue.priority}
-                    </span>
-                  </div>
-                  <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-                    <div>
-                      <dt className="font-medium">Affected pages</dt>
-                      <dd className="text-[var(--ss-ink-soft)]">{issue.pages.join(", ")}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium">Business impact</dt>
-                      <dd className="text-[var(--ss-ink-soft)]">{issue.impact}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium">Recommended fix</dt>
-                      <dd className="text-[var(--ss-ink-soft)]">{issue.fix}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium">Effort · Owner · Status</dt>
-                      <dd className="text-[var(--ss-ink-soft)]">
-                        {issue.effort} · {issue.owner} · {issue.status}
-                      </dd>
-                    </div>
-                  </dl>
-                  <div className="mt-4 rounded-lg border border-dashed border-[var(--ss-border)] bg-[var(--ss-bg)] px-3 py-3 text-xs text-[var(--ss-ink-soft)]">
-                    Before/after preview: sample diff ready for stakeholder review.
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => updateStatus(issue.id, "approved")}
-                      className="rounded-md bg-[var(--ss-navy)] px-3 py-1.5 text-xs font-semibold text-white"
-                    >
-                      Approve
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateStatus(issue.id, "rejected")}
-                      className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
-                    >
-                      Reject
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateStatus(issue.id, "deployed")}
-                      className="rounded-md bg-[var(--ss-green)] px-3 py-1.5 text-xs font-semibold text-white"
-                    >
-                      Deploy
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
-                    >
-                      Re-scan
-                    </button>
-                  </div>
-                </article>
+                <IssueCard
+                  key={issue.id}
+                  issue={issue}
+                  onApprove={() => updateStatus(issue.id, "in-progress")}
+                  onDeploy={() => updateStatus(issue.id, "verified")}
+                  onReject={() => updateStatus(issue.id, "rejected")}
+                />
               ))}
             </section>
           )}
 
-          {tab === "Support" ? (
+          {(tab === "pages" || tab === "overview") && (
+            <section className="ss-card overflow-hidden">
+              <div className="border-b border-[var(--ss-border)] px-5 py-4">
+                <h2 className="text-xl font-semibold tracking-tight">Page-by-page audit</h2>
+                <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
+                  Sample labeled pages from the public crawl.
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="min-w-full text-left text-sm">
+                  <thead className="bg-[var(--ss-bg)] text-xs uppercase tracking-wide text-[var(--ss-ink-soft)]">
+                    <tr>
+                      <th className="px-4 py-3">Page</th>
+                      <th className="px-4 py-3">SEO health</th>
+                      <th className="px-4 py-3">Issues</th>
+                      <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3">Next action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pagesSeed.map((page) => (
+                      <tr key={page.path} className="border-t border-[var(--ss-border)]">
+                        <td className="px-4 py-3 font-medium">{page.path}</td>
+                        <td className="px-4 py-3">{page.health}/100</td>
+                        <td className="px-4 py-3">{page.issues}</td>
+                        <td className="px-4 py-3">{page.status}</td>
+                        <td className="px-4 py-3">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedPage(page)}
+                            className="font-semibold text-[var(--ss-blue)]"
+                          >
+                            {page.status === "Needs work" ? "Review" : "View"}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {selectedPage ? <PageDetail page={selectedPage} onClose={() => setSelectedPage(null)} /> : null}
+            </section>
+          )}
+
+          {(tab === "ai-visibility" || tab === "overview") && <AiVisibilityPanel />}
+
+          {tab === "local-seo" && (
             <section className="ss-card p-5 text-sm text-[var(--ss-ink-soft)]">
-              <h2 className="text-xl font-semibold tracking-tight text-[var(--ss-ink)]">Support</h2>
+              <h2 className="text-xl font-semibold tracking-tight text-[var(--ss-ink)]">Local SEO</h2>
               <p className="mt-3">
-                Email hello@shelfseo.com or call +1 (212) 555-0148. Production changes require
-                human approval. Rollback is available for approved deployments we shipped.
+                Sample focus: Google Business Profile completeness, borough/service-area pages,
+                NAP consistency, and local schema coverage for NYC and nearby service searches.
               </p>
             </section>
-          ) : null}
+          )}
+
+          {tab === "competitors" && (
+            <section className="ss-card p-5">
+              <h2 className="text-xl font-semibold tracking-tight">Competitors</h2>
+              <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                <li>Competitor A cited for “best dentist in Brooklyn for Invisalign”</li>
+                <li>Competitor B ranks for three service-area pages you do not have</li>
+                <li>Gap: comparison and pricing-guidance content missing on your site</li>
+              </ul>
+            </section>
+          )}
+
+          {tab === "content" && (
+            <section className="ss-card p-5 text-sm text-[var(--ss-ink-soft)]">
+              <h2 className="text-xl font-semibold tracking-tight text-[var(--ss-ink)]">Content</h2>
+              <p className="mt-3">
+                Recommended next pages: Brooklyn Invisalign service page, pricing guidance FAQ,
+                and a comparison page that answers buyer questions AI systems already track.
+              </p>
+            </section>
+          )}
+
+          {tab === "development-support" && (
+            <section className="ss-card p-5">
+              <h2 className="text-xl font-semibold tracking-tight">Development support</h2>
+              <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+                When SEO needs a bigger fix, ShelfSEO can build the website, app, or software
+                required. Related work currently linked to this report: schema deployment and
+                homepage performance fixes.
+              </p>
+              <Link
+                href="/start-project"
+                className="mt-4 inline-flex rounded-md bg-[var(--ss-navy)] px-3 py-2 text-sm font-semibold text-white"
+              >
+                Build the website or app I need
+              </Link>
+            </section>
+          )}
+
+          {tab === "settings" && (
+            <section className="ss-card p-5 text-sm text-[var(--ss-ink-soft)]">
+              <h2 className="text-xl font-semibold tracking-tight text-[var(--ss-ink)]">Settings</h2>
+              <p className="mt-3">
+                Connect Search Console and Analytics after kickoff. Production changes require
+                human approval. Rollback is available for deployments ShelfSEO shipped.
+              </p>
+            </section>
+          )}
         </div>
       </div>
     </div>
+  );
+}
+
+function Column({
+  title,
+  subtitle,
+  items,
+  tone,
+}: {
+  title: string;
+  subtitle: string;
+  items: string[];
+  tone: "green" | "blue" | "amber";
+}) {
+  const toneClass =
+    tone === "green"
+      ? "text-[var(--ss-green)]"
+      : tone === "blue"
+        ? "text-[var(--ss-blue)]"
+        : "text-amber-700";
+  return (
+    <div className="ss-card p-5">
+      <p className={`text-xs font-semibold uppercase tracking-[0.14em] ${toneClass}`}>{title}</p>
+      <p className="mt-1 text-sm font-semibold text-[var(--ss-ink)]">{subtitle}</p>
+      <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+        {items.slice(0, 5).map((item) => (
+          <li key={item} className="rounded-lg border border-[var(--ss-border)] px-3 py-2">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function IssueCard({
+  issue,
+  onApprove,
+  onDeploy,
+  onReject,
+}: {
+  issue: Issue;
+  onApprove: () => void;
+  onDeploy: () => void;
+  onReject: () => void;
+}) {
+  return (
+    <article className="ss-card p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="font-semibold tracking-tight">{issue.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+            {issue.explanation}
+          </p>
+        </div>
+        <span
+          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+            issue.priority === "Critical"
+              ? "bg-red-50 text-[var(--ss-critical)]"
+              : issue.priority === "High"
+                ? "bg-amber-50 text-amber-700"
+                : "bg-blue-50 text-[var(--ss-blue)]"
+          }`}
+        >
+          {issue.priority}
+        </span>
+      </div>
+      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+        <div>
+          <dt className="font-medium">Impact</dt>
+          <dd className="text-[var(--ss-ink-soft)]">{issue.impact}</dd>
+        </div>
+        <div>
+          <dt className="font-medium">Status</dt>
+          <dd className="text-[var(--ss-ink-soft)]">{issue.status.replace("-", " ")}</dd>
+        </div>
+        <div>
+          <dt className="font-medium">Recommended fix</dt>
+          <dd className="text-[var(--ss-ink-soft)]">{issue.fix}</dd>
+        </div>
+        <div>
+          <dt className="font-medium">Effort · Owner</dt>
+          <dd className="text-[var(--ss-ink-soft)]">
+            {issue.effort} · {issue.owner}
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-3 text-xs text-[var(--ss-ink-soft)]">
+        Technical detail: <code>{issue.technicalId}</code>
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
+        >
+          Show affected pages
+        </button>
+        <button
+          type="button"
+          className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
+        >
+          Preview fix
+        </button>
+        <button
+          type="button"
+          onClick={onApprove}
+          className="rounded-md bg-[var(--ss-navy)] px-3 py-1.5 text-xs font-semibold text-white"
+        >
+          Approve fix
+        </button>
+        <button
+          type="button"
+          onClick={onDeploy}
+          className="rounded-md bg-[var(--ss-green)] px-3 py-1.5 text-xs font-semibold text-white"
+        >
+          Mark verified
+        </button>
+        <button
+          type="button"
+          onClick={onReject}
+          className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
+        >
+          Reject
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function PageDetail({ page, onClose }: { page: PageRow; onClose: () => void }) {
+  return (
+    <div className="border-t border-[var(--ss-border)] bg-[var(--ss-bg)] p-5">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="font-semibold tracking-tight">{page.path}</h3>
+          <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{page.title}</p>
+        </div>
+        <button type="button" onClick={onClose} className="text-sm font-semibold text-[var(--ss-blue)]">
+          Close
+        </button>
+      </div>
+      <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+        {[
+          ["Meta description", page.meta],
+          ["H1", page.h1],
+          ["Canonical", page.canonical],
+          ["Indexability", page.indexable],
+          ["Schema", page.schema],
+          ["Page speed", page.speed],
+          ["Internal links", "Sample · opportunities available"],
+          ["Mobile usability", "Pass with notes"],
+          ["Keyword opportunities", "Sample · commercial + local"],
+          ["AI visibility", "Sample · not consistently cited"],
+          ["Conversion problems", "CTA clarity / form friction notes"],
+          ["Completed fixes", page.status === "Healthy" ? "Mostly complete" : "Partial"],
+          ["Remaining fixes", `${page.issues} open`],
+        ].map(([k, v]) => (
+          <div key={k}>
+            <dt className="font-medium text-[var(--ss-ink)]">{k}</dt>
+            <dd className="text-[var(--ss-ink-soft)]">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function AiVisibilityPanel() {
+  return (
+    <section className="ss-card p-5">
+      <h2 className="text-xl font-semibold tracking-tight">AI visibility</h2>
+      <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+        Your brand was mentioned in 41% of tracked buyer questions.
+      </p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          ["AI platforms checked", "Google AI, ChatGPT, Gemini, Perplexity"],
+          ["Prompts tracked", "24 sample prompts"],
+          ["Brand mention rate", "41%"],
+          ["Citation rate", "18%"],
+        ].map(([k, v]) => (
+          <div key={k} className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-4">
+            <p className="text-xs text-[var(--ss-ink-soft)]">{k}</p>
+            <p className="mt-2 text-sm font-semibold">{v}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-4 text-sm">
+        <p className="font-semibold text-[var(--ss-ink)]">You were not mentioned for:</p>
+        <p className="mt-2 text-[var(--ss-ink-soft)]">
+          “Best dentist in Brooklyn for Invisalign”
+        </p>
+        <p className="mt-3 text-[var(--ss-ink-soft)]">Two competitors were cited.</p>
+        <p className="mt-3 text-[var(--ss-ink)]">
+          <span className="font-semibold">Recommended action:</span> Create a Brooklyn Invisalign
+          service page with reviews, pricing guidance, service details, and local business schema.
+        </p>
+      </div>
+    </section>
   );
 }

@@ -16,26 +16,26 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shelfseo.com"),
   title: {
-    default: "ShelfSEO — Build better. Rank higher. Grow faster.",
+    default: "ShelfSEO — SEO and AI visibility audits that show what to fix",
     template: "%s · ShelfSEO",
   },
   description:
-    "NYC-based digital growth company for SEO, websites, ecommerce, mobile apps, custom software, and AI solutions — serving New York City, the U.S., and worldwide.",
+    "ShelfSEO helps businesses get found in Google and AI search. We audit every page, show what needs to be fixed, implement high-impact improvements, and report what changed.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   openGraph: {
     type: "website",
     url: "https://www.shelfseo.com",
     siteName: "ShelfSEO",
-    title: "ShelfSEO — Build better. Rank higher. Grow faster.",
+    title: "ShelfSEO — SEO and AI visibility audits that show what to fix",
     description:
-      "SEO, websites, mobile apps, custom software, and AI solutions for businesses in NYC, the USA, and worldwide.",
+      "Audit every important page, track fixes from detected to verified, and get development support when SEO needs a bigger build.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShelfSEO — Build better. Rank higher. Grow faster.",
+    title: "ShelfSEO — SEO and AI visibility audits that show what to fix",
     description:
-      "SEO, websites, mobile apps, custom software, and AI solutions for businesses in NYC, the USA, and worldwide.",
+      "Audit every important page, track fixes from detected to verified, and get development support when SEO needs a bigger build.",
   },
 };
 

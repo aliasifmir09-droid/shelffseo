@@ -186,7 +186,7 @@ export function AuditIntake() {
           onClick={continueNext}
           className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
-          {step === 4 ? (pending ? "Opening dashboard…" : "See my website issues") : "Continue"}
+          {step === 4 ? (pending ? "Opening dashboard…" : "See top problems") : "Continue"}
         </button>
       </div>
     </div>

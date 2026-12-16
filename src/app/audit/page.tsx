@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/audit",
-  title: "Free website and SEO audit",
+  title: "Analyze my website",
   description:
-    "Enter your website URL to start a ShelfSEO audit covering SEO health, performance, conversion opportunities, and AI visibility.",
+    "Enter your website URL for free initial SEO and AI visibility findings, then see what to fix next.",
 });
 
 export default function AuditPage() {
@@ -15,14 +15,13 @@ export default function AuditPage() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Free audit</p>
+          <p className="ss-eyebrow">Analyze my website</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            See what is holding your website back
+            Get free initial findings, then see what needs to be fixed
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Enter your URL, tell us about the business, and open a sample dashboard
-            report. Live crawls use public pages; findings are labeled sample until
-            your project is active.
+            Enter your URL to open a sample SEO and AI visibility report. The full customer
+            experience shows detected issues, recommended work, progress, and verified results.
           </p>
         </div>
       </section>

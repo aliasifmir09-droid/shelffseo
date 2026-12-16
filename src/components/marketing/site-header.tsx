@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { footerColumns, headerCtas, primaryNav } from "@/lib/nav";
+import { headerCtas, primaryNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -22,7 +22,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
-          {primaryNav.slice(0, 8).map((item) => (
+          {primaryNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -38,19 +38,19 @@ export function SiteHeader() {
             href={headerCtas.tertiary.href}
             className="rounded-md px-3 py-2 text-[13px] font-medium text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
           >
-            {headerCtas.tertiary.label}
-          </Link>
-          <Link
-            href={headerCtas.primary.href}
-            className="rounded-md border border-[var(--ss-border)] bg-white px-3 py-2 text-[13px] font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
-          >
-            {headerCtas.primary.label}
+            Need a website or app?
           </Link>
           <Link
             href={headerCtas.secondary.href}
-            className="rounded-md bg-[var(--ss-blue)] px-3 py-2 text-[13px] font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+            className="rounded-md border border-[var(--ss-border)] bg-white px-3 py-2 text-[13px] font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
           >
             {headerCtas.secondary.label}
+          </Link>
+          <Link
+            href={headerCtas.primary.href}
+            className="rounded-md bg-[var(--ss-blue)] px-3 py-2 text-[13px] font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+          >
+            {headerCtas.primary.label}
           </Link>
         </div>
 
@@ -86,29 +86,25 @@ export function SiteHeader() {
             <Link
               href={headerCtas.primary.href}
               onClick={() => setOpen(false)}
-              className="rounded-md border border-[var(--ss-border)] px-3 py-2.5 text-center text-sm font-semibold"
+              className="rounded-md bg-[var(--ss-blue)] px-3 py-2.5 text-center text-sm font-semibold text-white"
             >
               {headerCtas.primary.label}
             </Link>
             <Link
               href={headerCtas.secondary.href}
               onClick={() => setOpen(false)}
-              className="rounded-md bg-[var(--ss-blue)] px-3 py-2.5 text-center text-sm font-semibold text-white"
+              className="rounded-md border border-[var(--ss-border)] px-3 py-2.5 text-center text-sm font-semibold"
             >
               {headerCtas.secondary.label}
             </Link>
           </div>
-          <div className="pt-2 text-xs text-[var(--ss-ink-soft)]">
-            Also:{" "}
-            {footerColumns[0].links.slice(0, 4).map((l, i) => (
-              <span key={l.href}>
-                {i > 0 ? " · " : null}
-                <Link href={l.href} className="underline-offset-2 hover:underline">
-                  {l.label}
-                </Link>
-              </span>
-            ))}
-          </div>
+          <Link
+            href={headerCtas.tertiary.href}
+            onClick={() => setOpen(false)}
+            className="block pt-2 text-center text-sm text-[var(--ss-ink-soft)]"
+          >
+            Need a website or app? Start a project
+          </Link>
         </div>
       </div>
     </header>

@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/dashboard",
-  title: "Customer dashboard",
+  title: "SEO and AI visibility dashboard",
   description:
-    "ShelfSEO customer dashboard for SEO audits, website performance, AI visibility, fixes, and project progress.",
+    "ShelfSEO dashboard showing detected issues, recommended fixes, work in progress, and verified results.",
   noIndex: true,
 });
 
@@ -19,10 +19,11 @@ async function DashboardInner({
   const params = await searchParams;
   return (
     <CustomerDashboard
-      website={params.url || "https://example.com"}
-      businessType={params.type || "Business"}
-      location={params.location || "United States"}
-      services={(params.services || "SEO,Website").split(",").filter(Boolean)}
+      website={params.url || "https://acme-business.example"}
+      businessType={params.type || "Local business"}
+      location={params.location || "US"}
+      services={(params.services || "SEO").split(",").filter(Boolean)}
+      initialTab={params.tab || "overview"}
     />
   );
 }

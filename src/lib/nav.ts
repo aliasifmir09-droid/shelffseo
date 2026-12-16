@@ -4,41 +4,75 @@ export type NavItem = {
   description?: string;
 };
 
+/** Marketing website navigation — SEO and AI visibility first. */
 export const primaryNav: NavItem[] = [
-  { href: "/services", label: "Services", description: "SEO, web, apps, software, AI" },
-  { href: "/seo", label: "SEO", description: "Audits, local, ecommerce, AI search" },
-  { href: "/websites", label: "Websites", description: "Design, rebuilds, conversions" },
-  { href: "/mobile-apps", label: "Mobile Apps", description: "iOS, Android, cross-platform" },
+  { href: "/seo", label: "SEO", description: "Audits, fixes, and growth plans" },
   {
-    href: "/software-development",
-    label: "Software Development",
-    description: "SaaS, portals, internal tools",
+    href: "/seo/ai-search-visibility",
+    label: "AI Visibility",
+    description: "Mentions, citations, and gaps",
   },
-  { href: "/ai-solutions", label: "AI Solutions", description: "Assistants, automation, RAG" },
-  { href: "/industries", label: "Industries", description: "NYC and vertical playbooks" },
-  { href: "/work", label: "Work", description: "Sample projects and process" },
-  { href: "/pricing", label: "Pricing", description: "Starting ranges and scopes" },
-  { href: "/resources", label: "Resources", description: "Guides and methodology" },
-  { href: "/contact", label: "Contact", description: "Audit, quote, or consultation" },
+  { href: "/seo/local-seo", label: "Local SEO", description: "NYC and local search" },
+  {
+    href: "/seo/ecommerce-seo",
+    label: "Ecommerce SEO",
+    description: "Products, collections, feeds",
+  },
+  { href: "/resources", label: "Reports", description: "How audits and reporting work" },
+  {
+    href: "/services#development-support",
+    label: "Development Support",
+    description: "Websites, apps, and software when SEO needs a bigger fix",
+  },
+  { href: "/pricing", label: "Pricing", description: "Audits, fix sprints, monthly SEO" },
+  { href: "/contact", label: "Contact", description: "Consultation or project kickoff" },
 ];
 
 export const headerCtas = {
-  primary: { href: "/audit", label: "Get a free audit" },
-  secondary: { href: "/start-project", label: "Start a project" },
-  tertiary: { href: "/contact?intent=consultation", label: "Book a consultation" },
+  primary: { href: "/audit", label: "Analyze my website" },
+  secondary: {
+    href: "/contact?intent=seo-consultation",
+    label: "Book an SEO consultation",
+  },
+  tertiary: { href: "/start-project", label: "Start a project" },
 } as const;
+
+/** Product / customer dashboard navigation. */
+export const dashboardNav: NavItem[] = [
+  { href: "/dashboard", label: "Overview" },
+  { href: "/dashboard?tab=seo-audit", label: "SEO Audit" },
+  { href: "/dashboard?tab=pages", label: "Pages" },
+  { href: "/dashboard?tab=ai-visibility", label: "AI Visibility" },
+  { href: "/dashboard?tab=local-seo", label: "Local SEO" },
+  { href: "/dashboard?tab=competitors", label: "Competitors" },
+  { href: "/dashboard?tab=content", label: "Content" },
+  { href: "/dashboard?tab=fixes", label: "Fixes" },
+  { href: "/dashboard?tab=reports", label: "Reports" },
+  { href: "/dashboard?tab=development", label: "Development Support" },
+  { href: "/dashboard?tab=settings", label: "Settings" },
+];
 
 export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
-    title: "Services",
+    title: "SEO & AI",
     links: [
-      { href: "/seo", label: "SEO" },
+      { href: "/seo", label: "SEO overview" },
+      { href: "/seo/seo-audit", label: "SEO audit" },
+      { href: "/seo/technical-seo", label: "Technical SEO" },
+      { href: "/seo/ai-search-visibility", label: "AI visibility" },
+      { href: "/seo/local-seo", label: "Local SEO" },
+      { href: "/seo/ecommerce-seo", label: "Ecommerce SEO" },
+      { href: "/seo/seo-maintenance", label: "Monthly growth" },
+    ],
+  },
+  {
+    title: "Development support",
+    links: [
       { href: "/websites", label: "Websites" },
       { href: "/ecommerce", label: "Ecommerce" },
       { href: "/mobile-apps", label: "Mobile apps" },
-      { href: "/software-development", label: "Software" },
-      { href: "/ai-solutions", label: "AI solutions" },
-      { href: "/branding", label: "Branding" },
+      { href: "/software-development", label: "Custom software" },
+      { href: "/ai-solutions", label: "AI automation" },
       { href: "/maintenance", label: "Maintenance" },
     ],
   },
@@ -46,23 +80,12 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     title: "Company",
     links: [
       { href: "/about", label: "About" },
-      { href: "/work", label: "Work" },
       { href: "/pricing", label: "Pricing" },
-      { href: "/industries", label: "Industries" },
-      { href: "/resources", label: "Resources" },
+      { href: "/work", label: "Work" },
       { href: "/contact", label: "Contact" },
-      { href: "/security", label: "Security" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
       { href: "/privacy", label: "Privacy" },
       { href: "/terms", label: "Terms" },
-      { href: "/cookies", label: "Cookies" },
-      { href: "/refund-policy", label: "Refunds" },
-      { href: "/accessibility", label: "Accessibility" },
-      { href: "/service-agreement", label: "Service agreement" },
+      { href: "/security", label: "Security" },
     ],
   },
 ];

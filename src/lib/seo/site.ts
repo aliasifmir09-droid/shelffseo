@@ -56,7 +56,7 @@ export function organizationJsonLd() {
     },
     areaServed: ["New York City", "United States", "Worldwide"],
     description:
-      "NYC-based digital growth company for SEO, websites, mobile apps, custom software, and AI solutions.",
+      "SEO and AI visibility agency that audits every page, shows what to fix, implements high-impact improvements, and can build websites or apps when needed.",
   };
 }
 

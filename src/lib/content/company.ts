@@ -1,31 +1,131 @@
 export const company = {
   name: "ShelfSEO",
-  tagline: "Build better. Rank higher. Grow faster.",
+  tagline:
+    "SEO and AI visibility that shows customers what is wrong, what has been fixed, and what needs to happen next.",
+  positioning:
+    "ShelfSEO helps businesses get found in Google and AI search. We audit every page, show what needs to be fixed, implement the highest-impact improvements, and report what changed. When the solution requires a new website, ecommerce store, mobile app, or custom software, our team can build it.",
   supporting:
-    "From SEO and conversion-focused websites to mobile apps and custom software, ShelfSEO helps businesses launch, improve, and grow their digital presence.",
-  heroHeadline: "Everything your business needs to grow online.",
+    "ShelfSEO audits every important page, finds the problems affecting visibility and conversions, and gives you a clear plan to fix them. Our team can implement the SEO, website, and app work your business needs.",
+  heroHeadline: "See exactly what is holding your website back in Google and AI search.",
   heroSubheadline:
-    "ShelfSEO provides SEO, website design, ecommerce development, mobile apps, custom software, AI solutions, and ongoing digital growth services for businesses in NYC, the USA, and worldwide.",
+    "Analyze every important page, understand what needs to be fixed, and track the work from audit to verified improvement.",
+  coreMessage:
+    "SEO is our core service. When the solution requires a new website, app, integration, or custom software, our team can build it.",
+  developmentSupportMessage:
+    "Need a bigger fix? We can build the website, app, or software required to improve your search visibility and business operations.",
   email: "hello@shelfseo.com",
   phone: "+1 (212) 555-0148",
   phoneHref: "tel:+12125550148",
   location: "New York, NY",
   serviceArea: "New York City, United States, and worldwide",
   trustPoints: [
-    "NYC-based team",
-    "Serving U.S. and global clients",
-    "Transparent project scopes",
+    "NYC-based SEO and AI visibility team",
+    "Page-by-page audits with clear priorities",
+    "Detected → recommended → in progress → verified",
     "Human approval before deployment",
-    "Secure development process",
-    "Ongoing support available",
+    "Before-and-after reporting",
+    "Development support when SEO needs a bigger fix",
+  ],
+  primaryServices: [
+    {
+      name: "SEO audit",
+      summary: "Audit every page and receive a prioritized action plan.",
+      href: "/seo/seo-audit",
+      cta: "Analyze my website",
+    },
+    {
+      name: "SEO fixes",
+      summary:
+        "Fix technical problems, metadata, schema, internal links, performance, and indexation.",
+      href: "/seo/technical-seo",
+      cta: "Get help fixing it",
+    },
+    {
+      name: "AI visibility",
+      summary:
+        "Track whether Google AI, ChatGPT, Gemini, Perplexity, and other systems mention or cite your business.",
+      href: "/seo/ai-search-visibility",
+      cta: "See AI visibility",
+    },
+    {
+      name: "Local SEO",
+      summary: "Improve visibility for NYC businesses and local service searches.",
+      href: "/seo/nyc-local-seo",
+      cta: "Improve local SEO",
+    },
+    {
+      name: "Ecommerce SEO",
+      summary:
+        "Improve product pages, collections, schema, feeds, and shopping visibility.",
+      href: "/seo/ecommerce-seo",
+      cta: "Improve ecommerce SEO",
+    },
+    {
+      name: "Monthly growth",
+      summary:
+        "Continue improving rankings, AI visibility, content, conversions, and technical health.",
+      href: "/seo/seo-maintenance",
+      cta: "Start monthly SEO",
+    },
+  ],
+  developmentSupport: [
+    {
+      name: "Website redesign",
+      href: "/websites/website-redesign",
+      summary: "Rebuild outdated sites so they can rank and convert.",
+    },
+    {
+      name: "SEO-ready website development",
+      href: "/websites/website-design",
+      summary: "New sites built with search, speed, and conversion in mind.",
+    },
+    {
+      name: "Shopify and ecommerce development",
+      href: "/ecommerce",
+      summary: "Storefront work that supports product SEO and shopping visibility.",
+    },
+    {
+      name: "Mobile apps",
+      href: "/mobile-apps",
+      summary: "Apps when your growth plan needs a customer or booking product.",
+    },
+    {
+      name: "Customer portals",
+      href: "/software-development/customer-portals-software",
+      summary: "Logged-in experiences that support retention and operations.",
+    },
+    {
+      name: "Custom software",
+      href: "/software-development",
+      summary: "Systems and integrations required to support SEO-driven growth.",
+    },
+    {
+      name: "AI automation",
+      href: "/ai-solutions",
+      summary: "Practical automation that reduces repetitive work around SEO ops.",
+    },
   ],
   offers: [
-    { href: "/audit", label: "Free website health check", cta: "See my website issues" },
-    { href: "/audit?offer=seo-report", label: "Free SEO opportunity report", cta: "Get my audit" },
-    { href: "/contact?intent=consultation", label: "Free 15-minute consultation", cta: "Book a consultation" },
-    { href: "/pricing#seo-fix", label: "Fixed-price SEO Fix Sprint", cta: "Request a quote" },
-    { href: "/start-project?type=website", label: "Website project estimate", cta: "Start my project" },
-    { href: "/contact?intent=mobile", label: "Mobile app discovery call", cta: "Talk to an expert" },
-    { href: "/contact?intent=software", label: "Custom software consultation", cta: "Talk to an expert" },
+    { href: "/audit", label: "Analyze my website", cta: "See top problems" },
+    {
+      href: "/contact?intent=seo-consultation",
+      label: "Book an SEO consultation",
+      cta: "Talk to an SEO specialist",
+    },
+    {
+      href: "/pricing#seo-fix",
+      label: "SEO fix sprint",
+      cta: "Get help fixing it",
+    },
+    {
+      href: "/pricing#monthly-seo",
+      label: "Monthly SEO growth",
+      cta: "See packages",
+    },
+    {
+      href: "/start-project",
+      label: "Build the website or app I need",
+      cta: "Start a project",
+    },
   ],
 } as const;
