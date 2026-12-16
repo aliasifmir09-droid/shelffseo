@@ -42,26 +42,25 @@ export function MarketingHome() {
               ShelfSEO
             </p>
             <p className="mt-3 max-w-2xl text-lg font-semibold tracking-tight text-[#0B1220] sm:text-2xl">
-              Find what prevents your store from appearing in Google, AI
-              answers, and agentic shopping — then ship reviewable fixes.
+              Turn Google and AI visibility problems into shipped fixes.
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4A5B73] sm:text-base">
-              Built for ecommerce and Shopify teams who need SEO audits, AI
-              visibility, and agent-ready shopping signals that become approved
-              code — not another chart dashboard.
+              ShelfSEO finds the issues hiding your products from search, AI
+              answers, and shopping agents, then gives your team reviewable
+              fixes and proof of impact.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/free-url-test"
-                className="rounded-xl bg-[#00B8D4] px-5 py-3 text-sm font-bold text-[#04131A] hover:bg-[#33CBE0]"
+                className="rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white hover:bg-[#1D4ED8]"
               >
                 Run a free URL test
               </Link>
               <Link
-                href="/methodology"
-                className="rounded-xl border border-[#D7E0EE] bg-white px-5 py-3 text-sm font-semibold text-[#0B1220] hover:border-[#00B8D4]"
+                href="/overview"
+                className="rounded-xl border border-[#D0D5DD] bg-white px-5 py-3 text-sm font-semibold text-[#101828] hover:border-[#2563EB]"
               >
-                See the Find → Fix → Prove method
+                Open visibility overview
               </Link>
             </div>
             <p className="mt-3 text-xs text-[#6B7C94]">
@@ -137,10 +136,10 @@ export function MarketingHome() {
             </div>
             <p className="mt-6 rounded-xl border border-[#E8EAF2] bg-[#F8FAFD] px-4 py-3 text-xs text-[#6B7C94]">
               {sampleNote} Open{" "}
-              <Link href="/projects" className="font-semibold text-[#008CA3]">
-                /projects
+              <Link href="/overview" className="font-semibold text-[#2563EB]">
+                /overview
               </Link>{" "}
-              only when you want the labeled free-trial demo workspace.
+              for the labeled sample execution dashboard.
             </p>
           </div>
         </section>
@@ -158,7 +157,7 @@ export function MarketingHome() {
             </div>
             <Link
               href="/free-url-test"
-              className="shrink-0 rounded-xl bg-[#00B8D4] px-5 py-3 text-center text-sm font-bold text-[#04131A] hover:bg-[#33CBE0]"
+              className="shrink-0 rounded-xl bg-[#2563EB] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#1D4ED8]"
             >
               Run a free URL test
             </Link>

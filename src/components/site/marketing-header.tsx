@@ -152,10 +152,10 @@ export function MarketingHeader({
 
         <div className="flex items-center gap-2">
           <Link
-            href="/projects"
+            href="/overview"
             className="hidden text-sm font-semibold text-[#4A5B73] hover:text-[#0B1220] sm:inline"
           >
-            Trial dashboard
+            Overview
           </Link>
           <Link
             href="/free-url-test"

@@ -11,7 +11,11 @@ ShelfSEO finds what prevents your store from appearing in Google, AI answers, an
 | `/` | Marketing homepage (promise, Find→Fix→Prove, CTA) | Index |
 | `/free-url-test` | Primary CTA — free URL scan | Index |
 | `/features`, `/pricing`, `/tools`, `/methodology`, `/solutions/*`, `/compare`, `/integrations`, `/security`, `/privacy` | Public marketing | Index |
-| `/projects`, `/workspace`, `/reports`, `/settings` | Trial / app shell (sample data labeled) | **noindex** + robots disallow |
+| `/overview` | Execution dashboard control center | **noindex** |
+| `/visibility`, `/audit`, `/fixes`, `/research`, `/content`, `/commerce`, `/reports`, `/workspace`, `/settings` | Product app (sample data labeled) | **noindex** + robots disallow |
+| `/projects` | Redirects to `/overview` | **noindex** |
+
+**Product promise:** Find the visibility problem → explain impact → ship a reviewable fix → prove the result. Headline metric: verified visibility improvements shipped per workspace.
 
 ## Quick start
 

@@ -2,22 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { ProductTopbar } from "@/components/site/product-topbar";
-import { DEMO_PLATFORM } from "@/lib/fixtures/demo-platform";
-import { appSidebar } from "@/lib/site-nav";
+import { overviewSample } from "@/lib/product/overview-sample";
+import { productNav } from "@/lib/product/nav";
 import { cn } from "@/lib/utils";
 
-const badgeFor: Record<string, number | undefined> = {
-  "/projects": undefined,
-  "/reports": 3,
-  "/workspace": 2,
-  "/tools/agent-readiness": 4,
-  "/free-url-test": 1,
-};
-
 /**
- * Premium free-trial product chrome — Tallylane-grade light rail + Analyze bar.
- * Cyan accent (ShelfSEO), not purple glass templates.
+ * Execution dashboard chrome — collapsible rail + persistent filters top bar.
+ * Marketing routes stay outside this shell.
  */
 export function AppShell({
   title,
@@ -33,67 +26,99 @@ export function AppShell({
   hideTitle?: boolean;
 }) {
   const pathname = usePathname();
+  const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="flex min-h-[100svh] bg-[#F5F6FA] text-[#0B1220]">
-      <aside className="hidden w-[240px] shrink-0 border-r border-[#E8EAF2] bg-white lg:flex lg:flex-col">
-        <div className="border-b border-[#E8EAF2] px-4 py-4">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-display)] text-[15px] font-bold tracking-tight text-[#0B1220]"
-          >
-            ShelfSEO
-          </Link>
+    <div className="flex min-h-[100svh] bg-[var(--ss-canvas)] text-[var(--ss-ink)]">
+      <aside
+        className={cn(
+          "hidden shrink-0 border-r border-[var(--ss-border)] bg-white transition-[width] lg:flex lg:flex-col",
+          collapsed ? "w-[72px]" : "w-[248px]",
+        )}
+      >
+        <div className="flex items-center justify-between border-b border-[var(--ss-border)] px-3 py-3">
+          {!collapsed ? (
+            <Link
+              href="/overview"
+              className="text-[15px] font-bold tracking-tight text-[var(--ss-ink)]"
+            >
+              ShelfSEO
+            </Link>
+          ) : (
+            <Link
+              href="/overview"
+              className="mx-auto text-xs font-bold text-[var(--ss-brand)]"
+            >
+              SS
+            </Link>
+          )}
           <button
             type="button"
-            className="mt-3 flex w-full items-center justify-between rounded-xl border border-[#E8EAF2] bg-[#F8F9FC] px-3 py-2 text-left text-xs transition hover:border-[#00B8D4]"
+            onClick={() => setCollapsed((c) => !c)}
+            className="rounded-md p-1.5 text-[var(--ss-slate)] hover:bg-[var(--ss-canvas)]"
+            aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
           >
-            <span>
-              <span className="block font-semibold text-[#0B1220]">
-                {DEMO_PLATFORM.brand}
-              </span>
-              <span className="text-[#8A9BB3]">Demo workspace · free trial</span>
-            </span>
-            <span className="text-[#8A9BB3]">▾</span>
+            {collapsed ? "»" : "«"}
           </button>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-2.5 py-3">
-          {appSidebar.map((group) => (
-            <div key={group.title} className="mb-4">
-              <p className="px-2.5 pb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#9AA3B5]">
-                {group.title}
-              </p>
+        {!collapsed ? (
+          <div className="border-b border-[var(--ss-border)] px-3 py-3">
+            <button
+              type="button"
+              className="flex w-full items-center justify-between rounded-lg border border-[var(--ss-border)] bg-[var(--ss-canvas)] px-3 py-2 text-left text-xs hover:border-[var(--ss-brand)]"
+            >
+              <span>
+                <span className="block font-semibold text-[var(--ss-ink)]">
+                  {overviewSample.site}
+                </span>
+                <span className="text-[var(--ss-slate)]">
+                  Sample workspace · Auto-approve OFF
+                </span>
+              </span>
+              <span className="text-[var(--ss-slate)]">▾</span>
+            </button>
+          </div>
+        ) : null}
+
+        <nav className="flex-1 overflow-y-auto px-2 py-3">
+          {productNav.map((group) => (
+            <div key={group.id} className="mb-3">
+              {!collapsed ? (
+                <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#98A2B3]">
+                  {group.title}
+                </p>
+              ) : null}
               <ul className="space-y-0.5">
                 {group.links.map((link) => {
+                  const base = link.href.split("?")[0];
                   const active =
-                    pathname === link.href ||
-                    (link.href.startsWith("/tools#") && pathname === "/tools") ||
-                    (link.href.includes("?") &&
-                      pathname === link.href.split("?")[0]);
-                  const badge = badgeFor[link.href.split("?")[0]];
+                    pathname === base ||
+                    (base !== "/" && pathname.startsWith(base));
                   return (
                     <li key={link.href}>
                       <Link
                         href={link.href}
+                        title={link.label}
                         className={cn(
-                          "flex items-center justify-between rounded-xl px-2.5 py-2 text-[13px] font-medium transition",
+                          "flex items-center justify-between rounded-lg px-2 py-1.5 text-[13px] font-medium transition",
                           active
-                            ? "bg-[#E6FAFD] text-[#0B1220]"
-                            : "text-[#4A5B73] hover:bg-[#F5F6FA] hover:text-[#0B1220]",
+                            ? "bg-[#EFF4FF] text-[var(--ss-brand)]"
+                            : "text-[var(--ss-slate)] hover:bg-[var(--ss-canvas)] hover:text-[var(--ss-ink)]",
+                          collapsed && "justify-center",
                         )}
                       >
-                        <span>{link.label}</span>
-                        {typeof badge === "number" ? (
-                          <span
-                            className={cn(
-                              "rounded-md px-1.5 py-0.5 text-[10px] font-bold",
-                              active
-                                ? "bg-white text-[#008CA3]"
-                                : "bg-[#F0F2F7] text-[#6B7C94]",
-                            )}
-                          >
-                            {badge}
+                        <span className={cn(collapsed && "sr-only")}>
+                          {link.label}
+                        </span>
+                        {collapsed ? (
+                          <span className="text-[10px] font-bold">
+                            {group.title.slice(0, 1)}
+                          </span>
+                        ) : null}
+                        {!collapsed && typeof link.badge === "number" ? (
+                          <span className="rounded-md bg-[var(--ss-canvas)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--ss-slate)]">
+                            {link.badge}
                           </span>
                         ) : null}
                       </Link>
@@ -105,41 +130,21 @@ export function AppShell({
           ))}
         </nav>
 
-        <div className="space-y-2 border-t border-[#E8EAF2] p-3">
-          <div className="rounded-2xl bg-[linear-gradient(135deg,#0B1220,#0B2A36)] p-3.5 text-white shadow-[0_8px_24px_rgba(7,17,31,0.2)]">
-            <p className="text-[11px] font-bold text-[#7AD4E4]">
-              4 issues · free trial
-            </p>
-            <p className="mt-1 text-sm font-semibold leading-snug">
-              Unlock AI fixes &amp; Autopilot for {DEMO_PLATFORM.brand}
+        {!collapsed ? (
+          <div className="space-y-2 border-t border-[var(--ss-border)] p-3">
+            <p className="rounded-lg bg-[var(--ss-canvas)] px-3 py-2 text-[11px] text-[var(--ss-slate)]">
+              Safe automation: Auto-approve stays{" "}
+              <strong className="text-[var(--ss-ink)]">OFF</strong>. Every diff
+              needs approval.
             </p>
             <Link
-              href="/pricing"
-              className="mt-3 inline-flex rounded-lg bg-[#00B8D4] px-2.5 py-1.5 text-[11px] font-bold text-[#04131A] hover:bg-[#33CBE0]"
+              href="/settings"
+              className="block rounded-lg px-2 py-1.5 text-xs font-semibold text-[var(--ss-slate)] hover:bg-[var(--ss-canvas)]"
             >
-              Review unlock →
+              Workspace settings
             </Link>
           </div>
-          <Link
-            href="/settings"
-            className="block rounded-xl px-2.5 py-2 text-xs font-semibold text-[#4A5B73] hover:bg-[#F5F6FA]"
-          >
-            Workspace settings
-          </Link>
-          <div className="flex items-center gap-2 rounded-xl px-2.5 py-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0B1220] text-[10px] font-bold text-[#7AD4E4]">
-              You
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-xs font-semibold text-[#0B1220]">
-                Free trial owner
-              </p>
-              <p className="truncate text-[10px] text-[#8A9BB3]">
-                sample · Auto-approve OFF
-              </p>
-            </div>
-          </div>
-        </div>
+        ) : null}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -148,11 +153,11 @@ export function AppShell({
           {!hideTitle ? (
             <>
               {eyebrow ? (
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#008CA3]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ss-brand)]">
                   {eyebrow}
                 </p>
               ) : null}
-              <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#0B1220] sm:text-[1.75rem]">
+              <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[var(--ss-ink)] sm:text-[1.75rem]">
                 {title}
               </h1>
             </>
@@ -168,19 +173,22 @@ export function AppShell({
               {metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-2xl border border-[#E8EAF2] bg-white/90 px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)] backdrop-blur-sm"
+                  className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3"
                 >
-                  <p className="text-[11px] font-semibold text-[#6B7C94]">
+                  <p className="text-[11px] font-semibold text-[var(--ss-slate)]">
                     {m.label}
                   </p>
-                  <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-[#0B1220]">
+                  <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">
                     {m.value}
                   </p>
                   {m.delta ? (
                     <p
-                      className={`mt-1 text-xs font-semibold ${
-                        m.up === false ? "text-[#B42318]" : "text-[#0F766E]"
-                      }`}
+                      className={cn(
+                        "mt-1 text-xs font-semibold",
+                        m.up === false
+                          ? "text-[var(--ss-critical)]"
+                          : "text-[var(--ss-success)]",
+                      )}
                     >
                       {m.delta}
                     </p>
