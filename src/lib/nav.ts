@@ -93,6 +93,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/company/our-goals", label: "Our goals" },
       { href: "/company/how-we-work", label: "How we work" },
       { href: "/team", label: "Team" },
+      { href: "/security", label: "Security" },
       { href: "/contact#book", label: "Book a consultation" },
     ],
   },
