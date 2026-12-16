@@ -2,75 +2,78 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import {
-  companyKnowledgeCategories,
-  companyKnowledgePages,
-  companyKnowledgeByCategory,
-} from "@/lib/content/company-knowledge";
+  blueprintByGroup,
+  blueprintGroups,
+  blueprintSitemapEntries,
+} from "@/lib/content/site-blueprint";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/company",
-  title: "Company knowledge hub — who we are, what we do, our goals",
+  title: "ShelfSEO content system — distinct pages for customers and Google",
   description:
-    "Crawlable ShelfSEO company information: who we are, what we do, our goals, how we work, who we help, and trust principles — for people and Google.",
+    "A curated index of ShelfSEO pages with unique purposes: company, SEO, AI visibility, websites, industries, proof — not mass-generated clones.",
 });
 
-export default function CompanyHubPage() {
+export default function CompanyIndexPage() {
+  const total = blueprintSitemapEntries().length;
+
   return (
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Company knowledge</p>
+          <p className="ss-eyebrow">Content system</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Who we are, what we do, and what we aim to achieve
+            Distinct pages for customers — and clear signals for Google
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            ShelfSEO is a nationwide U.S. SEO company. This hub gives Google and buyers clear,
-            crawlable detail on our identity, services, goals, process, and trust rules —{" "}
-            {companyKnowledgePages.length}+ pages.
+            ShelfSEO does not publish near-identical SEO clones. This hub maps {total}+ pages with
+            different audiences, problems, solutions, and CTAs. Launch priority: core services first,
+            then industries, then selective locations.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/about"
+              href="/why-shelfseo"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              About ShelfSEO
+              Why ShelfSEO
             </Link>
             <Link
-              href="/contact"
+              href="/seo"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Contact us
+              SEO services
+            </Link>
+            <Link
+              href="/audit"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Free SEO check
             </Link>
           </div>
         </div>
       </section>
 
-      {companyKnowledgeCategories.map((category) => {
-        const pages = companyKnowledgeByCategory(category.id);
+      {blueprintGroups.map((group) => {
+        const pages = blueprintByGroup(group.id);
         return (
-          <section
-            key={category.id}
-            id={category.id}
-            className="border-b border-[var(--ss-border)] bg-white"
-          >
+          <section key={group.id} id={group.id} className="border-b border-[var(--ss-border)]">
             <div className="ss-container py-12">
-              <h2 className="text-2xl font-semibold tracking-tight">{category.label}</h2>
-              <p className="mt-2 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-                {category.summary}
-              </p>
+              <h2 className="text-2xl font-semibold tracking-tight">{group.label}</h2>
+              <p className="mt-2 max-w-2xl text-sm text-[var(--ss-ink-soft)]">{group.summary}</p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {pages.map((page) => (
-                  <li key={page.slug}>
+                  <li key={`${group.id}-${page.path}-${page.title}`}>
                     <Link
-                      href={`/company/${page.slug}`}
+                      href={page.path}
                       className="ss-card block h-full p-4 hover:border-[var(--ss-blue)]"
                     >
-                      <span className="font-semibold tracking-tight text-[var(--ss-ink)]">
-                        {page.title}
+                      <span className="font-semibold tracking-tight">{page.title}</span>
+                      <span className="mt-2 block text-sm text-[var(--ss-ink-soft)]">
+                        {page.purpose}
                       </span>
-                      <span className="mt-2 block text-sm text-[var(--ss-ink-soft)] line-clamp-3">
-                        {page.description}
+                      <span className="mt-3 block text-xs text-[var(--ss-ink-soft)]">
+                        Wave {page.wave} · {page.path}
                       </span>
                     </Link>
                   </li>

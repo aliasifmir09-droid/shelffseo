@@ -44,7 +44,7 @@ export default function AboutPage() {
               href="/company"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Company knowledge hub
+              Content system index
             </Link>
             <Link
               href="/audit"

@@ -17,6 +17,8 @@ export default function robots(): MetadataRoute.Robots {
         "/case-studies",
         "/company",
         "/about",
+        "/why-shelfseo",
+        "/faq",
         "/sample-report",
       ],
       disallow: [

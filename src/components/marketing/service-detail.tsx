@@ -114,6 +114,36 @@ export function ServiceDetail({
           ) : null}
           {extras}
           <div className="mt-10">
+            <h2 className="text-2xl font-semibold tracking-tight">Related pages</h2>
+            <ul className="mt-4 flex flex-wrap gap-3 text-sm">
+              <li>
+                <Link href="/our-process" className="font-medium text-[var(--ss-blue)]">
+                  Our process
+                </Link>
+              </li>
+              <li>
+                <Link href="/seo" className="font-medium text-[var(--ss-blue)]">
+                  SEO services
+                </Link>
+              </li>
+              <li>
+                <Link href="/ai-search-visibility" className="font-medium text-[var(--ss-blue)]">
+                  AI search visibility
+                </Link>
+              </li>
+              <li>
+                <Link href="/portfolio" className="font-medium text-[var(--ss-blue)]">
+                  Portfolio
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="font-medium text-[var(--ss-blue)]">
+                  FAQ
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="mt-10">
             <h2 className="text-2xl font-semibold tracking-tight">FAQ</h2>
             <div className="mt-5 space-y-4">
               {service.faqs.map((faq) => (
