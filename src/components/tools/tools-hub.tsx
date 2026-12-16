@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { MarketingFooter } from "@/components/site/marketing-footer";
-import { MarketingHeader } from "@/components/site/marketing-header";
+import { AppShell } from "@/components/site/app-shell";
 import {
   LAUNCH_COMPETITIVE_MOAT,
   SEMRUSH_TOOLKIT_SCOPE,
@@ -15,20 +14,15 @@ export function ToolsHub() {
   const geoCount = tools.filter((t) => t.category === "geo").length;
 
   return (
-    <div className="min-h-[100svh] bg-[#F4F7FB] text-[#0B1220]">
-      <MarketingHeader />
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
-          Toolkit · {count} tools · US Google + AI · Semrush-style options
-        </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[#0B1220] sm:text-5xl">
-          More than Semrush charts — tools that win customers
-        </h1>
-        <p className="mt-4 max-w-2xl text-[#4A5B73]">
-          {count} customer tools spanning {SEMRUSH_TOOLKIT_SCOPE}. Built to
-          compete with Semrush, Ahrefs, and Surfer on US Google presence and AI
-          answers — then beat them by shipping no-code fixes and Agent-Ready
-          code diffs. Sample data until DataForSEO secrets are bound.
+    <AppShell
+      title="Win every search — from SEO to AI discovery"
+      eyebrow={`Toolkit · ${count} tools`}
+    >
+        <p className="max-w-2xl text-sm text-[#4A5B73]">
+          {count} customer tools spanning {SEMRUSH_TOOLKIT_SCOPE}. Track
+          visibility, fix gaps, and grow across Google and AI shopping — then
+          ship no-code fixes and Agent-Ready code diffs. Sample data until
+          DataForSEO secrets are bound.
         </p>
         <p className="mt-3 max-w-2xl text-sm text-[#4A5B73]">
           Also:{" "}
@@ -130,8 +124,6 @@ export function ToolsHub() {
             );
           })}
         </div>
-      </div>
-      <MarketingFooter />
-    </div>
+    </AppShell>
   );
 }
