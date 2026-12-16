@@ -4,7 +4,7 @@ export const legalPages = {
     title: "About ShelfSEO",
     description:
       "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, websites, and digital growth.",
-    body: "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, organic traffic, websites, and digital growth. Local starter packages and corporate engagements are packaged separately. Headquarters: New York, NY.",
+    body: "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, organic traffic, websites, and digital growth. Local starter packages and corporate engagements are packaged separately. Headquarters: 37-68 74th St, Jackson Heights, NY 11372. Phone: (917) 460-5550.",
   },
   "privacy": {
     slug: "privacy",

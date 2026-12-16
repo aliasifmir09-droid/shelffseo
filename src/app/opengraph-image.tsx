@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 20, color: "rgba(255,255,255,0.55)" }}>
-          NYC headquarters · Serving businesses across the United States · shelfseo.com
+          37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · shelfseo.com
         </div>
       </div>
     ),

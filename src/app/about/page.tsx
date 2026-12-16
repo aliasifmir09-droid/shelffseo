@@ -32,7 +32,7 @@ export default function AboutPage() {
             {company.footerMessage}
           </p>
           <p className="mt-4 text-sm font-medium text-[var(--ss-ink)]">
-            NYC-based team serving businesses nationwide.
+            HQ: 37-68 74th St, Jackson Heights, NY 11372 · Nationwide delivery.
           </p>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             Local businesses use our starter website and SEO path. Nationwide brands use

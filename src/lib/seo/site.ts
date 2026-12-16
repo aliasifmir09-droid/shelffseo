@@ -50,10 +50,13 @@ export function organizationJsonLd() {
     logo: absoluteUrl("/brand/logo.svg"),
     image: absoluteUrl("/brand/logo.svg"),
     email: "hello@shelfseo.com",
+    telephone: "+19174605550",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "New York",
+      streetAddress: "37-68 74th St",
+      addressLocality: "Jackson Heights",
       addressRegion: "NY",
+      postalCode: "11372",
       addressCountry: "US",
     },
     areaServed: {
@@ -61,7 +64,7 @@ export function organizationJsonLd() {
       name: "United States",
     },
     description:
-      "Nationwide U.S. SEO agency maximizing Google rankings and AI search reach. Audits, ranking fixes, AI visibility, SEO-first websites, and verified reporting. NYC headquarters serving businesses nationwide.",
+      "Nationwide U.S. SEO agency maximizing Google rankings and AI search reach. Audits, ranking fixes, AI visibility, SEO-first websites, and verified reporting. Headquarters: 37-68 74th St, Jackson Heights, NY 11372.",
     sameAs: [
       "https://www.petshiwu.com",
       "https://www.petalswift.com",

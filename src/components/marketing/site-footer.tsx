@@ -48,6 +48,7 @@ export function SiteFooter() {
                 </Link>
               </p>
             )}
+            {companyContact.addressLine ? <p>{companyContact.addressLine}</p> : null}
             <p>{companyContact.locationStatement}</p>
             <p>{companyContact.hours}</p>
             <p>{companyContact.responseTime}</p>

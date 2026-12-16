@@ -4,7 +4,7 @@ import { BookingPanel } from "@/components/marketing/booking-panel";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { company } from "@/lib/content/company";
-import { companyContact, hasLiveCalendar } from "@/lib/content/company-contact";
+import { companyContact, hasLiveCalendar, hasLivePhone } from "@/lib/content/company-contact";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -45,8 +45,19 @@ export default function ContactPage() {
             <a href={`mailto:${companyContact.email}`} className="text-[var(--ss-ink-soft)]">
               {companyContact.email}
             </a>
+            {hasLivePhone() ? (
+              <>
+                <span className="text-[var(--ss-ink-soft)]">·</span>
+                <a href={companyContact.phoneHref} className="font-semibold text-[var(--ss-ink)]">
+                  {companyContact.phone}
+                </a>
+              </>
+            ) : null}
           </div>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+            {companyContact.addressLine}
+          </p>
+          <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
             {companyContact.locationStatement}
           </p>
         </div>

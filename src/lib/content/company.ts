@@ -24,12 +24,11 @@ export const company = {
   websiteEntryOffer:
     "U.S. Website and SEO Growth Starter — website from $1,000, up to 5 pages, mobile-responsive, contact form, basic SEO, analytics, one revision, and launch support.",
   email: "hello@shelfseo.com",
-  /** Real business phone only — never publish a 555 placeholder. */
-  phone: "",
-  phoneHref: "mailto:hello@shelfseo.com",
-  phoneNote: "Use the contact form on this page — or email hello@shelfseo.com",
-  location: "New York, NY (headquarters)",
-  serviceArea: "Businesses across the United States · HQ in New York City",
+  phone: "(917) 460-5550",
+  phoneHref: "tel:+19174605550",
+  phoneNote: "Call (917) 460-5550 · or email hello@shelfseo.com",
+  location: "37-68 74th St, Jackson Heights, NY 11372",
+  serviceArea: "Businesses across the United States · HQ in Jackson Heights, Queens, NYC",
   nycNiche:
     "SEO-first websites and Google ranking programs for NYC professional-service companies and growing businesses.",
   nycHeadline: "SEO agency for New York businesses that need rankings and leads.",
@@ -46,7 +45,7 @@ export const company = {
     "B2B and SaaS companies",
   ],
   googleBusinessProfileNote:
-    "Google Business Profile for the NYC headquarters should be claimed and maintained as trust proof — publish a real phone and address there once available.",
+    "Google Business Profile should use HQ address 37-68 74th St, Jackson Heights, NY 11372 and phone (917) 460-5550.",
   trustPoints: [
     "NYC-based SEO team serving businesses nationwide",
     "Max reach across Google rankings and AI answers",
