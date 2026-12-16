@@ -133,32 +133,75 @@
 
   .ss-hero-panel {
     background:
-      radial-gradient(ellipse at 18% 0%, rgba(37, 99, 235, 0.22), transparent 52%),
-      radial-gradient(ellipse at 88% 18%, rgba(15, 118, 110, 0.18), transparent 48%),
-      radial-gradient(ellipse at 50% 100%, rgba(37, 99, 235, 0.08), transparent 40%),
-      linear-gradient(165deg, #070b14 0%, #0b1220 52%, #0a1628 100%);
+      radial-gradient(ellipse at 12% -10%, rgba(37, 99, 235, 0.32), transparent 48%),
+      radial-gradient(ellipse at 92% 8%, rgba(15, 118, 110, 0.24), transparent 44%),
+      radial-gradient(ellipse at 50% 110%, rgba(37, 99, 235, 0.12), transparent 42%),
+      linear-gradient(165deg, #05080f 0%, #0b1220 48%, #0a1628 100%);
+  }
+
+  .ss-hero-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(96, 165, 250, 0.08), transparent 28%),
+      radial-gradient(circle at 80% 60%, rgba(45, 212, 191, 0.06), transparent 32%);
+    animation: ss-aurora-shift 18s ease-in-out infinite alternate;
   }
 
   .ss-visibility-glow {
     background:
-      radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.28), transparent 42%),
-      radial-gradient(circle at 75% 30%, rgba(15, 118, 110, 0.22), transparent 38%),
-      linear-gradient(180deg, rgba(7, 11, 20, 0.2), rgba(7, 11, 20, 0.85));
+      radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.34), transparent 42%),
+      radial-gradient(circle at 75% 30%, rgba(15, 118, 110, 0.26), transparent 38%),
+      linear-gradient(180deg, rgba(7, 11, 20, 0.15), rgba(7, 11, 20, 0.88));
   }
 
-  .ss-float-query {
-    animation-name: ss-drift;
+  .ss-aurora {
+    background:
+      linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(37, 99, 235, 0.12) 42%,
+        rgba(15, 118, 110, 0.1) 58%,
+        transparent 78%
+      );
+    background-size: 200% 200%;
+    animation: ss-aurora-sweep 12s ease-in-out infinite;
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+
+  .ss-particle {
+    animation-name: ss-particle-drift;
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.55);
   }
 
-  .ss-signal-chip {
-    animation: ss-chip-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .ss-intent-chip {
+    animation: ss-intent-cycle 7.2s ease-in-out infinite;
+  }
+
+  .ss-card-float {
+    animation: ss-card-float 7s ease-in-out infinite;
+  }
+
+  .ss-flow-step {
+    animation: ss-flow-glow 5.4s ease-in-out infinite;
+  }
+
+  .ss-flow-arrow {
+    animation: ss-arrow-pulse 1.8s ease-in-out infinite;
+  }
+
+  .ss-metric-tile {
+    animation: ss-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .ss-signal-bar > span {
     width: 0;
-    animation: ss-bar-grow 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+    animation: ss-bar-grow 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
   }
 
   .ss-status-pulse {
@@ -166,7 +209,16 @@
   }
 
   .ss-method-step {
-    animation: ss-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition:
+      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 350ms ease,
+      border-color 350ms ease;
+  }
+
+  .ss-method-step:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(96, 165, 250, 0.35);
   }
 
   .ss-metric-display {
@@ -175,43 +227,98 @@
 
   .ss-metrics-panel {
     background:
-      radial-gradient(ellipse at 15% 20%, rgba(37, 99, 235, 0.28), transparent 50%),
-      radial-gradient(ellipse at 85% 70%, rgba(15, 118, 110, 0.22), transparent 48%),
-      linear-gradient(165deg, #070b14 0%, #0b1220 55%, #0a1628 100%);
-  }
-
-  .ss-metric-block {
-    animation: ss-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      radial-gradient(ellipse at 15% 20%, rgba(37, 99, 235, 0.32), transparent 50%),
+      radial-gradient(ellipse at 85% 70%, rgba(15, 118, 110, 0.26), transparent 48%),
+      linear-gradient(165deg, #05080f 0%, #0b1220 55%, #0a1628 100%);
   }
 
   .ss-metric-hero {
-    font-size: clamp(2.4rem, 5.5vw, 4.25rem);
+    font-size: clamp(2.5rem, 5.8vw, 4.5rem);
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1;
     color: #fff;
-    text-shadow: 0 0 40px rgba(37, 99, 235, 0.35);
+    text-shadow: 0 0 48px rgba(37, 99, 235, 0.4);
   }
 
   .ss-fade-in {
     animation: ss-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  .ss-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--ss-reveal-delay, 0ms);
+  }
+
+  .ss-reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .ss-work-card {
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 500ms ease;
   }
 
   .ss-work-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+    transform: translateY(-6px);
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.14);
+  }
+
+  .ss-work-card:hover .ss-work-stage {
+    transform: scale(1.03);
+  }
+
+  .ss-work-stage {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ss-work-card:hover .ss-work-phone {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+
+  .ss-work-phone {
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ss-cta {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .ss-cta:hover {
+    transform: translateY(-1px);
+  }
+
+  .ss-cta-solid:hover {
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.18);
   }
 
   .ss-service-row summary {
-    transition: color 200ms ease;
+    transition: color 220ms ease;
   }
 
   .ss-service-row[open] summary h3 {
     color: var(--ss-blue);
+  }
+
+  .ss-service-row summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ss-identity-line {
+    height: 1px;
+    width: 64px;
+    background: linear-gradient(90deg, var(--ss-blue), var(--ss-teal));
+    animation: ss-line-grow 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes ss-logo-in {
@@ -236,43 +343,121 @@
     }
   }
 
-  @keyframes ss-drift {
+  @keyframes ss-particle-drift {
     0%,
     100% {
       transform: translate3d(0, 0, 0);
+      opacity: 0.35;
     }
     50% {
-      transform: translate3d(0, -10px, 0);
+      transform: translate3d(6px, -18px, 0);
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes ss-aurora-shift {
+    from {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0.95;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes ss-aurora-sweep {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes ss-intent-cycle {
+    0%,
+    18%,
+    100% {
+      border-color: rgba(255, 255, 255, 0.12);
+      background-color: rgba(7, 11, 20, 0.7);
+      color: rgba(255, 255, 255, 0.55);
+      box-shadow: none;
+      transform: translateY(0);
+    }
+    4%,
+    14% {
+      border-color: rgba(96, 165, 250, 0.55);
+      background-color: rgba(37, 99, 235, 0.18);
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 24px rgba(37, 99, 235, 0.25);
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes ss-card-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes ss-flow-glow {
+    0%,
+    100% {
+      border-color: rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    40%,
+    55% {
+      border-color: rgba(96, 165, 250, 0.45);
+      background-color: rgba(37, 99, 235, 0.16);
+    }
+  }
+
+  @keyframes ss-arrow-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: translateX(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateX(2px);
     }
   }
 
   @keyframes ss-bar-grow {
     from {
-      width: 18%;
+      width: 16%;
     }
     to {
-      width: 78%;
-    }
-  }
-
-  @keyframes ss-chip-in {
-    from {
-      opacity: 0;
-      transform: translateX(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
+      width: var(--ss-bar-end, 78%);
     }
   }
 
   @keyframes ss-soft-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.15);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.18);
     }
     50% {
-      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+      box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+  }
+
+  @keyframes ss-line-grow {
+    from {
+      width: 0;
+      opacity: 0;
+    }
+    to {
+      width: 64px;
+      opacity: 1;
     }
   }
 
@@ -281,16 +466,32 @@
     .ss-fade-up-delay,
     .ss-fade-in,
     .ss-logo-shine,
-    .ss-float-query,
-    .ss-signal-chip,
+    .ss-particle,
+    .ss-intent-chip,
+    .ss-card-float,
+    .ss-flow-step,
+    .ss-flow-arrow,
     .ss-signal-bar > span,
     .ss-status-pulse,
     .ss-method-step,
-    .ss-metric-block,
-    .ss-work-card {
+    .ss-metric-tile,
+    .ss-aurora,
+    .ss-hero-panel::before,
+    .ss-identity-line,
+    .ss-work-card,
+    .ss-work-stage,
+    .ss-work-phone,
+    .ss-cta,
+    .ss-reveal {
       animation: none !important;
       transition: none !important;
       transform: none !important;
+    }
+
+    .ss-reveal,
+    .ss-reveal-visible {
+      opacity: 1;
+      transform: none;
     }
 
     .ss-metric-hero {
@@ -298,7 +499,7 @@
     }
 
     .ss-signal-bar > span {
-      width: 72%;
+      width: var(--ss-bar-end, 72%);
     }
   }
 }

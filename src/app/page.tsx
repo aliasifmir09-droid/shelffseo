@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { SearchVisibilityField } from "@/components/marketing/search-visibility-field";
 import { HomeServices } from "@/components/marketing/home-services";
+import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { company } from "@/lib/content/company";
 import { caseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { pageMetadata } from "@/lib/seo/site";
@@ -95,13 +96,13 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/websites/starter"
-                className="inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
+                className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
               >
                 Start a website
               </Link>
               <Link
                 href="/portfolio"
-                className="inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+                className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
               >
                 Explore our work
               </Link>
@@ -114,15 +115,18 @@ export default function HomePage() {
       {/* Identity */}
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-20 sm:py-28">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ss-ink-soft)]">
-            ShelfSEO
-          </p>
-          <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
-            Website design, SEO, and AI search visibility.
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
-            We build digital experiences that are clear, discoverable, and measurable.
-          </p>
+          <MotionReveal>
+            <div className="ss-identity-line mb-6" />
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ss-ink-soft)]">
+              ShelfSEO
+            </p>
+            <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
+              Website design, SEO, and AI search visibility.
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
+              We build digital experiences that are clear, discoverable, and measurable.
+            </p>
+          </MotionReveal>
         </div>
       </section>
 
@@ -149,14 +153,16 @@ export default function HomePage() {
                 : "";
               const large = index % 2 === 0;
               return (
-                <article
+                <MotionReveal
                   key={project.slug}
+                  as="article"
+                  delayMs={index * 80}
                   className={`ss-work-card overflow-hidden rounded-[1.25rem] border border-[var(--ss-border)] bg-white shadow-[var(--ss-shadow)] ${
                     large ? "lg:grid lg:grid-cols-[1.35fr_1fr]" : "lg:grid lg:grid-cols-[1fr_1.35fr]"
                   }`}
                 >
                   <div
-                    className={`relative min-h-[300px] overflow-hidden sm:min-h-[380px] ${
+                    className={`ss-work-stage relative min-h-[300px] overflow-hidden sm:min-h-[380px] ${
                       large ? "" : "lg:order-2"
                     }`}
                     style={{
@@ -196,7 +202,7 @@ export default function HomePage() {
                       </div>
                     </div>
                     {/* Mobile frame */}
-                    <div className="absolute bottom-5 right-4 w-[78px] overflow-hidden rounded-[1.1rem] border-[3px] border-white/25 bg-white shadow-xl sm:bottom-8 sm:right-7 sm:w-[96px]">
+                    <div className="ss-work-phone absolute bottom-5 right-4 w-[78px] overflow-hidden rounded-[1.1rem] border-[3px] border-white/25 bg-white shadow-xl sm:bottom-8 sm:right-7 sm:w-[96px]">
                       <div className="mx-auto mt-1.5 h-1 w-8 rounded-full bg-black/10" />
                       <div className="space-y-1.5 px-1.5 py-2" style={{ backgroundColor: project.visualTone }}>
                         <div className="h-1.5 w-2/3 rounded bg-black/15" />
@@ -266,7 +272,7 @@ export default function HomePage() {
                       ) : null}
                     </div>
                   </div>
-                </article>
+                </MotionReveal>
               );
             })}
           </div>
@@ -277,26 +283,29 @@ export default function HomePage() {
       <HomeServices />
 
       {/* Method */}
-      <section className="ss-hero-panel border-b border-white/5 text-white">
-        <div className="ss-container py-20 sm:py-24">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
-            The ShelfSEO method
-          </p>
-          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            Detected work. Verified outcomes.
-          </h2>
+      <section className="ss-hero-panel relative overflow-hidden border-b border-white/5 text-white">
+        <div className="ss-container relative py-20 sm:py-24">
+          <MotionReveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+              The ShelfSEO method
+            </p>
+            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+              Detected work. Verified outcomes.
+            </h2>
+          </MotionReveal>
           <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {methodSteps.map((step, index) => (
-              <li
+              <MotionReveal
                 key={step}
+                as="li"
+                delayMs={index * 70}
                 className="ss-method-step rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-6 backdrop-blur-sm"
-                style={{ animationDelay: `${index * 80}ms` }}
               >
                 <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#60A5FA]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <p className="mt-4 text-lg font-semibold tracking-tight">{step}</p>
-              </li>
+              </MotionReveal>
             ))}
           </ol>
         </div>
@@ -305,7 +314,7 @@ export default function HomePage() {
       {/* Metrics — large luminous numerals, atmospheric navy field */}
       <section className="ss-metrics-panel relative overflow-hidden border-b border-white/5 text-white">
         <div className="ss-container relative py-20 sm:py-28">
-          <div className="max-w-2xl">
+          <MotionReveal className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
               Measured offers
             </p>
@@ -316,15 +325,15 @@ export default function HomePage() {
               Customer ranking lifts appear only when verified. Sample report figures elsewhere are
               labeled fictional sample data.
             </p>
-          </div>
+          </MotionReveal>
           <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {premiumMetrics.map((metric, index) => (
-              <div key={metric.label} className="ss-metric-block" style={{ animationDelay: `${index * 90}ms` }}>
+              <MotionReveal key={metric.label} delayMs={index * 90}>
                 <p className="ss-metric-hero">{metric.value}</p>
                 <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
                   {metric.label}
                 </p>
-              </div>
+              </MotionReveal>
             ))}
           </div>
           <p className="mt-14 font-mono text-[11px] text-white/35">
@@ -373,7 +382,7 @@ export default function HomePage() {
             </ul>
             <Link
               href="/websites/starter"
-              className="mt-9 inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
+              className="ss-cta ss-cta-solid mt-9 inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Start a website
             </Link>
@@ -384,7 +393,7 @@ export default function HomePage() {
       {/* AI visibility */}
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container grid gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
-          <div>
+          <MotionReveal>
             <p className="ss-eyebrow">AI search</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
               Search is becoming an answer.
@@ -400,7 +409,7 @@ export default function HomePage() {
             >
               Explore AI visibility →
             </Link>
-          </div>
+          </MotionReveal>
           <ul className="grid gap-3 sm:grid-cols-2">
             {[
               "Brand clarity",
@@ -409,39 +418,41 @@ export default function HomePage() {
               "Search citations",
               "AI answer readiness",
               "Visibility monitoring",
-            ].map((item) => (
-              <li
+            ].map((item, index) => (
+              <MotionReveal
                 key={item}
-                className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-5 py-4 text-sm font-medium"
+                as="li"
+                delayMs={index * 60}
+                className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-5 py-4 text-sm font-medium transition hover:border-[var(--ss-blue)]/30 hover:bg-white"
               >
                 {item}
-              </li>
+              </MotionReveal>
             ))}
           </ul>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="ss-hero-panel text-white">
-        <div className="ss-container flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+      <section className="ss-hero-panel relative overflow-hidden text-white">
+        <div className="ss-container relative flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
+          <MotionReveal className="max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Have a website to build or improve?
             </h2>
             <p className="mt-4 text-base text-white/60">
               Beautiful, discoverable, and measurable — start a website or request an SEO audit.
             </p>
-          </div>
+          </MotionReveal>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/websites/starter"
-              className="inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
+              className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Start a website
             </Link>
             <Link
               href="/audit"
-              className="inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+              className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
               Get an SEO audit
             </Link>

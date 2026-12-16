@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MotionReveal } from "@/components/marketing/motion-reveal";
 
 const services = [
   {
@@ -55,7 +56,7 @@ export function HomeServices() {
   return (
     <section className="border-b border-[var(--ss-border)] bg-white">
       <div className="ss-container py-20 sm:py-24">
-        <div className="max-w-2xl">
+        <MotionReveal className="max-w-2xl">
           <p className="ss-eyebrow">Services</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
             Four offers. Clear paths.
@@ -63,11 +64,12 @@ export function HomeServices() {
           <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
             Open a service to see who it is for, how we start, and a related project.
           </p>
-        </div>
+        </MotionReveal>
 
         <div className="mt-12 divide-y divide-[var(--ss-border)] border-y border-[var(--ss-border)]">
-          {services.map((service) => (
-            <details key={service.n} className="ss-service-row group py-1">
+          {services.map((service, index) => (
+            <MotionReveal key={service.n} delayMs={index * 70} as="div">
+            <details className="ss-service-row group py-1">
               <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 py-6 marker:content-none [&::-webkit-details-marker]:hidden">
                 <div className="flex min-w-0 items-baseline gap-5 sm:gap-8">
                   <span className="shrink-0 font-mono text-[12px] font-semibold tracking-[0.16em] text-[var(--ss-blue)]">
@@ -127,6 +129,7 @@ export function HomeServices() {
                 </dl>
               </div>
             </details>
+            </MotionReveal>
           ))}
         </div>
       </div>
