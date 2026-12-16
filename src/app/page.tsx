@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { SearchVisibilityField } from "@/components/marketing/search-visibility-field";
+import { LiveDesktops } from "@/components/marketing/live-desktops";
 import { HomeServices } from "@/components/marketing/home-services";
 import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { company } from "@/lib/content/company";
@@ -40,7 +41,7 @@ const featuredWork = [
       "A local flower delivery brand redesigned around same-day search intent, clear order cutoffs, and expansion-ready city pages.",
     accent: "#2563EB",
     shipped: "Same-day NYC intent + delivery rules on the primary landing experience",
-    visualTone: "#EEF2FF",
+    screenshot: "/portfolio/petalswift-desktop.jpg",
   },
   {
     slug: "stevdan-prints",
@@ -51,7 +52,7 @@ const featuredWork = [
       "A Hicksville print facility given a live-priced nationwide storefront — artwork upload, checkout, and SEO product paths.",
     accent: "#0B1220",
     shipped: "Live quantity pricing, artwork upload, and checkout for U.S. shipping",
-    visualTone: "#F1F5F9",
+    screenshot: "/portfolio/stevdan-desktop.jpg",
   },
   {
     slug: "jetaeris-national-charter",
@@ -62,7 +63,7 @@ const featuredWork = [
       "A USA charter brand with trip-first quote intake, route and city SEO surfaces, and calm high-ticket trust.",
     accent: "#1D4ED8",
     shipped: "Trip quote funnel with route and city SEO architecture",
-    visualTone: "#EFF6FF",
+    screenshot: "/portfolio/jetaeris-desktop.jpg",
   },
   {
     slug: "petshiwu-ecommerce",
@@ -73,7 +74,7 @@ const featuredWork = [
       "A full pet commerce stack — catalog, admin, nationwide delivery messaging, and growth-ready category SEO.",
     accent: "#0F766E",
     shipped: "Storefront + admin platform with nationwide delivery positioning",
-    visualTone: "#F0FDFA",
+    screenshot: "/portfolio/petshiwu-desktop.jpg",
   },
 ];
 
@@ -108,7 +109,9 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <SearchVisibilityField />
+          <div className="ss-fade-up-delay relative z-10 pt-6 lg:pt-2">
+            <LiveDesktops />
+          </div>
         </div>
       </section>
 
@@ -169,51 +172,49 @@ export default function HomePage() {
                       background: `linear-gradient(155deg, ${project.accent} 0%, #070B14 72%)`,
                     }}
                   >
-                    {/* Desktop frame */}
-                    <div
-                      className="absolute left-5 right-[22%] top-6 overflow-hidden rounded-xl border border-white/20 bg-white shadow-2xl sm:left-8 sm:right-[26%] sm:top-8"
-                      style={{ backgroundColor: project.visualTone }}
-                    >
-                      <div className="flex items-center gap-1.5 border-b border-black/5 bg-white px-3 py-2.5">
+                    <div className="absolute inset-5 overflow-hidden rounded-xl border border-white/20 bg-[#070B14] shadow-2xl sm:inset-7">
+                      <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.04] px-3 py-2.5">
                         <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
                         <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
                         <span className="h-2 w-2 rounded-full bg-[#28C840]" />
-                        <span className="ml-3 truncate font-mono text-[10px] text-black/40">
+                        <span className="ml-3 truncate font-mono text-[10px] text-white/45">
                           {host}
                         </span>
+                        {project.screenshot ? (
+                          <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-[#22C55E]">
+                            Live
+                          </span>
+                        ) : null}
                       </div>
-                      <div className="space-y-3 px-4 py-5 sm:px-5">
-                        <div className="h-2 w-1/4 rounded bg-black/15" />
-                        <div className="h-3 w-3/5 rounded bg-black/10" />
-                        <div className="h-2 w-2/5 rounded bg-black/8" />
-                        <div className="mt-4 grid grid-cols-3 gap-2">
-                          <div className="aspect-[4/3] rounded-md bg-white/80 shadow-sm" />
-                          <div className="aspect-[4/3] rounded-md bg-white/80 shadow-sm" />
-                          <div className="aspect-[4/3] rounded-md bg-white/80 shadow-sm" />
-                        </div>
-                        <div className="mt-2 rounded-md border border-black/5 bg-white/90 px-3 py-2">
-                          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-black/40">
+                      <div className="relative h-[calc(100%-36px)] overflow-hidden">
+                        {project.screenshot ? (
+                          <div className="ss-live-scroll">
+                            <Image
+                              src={project.screenshot}
+                              alt={`${project.name} live desktop screenshot`}
+                              width={1440}
+                              height={900}
+                              className="h-auto w-full object-cover object-top"
+                              sizes="(max-width: 1024px) 100vw, 55vw"
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex h-full items-end bg-gradient-to-br from-white/10 to-transparent p-5">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                              Live screenshot coming soon
+                            </p>
+                          </div>
+                        )}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/50">
                             Shipped feature
                           </p>
-                          <p className="mt-1 line-clamp-2 text-[11px] font-medium text-black/70">
+                          <p className="mt-1 line-clamp-2 text-xs font-medium text-white/90">
                             {project.shipped}
                           </p>
                         </div>
                       </div>
                     </div>
-                    {/* Mobile frame */}
-                    <div className="ss-work-phone absolute bottom-5 right-4 w-[78px] overflow-hidden rounded-[1.1rem] border-[3px] border-white/25 bg-white shadow-xl sm:bottom-8 sm:right-7 sm:w-[96px]">
-                      <div className="mx-auto mt-1.5 h-1 w-8 rounded-full bg-black/10" />
-                      <div className="space-y-1.5 px-1.5 py-2" style={{ backgroundColor: project.visualTone }}>
-                        <div className="h-1.5 w-2/3 rounded bg-black/15" />
-                        <div className="h-1 w-full rounded bg-black/8" />
-                        <div className="aspect-[3/4] rounded-md bg-white/85 shadow-sm" />
-                        <div className="h-1.5 w-full rounded bg-black/10" />
-                      </div>
-                    </div>
-                    <p className="absolute bottom-3 left-5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45 sm:left-8">
-                      Desktop + mobile preview
-                    </p>
                   </div>
                   <div className={`flex flex-col justify-center p-8 sm:p-10 ${large ? "" : "lg:order-1"}`}>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ss-teal)]">
