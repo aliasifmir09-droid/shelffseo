@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { ToolsHub } from "@/components/tools/tools-hub";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "US Google + AI + Agentic Commerce Tools",
+export const metadata: Metadata = pageMetadata({
+  path: "/tools",
+  title: "SEO, AI visibility & agentic commerce tools",
   description:
-    "98 tools vs Semrush/Ahrefs/Profound/XFunnel: 10+ AI engines, funnel traps, info-gain, local AI grids, white-label digests, and Shopify/GitHub diffs.",
-};
+    "ShelfSEO toolkit for Google SEO, AI visibility, and agentic commerce — plus Shopify/GitHub diffs with Auto-approve OFF.",
+});
 
 export default function ToolsPage() {
   return <ToolsHub />;

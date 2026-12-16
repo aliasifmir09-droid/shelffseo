@@ -10,14 +10,14 @@ export function MarketingFooter() {
             ShelfSEO
           </p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#8BA3C4]">
-            Autonomous Google &amp; AI Shopping Visibility Engine — code diffs
-            and one-click Shopify/GitHub fixes with Auto-approve OFF.
+            Find what blocks Google, AI answers, and agentic shopping — then
+            ship reviewable Shopify/GitHub fixes with Auto-approve OFF.
           </p>
           <a
-            href="https://shelfseo.com"
+            href="https://www.shelfseo.com"
             className="mt-3 inline-block text-sm font-semibold text-[#00B8D4] underline-offset-4 hover:underline"
           >
-            shelfseo.com
+            www.shelfseo.com
           </a>
         </div>
         <div className="grid gap-8 sm:grid-cols-3">

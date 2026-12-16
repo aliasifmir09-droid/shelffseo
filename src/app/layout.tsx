@@ -21,32 +21,29 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shelfseo.com"),
+  metadataBase: new URL("https://www.shelfseo.com"),
   title: {
     default:
-      "ShelfSEO — Autonomous Google & AI Shopping Visibility Engine",
+      "ShelfSEO — Fixable Google & AI visibility for ecommerce teams",
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO finds what blocks Google and AI shopping visibility, then ships code diffs and one-click Shopify/GitHub fixes with Auto-approve OFF.",
+    "ShelfSEO finds what prevents your store from appearing in Google, AI answers, and agentic shopping, then turns findings into reviewable Shopify/GitHub fixes.",
   applicationName: "ShelfSEO",
-  authors: [{ name: "ShelfSEO", url: "https://shelfseo.com" }],
+  authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   openGraph: {
     type: "website",
-    url: "https://shelfseo.com",
+    url: "https://www.shelfseo.com",
     siteName: "ShelfSEO",
-    title: "ShelfSEO — Autonomous Google & AI Shopping Visibility Engine",
+    title: "ShelfSEO — Fixable Google & AI visibility for ecommerce teams",
     description:
-      "Autonomous Google & AI shopping visibility with reviewable code diffs and Auto-approve OFF.",
+      "Find Google and AI shopping gaps, then ship reviewable code diffs with Auto-approve OFF.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShelfSEO — Autonomous Google & AI Shopping Visibility Engine",
+    title: "ShelfSEO — Fixable Google & AI visibility for ecommerce teams",
     description:
-      "Autonomous Google & AI shopping visibility with reviewable code diffs and Auto-approve OFF.",
-  },
-  alternates: {
-    canonical: "https://shelfseo.com",
+      "Find Google and AI shopping gaps, then ship reviewable code diffs with Auto-approve OFF.",
   },
 };
 

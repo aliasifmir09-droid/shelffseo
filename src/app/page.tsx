@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { FreeTrialOverview } from "@/components/dashboard/free-trial-overview";
-import { AppShell } from "@/components/site/app-shell";
+import { MarketingHome } from "@/components/landing/marketing-home";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "ShelfSEO — Free trial digital tools dashboard",
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title:
+    "ShelfSEO — Fixable Google & AI visibility for ecommerce teams",
   description:
-    "Free-trial visibility overview: readiness, AI visibility, fix simulator, and Semrush-grade digital tools in one workspace.",
-};
+    "ShelfSEO finds what prevents your store from appearing in Google, AI answers, and agentic shopping results, then turns findings into reviewable Shopify/GitHub fixes.",
+});
 
-/** Whole product opens in the digital-tools shell — not a separate marketing page. */
+/** Public marketing homepage — trial dashboard lives at /projects (noindex). */
 export default function HomePage() {
-  return (
-    <AppShell title="Home" hideTitle>
-      <FreeTrialOverview />
-    </AppShell>
-  );
+  return <MarketingHome />;
 }

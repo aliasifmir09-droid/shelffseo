@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingPage } from "@/components/site/marketing-page";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Compare ShelfSEO",
+export const metadata: Metadata = pageMetadata({
+  path: "/compare",
+  title: "Compare ShelfSEO vs Semrush, Ahrefs & AI trackers",
   description:
-    "ShelfSEO vs Semrush, Ahrefs, Profound, Otterly, Scrunch — charts vs fixes that ship.",
-};
+    "ShelfSEO vs Semrush, Ahrefs, Profound, Otterly, Scrunch — charts vs reviewable fixes that ship.",
+});
 
 const rows = [
   {

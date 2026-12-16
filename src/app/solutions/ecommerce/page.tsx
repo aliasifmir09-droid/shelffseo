@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingPage } from "@/components/site/marketing-page";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Ecommerce & Shopify",
+export const metadata: Metadata = pageMetadata({
+  path: "/solutions/ecommerce",
+  title: "Ecommerce & Shopify visibility",
   description:
     "ShelfSEO for ecommerce — PDP SEO, AI shopping feeds, Merchant readiness, Shopify diffs.",
-};
+});
 
 export default function EcommerceSolutionPage() {
   return (

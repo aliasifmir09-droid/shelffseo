@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingPage } from "@/components/site/marketing-page";
+import { pageMetadata } from "@/lib/seo/site";
 import { toolCount } from "@/lib/tools/catalog";
 
-export const metadata: Metadata = {
-  title: "Features",
+export const metadata: Metadata = pageMetadata({
+  path: "/features",
+  title: "Platform features — Find, Fix, Prove",
   description:
-    "ShelfSEO platform features — Semrush-breadth SEO, AI Visibility, agentic commerce, and code diffs that ship.",
-};
+    "ShelfSEO platform features — SEO audits, AI Visibility, agentic commerce readiness, and reviewable code diffs that ship.",
+});
 
 const features = [
   {

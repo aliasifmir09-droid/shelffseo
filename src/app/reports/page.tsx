@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AppShell } from "@/components/site/app-shell";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/reports",
   title: "Reports",
   description:
     "ShelfSEO Reports — weekly digests, prospect pitches, executive visibility summaries.",
-};
+  noIndex: true,
+});
 
 const reports = [
   {

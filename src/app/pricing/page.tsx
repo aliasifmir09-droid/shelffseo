@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingPage } from "@/components/site/marketing-page";
 import { buttonVariants } from "@/components/ui/button";
+import { pageMetadata } from "@/lib/seo/site";
 import { pricingTiers } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Pricing",
+export const metadata: Metadata = pageMetadata({
+  path: "/pricing",
+  title: "Pricing — Free URL test, Pro, Agency",
   description:
-    "ShelfSEO pricing — Free URL test, Pro storefront execution, Agency white-label. Sample until live billing.",
-};
+    "ShelfSEO pricing — Free URL test, Pro storefront execution, Agency white-label. Pay when you ship fixes. Sample until live billing.",
+});
 
 export default function PricingPage() {
   return (

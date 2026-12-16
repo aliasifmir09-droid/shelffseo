@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { MarketingPage } from "@/components/site/marketing-page";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Integrations",
+export const metadata: Metadata = pageMetadata({
+  path: "/integrations",
+  title: "Integrations — Shopify, GitHub, DataForSEO",
   description:
     "ShelfSEO integrations — Shopify, GitHub, GA4, DataForSEO, OpenRouter, Merchant feeds.",
-};
+});
 
 const integrations = [
   {

@@ -10,6 +10,7 @@ import { DiffPusherTool } from "@/components/tools/diff-pusher-tool";
 import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool";
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
+import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
 import { buildToolPayload } from "@/lib/tools/sample-data";
 
@@ -25,10 +26,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const tool = getTool(slug);
   if (!tool) return { title: "Tool" };
-  return {
+  return pageMetadata({
+    path: `/tools/${tool.slug}`,
     title: tool.name,
     description: tool.summary,
-  };
+  });
 }
 
 async function ToolPageBody({

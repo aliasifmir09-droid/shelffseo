@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/site/app-shell";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/settings",
   title: "Settings",
   description:
     "ShelfSEO project settings — domain, Autopilot safety, integrations, sample until account auth.",
-};
+  noIndex: true,
+});
 
 export default function SettingsPage() {
   return (

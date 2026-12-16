@@ -155,13 +155,16 @@ export function MarketingHeader({
             href="/projects"
             className="hidden text-sm font-semibold text-[#4A5B73] hover:text-[#0B1220] sm:inline"
           >
-            Log in
+            Trial dashboard
           </Link>
           <Link
-            href="/projects"
-            className={cn(buttonVariants({ size: "sm" }), "rounded-md")}
+            href="/free-url-test"
+            className={cn(
+              buttonVariants({ size: "sm" }),
+              "rounded-md bg-[#00B8D4] font-bold text-[#04131A] hover:bg-[#33CBE0]",
+            )}
           >
-            Free trial dashboard
+            Run a free URL test
           </Link>
         </div>
       </div>

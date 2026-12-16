@@ -4,11 +4,15 @@ import { AppShell } from "@/components/site/app-shell";
 import { WorkspaceShell } from "@/components/workspace/workspace-shell";
 import { buildSampleAudit } from "@/lib/fixtures/audit-sample";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo/site";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/workspace",
   title: "Site & Code Builder",
   description:
     "0–100 Site & Code Builder: modern pages, SEO/GEO, UCP readiness, and reviewable ShelfSEO patches.",
-};
+  noIndex: true,
+});
 
 export default function WorkspacePage() {
   const initialAudit = buildSampleAudit();

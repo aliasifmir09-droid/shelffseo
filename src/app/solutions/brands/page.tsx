@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { MarketingPage } from "@/components/site/marketing-page";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "DTC brands",
+export const metadata: Metadata = pageMetadata({
+  path: "/solutions/brands",
+  title: "DTC brands — Google & AI shopping presence",
   description:
     "ShelfSEO for DTC brands — US Google presence, AI shopping, hallucination guard.",
-};
+});
 
 export default function BrandsSolutionPage() {
   return (

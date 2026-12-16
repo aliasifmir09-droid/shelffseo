@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { MarketingPage } from "@/components/site/marketing-page";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Agencies",
+export const metadata: Metadata = pageMetadata({
+  path: "/solutions/agencies",
+  title: "Agencies — white-label digests & prospect pitch",
   description:
     "ShelfSEO for agencies — white-label digests, prospect pitch, multi-project hubs.",
-};
+});
 
 export default function AgenciesSolutionPage() {
   return (

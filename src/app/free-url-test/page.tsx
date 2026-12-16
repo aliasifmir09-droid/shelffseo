@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AppShell } from "@/components/site/app-shell";
 import { FreeUrlTest } from "@/components/url-test/free-url-test";
+import { pageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title: "Free Store Check",
+export const metadata: Metadata = pageMetadata({
+  path: "/free-url-test",
+  title: "Free URL test — see what’s blocking traffic",
   description:
-    "Paste your store URL free to see what's blocking search and AI shopping—in plain English. Subscribe to unlock fixes.",
-};
+    "Paste your store URL free to see what’s blocking Google and AI shopping—in plain English. Upgrade for Autopilot and diffs.",
+});
 
 export default function FreeUrlTestPage() {
   return (

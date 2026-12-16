@@ -13,19 +13,19 @@ export const platformLinks: NavLink[] = [
     blurb: "Google + AI shopping visibility in one engine",
   },
   {
+    href: "/methodology",
+    label: "Find → Fix → Prove",
+    blurb: "Named method: diagnose, ship diffs, re-scan",
+  },
+  {
+    href: "/free-url-test",
+    label: "Free URL test",
+    blurb: "One low-friction scan before signup",
+  },
+  {
     href: "/projects",
-    label: "Projects",
-    blurb: "Semrush-style project hub for each storefront",
-  },
-  {
-    href: "/workspace",
-    label: "Workspace & Autopilot",
-    blurb: "No-code + code studio · Auto-approve OFF",
-  },
-  {
-    href: "/reports",
-    label: "Reports",
-    blurb: "Weekly digests, pitch decks, executive PDFs",
+    label: "Trial dashboard",
+    blurb: "Labeled sample workspace (noindex)",
   },
 ];
 
@@ -64,10 +64,12 @@ export const solutionLinks: NavLink[] = [
 
 export const resourceLinks: NavLink[] = [
   { href: "/free-url-test?scan=1", label: "Free URL test" },
-  { href: "/prospect-pitch", label: "Prospect pitch" },
+  { href: "/methodology", label: "Methodology" },
   { href: "/compare", label: "Compare vs Semrush & Ahrefs" },
   { href: "/competitive-audit", label: "Market audit" },
   { href: "/integrations", label: "Integrations" },
+  { href: "/security", label: "Security" },
+  { href: "/privacy", label: "Privacy" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -77,25 +79,30 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { href: "/features", label: "Features" },
       { href: "/tools", label: "All tools" },
-      { href: "/projects", label: "Projects" },
-      { href: "/workspace", label: "Workspace" },
-      { href: "/reports", label: "Reports" },
+      { href: "/methodology", label: "Methodology" },
+      { href: "/free-url-test", label: "Free URL test" },
       { href: "/pricing", label: "Pricing" },
     ],
   },
   {
     title: "Solutions",
-    links: solutionLinks,
+    links: [
+      ...solutionLinks,
+      {
+        href: "/solutions/shopify",
+        label: "Shopify",
+        blurb: "PDP schema, feeds, reviewable theme diffs",
+      },
+    ],
   },
   {
     title: "Resources",
     links: [
-      { href: "/free-url-test", label: "Free URL test" },
-      { href: "/prospect-pitch", label: "Prospect pitch" },
       { href: "/compare", label: "Compare" },
       { href: "/integrations", label: "Integrations" },
       { href: "/competitive-audit", label: "Market audit" },
-      { href: "/settings", label: "Settings" },
+      { href: "/security", label: "Security" },
+      { href: "/privacy", label: "Privacy" },
     ],
   },
 ];
