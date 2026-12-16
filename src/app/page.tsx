@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroDashboard } from "@/components/marketing/hero-dashboard";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { DualPathsSection } from "@/components/marketing/dual-paths-section";
+import { WebsiteProcess } from "@/components/marketing/website-process";
 import { WebsiteStarterSection } from "@/components/marketing/website-starter-section";
 import { company } from "@/lib/content/company";
 import { pageMetadata } from "@/lib/seo/site";
@@ -71,15 +72,30 @@ export default function HomePage() {
         <div className="ss-container grid gap-10 py-16 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
-              Differentiation
+              SEO-first website development
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {company.tagline}
+              {company.positioning}
             </h2>
             <p className="mt-4 text-base text-white/75">{company.differentiation}</p>
+            <p className="mt-3 text-sm text-white/60">{company.tagline}</p>
             <p className="mt-4 font-mono text-xs leading-relaxed text-white/55">
               {company.workflow}
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/websites"
+                className="rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ss-navy)]"
+              >
+                Website packages
+              </Link>
+              <Link
+                href="/portfolio"
+                className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                Sample portfolio
+              </Link>
+            </div>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
             {[
@@ -101,6 +117,8 @@ export default function HomePage() {
       </section>
 
       <WebsiteStarterSection compact />
+
+      <WebsiteProcess compact />
 
       <section className="border-y border-[var(--ss-border)] bg-white">
         <div className="ss-container py-16 sm:py-20">
@@ -168,13 +186,13 @@ export default function HomePage() {
 
       <section className="border-y border-[var(--ss-border)] bg-white">
         <div className="ss-container grid gap-8 py-16 lg:grid-cols-3">
-          <Link href="/work" className="ss-card p-6 hover:border-[var(--ss-blue)]">
+          <Link href="/portfolio" className="ss-card p-6 hover:border-[var(--ss-blue)]">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
-              Sample proof
+              Sample portfolio
             </p>
-            <h3 className="mt-2 text-lg font-semibold">Case studies and testimonials</h3>
+            <h3 className="mt-2 text-lg font-semibold">Website concepts and case studies</h3>
             <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-              Clearly labeled sample examples until real customer permission is available.
+              Local, law, medical, ecommerce, SaaS, and corporate concepts — labeled Sample.
             </p>
           </Link>
           <Link href="/technology" className="ss-card p-6 hover:border-[var(--ss-blue)]">

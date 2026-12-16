@@ -22,7 +22,7 @@ export default function WebsiteStarterPage() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Website Starter · from $1,000</p>
+          <p className="ss-eyebrow">SEO Starter Website · from $1,000</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             {websiteStarterOffer.headline}
           </h1>

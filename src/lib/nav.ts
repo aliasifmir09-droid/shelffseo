@@ -18,8 +18,8 @@ export const primaryNav: NavItem[] = [
     label: "Corporate",
     description: "Enterprise SEO, websites, software",
   },
-  { href: "/websites/starter", label: "Starter Website", description: "From $1,000" },
-  { href: "/pricing", label: "Pricing", description: "Local and corporate ranges" },
+  { href: "/websites", label: "Websites", description: "SEO-first packages" },
+  { href: "/portfolio", label: "Portfolio", description: "Sample projects" },
   { href: "/contact", label: "Contact", description: "Full lead forms" },
 ];
 
@@ -85,14 +85,14 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    title: "Corporate & trust",
+    title: "Websites & trust",
     links: [
-      { href: "/work", label: "Sample proof" },
+      { href: "/websites", label: "Website packages" },
+      { href: "/portfolio", label: "Portfolio" },
       { href: "/technology", label: "Technology" },
-      { href: "/integrations", label: "Integrations" },
-      { href: "/enterprise-seo", label: "Enterprise SEO" },
+      { href: "/website-architecture", label: "Architecture" },
+      { href: "/team", label: "Team" },
       { href: "/security", label: "Security" },
-      { href: "/contact", label: "Contact forms" },
     ],
   },
 ];
