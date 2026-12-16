@@ -1,86 +1,62 @@
 import Link from "next/link";
+import { HomeUrlForm } from "@/components/onboarding/home-url-form";
 import { MarketingFooter } from "@/components/site/marketing-footer";
 import { MarketingHeader } from "@/components/site/marketing-header";
-import { toolCount } from "@/lib/tools/catalog";
 
 const pillars = [
   {
     title: "Find",
-    body: "Crawl technical checks, structured data, content gaps, AI prompt visibility, shopping-agent readiness, and competitor comparisons.",
+    body: "Crawl every public page — titles, canonicals, schema, performance, AI visibility, and competitor gaps.",
   },
   {
     title: "Fix",
-    body: "Turn findings into plain-English steps and reviewable code diffs with an approval step for Shopify or GitHub — Auto-approve OFF by default.",
+    body: "Turn findings into reviewable Shopify or GitHub diffs. Auto-approve stays OFF until a human approves.",
   },
   {
     title: "Prove",
-    body: "Re-scan, track rankings and AI mentions, and connect shipped changes to clicks, conversions, and revenue over time.",
+    body: "Re-scan after deploy. Connect changes to rankings, AI citations, clicks, and conversions.",
   },
 ];
 
-const sampleNote =
-  "Sample illustrations are labeled and fictional. They are not a customer workspace or verified outcome.";
-
 /**
- * Public marketing homepage — separate from the authenticated /projects trial app.
+ * Public marketing homepage — premium URL onboarding, not the app dashboard.
  */
 export function MarketingHome() {
-  const count = toolCount();
-
   return (
-    <div className="min-h-[100svh] bg-[#F5F6FA] text-[#0B1220]">
+    <div className="min-h-[100svh] bg-[var(--ss-canvas)] text-[var(--ss-ink)]">
       <MarketingHeader />
 
       <main>
-        <section className="relative overflow-hidden border-b border-[#E8EAF2] bg-white">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,rgba(0,184,212,0.14),transparent_58%)]"
-          />
-          <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-            <p className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight sm:text-6xl">
+        <section className="border-b border-[var(--ss-border)] bg-white">
+          <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+            <p className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight sm:text-5xl">
               ShelfSEO
             </p>
-            <p className="mt-3 max-w-2xl text-lg font-semibold tracking-tight text-[#0B1220] sm:text-2xl">
-              Turn Google and AI visibility problems into shipped fixes.
+            <h1 className="mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-[var(--ss-ink)] sm:text-3xl">
+              See what is blocking your website from Google, AI answers, and
+              shopping discovery.
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--ss-slate)] sm:text-base">
+              Enter a URL. Crawl public pages. Get a page-by-page report and
+              reviewable fixes — without getting lost in dozens of tools.
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4A5B73] sm:text-base">
-              ShelfSEO finds the issues hiding your products from search, AI
-              answers, and shopping agents, then gives your team reviewable
-              fixes and proof of impact.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/free-url-test"
-                className="rounded-xl bg-[#2563EB] px-5 py-3 text-sm font-bold text-white hover:bg-[#1D4ED8]"
-              >
-                Run a free URL test
-              </Link>
-              <Link
-                href="/overview"
-                className="rounded-xl border border-[#D0D5DD] bg-white px-5 py-3 text-sm font-semibold text-[#101828] hover:border-[#2563EB]"
-              >
-                Open visibility overview
-              </Link>
+            <div id="analyze" className="mt-8 scroll-mt-24">
+              <HomeUrlForm />
             </div>
-            <p className="mt-3 text-xs text-[#6B7C94]">
-              Primary CTA: free scan with visible findings. Trial dashboard and
-              Autopilot stay on product routes.
-            </p>
           </div>
         </section>
 
-        <section className="border-b border-[#E8EAF2]">
+        <section className="border-b border-[var(--ss-border)]">
           <div className="mx-auto grid max-w-6xl gap-4 px-5 py-14 sm:px-8 md:grid-cols-3">
             {pillars.map((pillar) => (
               <article
                 key={pillar.title}
-                className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.03)]"
+                className="rounded-2xl border border-[var(--ss-border)] bg-white p-5"
               >
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ss-brand)]">
                   {pillar.title}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A5B73]">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--ss-slate)]">
                   {pillar.body}
                 </p>
               </article>
@@ -88,79 +64,37 @@ export function MarketingHome() {
           </div>
         </section>
 
-        <section className="border-b border-[#E8EAF2] bg-white">
+        <section className="border-b border-[var(--ss-border)] bg-white">
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
-              Product
-            </p>
-            <h2 className="mt-2 max-w-2xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
-              One free scan. Then reviewable fixes.
+            <h2 className="text-2xl font-semibold tracking-tight">
+              From URL to verified improvement
             </h2>
-            <p className="mt-3 max-w-2xl text-sm text-[#4A5B73]">
-              {count} tools spanning Google SEO, AI visibility, and agentic
-              commerce readiness. Start with a free URL test — upgrade for
-              Autopilot, diffs, and ongoing monitoring.
-            </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-6 grid gap-3 text-sm text-[var(--ss-slate)] sm:grid-cols-2 lg:grid-cols-4">
               {[
-                {
-                  href: "/features",
-                  title: "Platform overview",
-                  blurb: "How ShelfSEO connects audit → fix → prove",
-                },
-                {
-                  href: "/tools",
-                  title: "Digital tools catalog",
-                  blurb: `${count} Semrush-class + agentic tools`,
-                },
-                {
-                  href: "/pricing",
-                  title: "Pricing",
-                  blurb: "Free scan first. Pay when you ship fixes.",
-                },
-                {
-                  href: "/solutions/ecommerce",
-                  title: "Ecommerce & Shopify",
-                  blurb: "PDPs, feeds, schema, UCP/ACP readiness",
-                },
-              ].map((card) => (
-                <Link
-                  key={card.href}
-                  href={card.href}
-                  className="rounded-2xl border border-[#E8EAF2] bg-[#F8FAFD] p-4 transition hover:border-[#00B8D4]"
+                "Enter site + scan preferences",
+                "Crawl every public page",
+                "Page audit + recommended fixes",
+                "Approve diff → deploy → re-scan",
+              ].map((step, i) => (
+                <li
+                  key={step}
+                  className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-canvas)] p-4"
                 >
-                  <p className="text-sm font-bold text-[#0B1220]">{card.title}</p>
-                  <p className="mt-1 text-xs text-[#6B7C94]">{card.blurb}</p>
-                </Link>
+                  <span className="text-[11px] font-bold text-[var(--ss-brand)]">
+                    {i + 1}
+                  </span>
+                  <p className="mt-1 font-medium text-[var(--ss-ink)]">{step}</p>
+                </li>
               ))}
-            </div>
-            <p className="mt-6 rounded-xl border border-[#E8EAF2] bg-[#F8FAFD] px-4 py-3 text-xs text-[#6B7C94]">
-              {sampleNote} Open{" "}
-              <Link href="/overview" className="font-semibold text-[#2563EB]">
-                /overview
+            </ol>
+            <p className="mt-6 text-xs text-[var(--ss-slate)]">
+              Already scanned?{" "}
+              <Link href="/overview" className="font-semibold text-[var(--ss-brand)]">
+                Open overview
               </Link>{" "}
-              for the labeled sample execution dashboard.
+              · Sample workspaces are labeled and are not verified customer
+              outcomes.
             </p>
-          </div>
-        </section>
-
-        <section>
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-14 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <div>
-              <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
-                Ready to see what’s blocking traffic?
-              </h2>
-              <p className="mt-2 text-sm text-[#4A5B73]">
-                Run a free URL test on your store. No credit card. Sample mode
-                until live API keys are bound.
-              </p>
-            </div>
-            <Link
-              href="/free-url-test"
-              className="shrink-0 rounded-xl bg-[#2563EB] px-5 py-3 text-center text-sm font-bold text-white hover:bg-[#1D4ED8]"
-            >
-              Run a free URL test
-            </Link>
           </div>
         </section>
       </main>
@@ -176,8 +110,6 @@ export function MarketingHome() {
               "@type": "Organization",
               name: "ShelfSEO",
               url: "https://www.shelfseo.com",
-              description:
-                "ShelfSEO finds what prevents stores from appearing in Google, AI answers, and agentic shopping, then turns findings into reviewable fixes.",
             },
             {
               "@context": "https://schema.org",
@@ -186,13 +118,11 @@ export function MarketingHome() {
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web",
               url: "https://www.shelfseo.com",
-              description:
-                "SEO audit, AI visibility, and agentic commerce readiness with reviewable Shopify/GitHub diffs.",
               offers: {
                 "@type": "Offer",
                 price: "0",
                 priceCurrency: "USD",
-                description: "Free URL test; paid plans for Autopilot and diffs",
+                description: "Free website scan",
               },
             },
             {
@@ -200,11 +130,6 @@ export function MarketingHome() {
               "@type": "WebSite",
               name: "ShelfSEO",
               url: "https://www.shelfseo.com",
-              potentialAction: {
-                "@type": "SearchAction",
-                target: "https://www.shelfseo.com/free-url-test?url={search_term_string}",
-                "query-input": "required name=search_term_string",
-              },
             },
           ]),
         }}

@@ -158,13 +158,13 @@ export function MarketingHeader({
             Overview
           </Link>
           <Link
-            href="/free-url-test"
+            href="/#analyze"
             className={cn(
               buttonVariants({ size: "sm" }),
-              "rounded-md bg-[#00B8D4] font-bold text-[#04131A] hover:bg-[#33CBE0]",
+              "rounded-md bg-[#2563EB] font-bold text-white hover:bg-[#1D4ED8]",
             )}
           >
-            Run a free URL test
+            Analyze website
           </Link>
         </div>
       </div>

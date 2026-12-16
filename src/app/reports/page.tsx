@@ -20,19 +20,21 @@ export default function ReportsPage() {
       <div className="space-y-6">
         <header>
           <h1 className="text-[28px] font-semibold tracking-tight text-[var(--ss-ink)]">
-            Executive report
+            SEO report for {d.site}
           </h1>
           <p className="mt-1 text-sm text-[var(--ss-slate)]">
-            One page for {d.site} · sample · last 28 days
+            Executive summary · sample · last 28 days
           </p>
         </header>
 
-        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { label: "Visibility score", value: "72", delta: "+8" },
-            { label: "AI mentions", value: "41%", delta: "+9 pts" },
-            { label: "Commerce readiness", value: "64", delta: "sub-scores open" },
-            { label: "Fixes shipped", value: "3", delta: "sample" },
+            { label: "Pages analyzed", value: "1,284" },
+            { label: "Critical issues", value: "3" },
+            { label: "High-priority issues", value: "14" },
+            { label: "Healthy pages", value: "842" },
+            { label: "Estimated traffic opportunities", value: "36" },
+            { label: "Fixes ready to review", value: "14" },
           ].map((c) => (
             <div
               key={c.label}
@@ -40,11 +42,45 @@ export default function ReportsPage() {
             >
               <p className="text-xs text-[var(--ss-slate)]">{c.label}</p>
               <p className="mt-1 text-2xl font-semibold tabular-nums">{c.value}</p>
-              <p className="mt-1 text-xs font-semibold text-[var(--ss-success)]">
-                {c.delta}
-              </p>
             </div>
           ))}
+        </section>
+
+        <section className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+          <h2 className="text-sm font-semibold text-[var(--ss-slate)]">
+            Top recommendation
+          </h2>
+          <p className="mt-2 text-base font-semibold text-[var(--ss-ink)]">
+            Fix product schema on 48 URLs.
+          </p>
+          <p className="mt-1 text-sm text-[var(--ss-slate)]">
+            Expected result: improve eligibility for rich results and product
+            discovery.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+            {[
+              "Executive summary",
+              "Technical SEO",
+              "Content",
+              "Rankings",
+              "AI visibility",
+              "Competitors",
+              "Page audit",
+              "Fixes",
+              "Export",
+            ].map((tab) => (
+              <span
+                key={tab}
+                className="rounded-lg border border-[var(--ss-border)] bg-[var(--ss-canvas)] px-2.5 py-1 text-[var(--ss-slate)]"
+              >
+                {tab}
+              </span>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-[var(--ss-slate)]">
+            Export: PDF · CSV · shareable URL · scheduled · agency white-label
+            (sample until billing).
+          </p>
         </section>
 
         <div className="grid gap-4 lg:grid-cols-2">

@@ -1,60 +1,145 @@
+"use client";
+
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { KpiCard } from "@/components/product/kpi-card";
 import { SeverityBadge } from "@/components/product/severity-badge";
 import { overviewSample } from "@/lib/product/overview-sample";
 import { cn } from "@/lib/utils";
 
-function TrendChart() {
-  const { google, ai, commerce } = overviewSample.trend;
-  const series = [
-    { name: "Google", color: "var(--ss-brand)", values: google },
-    { name: "AI", color: "var(--ss-ai)", values: ai },
-    { name: "Commerce", color: "var(--ss-commerce)", values: commerce },
-  ];
-  const w = 320;
-  const h = 140;
-  const max = 100;
+const decisionKpis = [
+  {
+    id: "health",
+    label: "SEO health",
+    value: "72",
+    suffix: "/100",
+    delta: "+8 vs prior 28d",
+    up: true,
+    href: "/audit",
+    spark: [58, 60, 61, 64, 66, 68, 70, 72],
+    definition: {
+      source: "Weighted technical + content + indexation (sample)",
+      range: "Last scan",
+      calculation:
+        "Titles, canonicals, schema, crawl, performance, and on-page coverage",
+      confidence: "modeled",
+    },
+  },
+  {
+    id: "vis",
+    label: "Organic visibility",
+    value: "18.4%",
+    suffix: "",
+    delta: "+2.1 pts",
+    up: true,
+    href: "/visibility?tab=google",
+    spark: [14, 15, 15.5, 16, 16.8, 17.2, 17.9, 18.4],
+    definition: {
+      source: "Tracked keyword set (sample)",
+      range: "Last 28 days",
+      calculation: "Share of tracked SERP visibility",
+      confidence: "medium",
+    },
+  },
+  {
+    id: "pages",
+    label: "Pages analyzed",
+    value: "1,284",
+    suffix: "",
+    delta: "967 fully scored",
+    up: true,
+    href: "/pages",
+    spark: [400, 620, 800, 950, 1100, 1180, 1240, 1284],
+    definition: {
+      source: "Public crawl discovery (sample)",
+      range: "Last scan",
+      calculation: "Unique indexable URLs discovered in crawl",
+      confidence: "high",
+    },
+  },
+  {
+    id: "critical",
+    label: "Critical issues",
+    value: "3",
+    suffix: "",
+    delta: "14 high-priority",
+    up: false,
+    href: "/audit",
+    spark: [8, 7, 6, 5, 4, 4, 3, 3],
+    definition: {
+      source: "Issue severity model (sample)",
+      range: "Open findings",
+      calculation: "Blockers that prevent indexing, rich results, or commerce readiness",
+      confidence: "medium",
+    },
+  },
+  {
+    id: "opps",
+    label: "Estimated opportunities",
+    value: "36",
+    suffix: "",
+    delta: "12 new",
+    up: true,
+    href: "/visibility?tab=opportunities",
+    spark: [22, 24, 25, 27, 29, 31, 33, 36],
+    definition: {
+      source: "Ranking + content + product gaps (sample)",
+      range: "Open",
+      calculation:
+        "Estimated opportunity count — not booked revenue until analytics are connected",
+      confidence: "modeled",
+    },
+  },
+  {
+    id: "fixes",
+    label: "Fixes ready to review",
+    value: "14",
+    suffix: "",
+    delta: "+23 pts available",
+    up: true,
+    href: "/fixes",
+    spark: [4, 6, 8, 9, 11, 12, 13, 14],
+    definition: {
+      source: "Fix queue (sample)",
+      range: "Open",
+      calculation: "Actionable diffs with evidence awaiting human approval",
+      confidence: "medium",
+    },
+  },
+];
 
+function HealthBars() {
+  const segments = [
+    { label: "Healthy", value: 842, color: "var(--ss-success)" },
+    { label: "Warnings", value: 329, color: "var(--ss-warning)" },
+    { label: "Critical", value: 113, color: "var(--ss-critical)" },
+  ];
+  const total = segments.reduce((s, x) => s + x.value, 0);
   return (
     <div>
-      <svg viewBox={`0 0 ${w} ${h}`} className="h-36 w-full" role="img" aria-label="Visibility trend">
-        {[25, 50, 75].map((y) => (
-          <line
-            key={y}
-            x1={0}
-            x2={w}
-            y1={h - (y / max) * h}
-            y2={h - (y / max) * h}
-            stroke="var(--ss-border)"
-            strokeDasharray="4 4"
+      <div className="flex h-3 overflow-hidden rounded-full bg-[var(--ss-canvas)]">
+        {segments.map((s) => (
+          <div
+            key={s.label}
+            style={{
+              width: `${(s.value / total) * 100}%`,
+              background: s.color,
+            }}
+            title={`${s.label}: ${s.value}`}
           />
         ))}
-        {series.map((s) => {
-          const pts = s.values
-            .map((v, i) => {
-              const x = (i / Math.max(1, s.values.length - 1)) * w;
-              const y = h - (v / max) * (h - 8) - 4;
-              return `${x},${y}`;
-            })
-            .join(" ");
-          return (
-            <polyline
-              key={s.name}
-              points={pts}
-              fill="none"
-              stroke={s.color}
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-              strokeLinecap="round"
+      </div>
+      <ul className="mt-3 flex flex-wrap gap-4 text-xs text-[var(--ss-slate)]">
+        {segments.map((s) => (
+          <li key={s.label} className="flex items-center gap-1.5">
+            <span
+              className="h-2 w-2 rounded-full"
+              style={{ background: s.color }}
             />
-          );
-        })}
-      </svg>
-      <ul className="mt-2 flex flex-wrap gap-4 text-xs text-[var(--ss-slate)]">
-        {series.map((s) => (
-          <li key={s.name} className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ background: s.color }} />
-            {s.name}
+            {s.label}{" "}
+            <strong className="tabular-nums text-[var(--ss-ink)]">
+              {s.value}
+            </strong>
           </li>
         ))}
       </ul>
@@ -62,178 +147,187 @@ function TrendChart() {
   );
 }
 
-/** Control-center Overview — one decision per region. */
+/** Decision-first Overview control center. */
 export function OverviewDashboard() {
+  const params = useSearchParams();
+  const siteHost =
+    (params.get("url") || "https://lumina.example").replace(/^https?:\/\//, "") ||
+    "lumina.example";
+  const country = params.get("country") || "US";
+  const language = params.get("language") || "en";
+  const device = params.get("device") || "desktop";
   const data = overviewSample;
-  const { severityCounts } = data;
 
   return (
     <div className="space-y-5">
       <div className="rounded-xl border border-[#FEDF89] bg-[#FFFAEB] px-4 py-3 text-sm text-[#B45309]">
-        <strong className="font-semibold text-[var(--ss-ink)]">Sample data.</strong>{" "}
-        {data.note} Last scan: {data.lastScan}.
+        <strong className="text-[var(--ss-ink)]">Sample workspace.</strong>{" "}
+        Counts and scores are labeled demo data until a live crawl finishes for
+        your domain. Auto-approve stays OFF.
       </div>
 
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-[28px] font-semibold tracking-tight text-[var(--ss-ink)] sm:text-[32px]">
-            Visibility overview
+            {siteHost}
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-[var(--ss-slate)]">
-            What changed in Google, AI answers, and shopping-agent discovery for{" "}
-            <span className="font-semibold text-[var(--ss-ink)]">{data.site}</span>.
+          <p className="mt-1 text-sm text-[var(--ss-slate)]">
+            SEO health report · Last scan: {data.lastScan}
+          </p>
+          <p className="mt-1 text-xs font-medium text-[var(--ss-slate)]">
+            {country} / {language} / {device}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link
-            href="/free-url-test?scan=1"
+            href="/"
+            className="rounded-lg border border-[var(--ss-border)] bg-white px-3.5 py-2 text-sm font-semibold"
+          >
+            New site
+          </Link>
+          <Link
+            href={`/onboarding?url=${encodeURIComponent(`https://${siteHost}`)}`}
             className="rounded-lg bg-[var(--ss-brand)] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
           >
             Run scan
-          </Link>
-          <Link
-            href="/fixes"
-            className="rounded-lg border border-[var(--ss-border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--ss-ink)] hover:border-[var(--ss-brand)]"
-          >
-            Review fixes
-          </Link>
-          <Link
-            href="/reports"
-            className="rounded-lg border border-[var(--ss-border)] bg-white px-3.5 py-2 text-sm font-semibold text-[var(--ss-ink)] hover:border-[var(--ss-brand)]"
-          >
-            Export report
           </Link>
         </div>
       </header>
 
       <section
-        aria-label="Key performance indicators"
+        aria-label="Decision KPIs"
         className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
       >
-        {data.kpis.map((kpi) => (
+        {decisionKpis.map((kpi) => (
           <KpiCard key={kpi.id} {...kpi} />
         ))}
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
-          <h2 className="text-lg font-semibold text-[var(--ss-ink)]">
-            Visibility trend
-          </h2>
-          <p className="mt-1 text-xs text-[var(--ss-slate)]">
-            Google / AI / Commerce lines · last 28 days · sample
-          </p>
-          <div className="mt-4">
-            <TrendChart />
-          </div>
-        </section>
-
-        <section className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
+        <section className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-lg font-semibold text-[var(--ss-ink)]">
-                Priority actions
-              </h2>
+              <h2 className="text-lg font-semibold">What needs attention now</h2>
               <p className="mt-1 text-xs text-[var(--ss-slate)]">
-                {severityCounts.critical} Critical · {severityCounts.high} High ·{" "}
-                {severityCounts.medium} Medium
+                Critical and high-priority issues with affected page counts
               </p>
             </div>
             <Link
-              href="/fixes"
-              className="shrink-0 rounded-lg bg-[var(--ss-brand)] px-3 py-1.5 text-xs font-semibold text-white"
+              href="/pages"
+              className="text-xs font-semibold text-[var(--ss-brand)]"
             >
-              Review fixes
+              Page audit →
             </Link>
           </div>
           <ul className="mt-4 space-y-3">
-            {data.priorityActions.slice(0, 3).map((item) => (
-              <li
-                key={item.id}
+            {data.priorityActions
+              .filter((a) => a.severity === "critical" || a.severity === "high")
+              .map((item) => (
+                <li
+                  key={item.id}
+                  className="rounded-lg border border-[var(--ss-border)] bg-[var(--ss-canvas)] p-3"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <SeverityBadge severity={item.severity} />
+                    <span className="text-[10px] font-semibold uppercase text-[var(--ss-slate)]">
+                      {item.surface}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-semibold">{item.title}</p>
+                  <p className="mt-1 text-xs text-[var(--ss-slate)]">
+                    {item.evidence}
+                  </p>
+                  <div className="mt-3 flex gap-2">
+                    <Link
+                      href={item.fixHref}
+                      className="rounded-md bg-[var(--ss-ink)] px-2.5 py-1 text-[11px] font-semibold text-white"
+                    >
+                      Review
+                    </Link>
+                    <Link
+                      href="/pages"
+                      className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 text-[11px] font-semibold"
+                    >
+                      Pages
+                    </Link>
+                  </div>
+                </li>
+              ))}
+          </ul>
+        </section>
+
+        <section className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+          <h2 className="text-lg font-semibold">SEO performance trend</h2>
+          <p className="mt-1 text-xs text-[var(--ss-slate)]">
+            Organic clicks, impressions, rankings — sample until GSC/GA4 connect
+          </p>
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {[
+              { label: "Clicks", value: "12.4k", delta: "+18%" },
+              { label: "Impressions", value: "310k", delta: "+9%" },
+              { label: "Avg position", value: "14.2", delta: "−1.1" },
+            ].map((m) => (
+              <div
+                key={m.label}
                 className="rounded-lg border border-[var(--ss-border)] bg-[var(--ss-canvas)] p-3"
               >
-                <div className="flex flex-wrap items-center gap-2">
-                  <SeverityBadge severity={item.severity} />
-                  <span className="rounded-md bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[var(--ss-slate)]">
-                    {item.surface}
-                  </span>
-                </div>
-                <p className="mt-2 text-sm font-semibold text-[var(--ss-ink)]">
-                  {item.title}
+                <p className="text-[11px] text-[var(--ss-slate)]">{m.label}</p>
+                <p className="mt-1 text-xl font-semibold tabular-nums">
+                  {m.value}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--ss-slate)]">
-                  {item.evidence}
+                <p className="text-xs font-semibold text-[var(--ss-success)]">
+                  {m.delta}
                 </p>
-                <p className="mt-2 text-xs font-medium text-[var(--ss-ink)]">
-                  Impact: {item.impact}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Link
-                    href={item.fixHref}
-                    className="rounded-md bg-[var(--ss-ink)] px-2.5 py-1 text-[11px] font-semibold text-white"
-                  >
-                    Preview fix
-                  </Link>
-                  <button
-                    type="button"
-                    className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--ss-slate)]"
-                  >
-                    Assign
-                  </button>
-                  <button
-                    type="button"
-                    className="rounded-md px-2.5 py-1 text-[11px] font-semibold text-[var(--ss-slate)] hover:text-[var(--ss-ink)]"
-                  >
-                    Dismiss
-                  </button>
-                </div>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
+          <svg
+            viewBox="0 0 320 100"
+            className="mt-4 h-24 w-full"
+            aria-label="Clicks trend"
+          >
+            <polyline
+              points="0,70 40,65 80,60 120,55 160,48 200,42 240,38 280,30 320,22"
+              fill="none"
+              stroke="var(--ss-brand)"
+              strokeWidth="2.5"
+            />
+          </svg>
         </section>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
-          <h2 className="text-lg font-semibold text-[var(--ss-ink)]">
-            Where you win
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {data.wins.map((w) => (
-              <li
-                key={w.topic}
-                className="flex items-start justify-between gap-3 border-b border-[var(--ss-border)] py-2 last:border-0"
-              >
-                <div>
-                  <p className="text-sm font-semibold text-[var(--ss-ink)]">
-                    {w.topic}
-                  </p>
-                  <p className="text-xs text-[var(--ss-slate)]">{w.detail}</p>
-                </div>
-                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wide text-[var(--ss-slate)]">
-                  {w.surface}
-                </span>
-              </li>
-            ))}
-          </ul>
+        <section className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+          <h2 className="text-lg font-semibold">Page health distribution</h2>
+          <p className="mt-1 text-xs text-[var(--ss-slate)]">
+            Healthy · warnings · critical across crawled URLs
+          </p>
+          <div className="mt-4">
+            <HealthBars />
+          </div>
+          <Link
+            href="/pages"
+            className="mt-4 inline-block text-sm font-semibold text-[var(--ss-brand)]"
+          >
+            Open page-by-page audit →
+          </Link>
         </section>
 
-        <section className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
-          <h2 className="text-lg font-semibold text-[var(--ss-ink)]">
-            Where competitors win
-          </h2>
-          <ul className="mt-3 space-y-2">
+        <section className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+          <h2 className="text-lg font-semibold">Competitor comparison</h2>
+          <p className="mt-1 text-xs text-[var(--ss-slate)]">
+            Not only who is ahead — why, and what to ship
+          </p>
+          <ul className="mt-3 space-y-3">
             {data.competitorWins.map((c) => (
               <li
                 key={c.competitor}
-                className="border-b border-[var(--ss-border)] py-2 last:border-0"
+                className="border-b border-[var(--ss-border)] pb-3 last:border-0"
               >
-                <p className="text-sm font-semibold text-[var(--ss-ink)]">
-                  {c.competitor}
-                </p>
+                <p className="text-sm font-semibold">{c.competitor}</p>
                 <p className="text-xs text-[var(--ss-slate)]">{c.gap}</p>
-                <p className="mt-1 text-[11px] font-medium text-[var(--ss-brand)]">
-                  Evidence: {c.evidence}
+                <p className="mt-1 text-xs font-medium text-[var(--ss-brand)]">
+                  {c.evidence}
                 </p>
               </li>
             ))}
@@ -241,58 +335,44 @@ export function OverviewDashboard() {
         </section>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
-          <h2 className="text-lg font-semibold text-[var(--ss-ink)]">
-            Latest changes
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {data.latestChanges.map((c) => (
-              <li
-                key={c.label}
-                className="flex justify-between gap-3 text-sm text-[var(--ss-ink)]"
-              >
-                <span>{c.label}</span>
-                <span className="shrink-0 text-xs text-[var(--ss-slate)]">
-                  {c.at}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-surface)] p-5">
-          <h2 className="text-lg font-semibold text-[var(--ss-ink)]">
-            Scan and deployment activity
-          </h2>
-          <ol className="mt-3 space-y-2">
-            {data.activity.map((a) => (
-              <li key={a.id} className="flex items-center gap-3 text-sm">
-                <span
-                  className={cn(
-                    "rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase",
-                    a.kind === "shipped" && "bg-[#DCFCE7] text-[var(--ss-success)]",
-                    a.kind === "approved" && "bg-[#DBEAFE] text-[var(--ss-brand)]",
-                    a.kind === "finding" && "bg-[#FEF3F2] text-[var(--ss-critical)]",
-                    a.kind === "rescanned" && "bg-[#F0FDFA] text-[var(--ss-commerce)]",
-                  )}
-                >
-                  {a.kind}
-                </span>
-                <span className="flex-1 text-[var(--ss-ink)]">{a.label}</span>
-                <span className="text-xs text-[var(--ss-slate)]">{a.at}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-xs text-[var(--ss-slate)]">
-            Headline metric:{" "}
-            <strong className="text-[var(--ss-ink)]">
-              verified visibility improvements shipped per workspace
-            </strong>
-            .
-          </p>
-        </section>
-      </div>
+      <section className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+        <h2 className="text-lg font-semibold">Fix and deployment activity</h2>
+        <p className="mt-1 text-xs text-[var(--ss-slate)]">
+          Detected → approved → deployed → re-scanned
+        </p>
+        <ol className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          {data.activity.map((a) => (
+            <li
+              key={a.id}
+              className={cn(
+                "rounded-lg border border-[var(--ss-border)] px-3 py-2 text-xs",
+                a.kind === "shipped" && "border-[#ABEFC6] bg-[#ECFDF3]",
+                a.kind === "approved" && "border-[#B2DDFF] bg-[#EFF8FF]",
+                a.kind === "finding" && "border-[#FECDCA] bg-[#FEF3F2]",
+                a.kind === "rescanned" && "border-[#99F6E4] bg-[#F0FDFA]",
+              )}
+            >
+              <span className="font-bold uppercase">{a.kind}</span>
+              <span className="mt-0.5 block text-[var(--ss-ink)]">{a.label}</span>
+              <span className="text-[var(--ss-slate)]">{a.at}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/fixes"
+            className="rounded-lg bg-[var(--ss-brand)] px-3 py-2 text-xs font-semibold text-white"
+          >
+            Review fixes
+          </Link>
+          <Link
+            href="/reports"
+            className="rounded-lg border border-[var(--ss-border)] px-3 py-2 text-xs font-semibold"
+          >
+            Executive report
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

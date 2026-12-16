@@ -16,7 +16,16 @@ export const productNav: ProductNavGroup[] = [
   {
     id: "overview",
     title: "Overview",
-    links: [{ href: "/overview", label: "Visibility overview" }],
+    links: [{ href: "/overview", label: "SEO health report" }],
+  },
+  {
+    id: "pages",
+    title: "Pages",
+    links: [
+      { href: "/pages", label: "Page audit", badge: 6 },
+      { href: "/pages?filter=critical", label: "Critical pages" },
+      { href: "/pages?filter=high-traffic", label: "High-traffic pages" },
+    ],
   },
   {
     id: "visibility",
