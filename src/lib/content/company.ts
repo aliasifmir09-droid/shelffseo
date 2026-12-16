@@ -12,7 +12,9 @@ export const company = {
   coreMessage:
     "SEO is our core service. When the solution requires a new website, app, integration, or custom software, our team can build it.",
   developmentSupportMessage:
-    "Need a bigger fix? We can build the website, app, or software required to improve your search visibility and business operations.",
+    "We help local businesses get online quickly with professional websites, SEO, and digital growth support. When the solution needs ecommerce, an app, or custom software, we scope that separately.",
+  websiteEntryOffer:
+    "NYC Starter Website — from $1,000. Built in 7–10 business days. Mobile-friendly, SEO-ready, and designed to generate calls and leads.",
   email: "hello@shelfseo.com",
   phone: "+1 (212) 555-0148",
   phoneHref: "tel:+12125550148",
@@ -108,6 +110,11 @@ export const company = {
   offers: [
     { href: "/audit", label: "Analyze my website", cta: "See top problems" },
     {
+      href: "/websites/starter",
+      label: "Website Starter from $1,000",
+      cta: "Start my $1,000 website",
+    },
+    {
       href: "/contact?intent=seo-consultation",
       label: "Book an SEO consultation",
       cta: "Talk to an SEO specialist",
@@ -118,8 +125,8 @@ export const company = {
       cta: "Get help fixing it",
     },
     {
-      href: "/pricing#monthly-seo",
-      label: "Monthly SEO growth",
+      href: "/pricing#monthly-growth",
+      label: "Monthly SEO and website care",
       cta: "See packages",
     },
     {

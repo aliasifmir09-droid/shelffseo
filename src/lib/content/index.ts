@@ -22,6 +22,7 @@ export * from "./branding-services";
 export * from "./maintenance-services";
 export * from "./industries";
 export * from "./pricing";
+export * from "./website-packages";
 export * from "./legal";
 
 export const serviceCollections = {
@@ -64,6 +65,7 @@ export function allMarketingPaths(): string[] {
     "/contact",
     "/about",
     "/audit",
+    "/websites/starter",
     "/start-project",
     "/privacy",
     "/terms",

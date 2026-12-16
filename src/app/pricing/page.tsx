@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { WebsiteStarterSection } from "@/components/marketing/website-starter-section";
 import { pricingDisclaimer, pricingRanges } from "@/lib/content/pricing";
+import {
+  monthlyUpsells,
+  websitePackages,
+} from "@/lib/content/website-packages";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/pricing",
-  title: "Pricing",
+  title: "Pricing — SEO, Website Starter from $1,000, and monthly growth",
   description:
-    "Starting price ranges for ShelfSEO audits, SEO sprints, websites, ecommerce, apps, software, and maintenance.",
+    "ShelfSEO pricing for SEO audits, Website Starter from $1,000, Growth and Custom websites, and monthly SEO maintenance.",
 });
 
 export default function PricingPage() {
@@ -18,18 +23,69 @@ export default function PricingPage() {
         <div className="ss-container py-14">
           <p className="ss-eyebrow">Pricing</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Starting ranges. Fixed scopes before work begins.
+            Clear entry offers. Fixed scopes before work begins.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             {pricingDisclaimer}
           </p>
         </div>
       </section>
+
+      <WebsiteStarterSection />
+
       <section className="ss-container py-14">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <h2 className="text-2xl font-semibold tracking-tight">Website packages</h2>
+        <div className="mt-6 overflow-x-auto rounded-xl border border-[var(--ss-border)] bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="bg-[var(--ss-bg)] text-xs uppercase tracking-wide text-[var(--ss-ink-soft)]">
+              <tr>
+                <th className="px-4 py-3">Package</th>
+                <th className="px-4 py-3">Price</th>
+                <th className="px-4 py-3">Best for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {websitePackages.map((pkg) => (
+                <tr key={pkg.id} className="border-t border-[var(--ss-border)]">
+                  <td className="px-4 py-3 font-semibold">
+                    <Link href={pkg.href} className="text-[var(--ss-blue)]">
+                      {pkg.name}
+                    </Link>
+                  </td>
+                  <td className="px-4 py-3">{pkg.price}</td>
+                  <td className="px-4 py-3 text-[var(--ss-ink-soft)]">{pkg.bestFor}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="monthly-growth" className="border-y border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-14">
+          <h2 className="text-2xl font-semibold tracking-tight">Monthly growth after launch</h2>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            {monthlyUpsells.map((plan) => (
+              <article key={plan.id} className="ss-card p-6">
+                <h3 className="text-lg font-semibold tracking-tight">{plan.name}</h3>
+                <p className="mt-2 text-xl font-semibold text-[var(--ss-blue)]">{plan.price}</p>
+                <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                  {plan.includes.map((item) => (
+                    <li key={item}>• {item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ss-container py-14">
+        <h2 className="text-2xl font-semibold tracking-tight">SEO and other starting ranges</h2>
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {pricingRanges.map((tier) => (
             <article key={tier.id} id={tier.id} className="ss-card flex flex-col p-6">
-              <h2 className="text-lg font-semibold tracking-tight">{tier.name}</h2>
+              <h3 className="text-lg font-semibold tracking-tight">{tier.name}</h3>
               <p className="mt-3 text-2xl font-semibold tracking-tight text-[var(--ss-blue)]">
                 {tier.range}
               </p>
@@ -47,16 +103,16 @@ export default function PricingPage() {
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
-            href="/contact"
+            href="/start-project?type=website-starter"
             className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
           >
-            Request a quote
+            Start my $1,000 website
           </Link>
           <Link
             href="/audit"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
-            Get a free audit
+            Get a free website and SEO review
           </Link>
         </div>
       </section>

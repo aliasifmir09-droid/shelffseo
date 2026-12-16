@@ -315,6 +315,35 @@ export function CustomerDashboard({
                 ))}
               </section>
 
+              <section className="ss-card border-[var(--ss-blue)] p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-blue)]">
+                  Top 3 problems · sample
+                </p>
+                <ul className="mt-3 space-y-2 text-sm text-[var(--ss-ink)]">
+                  <li>1. Missing local business schema on service pages</li>
+                  <li>2. Slow mobile homepage speed</li>
+                  <li>3. No clear high-intent local service page for buyer questions</li>
+                </ul>
+                <p className="mt-4 text-sm text-[var(--ss-ink-soft)]">
+                  Your current site has these three problems. We can either fix the existing
+                  site or build you a new professional website starting at $1,000.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link
+                    href="/start-project?type=website-starter"
+                    className="rounded-md bg-[var(--ss-blue)] px-3 py-2 text-xs font-semibold text-white"
+                  >
+                    Start my $1,000 website
+                  </Link>
+                  <Link
+                    href="/pricing#seo-fix"
+                    className="rounded-md border border-[var(--ss-border)] px-3 py-2 text-xs font-semibold"
+                  >
+                    Get help fixing the current site
+                  </Link>
+                </div>
+              </section>
+
               <section className="grid gap-4 lg:grid-cols-3">
                 <Column
                   title="Done"
