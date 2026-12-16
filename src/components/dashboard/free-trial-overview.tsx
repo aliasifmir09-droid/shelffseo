@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { MiniBars, Sparkline } from "@/components/dashboard/sparkline";
 import { DEMO_PLATFORM } from "@/lib/fixtures/demo-platform";
@@ -50,6 +51,7 @@ const upcoming = [
  * Soft cards, dark hero, KPI sparklines, and a what-if fix simulator.
  */
 export function FreeTrialOverview() {
+  const router = useRouter();
   const [fixed, setFixed] = useState<Record<string, boolean>>({
     ucp: false,
     schema: false,
@@ -57,6 +59,7 @@ export function FreeTrialOverview() {
     cwv: false,
   });
   const [horizon, setHorizon] = useState<7 | 14 | 30>(14);
+  const [ownUrl, setOwnUrl] = useState("");
 
   const openIssues = issues.filter((i) => !fixed[i.id]);
   const recovered = issues
@@ -78,19 +81,76 @@ export function FreeTrialOverview() {
     setFixed((prev) => ({ ...prev, [id]: !prev[id] }));
   }
 
+  function analyzeOwnDomain(e: React.FormEvent) {
+    e.preventDefault();
+    const raw = ownUrl.trim();
+    if (!raw) return;
+    const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+    router.push(
+      `/free-url-test?url=${encodeURIComponent(withProto)}&scan=1`,
+    );
+  }
+
   return (
     <div className="space-y-5">
+      <div className="rounded-2xl border border-[#F5D0A0] bg-[#FFF8EB] px-4 py-3 text-sm text-[#7A4F01]">
+        <p className="font-bold text-[#5C3B00]">
+          Demo workspace — not live data for your domains
+        </p>
+        <p className="mt-1 text-xs leading-relaxed sm:text-sm">
+          Scores below use curated <strong>{DEMO_PLATFORM.brand}</strong> sample
+          metrics (readiness, AI visibility, forecast). They do not reflect your
+          crawl, indexation, or real LLM citations. Paste your domain to verify
+          on a real URL before you commit.
+        </p>
+      </div>
+
+      <form
+        onSubmit={analyzeOwnDomain}
+        className="flex flex-col gap-3 rounded-2xl border border-[#E8EAF2] bg-white p-4 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:flex-row sm:items-end"
+      >
+        <div className="min-w-0 flex-1">
+          <label
+            htmlFor="own-domain-analyze"
+            className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#008CA3]"
+          >
+            Verify on your domain
+          </label>
+          <input
+            id="own-domain-analyze"
+            type="text"
+            value={ownUrl}
+            onChange={(e) => setOwnUrl(e.target.value)}
+            placeholder="https://yourstore.com"
+            autoComplete="off"
+            className="mt-1.5 h-11 w-full rounded-xl border border-[#D7E0EE] bg-[#F8FAFD] px-3.5 text-sm text-[#0B1220] placeholder:text-[#8A9BB3] focus:border-[#00B8D4] focus:outline-none"
+          />
+        </div>
+        <button
+          type="submit"
+          className="h-11 shrink-0 rounded-xl bg-[#00B8D4] px-5 text-sm font-bold text-[#04131A] hover:bg-[#33CBE0]"
+        >
+          Analyze my site
+        </button>
+        <Link
+          href="/compare"
+          className="h-11 shrink-0 rounded-xl border border-[#D7E0EE] bg-white px-4 text-center text-sm font-semibold leading-[2.75rem] text-[#0B1220] hover:border-[#00B8D4]"
+        >
+          Compare vs Semrush
+        </Link>
+      </form>
+
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
-            Free trial · demo workspace
+            Free trial · sample demo only
           </p>
           <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#0B1220] sm:text-4xl">
             Visibility <span className="italic text-[#008CA3]">overview</span>
           </h1>
           <p className="mt-1 text-sm text-[#6B7C94]">
-            {DEMO_PLATFORM.brand} · sample free-trial data — subscribe to unlock
-            live APIs &amp; Autopilot.
+            {DEMO_PLATFORM.brand} sample baseline · subscribe unlocks Autopilot,
+            code diffs, and live APIs when secrets are bound.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -114,7 +174,7 @@ export function FreeTrialOverview() {
             href={`/free-url-test?url=${encodeURIComponent(DEMO_PLATFORM.url)}&scan=1`}
             className="rounded-xl bg-[#0B1220] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#152036]"
           >
-            + New scan
+            Rescan demo
           </Link>
         </div>
       </div>
@@ -345,27 +405,28 @@ export function FreeTrialOverview() {
 
           <div className="rounded-2xl border border-[#99E6F0] bg-[linear-gradient(135deg,#E6FAFD,#F0FBFD)] p-4">
             <p className="text-[11px] font-bold uppercase tracking-wide text-[#008CA3]">
-              Trial unlock
+              Trial gate
             </p>
             <p className="mt-1 text-sm font-bold text-[#0B1220]">
-              {openIssues.length} ranking issues still locked behind subscribe
+              {openIssues.length} sample issues · fixes &amp; Autopilot paywalled
             </p>
             <p className="mt-1 text-xs text-[#4A5B73]">
-              Same premium dashboard after trial — live DataForSEO + OpenRouter
-              when secrets are bound.
+              Simulator previews impact only. Live DataForSEO / OpenRouter,
+              code diffs, and Autopilot unlock on subscribe when secrets are
+              bound — verify one real domain first.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Link
                 href="/pricing"
                 className="rounded-xl bg-[#00B8D4] px-3 py-2 text-xs font-bold text-[#04131A] hover:bg-[#33CBE0]"
               >
-                Start paid plan
+                Subscribe to unlock
               </Link>
               <Link
-                href="/workspace?tab=autopilot"
+                href="/free-url-test"
                 className="rounded-xl border border-[#D7E0EE] bg-white px-3 py-2 text-xs font-semibold text-[#0B1220]"
               >
-                Open Autopilot
+                Test a real URL
               </Link>
             </div>
           </div>
