@@ -2,12 +2,30 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import { DEMO_PLATFORM, DEMO_PLATFORM_URL } from "@/lib/fixtures/demo-platform";
 import { toolCount } from "@/lib/tools/catalog";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 import { cn } from "@/lib/utils";
+
+/** Domains we never want as the marketing demo default (autofill / old bookmarks). */
+const BLOCKED_DEMO_HOSTS = [
+  "stevdanprints.com",
+  "www.stevdanprints.com",
+  "stevdanprintweb",
+];
+
+function isBlockedDemoHost(raw: string): boolean {
+  try {
+    const host = new URL(raw.trim()).hostname.toLowerCase();
+    return BLOCKED_DEMO_HOSTS.some(
+      (blocked) => host === blocked || host.endsWith(`.${blocked}`),
+    );
+  } catch {
+    return /stevdanprints/i.test(raw);
+  }
+}
 
 export interface CustomerBrandLogo {
   name: string;
@@ -104,6 +122,16 @@ export function ShelfSeoLandingPage({
   const [issues, setIssues] = useState<SampleIssue[]>(DEFAULT_ISSUES);
   const [pending, startTransition] = useTransition();
 
+  /** Defeat browser autofill / stale tabs that still inject a competitor URL. */
+  useEffect(() => {
+    setUrl(DEMO_PLATFORM_URL);
+    setScannedUrl(DEMO_PLATFORM_URL);
+    setIssues(DEFAULT_ISSUES);
+    setScore(56);
+    setScanSample(true);
+    setScanError(null);
+  }, []);
+
   function unlockFixes() {
     setIsSubscribed(true);
     setScore((prev) => Math.max(prev, 74));
@@ -117,7 +145,11 @@ export function ShelfSeoLandingPage({
   function handleScan(e: React.FormEvent) {
     e.preventDefault();
     if (!url.trim()) return;
-    const target = url.trim();
+    let target = url.trim();
+    if (isBlockedDemoHost(target)) {
+      target = DEMO_PLATFORM_URL;
+      setUrl(DEMO_PLATFORM_URL);
+    }
     setScanError(null);
     setDeployApproved(false);
     setScannedUrl(target);
@@ -447,20 +479,40 @@ export function ShelfSeoLandingPage({
             <form
               onSubmit={handleScan}
               className="mt-6 flex flex-col gap-3 sm:flex-row"
+              autoComplete="off"
             >
-              <input
-                type="url"
-                required
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://your-digital-store.com"
-                className="h-12 flex-1 rounded-md border border-[#C5D3E8] bg-white px-4 text-sm text-[#07111F] placeholder:text-[#8A9BB3] focus:border-[#00B8D4] focus:outline-none"
-              />
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <label className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#008CA3]">
+                  Demo platform · {DEMO_PLATFORM.brand}
+                </label>
+                <input
+                  key="shelfseo-lumina-demo-url"
+                  type="url"
+                  name="shelfseo-lumina-demo-url"
+                  id="shelfseo-lumina-demo-url"
+                  required
+                  autoComplete="off"
+                  autoCorrect="off"
+                  autoCapitalize="off"
+                  spellCheck={false}
+                  data-1p-ignore
+                  data-lpignore="true"
+                  value={url}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setUrl(
+                      isBlockedDemoHost(next) ? DEMO_PLATFORM_URL : next,
+                    );
+                  }}
+                  placeholder="https://your-digital-store.com"
+                  className="h-12 w-full rounded-md border border-[#C5D3E8] bg-white px-4 text-sm text-[#07111F] placeholder:text-[#8A9BB3] focus:border-[#00B8D4] focus:outline-none"
+                />
+              </div>
               <button
                 type="submit"
                 disabled={pending}
                 className={cn(
-                  "h-12 shrink-0 rounded-md px-6 text-sm font-bold transition disabled:opacity-60",
+                  "h-12 shrink-0 self-end rounded-md px-6 text-sm font-bold transition disabled:opacity-60",
                   cyan,
                 )}
               >
