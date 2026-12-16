@@ -201,6 +201,22 @@ function tabFromLabel(label: string) {
   return label.toLowerCase().replace(/\s+/g, "-");
 }
 
+const locationOptions = [
+  "All locations",
+  "New York",
+  "Los Angeles",
+  "Chicago",
+  "Houston",
+  "Miami",
+];
+
+const marketFilters = {
+  market: ["United States", "Region", "State", "City"],
+  device: ["All devices", "Mobile", "Desktop"],
+  language: ["English", "Spanish"],
+  intent: ["All intent", "Local", "Commercial", "Informational"],
+};
+
 export function CustomerDashboard({
   website,
   businessType,
@@ -211,6 +227,13 @@ export function CustomerDashboard({
   const [tab, setTab] = useState(initialTab);
   const [issues, setIssues] = useState(issuesSeed);
   const [selectedPage, setSelectedPage] = useState<PageRow | null>(null);
+  const [locationScope, setLocationScope] = useState(
+    location && location !== "US" ? location : "All locations",
+  );
+  const [market, setMarket] = useState("United States");
+  const [device, setDevice] = useState("All devices");
+  const [language, setLanguage] = useState("English");
+  const [intent, setIntent] = useState("All intent");
 
   const done = issues.filter((i) => i.status === "deployed" || i.status === "verified");
   const inProgress = issues.filter((i) => i.status === "in-progress");
@@ -218,14 +241,20 @@ export function CustomerDashboard({
 
   const stats = useMemo(
     () => [
-      { label: "SEO health", value: "72/100" },
+      { label: "Website health", value: "72/100" },
       { label: "Pages analyzed", value: "1,284" },
-      { label: "Critical issues", value: String(next.filter((i) => i.priority === "Critical").length) },
-      { label: "AI mention rate", value: "41%" },
+      { label: "SEO issues", value: String(next.length + inProgress.length) },
+      { label: "Google rankings tracked", value: "186" },
+      { label: "AI mentions", value: "41%" },
+      { label: "AI citations", value: "18" },
+      { label: "Competitor visibility", value: "Sample" },
+      { label: "Local visibility", value: locationScope },
+      { label: "National visibility", value: market },
       { label: "Fixes completed", value: String(done.length) },
-      { label: "Remaining recommendations", value: String(next.length + inProgress.length) },
+      { label: "Work in progress", value: String(inProgress.length) },
+      { label: "Remaining tasks", value: String(next.length) },
     ],
-    [done.length, inProgress.length, next],
+    [done.length, inProgress.length, next, locationScope, market],
   );
 
   function updateStatus(id: string, status: IssueStatus) {
@@ -262,6 +291,75 @@ export function CustomerDashboard({
           </div>
         </div>
       </header>
+
+      <div className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container flex flex-col gap-3 py-3 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
+              Multi-location selector
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {locationOptions.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => setLocationScope(opt)}
+                  className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
+                    locationScope === opt
+                      ? "bg-[var(--ss-blue)] text-white"
+                      : "border border-[var(--ss-border)] text-[var(--ss-ink)]"
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
+              National market filters
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <select
+                className="rounded-md border border-[var(--ss-border)] bg-white px-2 py-1.5 text-xs"
+                value={market}
+                onChange={(e) => setMarket(e.target.value)}
+              >
+                {marketFilters.market.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+              <select
+                className="rounded-md border border-[var(--ss-border)] bg-white px-2 py-1.5 text-xs"
+                value={device}
+                onChange={(e) => setDevice(e.target.value)}
+              >
+                {marketFilters.device.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+              <select
+                className="rounded-md border border-[var(--ss-border)] bg-white px-2 py-1.5 text-xs"
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+              >
+                {marketFilters.language.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+              <select
+                className="rounded-md border border-[var(--ss-border)] bg-white px-2 py-1.5 text-xs"
+                value={intent}
+                onChange={(e) => setIntent(e.target.value)}
+              >
+                {marketFilters.intent.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div className="ss-container grid gap-6 py-6 lg:grid-cols-[220px_1fr]">
         <aside className="ss-card h-fit p-3">

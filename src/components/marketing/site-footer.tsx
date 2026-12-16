@@ -14,7 +14,10 @@ export function SiteFooter() {
             <span className="text-[15px] font-semibold tracking-tight">ShelfSEO</span>
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-            {company.positioning}
+            {company.footerMessage}
+          </p>
+          <p className="mt-3 text-sm font-medium text-[var(--ss-ink)]">
+            NYC-based team serving businesses nationwide.
           </p>
           <div className="mt-5 space-y-1 text-sm text-[var(--ss-ink-soft)]">
             <p>

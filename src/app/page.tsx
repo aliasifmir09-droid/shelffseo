@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "SEO and AI visibility audits that show what to fix next",
+  title: "SEO, websites, and AI visibility for U.S. businesses",
   description: company.positioning,
 });
 
@@ -20,15 +20,15 @@ export default function HomePage() {
         <div className="ss-grid-fade pointer-events-none absolute inset-0 opacity-70" />
         <div className="ss-container relative grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
           <div>
-            <p className="ss-eyebrow">SEO & AI visibility · NYC HQ · Nationwide</p>
+            <p className="ss-eyebrow">Nationwide U.S. · NYC headquarters</p>
             <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight text-[var(--ss-ink)] sm:text-5xl lg:text-[3.15rem] lg:leading-[1.08]">
               {company.heroHeadline}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ss-ink-soft)] sm:text-lg">
-              {company.nationwidePositioning}
+              {company.heroSubheadline}
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-              {company.heroSubheadline}
+              {company.nationwidePositioning}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -38,21 +38,14 @@ export default function HomePage() {
                 Analyze my website
               </Link>
               <Link
-                href="/contact#website-seo-form"
+                href="/start-project"
                 className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
               >
-                Get a free website and SEO review
+                Start a project
               </Link>
             </div>
-            <p className="mt-5 text-sm text-[var(--ss-ink-soft)]">
-              Corporate team?{" "}
-              <Link href="/contact#corporate-form" className="font-semibold text-[var(--ss-blue)]">
-                Request a corporate growth assessment
-              </Link>
-              {" · "}
-              <Link href="/start-project" className="font-semibold text-[var(--ss-blue)]">
-                Start a website, app, or software project
-              </Link>
+            <p className="mt-5 text-sm font-medium text-[var(--ss-ink-soft)]">
+              NYC-based team serving businesses nationwide.
             </p>
           </div>
           <HeroDashboard />
@@ -100,18 +93,29 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            {company.upsells.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm"
+              >
+                <p className="font-semibold">{item.label}</p>
+                <p className="mt-1 text-[var(--ss-ink-soft)]">{item.price}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="ss-container py-16 sm:py-20">
         <div className="max-w-2xl">
-          <p className="ss-eyebrow">Primary services</p>
+          <p className="ss-eyebrow">Main services</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            SEO and AI visibility that shows what is wrong, what is fixed, and what is next
+            SEO, websites, AI visibility, and digital development for the U.S.
           </h2>
           <p className="mt-4 text-base text-[var(--ss-ink-soft)]">{company.coreMessage}</p>
         </div>
-        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {company.primaryServices.map((service) => (
             <article key={service.name} className="ss-card flex h-full flex-col p-6">
               <h3 className="text-lg font-semibold tracking-tight">{service.name}</h3>
@@ -129,7 +133,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--ss-border)] bg-white">
+      <section className="border-y border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container py-16">
+          <div className="max-w-2xl">
+            <p className="ss-eyebrow">Who we help</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+              Built for the businesses that buy SEO and digital growth across the U.S.
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {company.customerGroups.map((group) => (
+              <div
+                key={group}
+                className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm font-medium"
+              >
+                {group}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container grid gap-10 py-16 lg:grid-cols-2 lg:items-center">
           <div>
             <p className="ss-eyebrow">Customer experience</p>
@@ -137,16 +162,17 @@ export default function HomePage() {
               Detected → Recommended → In progress → Completed and verified
             </h2>
             <p className="mt-4 text-[var(--ss-ink-soft)]">
-              Open your dashboard and immediately see what has been done, what is in
-              progress, what still needs work, and what changed after fixes shipped.
+              U.S. visitors pick a path, enter a URL, see top findings, submit contact details,
+              book a consultation, approve fixed scope, track work in the dashboard, and continue
+              with monthly service.
             </p>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
             {[
               ["Enter website", "Get free initial findings"],
-              ["See top three problems", "Request complete report"],
-              ["Book consultation", "Buy SEO fix sprint or monthly SEO"],
-              ["Approve fixes", "Re-scan and verify results"],
+              ["See top three problems", "Submit contact details"],
+              ["Book consultation", "Approve fixed scope and deposit"],
+              ["Track dashboard work", "Receive before/after report"],
             ].map(([a, b], i) => (
               <li key={a} className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-4 text-sm">
                 <p className="font-semibold text-[var(--ss-blue)]">Step {i + 1}</p>
@@ -185,7 +211,7 @@ export default function HomePage() {
             href="/start-project"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
-            Build the website or app I need
+            Start a website, app, or software project
           </Link>
         </div>
       </section>
@@ -194,7 +220,7 @@ export default function HomePage() {
         <div className="ss-container flex flex-col gap-6 py-14 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              See what is holding your site back
+              See what is holding your U.S. website back
             </h2>
             <p className="mt-2 max-w-xl text-sm text-white/70">
               Analyze your website, review the top problems, then get help fixing them.
@@ -208,16 +234,10 @@ export default function HomePage() {
               Analyze my website
             </Link>
             <Link
-              href="/seo-fix-sprint"
+              href="/start-project"
               className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Fix my SEO problems
-            </Link>
-            <Link
-              href="/contact#website-seo-form"
-              className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              Request a national SEO assessment
+              Start a project
             </Link>
           </div>
         </div>

@@ -18,9 +18,10 @@ export default function NationalLandingPage() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Nationwide · NYC headquarters</p>
+          <p className="ss-eyebrow">Nationwide U.S. · NYC headquarters</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">{page.headline}</h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">{page.description}</p>
+          <p className="mt-3 text-sm font-medium text-[var(--ss-ink-soft)]">NYC-based team serving businesses nationwide.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={page.ctaHref} className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white">{page.ctaLabel}</Link>
             <Link href="/contact#website-seo-form" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Contact form</Link>
@@ -37,11 +38,10 @@ export default function NationalLandingPage() {
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.localContext}</p>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
-          <p className="mt-6 text-sm text-[var(--ss-ink-soft)]">ShelfSEO is NYC-headquartered and serves businesses nationwide. Use the form to start — no manual email required.</p>
         </div>
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Start here</h2>
-          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">Full lead form. We follow up with next steps.</p>
+          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">Full lead form. No manual email required.</p>
           <div className="mt-5"><LeadForm path={page.formPath} intent={page.path} submitLabel={page.ctaLabel} /></div>
         </aside>
       </section>

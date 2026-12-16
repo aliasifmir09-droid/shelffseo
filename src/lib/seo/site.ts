@@ -53,9 +53,9 @@ export function organizationJsonLd() {
       addressRegion: "NY",
       addressCountry: "US",
     },
-    areaServed: ["Manhattan", "New York City", "United States"],
+    areaServed: "United States",
     description:
-      "ShelfSEO is a NYC-based SEO and digital growth agency helping businesses across the United States improve Google visibility, AI visibility, websites, and digital growth.",
+      "SEO, websites, and AI visibility for businesses across the United States. NYC-based team serving businesses nationwide.",
   };
 }
 

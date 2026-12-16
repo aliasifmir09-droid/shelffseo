@@ -4,15 +4,15 @@ export type NavItem = {
   description?: string;
 };
 
-/** Marketing website navigation — SEO first, with separate corporate path. */
+/** Marketing website navigation — nationwide U.S. first. */
 export const primaryNav: NavItem[] = [
-  { href: "/seo", label: "SEO", description: "Audits, fixes, and growth plans" },
+  { href: "/national-seo", label: "National SEO", description: "U.S. organic growth" },
   {
-    href: "/seo/ai-search-visibility",
+    href: "/ai-search-visibility",
     label: "AI Visibility",
     description: "Mentions, citations, and gaps",
   },
-  { href: "/national-seo", label: "National SEO", description: "U.S. organic growth" },
+  { href: "/seo/local-seo", label: "Local SEO", description: "U.S. local search" },
   {
     href: "/corporate",
     label: "Corporate",
@@ -26,8 +26,8 @@ export const primaryNav: NavItem[] = [
 export const headerCtas = {
   primary: { href: "/audit", label: "Analyze my website" },
   secondary: {
-    href: "/contact#corporate-form",
-    label: "Corporate assessment",
+    href: "/start-project",
+    label: "Start a project",
   },
   tertiary: { href: "/websites/starter", label: "Starter website" },
 } as const;
@@ -65,34 +65,33 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
     title: "SEO & AI",
     links: [
-      { href: "/seo", label: "SEO overview" },
+      { href: "/usa-seo-services", label: "USA SEO services" },
       { href: "/national-seo", label: "National SEO" },
+      { href: "/ai-search-visibility", label: "AI search visibility" },
       { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
-      { href: "/seo/ai-search-visibility", label: "AI visibility" },
+      { href: "/multi-location-seo", label: "Multi-location SEO" },
       { href: "/websites/starter", label: "Website Starter from $1,000" },
-      { href: "/seo-for-law-firms", label: "SEO for law firms" },
-      { href: "/seo/new-york", label: "New York SEO" },
     ],
   },
   {
-    title: "Corporate",
+    title: "Industries & cities",
+    links: [
+      { href: "/industries/law-firms", label: "Law firms" },
+      { href: "/industries/dentists", label: "Dentists" },
+      { href: "/industries/ecommerce", label: "Ecommerce" },
+      { href: "/seo/new-york", label: "New York SEO" },
+      { href: "/seo/los-angeles", label: "Los Angeles SEO" },
+      { href: "/seo/chicago", label: "Chicago SEO" },
+    ],
+  },
+  {
+    title: "Corporate & trust",
     links: [
       { href: "/corporate", label: "Corporate overview" },
       { href: "/enterprise-seo", label: "Enterprise SEO" },
-      { href: "/corporate-website-development", label: "Corporate websites" },
-      { href: "/capability-deck", label: "Capability deck" },
       { href: "/contact#corporate-form", label: "Corporate growth form" },
-      { href: "/corporate-dashboard", label: "Corporate dashboard sample" },
-    ],
-  },
-  {
-    title: "Trust",
-    links: [
       { href: "/security", label: "Security" },
-      { href: "/privacy", label: "Privacy" },
       { href: "/sla", label: "SLA" },
-      { href: "/support-policy", label: "Support" },
-      { href: "/terms", label: "Terms" },
       { href: "/contact", label: "Contact forms" },
     ],
   },

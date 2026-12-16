@@ -1,5 +1,53 @@
 import Link from "next/link";
 
+const paths = [
+  {
+    eyebrow: "Local business",
+    title: "Get more calls, bookings, and customers from Google.",
+    body: "For U.S. small businesses and local service companies that need websites, local SEO, and clear lead paths.",
+    items: [
+      "Website Starter from $1,000",
+      "Free website and SEO check",
+      "Local SEO and Maps visibility",
+      "SEO Fix Sprint",
+      "Monthly local growth",
+    ],
+    href: "/audit",
+    cta: "Get a free local SEO review",
+    tone: "teal" as const,
+  },
+  {
+    eyebrow: "Nationwide brand",
+    title: "Grow organic traffic, rankings, and AI visibility across the United States.",
+    body: "For ecommerce, SaaS, B2B, and multi-market brands competing beyond a single city.",
+    items: [
+      "National SEO programs",
+      "AI search visibility",
+      "Ecommerce and SaaS SEO",
+      "Multi-location SEO",
+      "Dashboard reporting",
+    ],
+    href: "/contact#website-seo-form",
+    cta: "Request a national SEO assessment",
+    tone: "blue" as const,
+  },
+  {
+    eyebrow: "Corporate team",
+    title: "Improve enterprise SEO, digital platforms, and AI search visibility.",
+    body: "For marketing and digital leaders who need enterprise SEO, platforms, apps, and executive-ready reporting.",
+    items: [
+      "Corporate Growth Assessment",
+      "Enterprise SEO",
+      "Corporate websites and ecommerce",
+      "Custom software and apps",
+      "Digital transformation",
+    ],
+    href: "/contact#corporate-form",
+    cta: "Request a corporate growth assessment",
+    tone: "navy" as const,
+  },
+];
+
 export function DualPathsSection() {
   return (
     <section className="border-b border-[var(--ss-border)] bg-white">
@@ -7,80 +55,52 @@ export function DualPathsSection() {
         <div className="max-w-2xl">
           <p className="ss-eyebrow">Choose your path</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-            Local businesses and corporate teams buy differently
+            Local, nationwide, and corporate buyers need different offers
           </h2>
           <p className="mt-4 text-[var(--ss-ink-soft)]">
-            ShelfSEO keeps these funnels separate so offers stay clear and scoped.
+            ShelfSEO keeps these funnels separate so scope, pricing, and CTAs stay clear.
           </p>
         </div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <article className="ss-card p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
-              Local business path
-            </p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight">
-              Fast websites, SEO audits, and local growth
-            </h3>
-            <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
-              For law firms, medical/dental practices, contractors, and local multi-location
-              businesses across the U.S.
-            </p>
-            <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
-              <li>• Free website and SEO check</li>
-              <li>• Website Starter from $1,000</li>
-              <li>• SEO Fix Sprint</li>
-              <li>• Local and national SEO</li>
-              <li>• Monthly SEO</li>
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/audit"
-                className="inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {paths.map((path) => (
+            <article
+              key={path.eyebrow}
+              className={
+                path.tone === "navy"
+                  ? "ss-card border-[var(--ss-navy)] p-6"
+                  : "ss-card p-6"
+              }
+            >
+              <p
+                className={
+                  path.tone === "navy"
+                    ? "text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-navy)]"
+                    : path.tone === "teal"
+                      ? "text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]"
+                      : "text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-blue)]"
+                }
               >
-                Get a free website and SEO review
-              </Link>
+                {path.eyebrow}
+              </p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight">{path.title}</h3>
+              <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{path.body}</p>
+              <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                {path.items.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
               <Link
-                href="/contact#website-seo-form"
-                className="inline-flex rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+                href={path.href}
+                className={
+                  path.tone === "navy"
+                    ? "mt-6 inline-flex rounded-md bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white"
+                    : "mt-6 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+                }
               >
-                Request a national SEO assessment
+                {path.cta}
               </Link>
-            </div>
-          </article>
-
-          <article className="ss-card border-[var(--ss-navy)] p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-navy)]">
-              Corporate path
-            </p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight">
-              Enterprise SEO, platforms, and systems
-            </h3>
-            <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
-              For companies ready for enterprise SEO, AI visibility, corporate websites,
-              ecommerce platforms, apps, and digital transformation.
-            </p>
-            <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
-              <li>• Corporate Growth Assessment</li>
-              <li>• Enterprise SEO & AI visibility</li>
-              <li>• Corporate website / ecommerce</li>
-              <li>• Custom software and apps</li>
-              <li>• Ongoing technical support</li>
-            </ul>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/contact#corporate-form"
-                className="inline-flex rounded-md bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white"
-              >
-                Request a corporate growth assessment
-              </Link>
-              <Link
-                href="/start-project"
-                className="inline-flex rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
-              >
-                Start a website, app, or software project
-              </Link>
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -16,13 +16,13 @@ export function WebsiteStarterSection({ compact = false }: { compact?: boolean }
     >
       <div className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
         <div>
-          <p className="ss-eyebrow">NYC Starter Website</p>
+          <p className="ss-eyebrow">U.S. Website and SEO Growth Starter</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Professional websites from $1,000
+            Professional websites from $1,000 for U.S. businesses
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ss-ink-soft)]">
-            Launch a clean, mobile-friendly, SEO-ready website for your local business
-            without a long agency process.
+            Launch a clean, mobile-friendly, SEO-ready website for your business anywhere in
+            the United States — without a long agency process.
           </p>
           <p className="mt-3 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
             {websiteStarterOffer.supporting}
