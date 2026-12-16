@@ -84,14 +84,16 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    title: "Trust",
+    title: "Company",
     links: [
-      { href: "/corporate-proof", label: "Corporate proof" },
+      { href: "/company", label: "Company knowledge hub" },
+      { href: "/about", label: "About" },
+      { href: "/company/who-we-are", label: "Who we are" },
+      { href: "/company/what-we-do", label: "What we do" },
+      { href: "/company/our-goals", label: "Our goals" },
+      { href: "/company/how-we-work", label: "How we work" },
       { href: "/team", label: "Team" },
-      { href: "/technology", label: "Technology" },
       { href: "/contact#book", label: "Book a consultation" },
-      { href: "/security", label: "Security" },
-      { href: "/sla", label: "SLA" },
     ],
   },
 ];

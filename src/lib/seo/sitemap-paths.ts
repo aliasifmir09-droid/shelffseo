@@ -1,3 +1,4 @@
+import { companyKnowledgePages } from "@/lib/content/company-knowledge";
 import { industries } from "@/lib/content/industries";
 import { nationalLandings } from "@/lib/content/national-landings";
 
@@ -45,7 +46,8 @@ export function canonicalSitemapPaths(): {
     { path: "/enterprise-seo", priority: 0.8, changeFrequency: "monthly" },
     { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
     { path: "/services", priority: 0.75, changeFrequency: "monthly" },
-    { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/company", priority: 0.9, changeFrequency: "weekly" },
     { path: "/team", priority: 0.7, changeFrequency: "monthly" },
     { path: "/technology", priority: 0.65, changeFrequency: "monthly" },
     { path: "/security", priority: 0.65, changeFrequency: "monthly" },
@@ -87,6 +89,19 @@ export function canonicalSitemapPaths(): {
   ]) {
     if (!seen.has(path)) {
       core.push({ path, priority: 0.75, changeFrequency: "monthly" });
+      seen.add(path);
+    }
+  }
+
+  if (!seen.has("/company")) {
+    core.push({ path: "/company", priority: 0.9, changeFrequency: "weekly" });
+    seen.add("/company");
+  }
+
+  for (const page of companyKnowledgePages) {
+    const path = `/company/${page.slug}`;
+    if (!seen.has(path)) {
+      core.push({ path, priority: 0.7, changeFrequency: "monthly" });
       seen.add(path);
     }
   }

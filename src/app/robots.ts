@@ -15,6 +15,8 @@ export default function robots(): MetadataRoute.Robots {
         "/ai-search-visibility",
         "/seo-fix-sprint",
         "/case-studies",
+        "/company",
+        "/about",
         "/sample-report",
       ],
       disallow: [

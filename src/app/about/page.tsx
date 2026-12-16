@@ -41,8 +41,14 @@ export default function AboutPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/audit"
+              href="/company"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Company knowledge hub
+            </Link>
+            <Link
+              href="/audit"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               Analyze my website
             </Link>
