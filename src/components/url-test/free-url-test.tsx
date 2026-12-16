@@ -25,7 +25,7 @@ export function FreeUrlTest() {
   const unlockRef = useRef<HTMLDivElement | null>(null);
   const initialUrl =
     searchParams.get("url") ||
-    "https://shop.northline.example/products/meridian-trail-running-shoe";
+    "https://app.lumina-digital.example/products/aurora-analytics-suite";
   const autoCompile =
     searchParams.get("compile") === "1" || searchParams.get("rankdiff") === "1";
   const autoAgentReady = searchParams.get("agent") === "1";

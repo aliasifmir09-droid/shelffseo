@@ -14,7 +14,7 @@ export const FreeUrlCheckBand = forwardRef<FreeUrlCheckBandHandle>(
     const router = useRouter();
     const inputRef = useRef<HTMLInputElement>(null);
     const [url, setUrl] = useState(
-      "https://shop.northline.example/products/meridian-trail-running-shoe",
+      "https://app.lumina-digital.example/products/aurora-analytics-suite",
     );
 
     useImperativeHandle(ref, () => ({

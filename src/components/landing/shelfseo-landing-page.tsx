@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
+import { DEMO_PLATFORM, DEMO_PLATFORM_URL } from "@/lib/fixtures/demo-platform";
 import { toolCount } from "@/lib/tools/catalog";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 import { cn } from "@/lib/utils";
@@ -26,34 +27,34 @@ const DEFAULT_ISSUES: SampleIssue[] = [
   {
     id: "visibility-gaps",
     title:
-      "Pages and products aren't clearly structured for search & AI discovery",
+      "Digital platform pages aren't structured for Google & AI shopping discovery",
     customerImpact:
-      "Shoppers searching for what you sell—or asking AI assistants for recommendations—may miss your pages or see incomplete details.",
+      "Buyers and AI assistants skip unclear digital storefronts for platforms with clean schema and titles.",
     freeFinding:
-      "Key product facts, headings, and structured schema are incomplete or unclear on the scanned page.",
+      "Key product facts, headings, and structured schema look incomplete on this digital commerce page.",
     unlockedFix:
-      "Generate clearer titles, structured product/FAQ details, and clean metadata so search engines and AI tools understand and surface your offer accurately.",
+      "Generate clearer titles, Product/FAQ schema, and metadata so search and AI tools surface your digital offer.",
     devTodo:
       "TODO: Connect live catalog/product fields and verify production URLs before publishing.",
   },
   {
     id: "trust-clarity",
     title:
-      "Key buyer trust signals (shipping, returns, and clear offers) are buried",
+      "Trust signals (plans, shipping, returns) are buried on the digital funnel",
     customerImpact:
-      "Unclear policies and slow or dated page layouts cause visitors to bounce instead of becoming customers.",
+      "Unclear policies and weak CTAs cause visitors to bounce instead of subscribing or buying.",
     freeFinding:
-      "Shipping/return expectations and main call-to-action clarity need sharper above-the-fold presentation.",
+      "Shipping/return expectations and primary CTA need sharper above-the-fold presentation.",
     unlockedFix:
-      "Create clear, plain-English policy summaries, stronger page sections, and reviewable storefront/code updates.",
+      "Create plain-English policy summaries, stronger sections, and reviewable storefront/code updates.",
     devTodo:
       "TODO: Add real payment/checkout handlers, API keys, and verified store policies before going live.",
   },
   {
     id: "agent-readiness",
-    title: "Storefront isn't set up yet for modern AI shopping & agent checks",
+    title: "Platform isn't agent-ready for modern AI shopping & UCP checks",
     customerImpact:
-      "As more buyers use AI tools to compare and shop, missing agent/UCP signals can limit how easily your store is read.",
+      "ChatGPT / Perplexity / Shopify Agentic can't reliably cite or buy from this digital catalog yet.",
     freeFinding:
       "No /.well-known/ucp manifest or structured capability summary detected in this scan.",
     unlockedFix:
@@ -90,10 +91,9 @@ export function ShelfSeoLandingPage({
   isSampleMode = true,
 }: ShelfSeoLandingPageProps) {
   const router = useRouter();
-  const [url, setUrl] = useState(
-    "https://shop.northline.example/products/meridian-trail-running-shoe",
-  );
-  const [scannedUrl, setScannedUrl] = useState<string | null>(null);
+  const [url, setUrl] = useState(DEMO_PLATFORM_URL);
+  /** Show digital-platform sample analysis immediately so visitors see value → subscribe. */
+  const [scannedUrl, setScannedUrl] = useState<string | null>(DEMO_PLATFORM_URL);
   const [isSubscribed, setIsSubscribed] = useState(readUnlocked);
   const [score, setScore] = useState(56);
   const [activeTab, setActiveTab] = useState<"nocode" | "builder">("nocode");
@@ -413,14 +413,15 @@ export function ShelfSeoLandingPage({
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.18em] ${cyanText}`}>
-                  Free store check
+                  Free digital platform check
                 </p>
                 <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#07111F]">
-                  Start with a free URL check
+                  See ShelfSEO analyze a fully digital platform
                 </h2>
                 <p className={`mt-1 max-w-xl text-sm ${mute}`}>
-                  See what holds back traffic first. Subscribe to unlock AI
-                  fixes, autopilot, and code diffs.
+                  Demo: {DEMO_PLATFORM.brand} — {DEMO_PLATFORM.tagline}. Scan
+                  to view readiness issues, then subscribe for AI fixes,
+                  Autopilot, and code diffs.
                 </p>
               </div>
               <button
@@ -452,7 +453,7 @@ export function ShelfSeoLandingPage({
                 required
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://yourstore.com"
+                placeholder="https://your-digital-store.com"
                 className="h-12 flex-1 rounded-md border border-[#C5D3E8] bg-white px-4 text-sm text-[#07111F] placeholder:text-[#8A9BB3] focus:border-[#00B8D4] focus:outline-none"
               />
               <button

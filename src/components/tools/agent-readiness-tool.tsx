@@ -18,7 +18,7 @@ import type { ShelfSeoTool } from "@/lib/tools/catalog";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_URL =
-  "https://shop.northline.example/products/meridian-trail-running-shoe";
+  "https://app.lumina-digital.example/products/aurora-analytics-suite";
 
 export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
   const router = useRouter();
