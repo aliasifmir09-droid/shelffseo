@@ -251,32 +251,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Metrics — restrained, product-like */}
-      <section className="border-b border-[var(--ss-border)] bg-white">
-        <div className="ss-container py-20 sm:py-24">
+      {/* Metrics — large luminous numerals, atmospheric navy field */}
+      <section className="ss-metrics-panel relative overflow-hidden border-b border-white/5 text-white">
+        <div className="ss-container relative py-20 sm:py-28">
           <div className="max-w-2xl">
-            <p className="ss-eyebrow">Measured offers</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
+              Measured offers
+            </p>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
               Numbers that explain the business.
             </h2>
-            <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
+            <p className="mt-4 max-w-xl text-base text-white/55">
               Customer ranking lifts appear only when verified. Sample report figures elsewhere are
-              labeled fictional sample data. Live delivery metrics will fill in as projects complete.
+              labeled fictional sample data.
             </p>
           </div>
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-border)] sm:grid-cols-2 lg:grid-cols-4">
-            {premiumMetrics.map((metric) => (
-              <div key={metric.label} className="bg-white px-6 py-10 sm:px-8">
-                <p className="ss-metric-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                  {metric.value}
-                </p>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
+          <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {premiumMetrics.map((metric, index) => (
+              <div key={metric.label} className="ss-metric-block" style={{ animationDelay: `${index * 90}ms` }}>
+                <p className="ss-metric-hero">{metric.value}</p>
+                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
                   {metric.label}
                 </p>
               </div>
             ))}
           </div>
-          <p className="mt-6 font-mono text-[11px] text-[var(--ss-ink-soft)]">
+          <p className="mt-14 font-mono text-[11px] text-white/35">
             Live customer data will appear here as projects are completed · Case studies:{" "}
             {caseStudies.length}
           </p>
