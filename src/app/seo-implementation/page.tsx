@@ -53,7 +53,7 @@ export default function SeoImplementationPage() {
             SEO Fix Sprint
           </Link>
           <Link
-            href="/dashboard"
+            href="/sample-report"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
             Sample dashboard

@@ -98,10 +98,10 @@ export default function TechnologyPage() {
             Request a corporate growth assessment
           </Link>
           <Link
-            href="/dashboard"
+            href="/sample-report"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
-            Open sample dashboard
+            View sample report
           </Link>
         </div>
       </section>

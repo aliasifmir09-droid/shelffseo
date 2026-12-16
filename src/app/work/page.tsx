@@ -37,10 +37,10 @@ export default function WorkPage() {
               Analyze my website
             </Link>
             <Link
-              href="/dashboard"
+              href="/sample-report"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Open sample dashboard
+              View sample report
             </Link>
           </div>
         </div>
@@ -97,10 +97,10 @@ export default function WorkPage() {
           </h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{sampleDashboardExample.detail}</p>
           <Link
-            href="/dashboard"
+            href="/sample-report"
             className="mt-5 inline-flex rounded-md bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white"
           >
-            View sample dashboard
+            View sample report
           </Link>
         </article>
         <div className="mt-10">

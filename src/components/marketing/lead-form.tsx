@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 const seoServices = [
@@ -82,6 +83,14 @@ const auditGoals = [
   "Not sure yet",
 ];
 
+const buyerIntents = [
+  { value: "website-now", label: "I need a website now" },
+  { value: "local-leads", label: "I need more local leads" },
+  { value: "seo-audit", label: "I need an SEO audit" },
+  { value: "national-seo", label: "I need a national SEO program" },
+  { value: "corporate", label: "I represent a corporate team" },
+];
+
 type Props = {
   intent?: string;
   path?: "seo" | "corporate" | "audit-gate" | "general";
@@ -91,6 +100,8 @@ type Props = {
   defaultLocation?: string;
   defaultState?: string;
   onSuccess?: () => void;
+  /** When true, stay on page instead of navigating to /thank-you */
+  stayOnSuccess?: boolean;
 };
 
 export function LeadForm({
@@ -102,7 +113,9 @@ export function LeadForm({
   defaultLocation = "",
   defaultState = "",
   onSuccess,
+  stayOnSuccess = false,
 }: Props) {
+  const router = useRouter();
   const [status, setStatus] = useState<"idle" | "ok" | "error">("idle");
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
@@ -118,6 +131,15 @@ export function LeadForm({
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
+
+    // Honeypot — bots that fill hidden fields are rejected silently.
+    if (String(data.get("company_website") || "").trim()) {
+      setStatus("ok");
+      setMessage("Thanks — we received your request.");
+      form.reset();
+      return;
+    }
+
     startTransition(async () => {
       try {
         const payload =
@@ -137,6 +159,7 @@ export function LeadForm({
                 timeline: "ASAP",
                 consultation: "Email report first",
                 message: data.get("message"),
+                consent: data.get("consent") === "on",
               }
             : {
                 intent: data.get("intent") || intent,
@@ -153,7 +176,9 @@ export function LeadForm({
                 budget: data.get("budget"),
                 timeline: data.get("timeline"),
                 consultation: data.get("consultation"),
+                buyerIntent: data.get("buyerIntent"),
                 message: data.get("message"),
+                consent: data.get("consent") === "on",
               };
 
         const res = await fetch("/api/leads", {
@@ -165,11 +190,14 @@ export function LeadForm({
         setStatus("ok");
         setMessage(
           path === "audit-gate"
-            ? "Thanks — your complete report request is in. A ShelfSEO specialist will follow up."
-            : "Thanks — we received your request. A ShelfSEO specialist will follow up shortly.",
+            ? "Thanks — your complete report request is in. A ShelfSEO specialist will follow up within one business day."
+            : "Thanks — we received your request. We respond within one business day.",
         );
         form.reset();
         onSuccess?.();
+        if (!stayOnSuccess) {
+          router.push(`/thank-you?path=${encodeURIComponent(path)}`);
+        }
       } catch {
         setStatus("error");
         setMessage("Something went wrong. Email hello@shelfseo.com to continue.");
@@ -180,9 +208,48 @@ export function LeadForm({
   const field =
     "w-full rounded-md border border-[var(--ss-border)] bg-white px-3 py-2.5 text-sm text-[var(--ss-ink)] outline-none focus:border-[var(--ss-blue)] focus:ring-2 focus:ring-[var(--ss-blue)]/20";
 
+  const consentBlock = (
+    <div className="space-y-2 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
+      <label className="flex items-start gap-2">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 h-4 w-4 rounded border-[var(--ss-border)]"
+        />
+        <span>
+          I agree that ShelfSEO may contact me by email or phone about this request. See our{" "}
+          <a href="/privacy" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
+            Privacy policy
+          </a>{" "}
+          and{" "}
+          <a href="/terms" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
+            Terms
+          </a>
+          . Lead records are retained as needed for delivery and accounting (
+          <a href="/data-retention" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
+            data retention
+          </a>
+          ).
+        </span>
+      </label>
+      <p>We respond to new project inquiries within one business day (ET).</p>
+    </div>
+  );
+
+  const honeypot = (
+    <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+      <label>
+        Company website
+        <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
+      </label>
+    </div>
+  );
+
   if (path === "audit-gate") {
     return (
-      <form onSubmit={onSubmit} className="space-y-3">
+      <form onSubmit={onSubmit} className="relative space-y-3">
+        {honeypot}
         <input type="hidden" name="intent" value={intent} />
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">
@@ -237,6 +304,7 @@ export function LeadForm({
             </select>
           </label>
         </div>
+        {consentBlock}
         <button
           type="submit"
           disabled={pending}
@@ -261,9 +329,25 @@ export function LeadForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3" noValidate={false}>
+    <form onSubmit={onSubmit} className="relative space-y-3" noValidate={false}>
+      {honeypot}
       <input type="hidden" name="intent" value={intent} />
       <div className="grid gap-3 sm:grid-cols-2">
+        {!compact ? (
+          <label className="block text-sm sm:col-span-2">
+            <span className="mb-1.5 block font-medium">What do you need?</span>
+            <select name="buyerIntent" required className={field} defaultValue="">
+              <option value="" disabled>
+                Select the best fit
+              </option>
+              {buyerIntents.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <label className="block text-sm">
           <span className="mb-1.5 block font-medium">Name</span>
           <input name="name" required className={field} autoComplete="name" />
@@ -391,6 +475,7 @@ export function LeadForm({
           />
         </label>
       </div>
+      {consentBlock}
       <button
         type="submit"
         disabled={pending}

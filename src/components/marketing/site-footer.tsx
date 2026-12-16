@@ -33,10 +33,16 @@ export function SiteFooter() {
                 </a>
               </p>
             ) : (
-              <p>Phone published when a real business line is set</p>
+              <p>
+                Prefer email or the{" "}
+                <Link href="/contact" className="hover:text-[var(--ss-ink)]">
+                  contact form
+                </Link>
+              </p>
             )}
             <p>{companyContact.locationStatement}</p>
             <p>{companyContact.hours}</p>
+            <p>{companyContact.responseTime}</p>
           </div>
         </div>
         {footerColumns.map((col) => (

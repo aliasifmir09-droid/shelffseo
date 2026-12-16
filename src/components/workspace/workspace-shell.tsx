@@ -451,7 +451,7 @@ export function WorkspaceShell({
               SEO tools
             </Link>
             <span className="hidden rounded-md border border-[#D7E0EE] bg-[#F8FAFD] px-2 py-1 font-mono text-[10px] font-semibold text-[#008CA3] lg:inline">
-              demo · Lumina Digital
+              demo · Sample Retail Co. (fictional)
             </span>
             <Button
               size="sm"

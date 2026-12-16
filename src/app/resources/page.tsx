@@ -15,7 +15,7 @@ const links = [
   { href: "/mobile-apps", title: "Mobile app process", detail: "From requirements to store submission." },
   { href: "/pricing", title: "Pricing ranges", detail: "Starting prices and scope guidance." },
   { href: "/security", title: "Security & approvals", detail: "Human approval and secure delivery." },
-  { href: "/audit", title: "Free audit", detail: "Enter a URL and open the sample dashboard." },
+  { href: "/audit", title: "Free audit", detail: "Enter a URL and see the sample report." },
 ];
 
 export default function ResourcesPage() {

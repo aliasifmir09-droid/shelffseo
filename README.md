@@ -32,24 +32,26 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - `/website-development`, `/website-redesign`, `/mobile-app-development`, `/custom-software-development`
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
-- `/dashboard` — sample customer dashboard with location and market selectors (noindex)
+- `/sample-report` — intentional public fictional product sample (Detected → Verified)
+- Private app routes (`/pages`, `/dashboard`, `/workspace`, …) redirect to `/sample-report`
 
 ## Lead capture
 
-`POST /api/leads` logs inquiries in sample mode until CRM or email secrets are bound. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
+`POST /api/leads` requires consent, validates email, honeypot-filters spam, and logs inquiries in sample mode until CRM or email secrets are bound. Successful form submits route to `/thank-you`. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
 
 ## Acquisition setup
 
 Set these in Vercel / `.env` when ready (see `.env.example`):
 
-- `NEXT_PUBLIC_CALENDAR_URL` — Calendly, Cal.com, or HubSpot Meetings
+- `NEXT_PUBLIC_CALENDAR_URL` / `NEXT_PUBLIC_CALENDAR_EMBED` — Calendly, Cal.com, or HubSpot Meetings (15 / 30 / 45 min event types)
 - `NEXT_PUBLIC_BUSINESS_PHONE` — real business phone only (no placeholders)
 - `NEXT_PUBLIC_BUSINESS_ADDRESS` — optional HQ / service-area line
+- `NEXT_PUBLIC_RESPONSE_TIME` — defaults to one business day
 
 ## Notes
 
 - Starting prices are ranges; final quotes depend on scope.
 - No fake logos, awards, reviews, or guaranteed rankings.
 - Case studies are sample-labeled until real clients approve publication.
-- Dashboard findings are labeled sample until a live project crawl is connected.
-- Next growth stage: connect booking → publish real phone → close first clients → replace sample proof.
+- Sitemap is a curated commercial registry; robots.txt disallows private app routes.
+- Next growth stage: connect booking → publish real phone → wire CRM email → close first clients → replace sample proof.

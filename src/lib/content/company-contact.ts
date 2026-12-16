@@ -10,6 +10,9 @@ export const companyContact = {
     : "mailto:hello@shelfseo.com",
   addressLine: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "",
   hours: process.env.NEXT_PUBLIC_BUSINESS_HOURS || "Weekdays · by appointment (ET)",
+  responseTime:
+    process.env.NEXT_PUBLIC_RESPONSE_TIME ||
+    "We respond to new project inquiries within one business day (ET).",
   /** Calendly, Cal.com, or HubSpot Meetings URL */
   calendarUrl: process.env.NEXT_PUBLIC_CALENDAR_URL || "",
   calendarEmbed: process.env.NEXT_PUBLIC_CALENDAR_EMBED || "",

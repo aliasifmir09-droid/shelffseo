@@ -15,7 +15,10 @@ type LeadBody = {
   budget?: string;
   timeline?: string;
   consultation?: string;
+  buyerIntent?: string;
   message?: string;
+  consent?: boolean;
+  company_website?: string;
 };
 
 function refuseCrossSite(request: Request) {
@@ -24,6 +27,10 @@ function refuseCrossSite(request: Request) {
     return true;
   }
   return false;
+}
+
+function isValidEmail(email: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export async function POST(request: Request) {
@@ -36,6 +43,15 @@ export async function POST(request: Request) {
     body = (await request.json()) as LeadBody;
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  // Honeypot
+  if (body.company_website && String(body.company_website).trim()) {
+    return NextResponse.json({ ok: true, mode: "sample" });
+  }
+
+  if (!body.consent) {
+    return NextResponse.json({ error: "Consent required" }, { status: 400 });
   }
 
   const location = body.cityState || body.location;
@@ -72,10 +88,15 @@ export async function POST(request: Request) {
     }
   }
 
+  if (!body.email || !isValidEmail(String(body.email))) {
+    return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+  }
+
   // Sample mode until CRM/email secrets are bound.
   console.info("[lead]", {
     intent: body.intent ?? "general",
     path: body.path ?? "general",
+    buyerIntent: body.buyerIntent ?? "",
     name: body.name,
     company: body.company,
     email: body.email,
@@ -88,12 +109,14 @@ export async function POST(request: Request) {
     timeline: body.timeline ?? "",
     consultation: body.consultation ?? "",
     message: body.message ?? "",
+    consent: true,
     receivedAt: new Date().toISOString(),
   });
 
   return NextResponse.json({
     ok: true,
     mode: "sample",
-    message: "Lead received. A specialist will follow up.",
+    message: "Lead received. A specialist will follow up within one business day.",
+    thankYouPath: "/thank-you",
   });
 }

@@ -3,8 +3,11 @@ import Link from "next/link";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import {
+  basicSeoDefinition,
   monthlyUpsells,
   pricingNote,
+  starterAddons,
+  starterContentResponsibility,
   starterFunnel,
   websitePackages,
   websiteStarterOffer,
@@ -126,6 +129,58 @@ export default function WebsiteStarterPage() {
                 </Link>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container grid gap-10 py-14 lg:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">What “basic SEO” means</h2>
+            <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+              Included on-page foundations — not ongoing SEO, link building, or ranking guarantees.
+            </p>
+            <ul className="mt-5 space-y-2">
+              {basicSeoDefinition.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">Content responsibility</h2>
+            <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{starterContentResponsibility}</p>
+            <h3 className="mt-8 text-lg font-semibold tracking-tight">Add-ons</h3>
+            <ul className="mt-4 space-y-2">
+              {starterAddons.map((addon) => (
+                <li
+                  key={addon.item}
+                  className="flex items-start justify-between gap-4 rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm"
+                >
+                  <span>{addon.item}</span>
+                  <span className="shrink-0 font-medium text-[var(--ss-ink)]">{addon.price}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-[var(--ss-ink-soft)]">
+              Visual example: see the{" "}
+              <Link href="/case-studies/sample-website-project" className="font-medium text-[var(--ss-ink)]">
+                sample website case study
+              </Link>{" "}
+              and{" "}
+              <Link href="/portfolio" className="font-medium text-[var(--ss-ink)]">
+                portfolio samples
+              </Link>
+              . Applicable terms:{" "}
+              <Link href="/service-agreement" className="font-medium text-[var(--ss-ink)]">
+                service agreement
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

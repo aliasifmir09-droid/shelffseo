@@ -40,7 +40,7 @@ const issues = [
 ];
 
 const upcoming = [
-  { day: "Mon", label: "Re-scan Lumina PDP", when: "Today" },
+  { day: "Mon", label: "Re-scan sample PDP", when: "Today" },
   { day: "Tue", label: "Ship UCP starter diff", when: "Tomorrow" },
   { day: "Wed", label: "Unlock Autopilot run", when: "In 2 days" },
   { day: "Thu", label: "Compare AI citations", when: "In 3 days" },

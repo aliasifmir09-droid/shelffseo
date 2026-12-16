@@ -37,9 +37,9 @@ export type ActivityItem = {
 };
 
 export const overviewSample = {
-  site: "Lumina Store",
-  domain: "lumina.example",
-  note: "Sample free-trial data — not a live customer workspace or verified revenue.",
+  site: "Sample Retail Co. (fictional)",
+  domain: "sample.example",
+  note: "Fictional demo data — not a live customer workspace or verified revenue.",
   lastScan: "Today · 09:14 UTC",
   kpis: [
     {

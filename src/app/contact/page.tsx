@@ -21,10 +21,13 @@ export default function ContactPage() {
         <div className="ss-container py-14">
           <p className="ss-eyebrow">Contact</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Tell us what you need — form first, calendar when connected
+            Tell us what you need — book or send a project brief
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             {company.nationwidePositioning}
+          </p>
+          <p className="mt-3 text-sm font-medium text-[var(--ss-ink)]">
+            {companyContact.responseTime}
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
             <Link href="#book" className="font-semibold text-[var(--ss-teal)]">
