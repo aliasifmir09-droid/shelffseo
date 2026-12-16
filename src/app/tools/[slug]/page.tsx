@@ -78,7 +78,7 @@ export default function ToolPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[100svh] items-center justify-center bg-[#eef5f2] text-sm text-muted-foreground">
+        <div className="flex min-h-[100svh] items-center justify-center bg-[#F4F7FB] text-sm text-[#4A5B73]">
           Loading tool…
         </div>
       }
