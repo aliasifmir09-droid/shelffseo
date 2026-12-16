@@ -25,6 +25,9 @@ export default function AboutPage() {
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             {company.tagline}
           </p>
+          <p className="mt-4 text-base font-medium leading-relaxed text-[var(--ss-ink)]">
+            {company.differentiation}
+          </p>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             {company.footerMessage}
           </p>

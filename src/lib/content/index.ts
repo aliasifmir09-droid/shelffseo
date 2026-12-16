@@ -27,6 +27,9 @@ export * from "./website-packages";
 export * from "./corporate";
 export * from "./legal";
 export * from "./national-landings";
+export * from "./proof";
+export * from "./technology";
+export * from "./integrations";
 
 export const serviceCollections = {
   seo: { path: "/seo", label: "SEO", items: seoServices },
@@ -77,6 +80,9 @@ export function allMarketingPaths(): string[] {
     "/mobile-app-development",
     "/websites/starter",
     "/start-project",
+    "/work",
+    "/technology",
+    "/integrations",
     "/corporate",
     "/capability-deck",
     "/enterprise-seo",

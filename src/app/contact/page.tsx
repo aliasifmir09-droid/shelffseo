@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact ShelfSEO",
   description:
-    "Request a website and SEO review, national SEO assessment, or corporate growth assessment. Full lead form — no manual email required.",
+    "Request a website and SEO review, national SEO assessment, or corporate growth assessment. Full lead form with consultation booking — no manual email required.",
 });
 
 export default function ContactPage() {
@@ -33,6 +33,10 @@ export default function ContactPage() {
               Corporate growth form
             </Link>
             <span className="text-[var(--ss-ink-soft)]">·</span>
+            <Link href="#book" className="font-semibold text-[var(--ss-teal)]">
+              Book a consultation
+            </Link>
+            <span className="text-[var(--ss-ink-soft)]">·</span>
             <a href={`mailto:${company.email}`} className="text-[var(--ss-ink-soft)]">
               {company.email}
             </a>
@@ -52,8 +56,8 @@ export default function ContactPage() {
             Website and SEO form
           </h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            For SEO audits, local/national SEO, Website Starter, redesigns, ecommerce SEO, and
-            monthly SEO.
+            Website URL, company, industry, state, service, budget, timeline, phone, email, and
+            consultation preference — no manual email required.
           </p>
           <div className="mt-6">
             <LeadForm
@@ -85,7 +89,49 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--ss-border)] bg-[var(--ss-bg)]">
+      <section id="book" className="scroll-mt-24 border-t border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container grid gap-8 py-14 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="ss-eyebrow">Consultation booking</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+              Book a call after you submit the form
+            </h2>
+            <p className="mt-4 text-[var(--ss-ink-soft)]">
+              Choose “Book a calendar consultation” in the form preference field. We confirm a
+              time by email until a live calendar embed (Cal.com / Calendly) is connected for this
+              workspace. No fake booking widget.
+            </p>
+            <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+              <li>• 15-minute SEO or website review</li>
+              <li>• National SEO assessment walkthrough</li>
+              <li>• Corporate growth assessment kickoff</li>
+            </ul>
+          </div>
+          <div className="ss-card p-6">
+            <h3 className="text-lg font-semibold tracking-tight">Prefer a direct request?</h3>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+              Submit either form above with consultation preference set to calendar booking. Or
+              email {company.email} with your website URL and preferred times.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="#website-seo-form"
+                className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                Open lead form
+              </Link>
+              <a
+                href={`mailto:${company.email}?subject=Book%20a%20ShelfSEO%20consultation`}
+                className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+              >
+                Email to book
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--ss-border)] bg-white">
         <div className="ss-container grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { href: "/audit", label: "Analyze my website" },

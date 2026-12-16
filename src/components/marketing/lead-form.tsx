@@ -47,7 +47,29 @@ const consultations = [
   "Phone call",
   "Video call",
   "Email report first",
+  "Book a calendar consultation",
   "No preference",
+];
+
+const industries = [
+  "Law firm",
+  "Dental / medical practice",
+  "Contractor / home services",
+  "Real estate",
+  "Ecommerce",
+  "SaaS",
+  "B2B / professional services",
+  "Financial services",
+  "Multi-location business",
+  "Agency / white-label partner",
+  "Corporate marketing team",
+  "Other small business",
+];
+
+const usStates = [
+  "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA",
+  "ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK",
+  "OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","DC",
 ];
 
 const auditGoals = [
@@ -122,10 +144,10 @@ export function LeadForm({
                 email: data.get("email"),
                 phone: data.get("phone"),
                 website: data.get("website"),
-                cityState: data.get("cityState"),
+                cityState: `${data.get("city") || ""}, ${data.get("state") || ""}`.trim(),
                 service: data.get("service"),
-                businessType: data.get("businessType"),
-                location: data.get("cityState"),
+                businessType: data.get("industry") || data.get("businessType"),
+                location: `${data.get("city") || ""}, ${data.get("state") || ""}`.trim(),
                 budget: data.get("budget"),
                 timeline: data.get("timeline"),
                 consultation: data.get("consultation"),
@@ -268,23 +290,40 @@ export function LeadForm({
           />
         </label>
         <label className="block text-sm">
-          <span className="mb-1.5 block font-medium">City and state</span>
+          <span className="mb-1.5 block font-medium">City</span>
           <input
-            name="cityState"
+            name="city"
             required
             className={field}
-            placeholder="e.g. Austin, TX"
+            placeholder="e.g. Austin"
             defaultValue={defaultLocation}
           />
         </label>
         <label className="block text-sm">
-          <span className="mb-1.5 block font-medium">Business type</span>
-          <input
-            name="businessType"
-            required
-            className={field}
-            placeholder="e.g. law firm, dental practice"
-          />
+          <span className="mb-1.5 block font-medium">State</span>
+          <select name="state" required className={field} defaultValue="">
+            <option value="" disabled>
+              Select state
+            </option>
+            {usStates.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block text-sm sm:col-span-2">
+          <span className="mb-1.5 block font-medium">Industry</span>
+          <select name="industry" required className={field} defaultValue="">
+            <option value="" disabled>
+              Select industry
+            </option>
+            {industries.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="block text-sm">
           <span className="mb-1.5 block font-medium">Service needed</span>

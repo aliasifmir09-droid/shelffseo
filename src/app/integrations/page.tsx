@@ -1,71 +1,96 @@
 import type { Metadata } from "next";
-import { MarketingPage } from "@/components/site/marketing-page";
+import Link from "next/link";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
+import {
+  priorityIntegrations,
+  supportingIntegrations,
+} from "@/lib/content/integrations";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/integrations",
-  title: "Integrations — Shopify, GitHub, DataForSEO",
+  title: "Integrations",
   description:
-    "ShelfSEO integrations — Shopify, GitHub, GA4, DataForSEO, OpenRouter, Merchant feeds.",
+    "Priority ShelfSEO integrations: Search Console, GA4, GBP, Shopify, WordPress, GitHub, Merchant Center, Slack, HubSpot, and Clarity — with honest connection status.",
 });
-
-const integrations = [
-  {
-    name: "Shopify",
-    status: "Sample · push ready",
-    detail: "Theme liquid, metafields, and catalog-bound Product/Offer schema.",
-  },
-  {
-    name: "GitHub",
-    status: "Sample · PR queue",
-    detail: "One-click PR branches for UCP, /llms.txt, and PDP diffs. Auto-approve OFF.",
-  },
-  {
-    name: "Google Analytics 4",
-    status: "TODO bind",
-    detail: "Bot crawl → citation → session attribution once webhook/secret bound.",
-  },
-  {
-    name: "DataForSEO",
-    status: "Optional secret",
-    detail: "Live SERP, on-page, and labs when DATAFORSEO_* secrets are set.",
-  },
-  {
-    name: "OpenRouter",
-    status: "Optional secret",
-    detail: "Grounded code agent for Autopilot patches when OPENROUTER_API_KEY is set.",
-  },
-  {
-    name: "Merchant / Shopping feeds",
-    status: "Sample audit",
-    detail: "GTIN, availability, shipping, returns readiness for AI shopping programs.",
-  },
-];
 
 export default function IntegrationsPage() {
   return (
-    <MarketingPage
-      eyebrow="Integrations · stack connectors"
-      title="Connect the stack buyers already use"
-      description="Research suites sell connectors; ShelfSEO wires Shopify, GitHub, and AI shopping feeds so findings become deployable patches."
-      primaryCta={{ href: "/tools/diff-pusher", label: "Open Shopify / GitHub pusher" }}
-    >
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {integrations.map((item) => (
-          <li
-            key={item.name}
-            className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-semibold text-[#0B1220]">{item.name}</h2>
-              <span className="font-mono text-[10px] uppercase tracking-wide text-[#008CA3]">
-                {item.status}
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-[#4A5B73]">{item.detail}</p>
-          </li>
-        ))}
-      </ul>
-    </MarketingPage>
+    <MarketingShell>
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-14">
+          <p className="ss-eyebrow">Integrations</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Connect real customer data — then prove what improved
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
+            Research platforms sell connectors for scale. ShelfSEO prioritizes the connections that
+            turn audits into measured results, approved fixes, and verified deployments.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/technology"
+              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Technology overview
+            </Link>
+            <Link
+              href="/contact#website-seo-form"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Talk through your stack
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="ss-container py-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Priority connections</h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {priorityIntegrations.map((item) => (
+            <li
+              key={item.name}
+              className="rounded-xl border border-[var(--ss-border)] bg-white p-5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-semibold tracking-tight">
+                  <span className="text-[var(--ss-blue)]">{item.priority}.</span> {item.name}
+                </h3>
+                <span className="font-mono text-[10px] uppercase tracking-wide text-[var(--ss-teal)]">
+                  {item.status}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-t border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container py-14">
+          <h2 className="text-2xl font-semibold tracking-tight">Supporting connectors</h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {supportingIntegrations.map((item) => (
+              <li
+                key={item.name}
+                className="rounded-xl border border-[var(--ss-border)] bg-white p-5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-semibold tracking-tight">{item.name}</h3>
+                  <span className="font-mono text-[10px] uppercase tracking-wide text-[var(--ss-ink-soft)]">
+                    {item.status}
+                  </span>
+                </div>
+                <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
+            Metrics only become Measured or Connected after a customer authorizes access. Until
+            then, dashboard values stay labeled Sample, Estimated, Not connected, or Awaiting scan.
+          </p>
+        </div>
+      </section>
+    </MarketingShell>
   );
 }

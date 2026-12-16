@@ -87,11 +87,11 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
     title: "Corporate & trust",
     links: [
-      { href: "/corporate", label: "Corporate overview" },
+      { href: "/work", label: "Sample proof" },
+      { href: "/technology", label: "Technology" },
+      { href: "/integrations", label: "Integrations" },
       { href: "/enterprise-seo", label: "Enterprise SEO" },
-      { href: "/contact#corporate-form", label: "Corporate growth form" },
       { href: "/security", label: "Security" },
-      { href: "/sla", label: "SLA" },
       { href: "/contact", label: "Contact forms" },
     ],
   },

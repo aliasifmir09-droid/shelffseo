@@ -67,6 +67,39 @@ export default function HomePage() {
 
       <DualPathsSection />
 
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] text-white">
+        <div className="ss-container grid gap-10 py-16 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+              Differentiation
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {company.tagline}
+            </h2>
+            <p className="mt-4 text-base text-white/75">{company.differentiation}</p>
+            <p className="mt-4 font-mono text-xs leading-relaxed text-white/55">
+              {company.workflow}
+            </p>
+          </div>
+          <ol className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Detected", "Page-level issues with clear impact"],
+              ["Recommended", "Prioritized fixes ready for approval"],
+              ["In progress", "Owners, effort, and due dates"],
+              ["Verified", "Re-scan proof after deployment"],
+            ].map(([title, detail]) => (
+              <li
+                key={title}
+                className="rounded-xl border border-white/15 bg-white/5 p-4 text-sm"
+              >
+                <p className="font-semibold text-[var(--ss-teal)]">{title}</p>
+                <p className="mt-1 text-white/70">{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <WebsiteStarterSection compact />
 
       <section className="border-y border-[var(--ss-border)] bg-white">
@@ -133,7 +166,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-[var(--ss-border)] bg-[var(--ss-bg)]">
+      <section className="border-y border-[var(--ss-border)] bg-white">
+        <div className="ss-container grid gap-8 py-16 lg:grid-cols-3">
+          <Link href="/work" className="ss-card p-6 hover:border-[var(--ss-blue)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
+              Sample proof
+            </p>
+            <h3 className="mt-2 text-lg font-semibold">Case studies and testimonials</h3>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+              Clearly labeled sample examples until real customer permission is available.
+            </p>
+          </Link>
+          <Link href="/technology" className="ss-card p-6 hover:border-[var(--ss-blue)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-navy)]">
+              Technology
+            </p>
+            <h3 className="mt-2 text-lg font-semibold">Crawl → fix → verify stack</h3>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+              Honest systems status — no fake proprietary index claims.
+            </p>
+          </Link>
+          <Link href="/integrations" className="ss-card p-6 hover:border-[var(--ss-blue)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-violet)]">
+              Integrations
+            </p>
+            <h3 className="mt-2 text-lg font-semibold">Connect measured data</h3>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+              Search Console, GA4, Shopify, GitHub, and more — with connection labels.
+            </p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
         <div className="ss-container py-16">
           <div className="max-w-2xl">
             <p className="ss-eyebrow">Who we help</p>

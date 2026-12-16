@@ -1,9 +1,13 @@
 export const company = {
   name: "ShelfSEO",
   tagline:
-    "A nationwide U.S. SEO and digital growth agency with a powerful client reporting and implementation platform.",
+    "Trusted U.S. SEO and AI visibility company that audits every page, coordinates the work, and proves what improved.",
   positioning:
     "SEO, websites, and AI visibility for businesses across the United States.",
+  differentiation:
+    "Competitors show the data. ShelfSEO shows what to do, does the work, and proves the result.",
+  workflow:
+    "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
     "ShelfSEO helps U.S. businesses improve Google visibility, appear in AI answers, build professional websites, and develop the digital products they need to grow.",
   footerMessage:

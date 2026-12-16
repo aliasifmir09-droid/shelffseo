@@ -35,17 +35,23 @@
   --ss-bg: #f7f8fb;
   --ss-bg-warm: #fbfbfc;
   --ss-surface: #ffffff;
+  /* Authority / trust */
   --ss-ink: #0b1220;
-  --ss-ink-soft: #5b6577;
+  --ss-navy: #0b1220;
+  --ss-ink-soft: #475467;
   --ss-border: #e6eaf0;
   --ss-muted: #eef1f6;
+  /* Actions */
   --ss-blue: #2563eb;
   --ss-blue-dark: #1d4ed8;
+  /* AI visibility */
   --ss-violet: #6d28d9;
+  /* Verified technical / commerce */
   --ss-teal: #0f766e;
+  /* Completed and verified */
   --ss-green: #15803d;
+  /* Blockers only */
   --ss-critical: #dc2626;
-  --ss-navy: #0f172a;
   --ss-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 12px 40px rgba(15, 23, 42, 0.06);
   --background: var(--ss-bg);
   --foreground: var(--ss-ink);

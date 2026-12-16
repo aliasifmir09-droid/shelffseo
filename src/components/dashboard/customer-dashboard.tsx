@@ -241,18 +241,78 @@ export function CustomerDashboard({
 
   const stats = useMemo(
     () => [
-      { label: "Website health", value: "72/100" },
-      { label: "Pages analyzed", value: "1,284" },
-      { label: "SEO issues", value: String(next.length + inProgress.length) },
-      { label: "Google rankings tracked", value: "186" },
-      { label: "AI mentions", value: "41%" },
-      { label: "AI citations", value: "18" },
-      { label: "Competitor visibility", value: "Sample" },
-      { label: "Local visibility", value: locationScope },
-      { label: "National visibility", value: market },
-      { label: "Fixes completed", value: String(done.length) },
-      { label: "Work in progress", value: String(inProgress.length) },
-      { label: "Remaining tasks", value: String(next.length) },
+      {
+        label: "Website health",
+        value: "72/100",
+        state: "Sample",
+        note: "Replace with Measured after live crawl",
+      },
+      {
+        label: "Pages analyzed",
+        value: "1,284",
+        state: "Sample",
+        note: "Awaiting scan for live inventory",
+      },
+      {
+        label: "Organic clicks",
+        value: "12,400",
+        state: "Not connected",
+        note: "Connect Google Search Console to show Measured",
+      },
+      {
+        label: "Estimated opportunity",
+        value: "36",
+        state: "Estimated",
+        note: "Modeled from rankings, volume, and conversion assumptions",
+      },
+      {
+        label: "AI mentions",
+        value: "41%",
+        state: "Sample",
+        note: "Prompt tracking connects in AI visibility phase",
+      },
+      {
+        label: "AI citations",
+        value: "18",
+        state: "Sample",
+        note: "Citation tracking not connected",
+      },
+      {
+        label: "Competitor visibility",
+        value: "—",
+        state: "Not connected",
+        note: "Requires authorized competitive crawl",
+      },
+      {
+        label: "Local visibility",
+        value: locationScope,
+        state: "Sample",
+        note: "GBP connection unlocks Measured local pack signals",
+      },
+      {
+        label: "National visibility",
+        value: market,
+        state: "Sample",
+        note: "Keyword tracking labeled Sample until connected",
+      },
+      {
+        label: "Fixes completed",
+        value: String(done.length),
+        state: "Sample",
+        note: "Verified after re-scan in live projects",
+      },
+      {
+        label: "Work in progress",
+        value: String(inProgress.length),
+        state: "Sample",
+        note: "Approval and deployment trail",
+      },
+      {
+        label: "Remaining tasks",
+        value: String(next.length),
+        state: "Sample",
+        note: "Awaiting approval",
+      },
     ],
     [done.length, inProgress.length, next, locationScope, market],
   );
@@ -407,8 +467,26 @@ export function CustomerDashboard({
                     key={stat.label}
                     className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
                   >
-                    <p className="text-xs text-[var(--ss-ink-soft)]">{stat.label}</p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-xs text-[var(--ss-ink-soft)]">{stat.label}</p>
+                      <span
+                        className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide ${
+                          stat.state === "Measured" || stat.state === "Connected"
+                            ? "bg-[var(--ss-green)]/10 text-[var(--ss-green)]"
+                            : stat.state === "Estimated"
+                              ? "bg-[var(--ss-violet)]/10 text-[var(--ss-violet)]"
+                              : stat.state === "Not connected" || stat.state === "Awaiting scan"
+                                ? "bg-[var(--ss-muted)] text-[var(--ss-ink-soft)]"
+                                : "bg-[var(--ss-teal)]/10 text-[var(--ss-teal)]"
+                        }`}
+                      >
+                        {stat.state}
+                      </span>
+                    </div>
                     <p className="mt-2 text-lg font-semibold tracking-tight">{stat.value}</p>
+                    <p className="mt-1 text-[11px] leading-snug text-[var(--ss-ink-soft)]">
+                      {stat.note}
+                    </p>
                   </div>
                 ))}
               </section>
