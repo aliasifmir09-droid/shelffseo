@@ -54,9 +54,9 @@ export default function ComparePage() {
       description="Same options buyers compare — then execution those suites leave broken: agentic feeds, grounded diffs, and Autopilot with Auto-approve OFF."
       primaryCta={{ href: "/competitive-audit", label: "Open full market audit" }}
     >
-      <div className="overflow-hidden rounded-xl border border-[#C5D3E8] bg-white/95">
+      <div className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="bg-[#F2F6FC] text-[11px] uppercase tracking-wide text-[#4A5B73]">
+          <thead className="bg-[#F4F7FB] text-[11px] uppercase tracking-wide text-[#4A5B73]">
             <tr>
               <th className="px-4 py-3">Capability</th>
               <th className="px-4 py-3">ShelfSEO</th>
@@ -65,8 +65,10 @@ export default function ComparePage() {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.capability} className="border-t border-[#C5D3E8]">
-                <td className="px-4 py-3 font-semibold">{row.capability}</td>
+              <tr key={row.capability} className="border-t border-[#D7E0EE]">
+                <td className="px-4 py-3 font-semibold text-[#0B1220]">
+                  {row.capability}
+                </td>
                 <td className="px-4 py-3 text-[#008CA3]">{row.shelf}</td>
                 <td className="px-4 py-3 text-[#4A5B73]">{row.others}</td>
               </tr>

@@ -52,10 +52,10 @@ export default function IntegrationsPage() {
         {integrations.map((item) => (
           <li
             key={item.name}
-            className="rounded-xl border border-[#C5D3E8] bg-white/90 p-5"
+            className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-semibold">{item.name}</h2>
+              <h2 className="font-semibold text-[#0B1220]">{item.name}</h2>
               <span className="font-mono text-[10px] uppercase tracking-wide text-[#008CA3]">
                 {item.status}
               </span>

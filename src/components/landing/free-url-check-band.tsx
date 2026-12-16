@@ -32,16 +32,16 @@ export const FreeUrlCheckBand = forwardRef<FreeUrlCheckBandHandle>(
     return (
       <section
         id="free-url-check"
-        className="scroll-mt-6 border-b border-[#1E5631]/15 bg-[#F5EFE2] px-5 py-10 sm:px-8"
+        className="scroll-mt-6 border-b border-[#D7E0EE] bg-[#F4F7FB] px-5 py-10 sm:px-8"
       >
         <div className="mx-auto max-w-3xl">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1E5631]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
             Free store check
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#1A1A1A] sm:text-3xl">
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#0B1220] sm:text-3xl">
             Paste your URL. See what&apos;s holding you back.
           </h2>
-          <p className="mt-2 text-sm text-[#5c5a52] sm:text-base">
+          <p className="mt-2 text-sm text-[#4A5B73] sm:text-base">
             Sample / preview scans stay clearly labeled until live API keys are
             connected. No coding required.
           </p>
@@ -52,14 +52,14 @@ export const FreeUrlCheckBand = forwardRef<FreeUrlCheckBandHandle>(
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="https://yoursite.com/products/…"
-              className="h-12 flex-1 rounded-xl border-[#d4cbb8] bg-white text-base"
+              className="h-12 flex-1 rounded-xl border-[#D7E0EE] bg-white text-base shadow-[0_1px_0_rgba(15,23,42,0.04)]"
               onKeyDown={(e) => {
                 if (e.key === "Enter") goFreeTest();
               }}
               aria-label="Storefront URL to check"
             />
             <Button
-              className="h-12 shrink-0 rounded-xl bg-[#1E5631] px-6 text-base text-[#F5EFE2] hover:bg-[#174528]"
+              className="h-12 shrink-0 rounded-xl bg-[#0B1220] px-6 text-base text-white hover:bg-[#152036]"
               onClick={goFreeTest}
             >
               Run Free URL Check

@@ -18,13 +18,13 @@ export function MarketingPage({
   primaryCta?: { href: string; label: string };
 }) {
   return (
-    <div className="digital-lattice min-h-[100svh] text-[#07111F]">
+    <div className="min-h-[100svh] bg-[#F4F7FB] text-[#0B1220]">
       <MarketingHeader />
       <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
           {eyebrow}
         </p>
-        <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="mt-3 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[#0B1220] sm:text-5xl">
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-[#4A5B73]">{description}</p>

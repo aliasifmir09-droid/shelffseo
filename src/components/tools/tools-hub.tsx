@@ -15,13 +15,13 @@ export function ToolsHub() {
   const geoCount = tools.filter((t) => t.category === "geo").length;
 
   return (
-    <div className="digital-lattice min-h-[100svh] text-[#07111F]">
+    <div className="min-h-[100svh] bg-[#F4F7FB] text-[#0B1220]">
       <MarketingHeader />
       <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
           Toolkit · {count} tools · US Google + AI · Semrush-style options
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[#0B1220] sm:text-5xl">
           More than Semrush charts — tools that win customers
         </h1>
         <p className="mt-4 max-w-2xl text-[#4A5B73]">
@@ -59,9 +59,9 @@ export function ToolsHub() {
           {LAUNCH_COMPETITIVE_MOAT.map((item) => (
             <article
               key={item.title}
-              className="rounded-xl border border-[#C5D3E8] bg-white/90 p-4"
+              className="rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
             >
-              <h2 className="text-sm font-bold text-[#07111F]">{item.title}</h2>
+              <h2 className="text-sm font-bold text-[#0B1220]">{item.title}</h2>
               <p className="mt-1.5 text-xs leading-relaxed text-[#4A5B73]">
                 {item.detail}
               </p>
@@ -78,11 +78,11 @@ export function ToolsHub() {
           </span>
           <Link
             href="/prospect-pitch"
-            className="rounded-md border border-[#C5D3E8] bg-white px-2.5 py-1 font-semibold text-[#4A5B73] hover:border-[#00B8D4]"
+            className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 font-semibold text-[#4A5B73] hover:border-[#00B8D4]"
           >
             Free prospect pitch
           </Link>
-          <span className="rounded-md border border-[#C5D3E8] bg-white px-2.5 py-1 font-semibold text-[#4A5B73]">
+          <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 font-semibold text-[#4A5B73]">
             Auto-approve OFF on deploy
           </span>
         </div>
@@ -93,7 +93,7 @@ export function ToolsHub() {
             return (
               <section key={category.id} id={category.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+                  <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#0B1220]">
                     {category.title}
                   </h2>
                   <span className="font-mono text-[11px] text-[#4A5B73]">
@@ -106,10 +106,10 @@ export function ToolsHub() {
                     <li key={tool.slug}>
                       <Link
                         href={`/tools/${tool.slug}`}
-                        className="block rounded-xl border border-[#C5D3E8] bg-white/90 p-4 transition-colors hover:border-[#00B8D4]"
+                        className="block rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)] transition-colors hover:border-[#00B8D4]"
                       >
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold tracking-tight">
+                          <span className="font-semibold tracking-tight text-[#0B1220]">
                             {tool.name}
                           </span>
                           <Badge

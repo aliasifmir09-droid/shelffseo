@@ -16,13 +16,13 @@ export default function BrandsSolutionPage() {
       primaryCta={{ href: "/workspace", label: "Open brand workspace" }}
     >
       <ul className="space-y-3 text-sm text-[#4A5B73]">
-        <li className="rounded-xl border border-[#C5D3E8] bg-white/90 px-4 py-3">
+        <li className="rounded-xl border border-[#D7E0EE] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
           Hallucination guard when AI invents prices or return windows
         </li>
-        <li className="rounded-xl border border-[#C5D3E8] bg-white/90 px-4 py-3">
+        <li className="rounded-xl border border-[#D7E0EE] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
           Funnel-stage visibility so comparison traps become conversion pages
         </li>
-        <li className="rounded-xl border border-[#C5D3E8] bg-white/90 px-4 py-3">
+        <li className="rounded-xl border border-[#D7E0EE] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
           Local AI + Map Pack grids for multi-city brands
         </li>
       </ul>

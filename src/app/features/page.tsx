@@ -54,9 +54,11 @@ export default function FeaturesPage() {
         {features.map((f) => (
           <li
             key={f.title}
-            className="rounded-xl border border-[#C5D3E8] bg-white/90 p-5"
+            className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
           >
-            <h2 className="font-semibold tracking-tight">{f.title}</h2>
+            <h2 className="font-semibold tracking-tight text-[#0B1220]">
+              {f.title}
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#4A5B73]">{f.body}</p>
             <Link
               href={f.href}

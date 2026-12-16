@@ -43,9 +43,9 @@ export default function ReportsPage() {
           <li key={r.name}>
             <Link
               href={r.href}
-              className="block rounded-xl border border-[#C5D3E8] bg-white/90 p-4 transition hover:border-[#00B8D4]"
+              className="block rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)] transition hover:border-[#00B8D4]"
             >
-              <h2 className="font-semibold">{r.name}</h2>
+              <h2 className="font-semibold text-[#0B1220]">{r.name}</h2>
               <p className="mt-1 text-sm text-[#4A5B73]">{r.detail}</p>
             </Link>
           </li>

@@ -23,21 +23,23 @@ export default function PricingPage() {
           <article
             key={tier.id}
             className={cn(
-              "flex flex-col rounded-xl border p-6",
+              "flex flex-col rounded-xl border p-6 shadow-[0_1px_0_rgba(15,23,42,0.04)]",
               tier.highlighted
-                ? "border-[#00B8D4] bg-[#E6F9FC]"
-                : "border-[#C5D3E8] bg-white/90",
+                ? "border-[#00B8D4] bg-white"
+                : "border-[#D7E0EE] bg-white",
             )}
           >
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-bold">
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-[#0B1220]">
               {tier.name}
             </h2>
             <p className="mt-3 flex items-baseline gap-1">
-              <span className="text-3xl font-bold tracking-tight">{tier.price}</span>
+              <span className="text-3xl font-bold tracking-tight text-[#0B1220]">
+                {tier.price}
+              </span>
               <span className="text-sm text-[#4A5B73]">{tier.period}</span>
             </p>
             <p className="mt-2 text-sm text-[#4A5B73]">{tier.blurb}</p>
-            <ul className="mt-5 flex-1 space-y-2 text-sm text-[#07111F]">
+            <ul className="mt-5 flex-1 space-y-2 text-sm text-[#0B1220]">
               {tier.features.map((f) => (
                 <li key={f} className="border-l-2 border-[#00B8D4]/50 pl-3">
                   {f}
