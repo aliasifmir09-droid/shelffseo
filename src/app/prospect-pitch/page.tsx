@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AppShell } from "@/components/site/app-shell";
 import { ProspectPitchPage } from "@/components/prospect/prospect-pitch-page";
 
 export const metadata: Metadata = {
@@ -8,5 +9,13 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ProspectPitchPage />;
+  return (
+    <AppShell
+      eyebrow="Agency toolkit"
+      title="Prospect pitch"
+      hideTitle
+    >
+      <ProspectPitchPage />
+    </AppShell>
+  );
 }

@@ -37,21 +37,17 @@ export function ToolWorkspace({
   }
 
   return (
-    <div className="flex min-h-[100svh] flex-col bg-[#F4F7FB] text-[#0B1220]">
-      <header className="border-b border-[#D7E0EE] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
+    <div className="space-y-4 text-[#0B1220]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8EAF2] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
           <div className="min-w-0">
             <Link
               href="/tools"
-              className="text-xs text-[#4A5B73] hover:text-[#008CA3]"
+              className="text-xs font-semibold text-[#008CA3] hover:text-[#0B1220]"
             >
               ← All tools
             </Link>
-            <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#0B1220]">
-              {tool.name}
-            </h1>
-            <p className="mt-1 text-sm text-[#4A5B73]">
-              Semrush equivalent: {tool.semrushEquivalent}
+            <p className="mt-1 text-sm text-[#6B7C94]">
+              Sample / live refresh · Semrush equivalent: {tool.semrushEquivalent}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -80,18 +76,15 @@ export function ToolWorkspace({
               Open code workspace
             </Link>
           </div>
-        </div>
-      </header>
+      </div>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8">
         {error ? (
-          <p className="mb-4 rounded-md border border-[#D7E0EE] bg-white px-3 py-2 text-sm text-[#0B1220]">
+          <p className="rounded-xl border border-[#FEE2E2] bg-[#FEF2F2] px-3 py-2 text-sm text-[#B42318]">
             {error}
           </p>
         ) : null}
 
-        <p className="text-[#4A5B73]">{payload.subtitle}</p>
-        <p className="mt-2 text-sm text-[#4A5B73]">{tool.summary}</p>
+        <p className="text-sm text-[#4A5B73]">{payload.subtitle}</p>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]">
           <div className="grid gap-px bg-[#E6EDF7] sm:grid-cols-2 lg:grid-cols-4">
@@ -189,7 +182,6 @@ export function ToolWorkspace({
             </Link>
           </section>
         </div>
-      </main>
     </div>
   );
 }

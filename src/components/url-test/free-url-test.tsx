@@ -188,35 +188,34 @@ export function FreeUrlTest() {
   const hasResults = Boolean(result || agentReady);
 
   return (
-    <div className="atmosphere min-h-[100svh]">
-      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-12">
-        <div className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:p-7">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
-          Free store check · Semrush-grade clarity
+    <div className="space-y-5">
+        <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
+          Free store check · digital tools
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#0B1220] sm:text-4xl">
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#0B1220]">
           Free store check: see what&apos;s costing you traffic
         </h1>
-        <p className="mt-3 max-w-2xl text-sm text-[#4A5B73] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
           Paste your store URL to see what&apos;s blocking search engines and AI
           shopping agents—in plain English. Subscribe to unlock step-by-step
           fixes, developer briefs, and code patches.
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Input
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://your-digital-store.com"
             autoComplete="off"
             name="shelfseo-free-url-test"
-            className="h-11 flex-1 rounded-md border-[#D7E0EE] bg-[#F8FAFD]"
+            className="h-11 flex-1 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
             onKeyDown={(e) => {
               if (e.key === "Enter") runFreeScan();
             }}
           />
           <Button
-            className="h-11 rounded-md bg-[#00B8D4] px-5 font-bold text-[#04131A] hover:bg-[#33CBE0]"
+            className="h-11 rounded-xl bg-[#00B8D4] px-5 font-bold text-[#04131A] hover:bg-[#33CBE0]"
             onClick={() => runFreeScan()}
             disabled={busy}
           >
@@ -382,7 +381,6 @@ export function FreeUrlTest() {
             </div>
           </div>
         ) : null}
-      </div>
     </div>
   );
 }

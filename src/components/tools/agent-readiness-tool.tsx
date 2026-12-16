@@ -80,23 +80,11 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
   const checklist = report ? reportToChecklistProps(report) : null;
 
   return (
-    <div className="flex min-h-[100svh] flex-col bg-[#F4F7FB] text-[#0B1220]">
-      <header className="border-b border-[#D7E0EE] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
-          <div className="min-w-0">
-            <Link
-              href="/tools"
-              className="text-xs text-[#4A5B73] hover:text-[#008CA3]"
-            >
-              ← All tools
-            </Link>
-            <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[#0B1220]">
-              {tool.name}
-            </h1>
-            <p className="mt-1 text-sm text-[#4A5B73]">
-              No-code merchant view + developer UCP diffs (sample mode)
-            </p>
-          </div>
+    <div className="space-y-4 text-[#0B1220]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8EAF2] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
+          <p className="text-sm text-[#6B7C94]">
+            No-code merchant view + developer UCP diffs (sample mode)
+          </p>
           <div className="flex flex-wrap items-center gap-2">
             <Badge
               variant="outline"
@@ -129,10 +117,8 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
               Open code workspace
             </Link>
           </div>
-        </div>
-      </header>
+      </div>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-5 py-8 sm:px-8">
         <p className="text-sm text-[#4A5B73]">{tool.summary}</p>
 
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -227,7 +213,6 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
             </ul>
           </section>
         ) : null}
-      </main>
     </div>
   );
 }

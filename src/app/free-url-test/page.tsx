@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { MarketingFooter } from "@/components/site/marketing-footer";
-import { MarketingHeader } from "@/components/site/marketing-header";
+import { AppShell } from "@/components/site/app-shell";
 import { FreeUrlTest } from "@/components/url-test/free-url-test";
 
 export const metadata: Metadata = {
@@ -12,18 +11,20 @@ export const metadata: Metadata = {
 
 export default function FreeUrlTestPage() {
   return (
-    <div className="min-h-[100svh]">
-      <MarketingHeader />
+    <AppShell
+      eyebrow="Free store check"
+      title="See what’s costing you traffic"
+      hideTitle
+    >
       <Suspense
         fallback={
-          <div className="atmosphere flex min-h-[50svh] items-center justify-center text-sm text-muted-foreground">
+          <div className="rounded-2xl border border-[#E8EAF2] bg-white p-8 text-sm text-[#6B7C94]">
             Loading free URL test…
           </div>
         }
       >
         <FreeUrlTest />
       </Suspense>
-      <MarketingFooter />
-    </div>
+    </AppShell>
   );
 }

@@ -426,18 +426,15 @@ export function WorkspaceShell({
   const patches = audit?.patches ?? [];
 
   return (
-    <div className="flex h-[100svh] flex-col overflow-hidden bg-[#F4F7FB]">
-      <header className="z-20 shrink-0 border-b border-[#D7E0EE] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-3 px-3 sm:px-5">
+    <div className="flex min-h-[70svh] flex-col overflow-hidden rounded-2xl border border-[#E8EAF2] bg-white shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+      <header className="z-20 shrink-0 border-b border-[#E8EAF2] bg-[#F8FAFD]">
+        <div className="flex h-12 items-center justify-between gap-3 px-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
-            <Link
-              href="/"
-              className="font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-[#0B1220]"
-            >
-              ShelfSEO
-            </Link>
+            <span className="font-[family-name:var(--font-display)] text-sm font-bold tracking-tight text-[#0B1220]">
+              Site &amp; Code Builder
+            </span>
             <span className="hidden truncate text-xs text-[#6B7C94] sm:inline">
-              Site & Code Builder · SEO · UCP
+              SEO · UCP · Autopilot
             </span>
           </div>
           <div className="flex items-center gap-2">

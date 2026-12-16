@@ -27,8 +27,8 @@ export function LlmsTxtTool({ tool }: { tool: ShelfSeoTool }) {
   }
 
   return (
-    <div className="digital-lattice min-h-[100svh] text-[#07111F]">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+    <div className="space-y-4 text-[#0B1220]">
+      <div className="space-y-4">
         <Link
           href="/tools"
           className="text-xs text-[#4A5B73] hover:text-[#008CA3]"

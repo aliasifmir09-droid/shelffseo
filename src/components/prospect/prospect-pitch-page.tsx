@@ -31,15 +31,15 @@ export function ProspectPitchPage() {
   }
 
   return (
-    <div className="digital-lattice min-h-[100svh] text-[#07111F]">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
+    <div className="space-y-5 text-[#0B1220]">
+        <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
           Agency magnet · Free prospect pitch
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight sm:text-5xl">
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
           Before vs After — close the GEO deal
         </h1>
-        <p className="mt-4 max-w-2xl text-[#4A5B73]">
+        <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
           Instant shareable audit + live diff preview for any prospect domain.
           Shows Semrush-class gaps plus ShelfSEO exclusives Semrush, Ahrefs,
           Profound, Otterly, and Scrunch leave on the table. Sample labeled
@@ -73,8 +73,9 @@ export function ProspectPitchPage() {
             sample · {pitch.shareSlug}
           </Badge>
         </div>
+        </div>
 
-        <h2 className="mt-10 font-[family-name:var(--font-display)] text-2xl font-bold">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">
           {pitch.headline}
         </h2>
 
@@ -171,7 +172,6 @@ export function ProspectPitchPage() {
             Unlock Autopilot
           </Link>
         </div>
-      </div>
     </div>
   );
 }

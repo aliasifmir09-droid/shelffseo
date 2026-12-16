@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { AppShell } from "@/components/site/app-shell";
 import { AgencyDigestTool } from "@/components/tools/agency-digest-tool";
 import { AgentReadinessTool } from "@/components/tools/agent-readiness-tool";
 import { AgenticFeedTool } from "@/components/tools/agentic-feed-tool";
@@ -39,35 +40,40 @@ async function ToolPageBody({
   const tool = getTool(slug);
   if (!tool) notFound();
 
-  if (slug === "agent-readiness") {
-    return <AgentReadinessTool tool={tool} />;
-  }
-  if (slug === "agentic-feed-validator") {
-    return <AgenticFeedTool tool={tool} />;
-  }
-  if (slug === "llms-txt-generator") {
-    return <LlmsTxtTool tool={tool} />;
-  }
-  if (slug === "diff-pusher") {
-    return <DiffPusherTool tool={tool} />;
-  }
-  if (slug === "ai-engine-matrix") {
-    return <AiEngineMatrixTool tool={tool} />;
-  }
-  if (slug === "funnel-stage-visibility") {
-    return <FunnelVisibilityTool tool={tool} />;
-  }
-  if (slug === "agency-win-digest") {
-    return <AgencyDigestTool tool={tool} />;
-  }
   if (slug === "prospect-pitch") {
     redirect("/prospect-pitch");
   }
 
-  const payload = buildToolPayload(slug);
-  if (!payload) notFound();
+  let body: React.ReactNode;
+  if (slug === "agent-readiness") {
+    body = <AgentReadinessTool tool={tool} />;
+  } else if (slug === "agentic-feed-validator") {
+    body = <AgenticFeedTool tool={tool} />;
+  } else if (slug === "llms-txt-generator") {
+    body = <LlmsTxtTool tool={tool} />;
+  } else if (slug === "diff-pusher") {
+    body = <DiffPusherTool tool={tool} />;
+  } else if (slug === "ai-engine-matrix") {
+    body = <AiEngineMatrixTool tool={tool} />;
+  } else if (slug === "funnel-stage-visibility") {
+    body = <FunnelVisibilityTool tool={tool} />;
+  } else if (slug === "agency-win-digest") {
+    body = <AgencyDigestTool tool={tool} />;
+  } else {
+    const payload = buildToolPayload(slug);
+    if (!payload) notFound();
+    body = <ToolWorkspace tool={tool} initialPayload={payload} />;
+  }
 
-  return <ToolWorkspace tool={tool} initialPayload={payload} />;
+  return (
+    <AppShell
+      eyebrow={`Digital tool · ≈ ${tool.semrushEquivalent}`}
+      title={tool.name}
+    >
+      <p className="mb-5 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>
+      {body}
+    </AppShell>
+  );
 }
 
 export default function ToolPage({
@@ -78,9 +84,11 @@ export default function ToolPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[100svh] items-center justify-center bg-[#F4F7FB] text-sm text-[#4A5B73]">
-          Loading tool…
-        </div>
+        <AppShell title="Loading tool…" hideTitle>
+          <div className="rounded-2xl border border-[#E8EAF2] bg-white p-8 text-sm text-[#6B7C94]">
+            Loading tool…
+          </div>
+        </AppShell>
       }
     >
       <ToolPageBody params={params} />
