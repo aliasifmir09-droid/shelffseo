@@ -13,9 +13,9 @@ export const company = {
     "ShelfSEO is a U.S. website, SEO, and app development agency based in New York. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps for local businesses, growing brands, and corporate teams.",
   supporting:
     "Start with a website, an SEO audit, or an app conversation — clear packaging, clear pricing ranges, and Detected → Verified reporting for SEO work.",
-  heroHeadline: "Websites, SEO, and apps built for U.S. businesses.",
+  heroHeadline: "Websites built to be found.",
   heroSubheadline:
-    "We design websites, improve Google and AI search visibility, and build mobile apps for local businesses, growing brands, and corporate teams.",
+    "We design SEO-ready websites, improve Google rankings, and increase visibility across AI search.",
   coreMessage:
     "Primary services: websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
   developmentSupportMessage:

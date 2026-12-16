@@ -32,27 +32,22 @@
 }
 
 :root {
-  --ss-bg: #f7f8fb;
+  --ss-bg: #f8fafc;
   --ss-bg-warm: #fbfbfc;
   --ss-surface: #ffffff;
-  /* Authority / trust */
   --ss-ink: #0b1220;
   --ss-navy: #0b1220;
+  --ss-near-black: #070b14;
   --ss-ink-soft: #475467;
   --ss-border: #e6eaf0;
   --ss-muted: #eef1f6;
-  /* Actions */
   --ss-blue: #2563eb;
   --ss-blue-dark: #1d4ed8;
-  /* Organic / coverage accents */
   --ss-violet: #6d28d9;
-  /* Verified technical / commerce */
   --ss-teal: #0f766e;
-  /* Completed and verified */
-  --ss-green: #15803d;
-  /* Blockers only */
+  --ss-green: #22c55e;
   --ss-critical: #dc2626;
-  --ss-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 12px 40px rgba(15, 23, 42, 0.06);
+  --ss-shadow: 0 1px 0 rgba(15, 23, 42, 0.04), 0 18px 50px rgba(15, 23, 42, 0.07);
   --background: var(--ss-bg);
   --foreground: var(--ss-ink);
   --card: var(--ss-surface);
@@ -124,6 +119,25 @@
     animation: ss-logo-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
+  .ss-fade-up {
+    animation: ss-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ss-fade-up-delay {
+    animation: ss-fade-up 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  .ss-metric {
+    @apply font-mono text-[13px] tracking-tight;
+  }
+
+  .ss-hero-panel {
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(37, 99, 235, 0.18), transparent 55%),
+      radial-gradient(ellipse at 90% 20%, rgba(15, 118, 110, 0.16), transparent 45%),
+      linear-gradient(160deg, #070b14 0%, #0b1220 55%, #0a1628 100%);
+  }
+
   @keyframes ss-logo-in {
     from {
       opacity: 0;
@@ -132,6 +146,17 @@
     to {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes ss-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }
