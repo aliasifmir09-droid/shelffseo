@@ -5,37 +5,83 @@ type Props = {
   href?: string | null;
   className?: string;
   markOnly?: boolean;
-  tone?: "light" | "dark";
+  /** light = navy tile on light UI; dark = white mark for navy headers; mono = single-ink */
+  tone?: "light" | "dark" | "mono";
   size?: "sm" | "md" | "lg";
 };
 
 const sizes = {
-  sm: { mark: 30, word: "text-[15px]", gap: "gap-2" },
-  md: { mark: 36, word: "text-[17px]", gap: "gap-2.5" },
-  lg: { mark: 48, word: "text-[24px]", gap: "gap-3" },
+  sm: { mark: 28, word: "text-[15px]", gap: "gap-2" },
+  md: { mark: 34, word: "text-[17px]", gap: "gap-2.5" },
+  lg: { mark: 44, word: "text-[22px]", gap: "gap-3" },
 };
 
+type MarkTone = "color" | "onDark" | "mono" | "black" | "white";
+
 /**
- * Technology-transformation mark:
- * stacked system layers morph into an ascending digital signal —
- * platforms → visibility → growth.
+ * Visibility shelf mark — Direction 1 (layered shelf):
+ * three horizontal shelf bars + a rising right bar for growth,
+ * with a small highlight gap for discovery / search visibility.
  */
 export function BrandMark({
-  size = 36,
+  size = 34,
   className,
   tone = "light",
+  variant,
 }: {
   size?: number;
   className?: string;
-  tone?: "light" | "dark";
+  tone?: "light" | "dark" | "mono";
+  variant?: MarkTone;
 }) {
-  const isDark = tone === "dark";
-  const tile = isDark ? "#FFFFFF" : "#07101F";
-  const layerA = isDark ? "#0B1220" : "#E8EEF8";
-  const layerB = isDark ? "#1E293B" : "#93C5FD";
-  const layerC = isDark ? "#0F766E" : "#2563EB";
-  const signal = isDark ? "#0F766E" : "#14B8A6";
-  const node = isDark ? "#0B1220" : "#FFFFFF";
+  const mode: MarkTone =
+    variant ??
+    (tone === "dark" ? "onDark" : tone === "mono" ? "mono" : "color");
+
+  const palette = {
+    color: {
+      tile: "#0B1220",
+      shelfLow: "#64748B",
+      shelfMid: "#2563EB",
+      shelfHigh: "#0F766E",
+      rise: "#14B8A6",
+      gap: "#FFFFFF",
+    },
+    onDark: {
+      tile: "#FFFFFF",
+      shelfLow: "#CBD5E1",
+      shelfMid: "#2563EB",
+      shelfHigh: "#0F766E",
+      rise: "#0F766E",
+      gap: "#0B1220",
+    },
+    mono: {
+      tile: "#0B1220",
+      shelfLow: "#94A3B8",
+      shelfMid: "#E2E8F0",
+      shelfHigh: "#FFFFFF",
+      rise: "#FFFFFF",
+      gap: "#0B1220",
+    },
+    black: {
+      tile: "transparent",
+      shelfLow: "#0B1220",
+      shelfMid: "#0B1220",
+      shelfHigh: "#0B1220",
+      rise: "#0B1220",
+      gap: "#FFFFFF",
+    },
+    white: {
+      tile: "transparent",
+      shelfLow: "#FFFFFF",
+      shelfMid: "#FFFFFF",
+      shelfHigh: "#FFFFFF",
+      rise: "#FFFFFF",
+      gap: "transparent",
+    },
+  }[mode];
+
+  const showTile = mode !== "black" && mode !== "white";
 
   return (
     <svg
@@ -47,39 +93,99 @@ export function BrandMark({
       className={cn("ss-logo-shine shrink-0", className)}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="16" fill={tile} />
+      {showTile ? <rect width="64" height="64" rx="14" fill={palette.tile} /> : null}
 
-      {/* Base platform layer */}
-      <rect x="12" y="42" width="28" height="6" rx="2" fill={layerA} opacity="0.55" />
-      {/* Mid transformation layer — shifted / evolving */}
-      <rect x="15" y="32" width="28" height="6" rx="2" fill={layerB} opacity="0.9" />
-      {/* Top digital layer */}
-      <rect x="18" y="22" width="28" height="6" rx="2" fill={layerC} />
+      {/* Bottom shelf */}
+      <rect x="12" y="42" width="28" height="5.5" rx="1.75" fill={palette.shelfLow} />
+      {/* Middle shelf */}
+      <rect x="12" y="30" width="28" height="5.5" rx="1.75" fill={palette.shelfMid} />
+      {/* Top shelf — slight gap / discovery highlight on the right */}
+      <rect x="12" y="18" width="20" height="5.5" rx="1.75" fill={palette.shelfHigh} />
+      {mode !== "white" ? (
+        <rect
+          x="34"
+          y="18"
+          width="6"
+          height="5.5"
+          rx="1.75"
+          fill={palette.gap}
+          opacity={mode === "black" ? 0 : 0.92}
+        />
+      ) : (
+        <rect
+          x="34"
+          y="18"
+          width="6"
+          height="5.5"
+          rx="1.75"
+          stroke="#FFFFFF"
+          strokeWidth="1.5"
+          fill="none"
+        />
+      )}
 
-      {/* Transformation arrow / ascending path */}
+      {/* Rising growth bar on the right — final shelf line lifts */}
       <path
-        d="M40 44c5.5-4 9.5-9.5 11.5-16.5"
-        stroke={signal}
-        strokeWidth="2.8"
-        strokeLinecap="round"
+        d="M46 47.5V22.5c0-1.5.9-2.5 2.2-2.5h1.6c1.3 0 2.2 1 2.2 2.5V47.5c0 1.2-.9 2.2-2.2 2.2h-1.6c-1.3 0-2.2-1-2.2-2.2Z"
+        fill={palette.rise}
       />
+      {/* Soft rise tip — improved visibility */}
       <path
-        d="M47.2 25.2l5.2-1.4-1.1 5.4"
-        stroke={signal}
+        d="M46.5 20.5c1.4-3.2 3.4-5.2 6-5.8"
+        stroke={palette.rise}
         strokeWidth="2.4"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-
-      {/* Digital node pulse */}
-      <circle cx="51.5" cy="23.5" r="4" fill={signal} />
-      <circle cx="51.5" cy="23.5" r="1.6" fill={node} />
-
-      {/* Subtle network ticks — tech system */}
-      <circle cx="18" cy="25" r="1.4" fill={signal} opacity="0.85" />
-      <circle cx="15" cy="35" r="1.2" fill={layerB} opacity="0.9" />
-      <circle cx="12" cy="45" r="1.1" fill={layerA} opacity="0.8" />
     </svg>
+  );
+}
+
+export function BrandWordmark({
+  className,
+  tone = "light",
+  size = "md",
+  caps = false,
+}: {
+  className?: string;
+  tone?: "light" | "dark" | "mono";
+  size?: "sm" | "md" | "lg";
+  caps?: boolean;
+}) {
+  const s = sizes[size];
+  const shelf =
+    tone === "dark"
+      ? "text-white"
+      : tone === "mono"
+        ? "text-[var(--ss-navy)]"
+        : "text-[var(--ss-navy)]";
+  const seo =
+    tone === "dark"
+      ? "text-[#5EEAD4]"
+      : tone === "mono"
+        ? "text-[var(--ss-navy)]"
+        : "text-[var(--ss-blue)]";
+
+  return (
+    <span
+      className={cn(
+        "truncate font-semibold tracking-[-0.04em]",
+        s.word,
+        shelf,
+        className,
+      )}
+    >
+      {caps ? (
+        <>
+          SHELF
+          <span className={seo}>SEO</span>
+        </>
+      ) : (
+        <>
+          Shelf
+          <span className={seo}>SEO</span>
+        </>
+      )}
+    </span>
   );
 }
 
@@ -94,20 +200,7 @@ export function BrandLogo({
   const content = (
     <span className={cn("inline-flex min-w-0 items-center", s.gap, className)}>
       <BrandMark size={s.mark} tone={tone} />
-      {!markOnly ? (
-        <span
-          className={cn(
-            "truncate font-semibold tracking-[-0.045em]",
-            s.word,
-            tone === "dark" ? "text-white" : "text-[var(--ss-ink)]",
-          )}
-        >
-          Shelf
-          <span className={tone === "dark" ? "text-sky-300" : "text-[var(--ss-blue)]"}>
-            SEO
-          </span>
-        </span>
-      ) : null}
+      {!markOnly ? <BrandWordmark tone={tone} size={size} /> : null}
     </span>
   );
 

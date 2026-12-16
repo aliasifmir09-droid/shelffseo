@@ -24,36 +24,23 @@ export default function OpenGraphImage() {
             style={{
               width: 72,
               height: 72,
-              borderRadius: 18,
-              background: "#07101F",
+              borderRadius: 16,
+              background: "#0B1220",
               border: "1px solid rgba(255,255,255,0.14)",
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              paddingLeft: 14,
               marginRight: 20,
               position: "relative",
             }}
           >
-            <div style={{ width: 32, height: 6, borderRadius: 2, background: "#2563EB", marginBottom: 6, marginLeft: 6, display: "flex" }} />
-            <div style={{ width: 32, height: 6, borderRadius: 2, background: "#93C5FD", marginBottom: 6, marginLeft: 3, display: "flex" }} />
-            <div style={{ width: 32, height: 6, borderRadius: 2, background: "rgba(232,238,248,0.55)", display: "flex" }} />
-            <div
-              style={{
-                position: "absolute",
-                top: 14,
-                right: 12,
-                width: 12,
-                height: 12,
-                borderRadius: 999,
-                background: "#14B8A6",
-                display: "flex",
-              }}
-            />
+            <div style={{ position: "absolute", left: 14, top: 46, width: 30, height: 6, borderRadius: 2, background: "#64748B", display: "flex" }} />
+            <div style={{ position: "absolute", left: 14, top: 34, width: 30, height: 6, borderRadius: 2, background: "#2563EB", display: "flex" }} />
+            <div style={{ position: "absolute", left: 14, top: 22, width: 22, height: 6, borderRadius: 2, background: "#0F766E", display: "flex" }} />
+            <div style={{ position: "absolute", left: 38, top: 22, width: 6, height: 6, borderRadius: 2, background: "#FFFFFF", opacity: 0.92, display: "flex" }} />
+            <div style={{ position: "absolute", left: 50, top: 18, width: 7, height: 38, borderRadius: 3, background: "#14B8A6", display: "flex" }} />
           </div>
           <div style={{ display: "flex", fontSize: 38, fontWeight: 700, letterSpacing: -1 }}>
             <span>Shelf</span>
-            <span style={{ color: "#93C5FD" }}>SEO</span>
+            <span style={{ color: "#60A5FA" }}>SEO</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

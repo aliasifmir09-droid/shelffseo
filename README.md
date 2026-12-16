@@ -48,6 +48,18 @@ Set these in Vercel / `.env` when ready (see `.env.example`):
 - `NEXT_PUBLIC_BUSINESS_ADDRESS` — optional HQ / service-area line
 - `NEXT_PUBLIC_RESPONSE_TIME` — defaults to one business day
 
+## Brand logo
+
+Visibility-shelf mark (layered shelves + rising growth bar):
+
+- `/brand/logo.svg` — full-color symbol (favicon / OG)
+- `/brand/logo-horizontal.svg` — symbol + ShelfSEO wordmark
+- `/brand/logo-white.svg` — white for dark backgrounds
+- `/brand/logo-black.svg` — black for contracts
+- `/brand/logo-mono.svg` — one-color navy tile for print
+
+Wordmark: **Shelf** in navy `#0B1220`, **SEO** in electric blue `#2563EB`.
+
 ## Notes
 
 - Starting prices are ranges; final quotes depend on scope.

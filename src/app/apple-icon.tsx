@@ -10,26 +10,69 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#07101F",
+          background: "#0B1220",
           borderRadius: 40,
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          paddingLeft: 34,
           position: "relative",
         }}
       >
-        <div style={{ width: 78, height: 14, borderRadius: 5, background: "#2563EB", marginBottom: 12, marginLeft: 16, display: "flex" }} />
-        <div style={{ width: 78, height: 14, borderRadius: 5, background: "#93C5FD", marginBottom: 12, marginLeft: 8, display: "flex" }} />
-        <div style={{ width: 78, height: 14, borderRadius: 5, background: "rgba(232,238,248,0.55)", display: "flex" }} />
         <div
           style={{
             position: "absolute",
-            top: 40,
-            right: 36,
-            width: 26,
-            height: 26,
-            borderRadius: 999,
+            left: 34,
+            top: 118,
+            width: 78,
+            height: 16,
+            borderRadius: 5,
+            background: "#64748B",
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 34,
+            top: 86,
+            width: 78,
+            height: 16,
+            borderRadius: 5,
+            background: "#2563EB",
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 34,
+            top: 54,
+            width: 56,
+            height: 16,
+            borderRadius: 5,
+            background: "#0F766E",
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 96,
+            top: 54,
+            width: 16,
+            height: 16,
+            borderRadius: 5,
+            background: "#FFFFFF",
+            opacity: 0.92,
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 128,
+            top: 46,
+            width: 18,
+            height: 96,
+            borderRadius: 8,
             background: "#14B8A6",
             display: "flex",
           }}

@@ -1,0 +1,12 @@
+<svg width="220" height="64" viewBox="0 0 220 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Horizontal lockup: symbol + ShelfSEO -->
+  <rect width="64" height="64" rx="14" fill="#0B1220"/>
+  <rect x="12" y="42" width="28" height="5.5" rx="1.75" fill="#64748B"/>
+  <rect x="12" y="30" width="28" height="5.5" rx="1.75" fill="#2563EB"/>
+  <rect x="12" y="18" width="20" height="5.5" rx="1.75" fill="#0F766E"/>
+  <rect x="34" y="18" width="6" height="5.5" rx="1.75" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M46 47.5V22.5c0-1.5.9-2.5 2.2-2.5h1.6c1.3 0 2.2 1 2.2 2.5V47.5c0 1.2-.9 2.2-2.2 2.2h-1.6c-1.3 0-2.2-1-2.2-2.2Z" fill="#14B8A6"/>
+  <path d="M46.5 20.5c1.4-3.2 3.4-5.2 6-5.8" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="78" y="41" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="650" letter-spacing="-1.1" fill="#0B1220">Shelf</text>
+  <text x="152" y="41" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="650" letter-spacing="-1.1" fill="#2563EB">SEO</text>
+</svg>
