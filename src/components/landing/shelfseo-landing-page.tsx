@@ -91,7 +91,7 @@ export function ShelfSeoLandingPage({
   isSampleMode = true,
 }: ShelfSeoLandingPageProps) {
   const router = useRouter();
-  const [url, setUrl] = useState(DEMO_PLATFORM_URL);
+  const [url, setUrl] = useState<string>(DEMO_PLATFORM_URL);
   /** Show digital-platform sample analysis immediately so visitors see value → subscribe. */
   const [scannedUrl, setScannedUrl] = useState<string | null>(DEMO_PLATFORM_URL);
   const [isSubscribed, setIsSubscribed] = useState(readUnlocked);
