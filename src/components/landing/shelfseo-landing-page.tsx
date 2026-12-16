@@ -213,9 +213,10 @@ export function ShelfSeoLandingPage({
             id: issue.id,
             title: issue.title,
             customerImpact:
-              issue.detail ||
               "This can reduce how clearly searchers and AI tools understand your offer.",
-            freeFinding: issue.detail,
+            freeFinding:
+              issue.detail ||
+              "Review this finding in the full Free URL Test for more detail.",
             unlockedFix:
               "Unlock AI fixes for plain-English steps and ready-to-paste copy, or send the issue to Code Studio for reviewable diffs.",
             devTodo:
@@ -435,25 +436,24 @@ export function ShelfSeoLandingPage({
         </div>
       </section>
 
-      {/* Free URL Check */}
+      {/* Free URL Check — Semrush-grade analytics panel on the actual site */}
       <section
         id="free-check"
-        className="scroll-mt-6 border-t border-[#C5D3E8] bg-[#E8EEF8]/80"
+        className="scroll-mt-6 border-t border-[#D7E0EE] bg-[#F4F7FB]"
       >
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className={`${panel} p-6 sm:p-8`}>
-            <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="mx-auto max-w-[1200px] px-5 py-14 sm:px-8">
+          <div className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6EDF7] bg-[#0B1220] px-5 py-5 sm:px-6">
               <div>
-                <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.18em] ${cyanText}`}>
-                  Free digital platform check
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#00B8D4]">
+                  Traffic &amp; readiness analytics
                 </p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#07111F]">
-                  See ShelfSEO analyze a fully digital platform
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-white">
+                  Free digital platform check
                 </h2>
-                <p className={`mt-1 max-w-xl text-sm ${mute}`}>
-                  Demo: {DEMO_PLATFORM.brand} — {DEMO_PLATFORM.tagline}. Scan
-                  to view readiness issues, then subscribe for AI fixes,
-                  Autopilot, and code diffs.
+                <p className="mt-1 max-w-xl text-sm text-[#A8B6CC]">
+                  Demo defaults to {DEMO_PLATFORM.brand}. Scan any store to see
+                  issues, then subscribe for AI fixes and Autopilot.
                 </p>
               </div>
               <button
@@ -470,7 +470,7 @@ export function ShelfSeoLandingPage({
                     unlockFixes();
                   }
                 }}
-                className="rounded-md border border-[#C5D3E8] bg-[#F2F6FC] px-3.5 py-2 text-xs font-semibold text-[#07111F] hover:border-[#00B8D4]"
+                className="rounded-md border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10"
               >
                 {isSubscribed ? "Subscribed (preview)" : "Preview unlocked state"}
               </button>
@@ -478,12 +478,12 @@ export function ShelfSeoLandingPage({
 
             <form
               onSubmit={handleScan}
-              className="mt-6 flex flex-col gap-3 sm:flex-row"
+              className="flex flex-col gap-3 border-b border-[#E6EDF7] bg-[#F8FAFD] px-5 py-4 sm:flex-row sm:items-end sm:px-6"
               autoComplete="off"
             >
-              <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <label className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#008CA3]">
-                  Demo platform · {DEMO_PLATFORM.brand}
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <label className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B7C94]">
+                  Project URL · demo {DEMO_PLATFORM.brand}
                 </label>
                 <input
                   key="shelfseo-lumina-demo-url"
@@ -505,14 +505,14 @@ export function ShelfSeoLandingPage({
                     );
                   }}
                   placeholder="https://your-digital-store.com"
-                  className="h-12 w-full rounded-md border border-[#C5D3E8] bg-white px-4 text-sm text-[#07111F] placeholder:text-[#8A9BB3] focus:border-[#00B8D4] focus:outline-none"
+                  className="h-11 w-full rounded-md border border-[#D7E0EE] bg-white px-3.5 text-sm text-[#0B1220] placeholder:text-[#8A9BB3] focus:border-[#00B8D4] focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={pending}
                 className={cn(
-                  "h-12 shrink-0 self-end rounded-md px-6 text-sm font-bold transition disabled:opacity-60",
+                  "h-11 shrink-0 rounded-md px-5 text-sm font-bold transition disabled:opacity-60",
                   cyan,
                 )}
               >
@@ -521,137 +521,166 @@ export function ShelfSeoLandingPage({
             </form>
 
             {scanError ? (
-              <p className="mt-3 text-xs text-[#9A6700]">{scanError}</p>
+              <p className="border-b border-[#F5E6B8] bg-[#FFF8E6] px-5 py-2 text-xs text-[#7A5200] sm:px-6">
+                {scanError}
+              </p>
             ) : null}
 
             {!scannedUrl ? (
-              <p className={`mt-4 text-xs ${mute}`}>
+              <p className="px-5 py-6 text-sm text-[#6B7C94] sm:px-6">
                 Scan to see labeled sample or live findings—nothing invents
                 payment keys or credentials.
               </p>
             ) : (
-              <div className="mt-8 border-t border-[#C5D3E8] pt-6">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className={`text-xs ${mute}`}>
-                      Target:{" "}
-                      <span className="font-mono text-[#07111F]">
-                        {scannedUrl}
-                      </span>
-                      {scanSample || isSampleMode
-                        ? " · Sample scan results"
-                        : ""}
-                    </p>
-                    <p className="mt-1 text-lg font-bold text-[#07111F]">
-                      Readiness score:{" "}
-                      <span className={cyanText}>{score}/100</span>
-                    </p>
-                  </div>
+              <div>
+                <div className="grid grid-cols-2 gap-px border-b border-[#E6EDF7] bg-[#E6EDF7] sm:grid-cols-4">
+                  {[
+                    { label: "Readiness", value: `${score}/100` },
+                    { label: "Issues open", value: String(issues.length) },
+                    {
+                      label: "Mode",
+                      value: scanSample || isSampleMode ? "Sample" : "Live",
+                    },
+                    {
+                      label: "Access",
+                      value: isSubscribed ? "Unlocked" : "Free",
+                    },
+                  ].map((metric) => (
+                    <div key={metric.label} className="bg-white px-4 py-3.5">
+                      <p className="text-[10px] font-bold uppercase tracking-wide text-[#6B7C94]">
+                        {metric.label}
+                      </p>
+                      <p className="mt-0.5 text-xl font-bold tabular-nums tracking-tight text-[#0B1220]">
+                        {metric.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
-                  <div className="inline-flex rounded-md border border-[#C5D3E8] bg-[#F2F6FC] p-1 text-xs font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6EDF7] px-5 py-3 sm:px-6">
+                  <p className="text-xs text-[#6B7C94]">
+                    Target:{" "}
+                    <span className="font-mono font-semibold text-[#0B1220]">
+                      {scannedUrl}
+                    </span>
+                    {scanSample || isSampleMode
+                      ? " · Sample scan results"
+                      : ""}
+                  </p>
+                  <div className="inline-flex rounded-md border border-[#D7E0EE] bg-[#F8FAFD] p-0.5 text-xs font-semibold">
                     <button
                       type="button"
                       onClick={() => setActiveTab("nocode")}
                       className={cn(
-                        "rounded-md px-3.5 py-1.5 transition",
+                        "rounded-md px-3 py-1.5 transition",
                         activeTab === "nocode"
                           ? "bg-[#00B8D4] text-[#04131A]"
-                          : "text-[#4A5B73] hover:text-[#07111F]",
+                          : "text-[#4A5B73] hover:text-[#0B1220]",
                       )}
                     >
-                      Store owner (no-code)
+                      Store owner
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveTab("builder")}
                       className={cn(
-                        "rounded-md px-3.5 py-1.5 transition",
+                        "rounded-md px-3 py-1.5 transition",
                         activeTab === "builder"
                           ? "bg-[#00B8D4] text-[#04131A]"
-                          : "text-[#4A5B73] hover:text-[#07111F]",
+                          : "text-[#4A5B73] hover:text-[#0B1220]",
                       )}
                     >
-                      Builder &amp; code (0–100)
+                      Builder &amp; code
                     </button>
                   </div>
                 </div>
 
                 {activeTab === "nocode" ? (
-                  <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-                    {issues.map((item) => (
+                  <div className="space-y-3 p-4 sm:p-5">
+                    {issues.map((item, index) => (
                       <article
                         key={item.id}
-                        className="flex flex-col justify-between rounded-xl border border-[#C5D3E8] bg-[#F2F6FC] p-4"
+                        className="rounded-lg border border-[#D7E0EE] bg-[#FCFDFE] p-4 sm:p-5"
                       >
-                        <div>
-                          <span className="border border-[#E8C46A] bg-[#FFF8E6] px-2 py-0.5 text-[11px] font-semibold text-[#7A5200]">
-                            Issue found (free)
-                          </span>
-                          <h3 className="mt-2.5 text-sm font-bold text-[#07111F]">
-                            {item.title}
-                          </h3>
-                          <p className={`mt-1.5 text-xs ${mute}`}>
-                            {item.customerImpact}
-                          </p>
-                          <p className="mt-2 text-xs text-[#6B7C94]">
-                            {item.freeFinding}
-                          </p>
-                        </div>
-                        <div className="mt-4 border-t border-[#C5D3E8] pt-3">
-                          {isSubscribed ? (
-                            <div className="space-y-2">
-                              <p
-                                className={`text-[11px] font-bold uppercase tracking-wide ${cyanText}`}
-                              >
-                                Unlocked AI fix
-                              </p>
-                              <p className="text-xs text-[#07111F]">
-                                {item.unlockedFix}
-                              </p>
-                              <p className="text-[11px] text-[#7A5200]">
-                                {item.devTodo}
-                              </p>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  try {
-                                    sessionStorage.setItem(
-                                      "shelfseo-send-fix",
-                                      JSON.stringify({
-                                        prompt: `${item.unlockedFix} ${item.devTodo}`,
-                                        issueId: item.id,
-                                      }),
-                                    );
-                                  } catch {
-                                    // ignore
-                                  }
-                                  router.push(
-                                    "/workspace?tab=studio&from=fix",
-                                  );
-                                }}
-                                className="w-full rounded-md border border-[#00B8D4]/50 bg-white px-3 py-2 text-xs font-semibold text-[#008CA3] hover:bg-[#00B8D4] hover:text-[#04131A]"
-                              >
-                                Send fix to Code Studio →
-                              </button>
-                            </div>
-                          ) : (
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <span className="rounded-md bg-[#0B1220] px-2 py-0.5 font-mono text-[10px] font-bold text-[#7AD4E4]">
+                              #{index + 1}
+                            </span>
+                            <span className="rounded-md border border-[#D7E0EE] bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#6B7C94]">
+                              Issue · free
+                            </span>
+                          </div>
+                          {!isSubscribed ? (
                             <button
                               type="button"
                               onClick={unlockFixes}
                               className={cn(
-                                "w-full rounded-md px-3 py-2 text-xs font-semibold transition",
+                                "rounded-md px-3 py-1.5 text-xs font-bold transition",
                                 cyan,
                               )}
                             >
                               Subscribe to unlock AI fix
                             </button>
-                          )}
+                          ) : null}
                         </div>
+                        <h3 className="mt-3 text-base font-bold tracking-tight text-[#0B1220]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#334155]">
+                          {item.freeFinding}
+                        </p>
+                        <p className="mt-2 text-xs font-semibold text-[#008CA3]">
+                          Why it matters: {item.customerImpact}
+                        </p>
+                        {isSubscribed ? (
+                          <div className="mt-4 rounded-md border border-[#99E6F0] bg-[#E6FAFD] p-3.5">
+                            <p className="text-[10px] font-bold uppercase tracking-wide text-[#008CA3]">
+                              Unlocked AI fix
+                            </p>
+                            <p className="mt-1.5 text-sm text-[#0B1220]">
+                              {item.unlockedFix}
+                            </p>
+                            <p className="mt-2 text-xs text-[#6B7C94]">
+                              {item.devTodo}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                try {
+                                  sessionStorage.setItem(
+                                    "shelfseo-send-fix",
+                                    JSON.stringify({
+                                      prompt: `${item.unlockedFix} ${item.devTodo}`,
+                                      issueId: item.id,
+                                    }),
+                                  );
+                                } catch {
+                                  // ignore
+                                }
+                                router.push(
+                                  "/workspace?tab=studio&from=fix",
+                                );
+                              }}
+                              className="mt-3 rounded-md border border-[#D7E0EE] bg-white px-3 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4]"
+                            >
+                              Send fix to Code Studio →
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="mt-4 rounded-md border border-dashed border-[#7AD4E4] bg-[#F0FBFD] px-3.5 py-3 text-xs text-[#0B1220]">
+                            <span className="font-bold text-[#008CA3]">
+                              Locked AI solution:{" "}
+                            </span>
+                            Plain-English steps + code diffs ready after
+                            subscribe.
+                          </div>
+                        )}
                       </article>
                     ))}
                   </div>
                 ) : (
-                  <div className="mt-5 space-y-4 rounded-xl border border-[#C5D3E8] bg-[#07111F] p-5 text-white">
+                  <div className="space-y-4 bg-[#0B1220] p-5 text-white">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
                         <h3 className="text-sm font-bold">
@@ -712,18 +741,24 @@ export function ShelfSeoLandingPage({
                   </div>
                 )}
 
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 border-t border-[#E6EDF7] bg-[#F8FAFD] px-5 py-4 sm:px-6">
                   <Link
                     href={`/free-url-test?url=${encodeURIComponent(url)}&scan=1`}
-                    className="rounded-md border border-[#C5D3E8] bg-white px-3.5 py-2 text-xs font-semibold text-[#4A5B73] hover:border-[#00B8D4] hover:text-[#07111F]"
+                    className="rounded-md bg-[#0B1220] px-3.5 py-2 text-xs font-semibold text-[#7AD4E4] hover:bg-[#152036]"
                   >
                     Open full Free URL Test
                   </Link>
                   <Link
                     href="/workspace?tab=autopilot"
-                    className="rounded-md border border-[#C5D3E8] bg-white px-3.5 py-2 text-xs font-semibold text-[#4A5B73] hover:border-[#00B8D4] hover:text-[#07111F]"
+                    className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4]"
                   >
                     Open Autopilot
+                  </Link>
+                  <Link
+                    href="/projects"
+                    className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4]"
+                  >
+                    Open Projects hub
                   </Link>
                 </div>
               </div>
