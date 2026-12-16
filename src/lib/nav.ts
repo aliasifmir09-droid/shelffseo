@@ -85,12 +85,12 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     ],
   },
   {
-    title: "Websites & trust",
+    title: "NYC & trust",
     links: [
-      { href: "/websites", label: "Website packages" },
-      { href: "/portfolio", label: "Portfolio" },
-      { href: "/technology", label: "Technology" },
-      { href: "/website-architecture", label: "Architecture" },
+      { href: "/nyc-seo-agency", label: "NYC SEO agency" },
+      { href: "/nyc-website-development", label: "NYC websites" },
+      { href: "/brooklyn-seo", label: "Brooklyn SEO" },
+      { href: "/manhattan-seo", label: "Manhattan SEO" },
       { href: "/team", label: "Team" },
       { href: "/security", label: "Security" },
     ],

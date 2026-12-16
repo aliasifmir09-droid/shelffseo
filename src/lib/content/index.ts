@@ -31,6 +31,7 @@ export * from "./proof";
 export * from "./technology";
 export * from "./integrations";
 export * from "./portfolio";
+export * from "./nyc-landings";
 
 export const serviceCollections = {
   seo: { path: "/seo", label: "SEO", items: seoServices },
@@ -139,6 +140,19 @@ export function allMarketingPaths(): string[] {
   }
   for (const landing of nationalLandings) {
     if (!paths.includes(landing.path)) paths.push(landing.path);
+  }
+  for (const landing of [
+    "/nyc-seo-agency",
+    "/nyc-website-development",
+    "/manhattan-seo",
+    "/brooklyn-seo",
+    "/nyc-local-seo",
+    "/nyc-website-from-1000",
+    "/seo-for-nyc-law-firms",
+    "/seo-for-nyc-medical-practices",
+    "/seo-for-nyc-contractors",
+  ]) {
+    if (!paths.includes(landing)) paths.push(landing);
   }
   return paths;
 }

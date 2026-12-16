@@ -89,6 +89,7 @@ type Props = {
   submitLabel?: string;
   defaultWebsite?: string;
   defaultLocation?: string;
+  defaultState?: string;
   onSuccess?: () => void;
 };
 
@@ -99,6 +100,7 @@ export function LeadForm({
   submitLabel = "Submit request",
   defaultWebsite = "",
   defaultLocation = "",
+  defaultState = "",
   onSuccess,
 }: Props) {
   const [status, setStatus] = useState<"idle" | "ok" | "error">("idle");
@@ -301,7 +303,7 @@ export function LeadForm({
         </label>
         <label className="block text-sm">
           <span className="mb-1.5 block font-medium">State</span>
-          <select name="state" required className={field} defaultValue="">
+          <select name="state" required className={field} defaultValue={defaultState}>
             <option value="" disabled>
               Select state
             </option>

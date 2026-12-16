@@ -94,17 +94,18 @@ export default function ContactPage() {
           <div>
             <p className="ss-eyebrow">Consultation booking</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Book a call after you submit the form
+              Book an NYC consultation
             </h2>
             <p className="mt-4 text-[var(--ss-ink-soft)]">
               Choose “Book a calendar consultation” in the form preference field. We confirm a
               time by email until a live calendar embed (Cal.com / Calendly) is connected for this
-              workspace. No fake booking widget.
+              workspace. No fake booking widget and no placeholder phone number.
             </p>
             <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
-              <li>• 15-minute SEO or website review</li>
+              <li>• 15-minute NYC website or SEO review</li>
               <li>• National SEO assessment walkthrough</li>
               <li>• Corporate growth assessment kickoff</li>
+              <li>• $1,000 starter vs Growth vs Corporate packaging</li>
             </ul>
           </div>
           <div className="ss-card p-6">

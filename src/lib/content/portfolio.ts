@@ -125,26 +125,26 @@ export const portfolioProjects: PortfolioProject[] = [
 export const flagshipCaseStudy = {
   slug: "sample-local-growth-website",
   label: "Sample case study",
-  client: "Sample · Multi-location local service brand",
+  client: "Sample · Multi-borough NYC local service brand",
   challenge:
-    "An outdated website generated brand searches but lost high-intent service queries and mobile leads.",
+    "An outdated New York website generated brand searches but lost high-intent borough queries and mobile leads.",
   found: [
     "14 pages with duplicate titles",
     "Missing LocalBusiness schema",
     "Mobile LCP below target on homepage",
-    "No dedicated high-intent service pages",
+    "No dedicated Brooklyn/Manhattan service pages",
   ],
   strategy:
-    "Rebuild the site on an SEO Starter/Growth hybrid scope, prioritize conversion CTAs, then run an SEO Fix Sprint and connect dashboard reporting.",
+    "Rebuild on an SEO Starter/Growth hybrid for NYC, prioritize conversion CTAs, run an SEO Fix Sprint, and connect dashboard reporting.",
   design:
-    "Clear service hierarchy, proof sections, mobile sticky call/estimate bar, and location cards.",
+    "Clear service hierarchy, borough proof sections, mobile sticky call/estimate bar, and location cards.",
   development:
     "Five core templates, analytics events, form routing, and performance budget for mobile.",
   seoWork: [
     "Metadata system",
     "Schema",
     "Internal links",
-    "Service-area page outline",
+    "Borough service-area outline",
     "Re-scan after launch",
   ],
   technology: [
@@ -156,13 +156,13 @@ export const flagshipCaseStudy = {
   beforeAfter: {
     before: "Brochure homepage · buried CTAs · thin service pages · no verification loop",
     after:
-      "Service-led IA · mobile CTAs · crawlable pages · Detected→Verified workflow in dashboard",
+      "Service-led IA · mobile CTAs · borough pages · Detected→Verified workflow in dashboard",
   },
   results:
-    "Sample labeled outcome: clearer lead path, technical issues moved to verified, and a monthly SEO retainer started after launch.",
+    "Sample labeled outcome: clearer NYC lead path, technical issues moved to verified, and a monthly local SEO retainer started after launch.",
   quote:
     "We did not need another pretty mockup. We needed to see what was wrong, what shipped, and what improved.",
-  quoteRole: "Sample · Marketing lead",
+  quoteRole: "Sample · NYC marketing lead",
 };
 
 export function getPortfolioProject(slug: string) {

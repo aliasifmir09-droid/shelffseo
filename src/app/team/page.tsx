@@ -48,7 +48,9 @@ export default function TeamPage() {
             <p>{company.location}</p>
             <p>{company.serviceArea}</p>
             <p>{company.phoneNote}</p>
+            <p className="pt-2">{company.googleBusinessProfileNote}</p>
           </div>
+          <p className="mt-6 text-sm text-[var(--ss-ink-soft)]">{company.nycNiche}</p>
         </div>
       </section>
       <section className="ss-container grid gap-4 py-14 md:grid-cols-3">

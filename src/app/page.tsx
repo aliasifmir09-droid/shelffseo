@@ -39,10 +39,16 @@ export default function HomePage() {
                 Analyze my website
               </Link>
               <Link
-                href="/start-project"
+                href="/websites"
                 className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
               >
-                Start a project
+                Start a website project
+              </Link>
+              <Link
+                href="/contact#book"
+                className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+              >
+                Book an NYC consultation
               </Link>
             </div>
             <p className="mt-5 text-sm font-medium text-[var(--ss-ink-soft)]">
@@ -67,6 +73,65 @@ export default function HomePage() {
       </section>
 
       <DualPathsSection />
+
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container grid gap-10 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <p className="ss-eyebrow">NYC headquarters niche</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {company.nycHeadline}
+            </h2>
+            <p className="mt-4 text-base text-[var(--ss-ink-soft)]">{company.nycSupporting}</p>
+            <p className="mt-3 text-sm font-medium text-[var(--ss-ink)]">{company.nycNiche}</p>
+            <p className="mt-4 text-sm text-[var(--ss-ink-soft)]">{company.nycAdvantage}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {company.nycFocusIndustries.map((item) => (
+                <span
+                  key={item}
+                  className="rounded-md border border-[var(--ss-border)] bg-[var(--ss-bg)] px-3 py-1.5 text-xs font-medium"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/nyc-seo-agency"
+                className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                NYC SEO agency
+              </Link>
+              <Link
+                href="/nyc-website-from-1000"
+                className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+              >
+                NYC website from $1,000
+              </Link>
+              <Link
+                href="/brooklyn-seo"
+                className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+              >
+                Brooklyn SEO
+              </Link>
+            </div>
+          </div>
+          <div className="ss-card p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
+              NYC competitive edge
+            </p>
+            <ul className="mt-4 space-y-3 text-sm text-[var(--ss-ink-soft)]">
+              <li>• Faster audits than age-and-award agencies</li>
+              <li>• SEO-first websites with Fix Sprint follow-through</li>
+              <li>• AI visibility as a measurable service</li>
+              <li>• Clear fixed scopes and $1,000 local entry offer</li>
+              <li>• Dashboard: Detected → Recommended → Verified</li>
+            </ul>
+            <p className="mt-5 text-xs text-[var(--ss-ink-soft)]">
+              {company.googleBusinessProfileNote}
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] text-white">
         <div className="ss-container grid gap-10 py-16 lg:grid-cols-2 lg:items-center">

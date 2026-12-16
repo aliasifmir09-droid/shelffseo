@@ -31,13 +31,30 @@ export const company = {
   phoneNote: "Use the contact form on this page — or email hello@shelfseo.com",
   location: "New York, NY (headquarters)",
   serviceArea: "Businesses across the United States · HQ in New York City",
+  nycNiche:
+    "SEO-first websites and AI visibility for NYC professional-service companies and growing businesses.",
+  nycHeadline: "SEO-first websites and AI visibility for New York businesses.",
+  nycSupporting:
+    "ShelfSEO audits your website, shows what is blocking search visibility, fixes the highest-impact problems, and builds the digital experiences your business needs to grow.",
+  nycAdvantage:
+    "Traditional agencies design and deliver a website. ShelfSEO audits, designs, builds, optimizes, deploys, measures, and shows the customer what improved.",
+  nycFocusIndustries: [
+    "Law firms",
+    "Medical and dental practices",
+    "Real estate and property companies",
+    "Financial and professional services",
+    "Contractors and local service companies",
+    "B2B and SaaS companies",
+  ],
+  googleBusinessProfileNote:
+    "Google Business Profile for the NYC headquarters should be claimed and maintained as trust proof — publish a real phone and address there once available.",
   trustPoints: [
     "NYC-based team serving businesses nationwide",
-    "Page-by-page audits with clear priorities",
-    "Detected → recommended → in progress → verified",
+    "SEO-first websites with Detected → Verified reporting",
+    "AI visibility alongside classic SEO",
+    "$1,000 starter for local acquisition",
     "Human approval before deployment",
-    "Before-and-after reporting",
-    "Websites, apps, and software when SEO needs a bigger fix",
+    "Before-and-after proof after re-scan",
   ],
   primaryServices: [
     {
