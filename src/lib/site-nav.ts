@@ -63,13 +63,13 @@ export const solutionLinks: NavLink[] = [
 ];
 
 export const resourceLinks: NavLink[] = [
-  { href: "/free-url-test?scan=1", label: "Free URL test" },
+  { href: "/learn", label: "High-intent guides" },
+  { href: "/learn/ai-shopping-agent-readiness", label: "AI shopping readiness" },
+  { href: "/learn/product-schema-rich-results", label: "Product schema fixes" },
+  { href: "/compare/shelfseo-vs-semrush", label: "ShelfSEO vs Semrush" },
   { href: "/methodology", label: "Methodology" },
-  { href: "/compare", label: "Compare vs Semrush & Ahrefs" },
-  { href: "/competitive-audit", label: "Market audit" },
   { href: "/integrations", label: "Integrations" },
   { href: "/security", label: "Security" },
-  { href: "/privacy", label: "Privacy" },
   { href: "/pricing", label: "Pricing" },
 ];
 
@@ -98,9 +98,10 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Resources",
     links: [
-      { href: "/compare", label: "Compare" },
+      { href: "/learn", label: "Guides" },
+      { href: "/learn/ai-shopping-agent-readiness", label: "AI shopping readiness" },
+      { href: "/compare/shelfseo-vs-semrush", label: "vs Semrush" },
       { href: "/integrations", label: "Integrations" },
-      { href: "/competitive-audit", label: "Market audit" },
       { href: "/security", label: "Security" },
       { href: "/privacy", label: "Privacy" },
     ],
