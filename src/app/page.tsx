@@ -38,6 +38,8 @@ const featuredWork = [
     idea:
       "A local flower delivery brand redesigned around same-day search intent, clear order cutoffs, and expansion-ready city pages.",
     accent: "#2563EB",
+    shipped: "Same-day NYC intent + delivery rules on the primary landing experience",
+    visualTone: "#EEF2FF",
   },
   {
     slug: "stevdan-prints",
@@ -47,6 +49,8 @@ const featuredWork = [
     idea:
       "A Hicksville print facility given a live-priced nationwide storefront — artwork upload, checkout, and SEO product paths.",
     accent: "#0B1220",
+    shipped: "Live quantity pricing, artwork upload, and checkout for U.S. shipping",
+    visualTone: "#F1F5F9",
   },
   {
     slug: "jetaeris-national-charter",
@@ -56,6 +60,8 @@ const featuredWork = [
     idea:
       "A USA charter brand with trip-first quote intake, route and city SEO surfaces, and calm high-ticket trust.",
     accent: "#1D4ED8",
+    shipped: "Trip quote funnel with route and city SEO architecture",
+    visualTone: "#EFF6FF",
   },
   {
     slug: "petshiwu-ecommerce",
@@ -65,6 +71,8 @@ const featuredWork = [
     idea:
       "A full pet commerce stack — catalog, admin, nationwide delivery messaging, and growth-ready category SEO.",
     accent: "#0F766E",
+    shipped: "Storefront + admin platform with nationwide delivery positioning",
+    visualTone: "#F0FDFA",
   },
 ];
 
@@ -148,15 +156,19 @@ export default function HomePage() {
                   }`}
                 >
                   <div
-                    className={`relative min-h-[260px] overflow-hidden sm:min-h-[320px] ${
+                    className={`relative min-h-[300px] overflow-hidden sm:min-h-[380px] ${
                       large ? "" : "lg:order-2"
                     }`}
                     style={{
                       background: `linear-gradient(155deg, ${project.accent} 0%, #070B14 72%)`,
                     }}
                   >
-                    <div className="absolute inset-6 rounded-xl border border-white/15 bg-white/[0.97] shadow-2xl sm:inset-8">
-                      <div className="flex items-center gap-1.5 border-b border-black/5 px-3 py-2.5">
+                    {/* Desktop frame */}
+                    <div
+                      className="absolute left-5 right-[22%] top-6 overflow-hidden rounded-xl border border-white/20 bg-white shadow-2xl sm:left-8 sm:right-[26%] sm:top-8"
+                      style={{ backgroundColor: project.visualTone }}
+                    >
+                      <div className="flex items-center gap-1.5 border-b border-black/5 bg-white px-3 py-2.5">
                         <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
                         <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
                         <span className="h-2 w-2 rounded-full bg-[#28C840]" />
@@ -164,16 +176,38 @@ export default function HomePage() {
                           {host}
                         </span>
                       </div>
-                      <div className="space-y-3 px-5 py-6">
-                        <div className="h-2.5 w-1/3 rounded bg-black/10" />
-                        <div className="h-2.5 w-2/3 rounded bg-black/8" />
-                        <div className="mt-6 grid grid-cols-3 gap-3">
-                          <div className="aspect-[4/3] rounded-lg bg-black/[0.04]" />
-                          <div className="aspect-[4/3] rounded-lg bg-black/[0.04]" />
-                          <div className="aspect-[4/3] rounded-lg bg-black/[0.04]" />
+                      <div className="space-y-3 px-4 py-5 sm:px-5">
+                        <div className="h-2 w-1/4 rounded bg-black/15" />
+                        <div className="h-3 w-3/5 rounded bg-black/10" />
+                        <div className="h-2 w-2/5 rounded bg-black/8" />
+                        <div className="mt-4 grid grid-cols-3 gap-2">
+                          <div className="aspect-[4/3] rounded-md bg-white/80 shadow-sm" />
+                          <div className="aspect-[4/3] rounded-md bg-white/80 shadow-sm" />
+                          <div className="aspect-[4/3] rounded-md bg-white/80 shadow-sm" />
+                        </div>
+                        <div className="mt-2 rounded-md border border-black/5 bg-white/90 px-3 py-2">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-black/40">
+                            Shipped feature
+                          </p>
+                          <p className="mt-1 line-clamp-2 text-[11px] font-medium text-black/70">
+                            {project.shipped}
+                          </p>
                         </div>
                       </div>
                     </div>
+                    {/* Mobile frame */}
+                    <div className="absolute bottom-5 right-4 w-[78px] overflow-hidden rounded-[1.1rem] border-[3px] border-white/25 bg-white shadow-xl sm:bottom-8 sm:right-7 sm:w-[96px]">
+                      <div className="mx-auto mt-1.5 h-1 w-8 rounded-full bg-black/10" />
+                      <div className="space-y-1.5 px-1.5 py-2" style={{ backgroundColor: project.visualTone }}>
+                        <div className="h-1.5 w-2/3 rounded bg-black/15" />
+                        <div className="h-1 w-full rounded bg-black/8" />
+                        <div className="aspect-[3/4] rounded-md bg-white/85 shadow-sm" />
+                        <div className="h-1.5 w-full rounded bg-black/10" />
+                      </div>
+                    </div>
+                    <p className="absolute bottom-3 left-5 font-mono text-[9px] uppercase tracking-[0.14em] text-white/45 sm:left-8">
+                      Desktop + mobile preview
+                    </p>
                   </div>
                   <div className={`flex flex-col justify-center p-8 sm:p-10 ${large ? "" : "lg:order-1"}`}>
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ss-teal)]">
@@ -183,17 +217,34 @@ export default function HomePage() {
                       {project.name}
                     </h3>
                     <p className="mt-2 text-sm font-medium text-[var(--ss-ink-soft)]">
-                      {project.role}
+                      ShelfSEO role · {project.role}
                     </p>
                     <p className="mt-5 text-base leading-relaxed text-[var(--ss-ink-soft)]">
                       {project.idea}
                     </p>
-                    {study?.results ? (
-                      <p className="mt-4 text-sm leading-relaxed text-[var(--ss-ink)]">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
-                          Result ·{" "}
-                        </span>
-                        {study.results}
+                    {study ? (
+                      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-3.5">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
+                            Before
+                          </p>
+                          <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[var(--ss-ink)]">
+                            {study.before}
+                          </p>
+                        </div>
+                        <div className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-3.5">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--ss-teal)]">
+                            After
+                          </p>
+                          <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[var(--ss-ink)]">
+                            {study.after}
+                          </p>
+                        </div>
+                      </div>
+                    ) : null}
+                    {study?.timeline ? (
+                      <p className="mt-4 font-mono text-[11px] text-[var(--ss-ink-soft)]">
+                        Timeline · {study.timeline}
                       </p>
                     ) : null}
                     <div className="mt-8 flex flex-wrap gap-4 text-sm font-semibold">
