@@ -90,47 +90,56 @@ export function MerchantReadinessView({
     }
   }
 
+  const passCount = findings.filter((f) => f.status === "pass").length;
+  const warnCount = findings.filter((f) => f.status === "warn").length;
+  const failCount = findings.filter((f) => f.status === "fail").length;
+
   return (
-    <div className="rounded-2xl border border-[#1E5631]/20 bg-[#F5EFE2] p-6 text-[#1A1A1A]">
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1E5631]/15 pb-5">
-        <div>
+    <div className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white text-[#0B1220] shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6EDF7] bg-[#F8FAFD] px-5 py-4 sm:px-6">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-block rounded-full bg-[#1E5631] px-3 py-1 text-xs font-semibold text-white">
+            <span className="rounded-md bg-[#00B8D4] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#04131A]">
               No-Code SEO & Readiness Mode
             </span>
             {sampleMode ? (
-              <span className="inline-block rounded-full border border-[#C98A1E]/40 bg-[#FDF3DC] px-3 py-1 text-xs font-semibold text-[#7A4F01]">
+              <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
                 Sample / preview scan
               </span>
             ) : null}
             {!unlockFixes ? (
-              <span className="inline-block rounded-full border border-[#1E5631]/25 bg-white px-3 py-1 text-xs font-semibold text-[#1E5631]">
+              <span className="rounded-md border border-[#00B8D4]/40 bg-[#E6F9FC] px-2.5 py-1 text-[11px] font-semibold text-[#008CA3]">
                 Problems free · fixes on subscribe
               </span>
             ) : null}
           </div>
-          <h2 className="mt-2 text-xl font-bold">
+          <h2 className="mt-2 text-xl font-bold tracking-tight">
             How Ready Your Store Is for Search & AI Shopping
           </h2>
-          <p className="mt-1 text-sm text-[#3F3F3F]">
+          <p className="mt-1 text-sm text-[#4A5B73]">
             Review what shoppers and AI agents see on your page in plain
             English—no coding required.
           </p>
-          <p className="mt-1 break-all text-xs text-[#5A5A5A]">{url}</p>
+          <p className="mt-1 break-all font-mono text-[11px] text-[#6B7C94]">
+            {url}
+          </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-[#1E5631]/20 bg-white px-4 py-2.5 text-right">
-            <div className="text-[11px] font-medium uppercase tracking-wide text-[#5A5A5A]">
+          <div className="min-w-[112px] rounded-lg border border-[#D7E0EE] bg-white px-4 py-2.5 text-right">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
               Readiness Score
             </div>
-            <div className="text-2xl font-bold text-[#1E5631]">{score}/100</div>
+            <div className="text-2xl font-bold tabular-nums text-[#008CA3]">
+              {score}
+              <span className="text-sm font-semibold text-[#6B7C94]">/100</span>
+            </div>
           </div>
           <div
-            className={`rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+            className={`rounded-lg border px-4 py-2.5 text-xs font-semibold ${
               agentCanBuy
-                ? "border-[#1E5631]/30 bg-[#E6F2EA] text-[#1E5631]"
-                : "border-[#C93B3B]/35 bg-[#FDECEC] text-[#8E1D1D]"
+                ? "border-[#99E6F0] bg-[#E6FAFD] text-[#008CA3]"
+                : "border-[#D7E0EE] bg-white text-[#0B1220]"
             }`}
           >
             {agentCanBuy ? "AI Can Complete Checkout" : "AI Checkout Needs Setup"}
@@ -138,36 +147,54 @@ export function MerchantReadinessView({
         </div>
       </div>
 
-      <div className="mt-5 space-y-4">
+      <div className="grid grid-cols-2 gap-px border-b border-[#E6EDF7] bg-[#E6EDF7] sm:grid-cols-4">
+        {[
+          { label: "Findings", value: String(findings.length) },
+          { label: "Passing", value: String(passCount) },
+          { label: "Review", value: String(warnCount) },
+          { label: "Action", value: String(failCount) },
+        ].map((metric) => (
+          <div key={metric.label} className="bg-white px-4 py-3">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+              {metric.label}
+            </p>
+            <p className="mt-0.5 text-lg font-bold tabular-nums tracking-tight text-[#0B1220]">
+              {metric.value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-3 p-4 sm:p-5">
         {findings.map((item) => {
           const isOpen = showTechDetailsId === item.id;
           const badgeClasses =
             item.status === "pass"
-              ? "bg-[#E6F2EA] text-[#1E5631] border-[#1E5631]/30"
+              ? "border-[#99E6F0] bg-[#E6FAFD] text-[#008CA3]"
               : item.status === "warn"
-                ? "bg-[#FDF3DC] text-[#7A4F01] border-[#C98A1E]/40"
-                : "bg-[#FDECEC] text-[#8E1D1D] border-[#C93B3B]/35";
+                ? "border-[#D7E0EE] bg-white text-[#0B1220]"
+                : "border-[#C5D3E8] bg-[#F4F7FB] text-[#0B1220]";
 
           const statusText =
             item.status === "pass"
               ? "Good"
               : item.status === "warn"
-                ? "Needs Attention"
+                ? "Review"
                 : "Action Needed";
 
           return (
-            <div
+            <article
               key={item.id}
-              className="rounded-xl border border-[#1E5631]/15 bg-white p-5"
+              className="rounded-lg border border-[#D7E0EE] bg-[#FCFDFE] p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeClasses}`}
+                    className={`rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${badgeClasses}`}
                   >
                     {statusText}
                   </span>
-                  <span className="text-xs font-semibold text-[#1E5631]">
+                  <span className="text-xs font-semibold text-[#008CA3]">
                     {getCategoryLabel(item.category)}
                   </span>
                 </div>
@@ -179,7 +206,7 @@ export function MerchantReadinessView({
                         <button
                           type="button"
                           onClick={() => handleCopyDevBrief(item)}
-                          className="rounded-lg border border-[#1E5631] bg-[#F5EFE2] px-3 py-1.5 text-xs font-semibold text-[#1E5631] transition hover:bg-[#EAE0CA]"
+                          className="rounded-md border border-[#D7E0EE] bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1220] transition hover:border-[#00B8D4]"
                         >
                           {copiedId === item.id
                             ? "Copied Dev Brief"
@@ -190,7 +217,7 @@ export function MerchantReadinessView({
                           <button
                             type="button"
                             onClick={() => onOpenDeveloperDiff(item.patchId!)}
-                            className="rounded-lg bg-[#1E5631] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#164024]"
+                            className="rounded-md bg-[#00B8D4] px-3 py-1.5 text-xs font-bold text-[#04131A] transition hover:bg-[#33CBE0]"
                           >
                             Developer Code Diff
                           </button>
@@ -200,7 +227,7 @@ export function MerchantReadinessView({
                       <button
                         type="button"
                         onClick={() => onRequestSubscribe?.()}
-                        className="rounded-lg border border-[#1E5631]/30 bg-[#F5EFE2] px-3 py-1.5 text-xs font-semibold text-[#1E5631] transition hover:bg-[#EAE0CA]"
+                        className="rounded-md bg-[#00B8D4] px-3 py-1.5 text-xs font-bold text-[#04131A] transition hover:bg-[#33CBE0]"
                       >
                         Unlock fix
                       </button>
@@ -209,15 +236,15 @@ export function MerchantReadinessView({
                 ) : null}
               </div>
 
-              <h3 className="mt-3 text-base font-bold text-[#1A1A1A]">
+              <h3 className="mt-3 text-base font-bold tracking-tight text-[#0B1220]">
                 {item.plainTitle}
               </h3>
-              <p className="mt-1 text-sm text-[#3F3F3F]">
+              <p className="mt-1 text-sm leading-relaxed text-[#4A5B73]">
                 {item.plainExplanation}
               </p>
 
-              <div className="mt-3 rounded-lg bg-[#F5EFE2]/70 p-3 text-xs text-[#222222]">
-                <span className="font-semibold text-[#1E5631]">
+              <div className="mt-3 rounded-md border border-[#D7E0EE] bg-white p-3 text-xs text-[#0B1220]">
+                <span className="font-semibold text-[#008CA3]">
                   What you should do:{" "}
                 </span>
                 {item.merchantAction}
@@ -229,7 +256,7 @@ export function MerchantReadinessView({
                   onClick={() =>
                     setShowTechDetailsId(isOpen ? null : item.id)
                   }
-                  className="text-xs font-medium text-[#555555] underline hover:text-[#1A1A1A]"
+                  className="text-xs font-medium text-[#4A5B73] underline underline-offset-2 hover:text-[#0B1220]"
                 >
                   {isOpen
                     ? "Hide developer technical note"
@@ -237,19 +264,23 @@ export function MerchantReadinessView({
                 </button>
 
                 {isOpen ? (
-                  <div className="mt-2 rounded-lg border border-black/10 bg-[#FAFAFA] p-3 text-xs text-[#333333]">
+                  <div className="mt-2 rounded-md border border-[#D7E0EE] bg-[#F8FAFD] p-3 font-mono text-[11px] text-[#4A5B73]">
                     <p>
-                      <span className="font-semibold">Evidence:</span>{" "}
+                      <span className="font-semibold text-[#0B1220]">
+                        Evidence:
+                      </span>{" "}
                       {item.technicalEvidence}
                     </p>
                     <p className="mt-1">
-                      <span className="font-semibold">Code action:</span>{" "}
+                      <span className="font-semibold text-[#0B1220]">
+                        Code action:
+                      </span>{" "}
                       {item.technicalFix}
                     </p>
                   </div>
                 ) : null}
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
