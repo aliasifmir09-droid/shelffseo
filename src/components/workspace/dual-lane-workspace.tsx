@@ -34,14 +34,14 @@ export function DualLaneWorkspace({
   onRequestDeploy: (selectedFilePath: string) => void;
 }) {
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3 p-3">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E5631]/15 bg-white/80 px-4 py-2.5">
-        <p className="text-xs text-[#3F3F3F]">
-          <span className="font-semibold text-[#1E5631]">Two lanes:</span>{" "}
+    <div className="flex h-full min-h-0 flex-col gap-3 bg-[#F4F7FB] p-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-lg border border-[#D7E0EE] bg-white px-4 py-2.5 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+        <p className="text-xs text-[#4A5B73]">
+          <span className="font-semibold text-[#008CA3]">Two lanes:</span>{" "}
           Store Owner (no-code) plain-English fixes · Builder dark studio with
           Auto-approve OFF
         </p>
-        <p className="text-[11px] text-[#5A5A5A]">
+        <p className="text-[11px] text-[#6B7C94]">
           Send to Code Studio keeps TODOs for keys &amp; live endpoints
         </p>
       </div>

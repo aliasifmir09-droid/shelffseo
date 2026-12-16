@@ -56,20 +56,22 @@ export function AgentPrompt({
   }
 
   return (
-    <div className="border-b border-border bg-[#f7fbf9] px-4 py-3">
+    <div className="border-b border-[#D7E0EE] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-sm font-semibold tracking-tight">Auto agent prompt</p>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm font-semibold tracking-tight text-[#0B1220]">
+            Auto agent prompt
+          </p>
+          <p className="text-xs text-[#6B7C94]">
             TypeScript storefront edits + Python helpers from one prompt
           </p>
         </div>
-        <label className="flex cursor-pointer items-center gap-2 text-xs">
+        <label className="flex cursor-pointer items-center gap-2 text-xs text-[#4A5B73]">
           <input
             type="checkbox"
             checked={autoApply}
             onChange={(e) => onAutoApplyChange(e.target.checked)}
-            className="size-3.5 accent-[var(--primary)]"
+            className="size-3.5 accent-[#00B8D4]"
           />
           Auto-approve artifacts
         </label>
@@ -78,7 +80,7 @@ export function AgentPrompt({
       <Textarea
         value={prompt}
         onChange={(e) => setPrompt(e.target.value)}
-        className="mt-3 min-h-20 rounded-md bg-white font-mono text-xs"
+        className="mt-3 min-h-20 rounded-md border-[#D7E0EE] bg-[#F8FAFD] font-mono text-xs text-[#0B1220] focus-visible:border-[#00B8D4]"
         placeholder="e.g. Add Product schema and a Python validator…"
       />
 
@@ -88,7 +90,7 @@ export function AgentPrompt({
             key={preset}
             type="button"
             onClick={() => setPrompt(preset)}
-            className="rounded-md bg-muted px-2 py-1 text-[10px] text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            className="rounded-md border border-[#D7E0EE] bg-[#F8FAFD] px-2 py-1 text-[10px] text-[#4A5B73] hover:border-[#00B8D4] hover:text-[#0B1220]"
           >
             {preset.slice(0, 42)}…
           </button>
@@ -98,14 +100,17 @@ export function AgentPrompt({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button
           size="sm"
-          className="rounded-md"
+          className="rounded-md bg-[#00B8D4] text-[#04131A] hover:bg-[#33CBE0]"
           onClick={run}
           disabled={isPending || !prompt.trim()}
         >
           {isPending ? "Running agent…" : autoApply ? "Run auto agent" : "Plan agent run"}
         </Button>
         {last ? (
-          <Badge variant="outline" className="font-mono text-[10px]">
+          <Badge
+            variant="outline"
+            className="border-[#D7E0EE] font-mono text-[10px] text-[#4A5B73]"
+          >
             {last.mode} · {last.artifacts.length} artifacts · {last.source}
           </Badge>
         ) : null}
@@ -117,11 +122,11 @@ export function AgentPrompt({
 
       {last ? (
         <div className="mt-3 space-y-2">
-          <p className="text-xs text-muted-foreground">{last.message}</p>
+          <p className="text-xs text-[#6B7C94]">{last.message}</p>
           <ol className="space-y-1">
             {last.plan.map((step) => (
-              <li key={step} className="flex gap-2 text-xs text-foreground/80">
-                <span className="mt-1 size-1.5 shrink-0 rounded-full bg-primary" />
+              <li key={step} className="flex gap-2 text-xs text-[#0B1220]/80">
+                <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[#00B8D4]" />
                 {step}
               </li>
             ))}
@@ -131,8 +136,10 @@ export function AgentPrompt({
               <span
                 key={a.id}
                 className={cn(
-                  "rounded-md px-2 py-0.5 font-mono text-[10px]",
-                  a.kind === "python" ? "bg-amber-50 text-amber-950" : "bg-accent text-accent-foreground",
+                  "rounded-md border px-2 py-0.5 font-mono text-[10px]",
+                  a.kind === "python"
+                    ? "border-[#D7E0EE] bg-[#F8FAFD] text-[#4A5B73]"
+                    : "border-[#99E6F0] bg-[#E6FAFD] text-[#008CA3]",
                 )}
               >
                 {a.kind} · {a.path.split("/").pop()} · {a.status}
