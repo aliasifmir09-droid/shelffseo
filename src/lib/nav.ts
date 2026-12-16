@@ -4,7 +4,7 @@ export type NavItem = {
   description?: string;
 };
 
-/** Marketing website navigation — SEO and AI visibility first. */
+/** Marketing website navigation — SEO first, with separate corporate path. */
 export const primaryNav: NavItem[] = [
   { href: "/seo", label: "SEO", description: "Audits, fixes, and growth plans" },
   {
@@ -14,27 +14,22 @@ export const primaryNav: NavItem[] = [
   },
   { href: "/seo/local-seo", label: "Local SEO", description: "NYC and local search" },
   {
-    href: "/seo/ecommerce-seo",
-    label: "Ecommerce SEO",
-    description: "Products, collections, feeds",
+    href: "/corporate",
+    label: "Corporate",
+    description: "Enterprise SEO, websites, software",
   },
-  { href: "/resources", label: "Reports", description: "How audits and reporting work" },
-  {
-    href: "/services#development-support",
-    label: "Development Support",
-    description: "Websites, apps, and software when SEO needs a bigger fix",
-  },
-  { href: "/pricing", label: "Pricing", description: "Audits, fix sprints, monthly SEO" },
-  { href: "/contact", label: "Contact", description: "Consultation or project kickoff" },
+  { href: "/websites/starter", label: "Starter Website", description: "From $1,000" },
+  { href: "/pricing", label: "Pricing", description: "Local and corporate ranges" },
+  { href: "/contact", label: "Contact", description: "Local review or corporate assessment" },
 ];
 
 export const headerCtas = {
   primary: { href: "/audit", label: "Analyze my website" },
   secondary: {
-    href: "/contact?intent=seo-consultation",
-    label: "Book an SEO consultation",
+    href: "/contact?intent=corporate-assessment",
+    label: "Corporate assessment",
   },
-  tertiary: { href: "/start-project", label: "Start a project" },
+  tertiary: { href: "/websites/starter", label: "Starter website" },
 } as const;
 
 /** Product / customer dashboard navigation. */
@@ -48,8 +43,22 @@ export const dashboardNav: NavItem[] = [
   { href: "/dashboard?tab=content", label: "Content" },
   { href: "/dashboard?tab=fixes", label: "Fixes" },
   { href: "/dashboard?tab=reports", label: "Reports" },
-  { href: "/dashboard?tab=development", label: "Development Support" },
+  { href: "/dashboard?tab=development-support", label: "Development Support" },
   { href: "/dashboard?tab=settings", label: "Settings" },
+];
+
+export const corporateDashboardNav: NavItem[] = [
+  { href: "/corporate-dashboard", label: "Executive summary" },
+  { href: "/corporate-dashboard?tab=marketing", label: "Marketing performance" },
+  { href: "/corporate-dashboard?tab=seo", label: "SEO performance" },
+  { href: "/corporate-dashboard?tab=ai", label: "AI visibility" },
+  { href: "/corporate-dashboard?tab=technical", label: "Technical health" },
+  { href: "/corporate-dashboard?tab=content", label: "Content performance" },
+  { href: "/corporate-dashboard?tab=competitors", label: "Competitor comparison" },
+  { href: "/corporate-dashboard?tab=conversion", label: "Conversion results" },
+  { href: "/corporate-dashboard?tab=open", label: "Open work" },
+  { href: "/corporate-dashboard?tab=completed", label: "Completed work" },
+  { href: "/corporate-dashboard?tab=risk", label: "Risk and compliance" },
 ];
 
 export const footerColumns: { title: string; links: NavItem[] }[] = [
@@ -58,35 +67,31 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     links: [
       { href: "/seo", label: "SEO overview" },
       { href: "/seo/seo-audit", label: "SEO audit" },
-      { href: "/seo/technical-seo", label: "Technical SEO" },
       { href: "/seo/ai-search-visibility", label: "AI visibility" },
       { href: "/seo/local-seo", label: "Local SEO" },
-      { href: "/seo/ecommerce-seo", label: "Ecommerce SEO" },
-      { href: "/seo/seo-maintenance", label: "Monthly growth" },
-    ],
-  },
-  {
-    title: "Development support",
-    links: [
       { href: "/websites/starter", label: "Website Starter from $1,000" },
-      { href: "/websites", label: "Websites" },
-      { href: "/ecommerce", label: "Ecommerce" },
-      { href: "/mobile-apps", label: "Mobile apps" },
-      { href: "/software-development", label: "Custom software" },
-      { href: "/ai-solutions", label: "AI automation" },
-      { href: "/maintenance", label: "Maintenance" },
     ],
   },
   {
-    title: "Company",
+    title: "Corporate",
     links: [
-      { href: "/about", label: "About" },
-      { href: "/pricing", label: "Pricing" },
-      { href: "/work", label: "Work" },
-      { href: "/contact", label: "Contact" },
-      { href: "/privacy", label: "Privacy" },
-      { href: "/terms", label: "Terms" },
+      { href: "/corporate", label: "Corporate overview" },
+      { href: "/enterprise-seo", label: "Enterprise SEO" },
+      { href: "/corporate-website-development", label: "Corporate websites" },
+      { href: "/capability-deck", label: "Capability deck" },
+      { href: "/manhattan-digital-agency", label: "Manhattan digital agency" },
+      { href: "/corporate-dashboard", label: "Corporate dashboard sample" },
+    ],
+  },
+  {
+    title: "Trust",
+    links: [
       { href: "/security", label: "Security" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/sla", label: "SLA" },
+      { href: "/support-policy", label: "Support" },
+      { href: "/terms", label: "Terms" },
+      { href: "/contact", label: "Contact" },
     ],
   },
 ];

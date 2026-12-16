@@ -47,16 +47,15 @@ export function organizationJsonLd() {
     name: "ShelfSEO",
     url: SITE_HOST,
     email: "hello@shelfseo.com",
-    telephone: "+1-212-555-0148",
     address: {
       "@type": "PostalAddress",
       addressLocality: "New York",
       addressRegion: "NY",
       addressCountry: "US",
     },
-    areaServed: ["New York City", "United States", "Worldwide"],
+    areaServed: ["Manhattan", "New York City", "United States"],
     description:
-      "SEO and AI visibility agency that audits every page, shows what to fix, implements high-impact improvements, and can build websites or apps when needed.",
+      "NYC-based SEO and digital growth agency for local businesses and corporate teams — enterprise SEO, websites, AI visibility, and software systems.",
   };
 }
 

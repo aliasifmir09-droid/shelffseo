@@ -47,14 +47,12 @@ export default function ContactPage({
                   {company.email}
                 </a>
               </p>
-              <p>
-                Phone:{" "}
-                <a className="font-medium text-[var(--ss-ink)]" href={company.phoneHref}>
-                  {company.phone}
-                </a>
-              </p>
+              <p>{company.phoneNote}</p>
               <p>Location: {company.location}</p>
               <p>Service area: {company.serviceArea}</p>
+              <p className="pt-2">
+                Local path: free website and SEO review · Corporate path: growth assessment
+              </p>
             </div>
           </div>
           <div className="ss-card p-6">

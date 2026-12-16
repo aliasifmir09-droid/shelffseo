@@ -38,7 +38,7 @@ export function SiteHeader() {
             href={headerCtas.tertiary.href}
             className="rounded-md px-3 py-2 text-[13px] font-medium text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
           >
-            Need a website or app?
+            {headerCtas.tertiary.label}
           </Link>
           <Link
             href={headerCtas.secondary.href}
@@ -103,7 +103,7 @@ export function SiteHeader() {
             onClick={() => setOpen(false)}
             className="block pt-2 text-center text-sm text-[var(--ss-ink-soft)]"
           >
-            Need a website or app? Start a project
+            Local starter website from $1,000
           </Link>
         </div>
       </div>

@@ -23,6 +23,7 @@ export * from "./maintenance-services";
 export * from "./industries";
 export * from "./pricing";
 export * from "./website-packages";
+export * from "./corporate";
 export * from "./legal";
 
 export const serviceCollections = {
@@ -67,6 +68,23 @@ export function allMarketingPaths(): string[] {
     "/audit",
     "/websites/starter",
     "/start-project",
+    "/corporate",
+    "/capability-deck",
+    "/enterprise-seo",
+    "/corporate-website-development",
+    "/enterprise-ecommerce",
+    "/enterprise-ai-visibility",
+    "/custom-software-development",
+    "/digital-transformation",
+    "/manhattan-digital-agency",
+    "/manhattan-seo-agency",
+    "/manhattan-website-development",
+    "/nyc-enterprise-seo",
+    "/nyc-corporate-website-development",
+    "/nyc-ecommerce-development",
+    "/nyc-custom-software-development",
+    "/nyc-ai-visibility-consulting",
+    "/nyc-mobile-app-development",
     "/privacy",
     "/terms",
     "/cookies",
@@ -77,6 +95,13 @@ export function allMarketingPaths(): string[] {
     "/service-agreement",
     "/project-change-policy",
     "/maintenance-policy",
+    "/business-continuity",
+    "/backup-disaster-recovery",
+    "/incident-response",
+    "/vendor-policy",
+    "/sla",
+    "/support-policy",
+    "/data-retention",
   ];
   for (const collection of Object.values(serviceCollections)) {
     for (const item of collection.items) {

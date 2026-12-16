@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroDashboard } from "@/components/marketing/hero-dashboard";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { DualPathsSection } from "@/components/marketing/dual-paths-section";
 import { WebsiteStarterSection } from "@/components/marketing/website-starter-section";
 import { company } from "@/lib/content/company";
 import { pageMetadata } from "@/lib/seo/site";
@@ -66,6 +67,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <DualPathsSection />
 
       <WebsiteStarterSection compact />
 

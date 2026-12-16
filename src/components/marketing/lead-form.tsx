@@ -78,7 +78,7 @@ export function LeadForm({
         form.reset();
       } catch {
         setStatus("error");
-        setMessage("Something went wrong. Email hello@shelfseo.com or call +1 (212) 555-0148.");
+        setMessage("Something went wrong. Email hello@shelfseo.com to continue.");
       }
     });
   }

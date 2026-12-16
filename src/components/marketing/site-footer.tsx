@@ -22,13 +22,9 @@ export function SiteFooter() {
                 {company.email}
               </a>
             </p>
+            <p>{company.phoneNote}</p>
             <p>
-              <a className="hover:text-[var(--ss-ink)]" href={company.phoneHref}>
-                {company.phone}
-              </a>
-            </p>
-            <p>
-              {company.location} · SEO and AI visibility for local and national brands
+              {company.location} · {company.serviceArea}
             </p>
           </div>
         </div>

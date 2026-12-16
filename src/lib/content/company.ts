@@ -3,7 +3,7 @@ export const company = {
   tagline:
     "SEO and AI visibility that shows customers what is wrong, what has been fixed, and what needs to happen next.",
   positioning:
-    "ShelfSEO helps businesses get found in Google and AI search. We audit every page, show what needs to be fixed, implement the highest-impact improvements, and report what changed. When the solution requires a new website, ecommerce store, mobile app, or custom software, our team can build it.",
+    "ShelfSEO is a NYC-based SEO and digital growth agency. We help local businesses and growing companies get found, improve their websites, build digital products, and measure the results.",
   supporting:
     "ShelfSEO audits every important page, finds the problems affecting visibility and conversions, and gives you a clear plan to fix them. Our team can implement the SEO, website, and app work your business needs.",
   heroHeadline: "See exactly what is holding your website back in Google and AI search.",
@@ -16,10 +16,12 @@ export const company = {
   websiteEntryOffer:
     "NYC Starter Website — from $1,000. Built in 7–10 business days. Mobile-friendly, SEO-ready, and designed to generate calls and leads.",
   email: "hello@shelfseo.com",
-  phone: "+1 (212) 555-0148",
-  phoneHref: "tel:+12125550148",
+  /** Real business phone only — never publish a 555 placeholder. */
+  phone: "",
+  phoneHref: "mailto:hello@shelfseo.com",
+  phoneNote: "Schedule a call through the contact form or email hello@shelfseo.com",
   location: "New York, NY",
-  serviceArea: "New York City, United States, and worldwide",
+  serviceArea: "Manhattan, New York City, and major U.S. markets",
   trustPoints: [
     "NYC-based SEO and AI visibility team",
     "Page-by-page audits with clear priorities",
