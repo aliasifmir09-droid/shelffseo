@@ -36,10 +36,10 @@ export default function EcommerceSolutionPage() {
         ].map((step, i) => (
           <li
             key={step.t}
-            className="rounded-xl border border-[#C5D3E8] bg-white/90 p-5"
+            className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
           >
             <p className="font-mono text-[11px] text-[#008CA3]">0{i + 1}</p>
-            <h2 className="mt-1 font-semibold">{step.t}</h2>
+            <h2 className="mt-1 font-semibold text-[#0B1220]">{step.t}</h2>
             <p className="mt-1 text-sm text-[#4A5B73]">{step.d}</p>
             <Link
               href={step.href}

@@ -19,15 +19,18 @@ const points = [
 
 export function Revolution() {
   return (
-    <section id="shelfseo" className="border-t border-[#174528] bg-[#1E5631] text-[#F5EFE2]">
+    <section
+      id="shelfseo"
+      className="border-t border-[#1A2438] bg-[#0B1220] text-[#E8EEF8]"
+    >
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#dce8df]/90">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#00B8D4]">
           ShelfSEO · Autonomous Google & AI Shopping Visibility
         </p>
-        <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mt-4 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Build your site & modern SEO in one place—then unlock the fixes.
         </h2>
-        <p className="mt-4 max-w-2xl text-[#dce8df]/85">
+        <p className="mt-4 max-w-2xl text-[#A8B6C9]">
           Launch modern pages, scan SEO and agent readiness free, and subscribe
           for AI fixes plus reviewable code diffs. Built for non-coders and
           developers alike—Auto-approve stays OFF by default.
@@ -35,11 +38,14 @@ export function Revolution() {
 
         <ul className="mt-12 grid gap-8 md:grid-cols-3">
           {points.map((point) => (
-            <li key={point.title}>
+            <li
+              key={point.title}
+              className="rounded-xl border border-[#2A3A52] bg-[#152036] p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
+            >
               <h3 className="text-lg font-semibold tracking-tight text-white">
                 {point.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#dce8df]/75">
+              <p className="mt-2 text-sm leading-relaxed text-[#A8B6C9]">
                 {point.body}
               </p>
             </li>
@@ -51,7 +57,7 @@ export function Revolution() {
             href="/free-url-test?scan=1"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "h-11 rounded-md bg-[#F5EFE2] px-5 text-base text-[#1E5631] hover:bg-white",
+              "h-11 rounded-md bg-[#00B8D4] px-5 text-base text-[#0B1220] hover:bg-[#7AD4E4]",
             )}
           >
             Run Free URL Test
@@ -60,7 +66,7 @@ export function Revolution() {
             href="/workspace"
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "h-11 rounded-md border-[#F5EFE2]/35 bg-transparent px-5 text-base text-[#F5EFE2] hover:bg-[#F5EFE2]/10",
+              "h-11 rounded-md border-[#D7E0EE]/35 bg-transparent px-5 text-base text-[#E8EEF8] hover:bg-white/5",
             )}
           >
             Open Workspace

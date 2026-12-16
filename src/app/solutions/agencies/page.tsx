@@ -36,9 +36,9 @@ export default function AgenciesSolutionPage() {
         ].map((item) => (
           <li
             key={item.t}
-            className="rounded-xl border border-[#C5D3E8] bg-white/90 p-5"
+            className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
           >
-            <h2 className="font-semibold">{item.t}</h2>
+            <h2 className="font-semibold text-[#0B1220]">{item.t}</h2>
             <p className="mt-2 text-sm text-[#4A5B73]">{item.d}</p>
           </li>
         ))}

@@ -20,7 +20,7 @@ function MegaPanel({
 }) {
   if (!open) return null;
   return (
-    <div className="absolute left-0 top-full z-40 w-[min(100vw-2rem,640px)] rounded-xl border border-[#C5D3E8] bg-white p-4 shadow-lg">
+    <div className="absolute left-0 top-full z-40 w-[min(100vw-2rem,640px)] rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04),0_12px_32px_rgba(15,23,42,0.08)]">
       {children}
     </div>
   );
@@ -36,17 +36,17 @@ export function MarketingHeader({
   return (
     <header
       className={cn(
-        "z-30 border-b border-[#C5D3E8]/80",
+        "z-30 border-b border-[#D7E0EE]",
         variant === "overlay"
-          ? "absolute inset-x-0 top-0 bg-white/80 backdrop-blur"
-          : "sticky top-0 bg-white/95 backdrop-blur",
+          ? "absolute inset-x-0 top-0 bg-white/90 backdrop-blur"
+          : "sticky top-0 bg-white",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-[#07111F]"
+            className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-[#0B1220]"
           >
             ShelfSEO
           </Link>
@@ -64,7 +64,7 @@ export function MarketingHeader({
               >
                 <button
                   type="button"
-                  className="rounded-md px-3 py-2 text-sm font-semibold text-[#4A5B73] hover:bg-[#F2F6FC] hover:text-[#07111F]"
+                  className="rounded-md px-3 py-2 text-sm font-semibold text-[#4A5B73] hover:bg-[#F4F7FB] hover:text-[#0B1220]"
                   onClick={() =>
                     setOpen((cur) => (cur === group.id ? null : group.id))
                   }
@@ -82,10 +82,10 @@ export function MarketingHeader({
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="block rounded-lg px-3 py-2 hover:bg-[#F2F6FC]"
+                          className="block rounded-lg px-3 py-2 hover:bg-[#F4F7FB]"
                           onClick={() => setOpen(null)}
                         >
-                          <span className="text-sm font-semibold text-[#07111F]">
+                          <span className="text-sm font-semibold text-[#0B1220]">
                             {link.label}
                           </span>
                           {link.blurb ? (
@@ -100,7 +100,7 @@ export function MarketingHeader({
                       <li className="sm:col-span-2">
                         <Link
                           href="/tools"
-                          className="mt-1 block rounded-lg border border-[#C5D3E8] px-3 py-2 text-sm font-semibold text-[#008CA3] hover:border-[#00B8D4]"
+                          className="mt-1 block rounded-lg border border-[#D7E0EE] px-3 py-2 text-sm font-semibold text-[#008CA3] hover:border-[#00B8D4]"
                           onClick={() => setOpen(null)}
                         >
                           View all tools →
@@ -113,7 +113,7 @@ export function MarketingHeader({
             ))}
             <Link
               href="/pricing"
-              className="rounded-md px-3 py-2 text-sm font-semibold text-[#4A5B73] hover:bg-[#F2F6FC] hover:text-[#07111F]"
+              className="rounded-md px-3 py-2 text-sm font-semibold text-[#4A5B73] hover:bg-[#F4F7FB] hover:text-[#0B1220]"
             >
               Pricing
             </Link>
@@ -124,7 +124,7 @@ export function MarketingHeader({
             >
               <button
                 type="button"
-                className="rounded-md px-3 py-2 text-sm font-semibold text-[#4A5B73] hover:bg-[#F2F6FC] hover:text-[#07111F]"
+                className="rounded-md px-3 py-2 text-sm font-semibold text-[#4A5B73] hover:bg-[#F4F7FB] hover:text-[#0B1220]"
                 onClick={() =>
                   setOpen((cur) => (cur === "resources" ? null : "resources"))
                 }
@@ -137,7 +137,7 @@ export function MarketingHeader({
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#07111F] hover:bg-[#F2F6FC]"
+                        className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#0B1220] hover:bg-[#F4F7FB]"
                         onClick={() => setOpen(null)}
                       >
                         {link.label}
@@ -153,7 +153,7 @@ export function MarketingHeader({
         <div className="flex items-center gap-2">
           <Link
             href="/projects"
-            className="hidden text-sm font-semibold text-[#4A5B73] hover:text-[#07111F] sm:inline"
+            className="hidden text-sm font-semibold text-[#4A5B73] hover:text-[#0B1220] sm:inline"
           >
             Log in
           </Link>

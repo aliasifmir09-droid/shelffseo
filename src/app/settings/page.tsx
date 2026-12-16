@@ -40,9 +40,9 @@ export default function SettingsPage() {
         ].map((row) => (
           <li
             key={row.t}
-            className="rounded-xl border border-[#C5D3E8] bg-white/90 px-4 py-3"
+            className="rounded-xl border border-[#D7E0EE] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.04)]"
           >
-            <p className="text-sm font-semibold">{row.t}</p>
+            <p className="text-sm font-semibold text-[#0B1220]">{row.t}</p>
             <p className="mt-1 text-sm text-[#4A5B73]">{row.d}</p>
           </li>
         ))}
