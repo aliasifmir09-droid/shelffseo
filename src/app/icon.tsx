@@ -11,20 +11,49 @@ export default function Icon() {
           width: "100%",
           height: "100%",
           background: "#0B1220",
-          borderRadius: 16,
+          borderRadius: 18,
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          paddingLeft: 14,
-          paddingRight: 14,
+          position: "relative",
         }}
       >
-        <div style={{ width: 36, height: 5, borderRadius: 3, background: "#2563EB", marginBottom: 6 }} />
-        <div style={{ width: 28, height: 5, borderRadius: 3, background: "#E8EEF8", marginBottom: 6 }} />
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <div style={{ width: 20, height: 5, borderRadius: 3, background: "#CBD5E1", marginRight: 6 }} />
-          <div style={{ width: 8, height: 8, borderRadius: 999, background: "#0F766E" }} />
+        <div
+          style={{
+            display: "flex",
+            color: "white",
+            fontSize: 34,
+            fontWeight: 700,
+            letterSpacing: -2,
+            marginTop: -2,
+          }}
+        >
+          S
         </div>
+        <div
+          style={{
+            position: "absolute",
+            top: 12,
+            right: 12,
+            width: 10,
+            height: 10,
+            borderRadius: 999,
+            background: "#14B8A6",
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: 16,
+            right: 16,
+            top: 30,
+            height: 4,
+            borderRadius: 2,
+            background: "#3B82F6",
+            display: "flex",
+          }}
+        />
       </div>
     ),
     size,

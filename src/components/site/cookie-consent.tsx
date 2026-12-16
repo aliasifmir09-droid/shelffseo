@@ -62,22 +62,22 @@ export function CookieConsent() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[80] p-4 sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-[80] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-modal="false"
     >
-      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-white shadow-[0_20px_60px_rgba(11,18,32,0.18)]">
-        <div className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] px-5 py-4 text-white sm:px-6">
+      <div className="mx-auto max-h-[min(85svh,640px)] max-w-3xl overflow-y-auto rounded-2xl border border-[var(--ss-border)] bg-white shadow-[0_20px_60px_rgba(11,18,32,0.18)]">
+        <div className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] px-4 py-3.5 text-white sm:px-6 sm:py-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
             Privacy choices
           </p>
-          <h2 id="cookie-consent-title" className="mt-1 text-lg font-semibold tracking-tight">
+          <h2 id="cookie-consent-title" className="mt-1 text-base font-semibold tracking-tight sm:text-lg">
             We use cookies carefully
           </h2>
         </div>
 
-        <div className="space-y-4 px-5 py-5 sm:px-6">
+        <div className="space-y-4 px-4 py-4 sm:px-6 sm:py-5">
           <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
             Essential cookies keep the site secure and working. Analytics and marketing cookies are
             optional and stay off until you allow them. Read the{" "}
@@ -135,7 +135,7 @@ export function CookieConsent() {
             </div>
           ) : null}
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="grid gap-2 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => {
@@ -143,7 +143,7 @@ export function CookieConsent() {
                 setOpen(false);
                 setPrefsOpen(false);
               }}
-              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+              className="h-12 rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)] sm:h-auto sm:py-2.5"
             >
               Accept all
             </button>
@@ -154,7 +154,7 @@ export function CookieConsent() {
                 setOpen(false);
                 setPrefsOpen(false);
               }}
-              className="rounded-md border border-[var(--ss-border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+              className="h-12 rounded-md border border-[var(--ss-border)] bg-white px-4 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)] sm:h-auto sm:py-2.5"
             >
               Reject non-essential
             </button>
@@ -162,7 +162,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={savePrefs}
-                className="rounded-md border border-[var(--ss-navy)] bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white"
+                className="h-12 rounded-md border border-[var(--ss-navy)] bg-[var(--ss-navy)] px-4 text-sm font-semibold text-white sm:h-auto sm:py-2.5"
               >
                 Save preferences
               </button>
@@ -170,7 +170,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => setPrefsOpen(true)}
-                className="rounded-md px-4 py-2.5 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+                className="h-12 rounded-md px-4 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)] sm:h-auto sm:py-2.5"
               >
                 Manage preferences
               </button>

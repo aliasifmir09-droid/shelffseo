@@ -206,7 +206,7 @@ export function LeadForm({
   }
 
   const field =
-    "w-full rounded-md border border-[var(--ss-border)] bg-white px-3 py-2.5 text-sm text-[var(--ss-ink)] outline-none focus:border-[var(--ss-blue)] focus:ring-2 focus:ring-[var(--ss-blue)]/20";
+    "w-full min-h-11 rounded-md border border-[var(--ss-border)] bg-white px-3 py-2.5 text-base text-[var(--ss-ink)] outline-none focus:border-[var(--ss-blue)] focus:ring-2 focus:ring-[var(--ss-blue)]/20 sm:text-sm";
 
   const consentBlock = (
     <div className="space-y-2 text-xs leading-relaxed text-[var(--ss-ink-soft)]">

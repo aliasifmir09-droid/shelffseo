@@ -51,24 +51,24 @@ const paths = [
 export function DualPathsSection() {
   return (
     <section className="border-b border-[var(--ss-border)] bg-white">
-      <div className="ss-container py-14">
+      <div className="ss-container py-10 sm:py-14">
         <div className="max-w-2xl">
           <p className="ss-eyebrow">Choose your path</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
             Local, nationwide, and corporate buyers need different offers
           </h2>
-          <p className="mt-4 text-[var(--ss-ink-soft)]">
+          <p className="mt-4 text-sm text-[var(--ss-ink-soft)] sm:text-base">
             ShelfSEO keeps these funnels separate so scope, pricing, and CTAs stay clear.
           </p>
         </div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-3">
           {paths.map((path) => (
             <article
               key={path.eyebrow}
               className={
                 path.tone === "navy"
-                  ? "ss-card border-[var(--ss-navy)] p-6"
-                  : "ss-card p-6"
+                  ? "ss-card border-[var(--ss-navy)] p-5 sm:p-6"
+                  : "ss-card p-5 sm:p-6"
               }
             >
               <p
@@ -82,7 +82,7 @@ export function DualPathsSection() {
               >
                 {path.eyebrow}
               </p>
-              <h3 className="mt-2 text-xl font-semibold tracking-tight">{path.title}</h3>
+              <h3 className="mt-2 text-lg font-semibold tracking-tight sm:text-xl">{path.title}</h3>
               <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{path.body}</p>
               <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
                 {path.items.map((item) => (
@@ -93,8 +93,8 @@ export function DualPathsSection() {
                 href={path.href}
                 className={
                   path.tone === "navy"
-                    ? "mt-6 inline-flex rounded-md bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white"
-                    : "mt-6 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+                    ? "mt-6 inline-flex h-12 w-full items-center justify-center rounded-md bg-[var(--ss-navy)] px-4 text-sm font-semibold text-white sm:h-auto sm:w-auto sm:py-2.5"
+                    : "mt-6 inline-flex h-12 w-full items-center justify-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white sm:h-auto sm:w-auto sm:py-2.5"
                 }
               >
                 {path.cta}

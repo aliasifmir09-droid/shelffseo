@@ -24,19 +24,31 @@ export default function OpenGraphImage() {
             style={{
               width: 64,
               height: 64,
-              borderRadius: 16,
+              borderRadius: 18,
               background: "#0B1220",
               border: "1px solid rgba(255,255,255,0.15)",
               display: "flex",
-              flexDirection: "column",
+              alignItems: "center",
               justifyContent: "center",
-              paddingLeft: 14,
               marginRight: 18,
+              position: "relative",
             }}
           >
-            <div style={{ width: 36, height: 5, borderRadius: 3, background: "#2563EB", marginBottom: 6 }} />
-            <div style={{ width: 28, height: 5, borderRadius: 3, background: "#E8EEF8", marginBottom: 6 }} />
-            <div style={{ width: 20, height: 5, borderRadius: 3, background: "#0F766E" }} />
+            <div style={{ display: "flex", color: "white", fontSize: 34, fontWeight: 700, letterSpacing: -2 }}>
+              S
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                top: 12,
+                right: 12,
+                width: 10,
+                height: 10,
+                borderRadius: 999,
+                background: "#14B8A6",
+                display: "flex",
+              }}
+            />
           </div>
           <div style={{ display: "flex", fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>
             <span>Shelf</span>

@@ -2,23 +2,25 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type Props = {
-  href?: string;
+  href?: string | null;
   className?: string;
-  /** Icon-only mark for compact chrome */
   markOnly?: boolean;
-  /** Invert colors for dark surfaces */
   tone?: "light" | "dark";
   size?: "sm" | "md" | "lg";
 };
 
 const sizes = {
-  sm: { mark: 28, word: "text-[14px]", gap: "gap-2" },
-  md: { mark: 34, word: "text-[16px]", gap: "gap-2.5" },
-  lg: { mark: 44, word: "text-[22px]", gap: "gap-3" },
+  sm: { mark: 30, word: "text-[15px]", gap: "gap-2" },
+  md: { mark: 36, word: "text-[17px]", gap: "gap-2.5" },
+  lg: { mark: 48, word: "text-[24px]", gap: "gap-3" },
 };
 
+/**
+ * ShelfSEO mark: rounded navy tile with an “S” path built from page shelves
+ * and a teal visibility pulse — designed to read at favicon size.
+ */
 export function BrandMark({
-  size = 34,
+  size = 36,
   className,
   tone = "light",
 }: {
@@ -26,9 +28,11 @@ export function BrandMark({
   className?: string;
   tone?: "light" | "dark";
 }) {
-  const navy = tone === "dark" ? "#ffffff" : "#0B1220";
-  const blue = tone === "dark" ? "#93C5FD" : "#2563EB";
-  const teal = tone === "dark" ? "#5EEAD4" : "#0F766E";
+  const isDark = tone === "dark";
+  const tile = isDark ? "#FFFFFF" : "#0B1220";
+  const shelf = isDark ? "#0B1220" : "#FFFFFF";
+  const accent = isDark ? "#0F766E" : "#3B82F6";
+  const pulse = isDark ? "#0F766E" : "#14B8A6";
 
   return (
     <svg
@@ -40,19 +44,37 @@ export function BrandMark({
       className={cn("ss-logo-shine shrink-0", className)}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="16" fill={navy} />
-      {/* Shelf layers — page shelves */}
-      <rect x="14" y="18" width="36" height="5" rx="2.5" fill={blue} opacity="0.95" />
-      <rect x="14" y="29" width="28" height="5" rx="2.5" fill="#E8EEF8" opacity="0.92" />
-      <rect x="14" y="40" width="20" height="5" rx="2.5" fill="#E8EEF8" opacity="0.75" />
-      {/* Rising visibility signal */}
-      <path
-        d="M38 44c6.5-3.5 10.5-9.2 12-16.5"
-        stroke={teal}
-        strokeWidth="3.2"
-        strokeLinecap="round"
+      <rect width="64" height="64" rx="18" fill={tile} />
+      {/* Soft inner frame */}
+      <rect
+        x="4"
+        y="4"
+        width="56"
+        height="56"
+        rx="14"
+        stroke={isDark ? "rgba(11,18,32,0.08)" : "rgba(255,255,255,0.12)"}
+        strokeWidth="1"
       />
-      <circle cx="50.5" cy="24.5" r="3.4" fill={teal} />
+      {/* S-curve shelves */}
+      <path
+        d="M44.5 20.5c-2.2-3.4-6.4-5.5-12.1-5.5-8.2 0-13.6 4.1-13.6 10.1 0 4.5 2.9 7.4 10.4 9.1l5.2 1.2c4.8 1.1 6.8 2.6 6.8 5.4 0 3.3-3.1 5.4-8.1 5.4-4.4 0-7.9-1.7-9.9-4.8"
+        stroke={shelf}
+        strokeWidth="5.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Middle shelf accent bar */}
+      <rect x="18" y="30.5" width="22" height="3.2" rx="1.6" fill={accent} />
+      {/* Visibility pulse */}
+      <circle cx="47" cy="18" r="4.2" fill={pulse} />
+      <circle
+        cx="47"
+        cy="18"
+        r="7.2"
+        stroke={pulse}
+        strokeOpacity="0.35"
+        strokeWidth="2"
+      />
     </svg>
   );
 }
@@ -66,18 +88,18 @@ export function BrandLogo({
 }: Props) {
   const s = sizes[size];
   const content = (
-    <span className={cn("inline-flex items-center", s.gap, className)}>
+    <span className={cn("inline-flex min-w-0 items-center", s.gap, className)}>
       <BrandMark size={s.mark} tone={tone} />
       {!markOnly ? (
         <span
           className={cn(
-            "font-semibold tracking-[-0.04em]",
+            "truncate font-semibold tracking-[-0.045em]",
             s.word,
             tone === "dark" ? "text-white" : "text-[var(--ss-ink)]",
           )}
         >
           Shelf
-          <span className={tone === "dark" ? "text-sky-300" : "text-[var(--ss-blue)]"}>
+          <span className={tone === "dark" ? "text-teal-300" : "text-[var(--ss-blue)]"}>
             SEO
           </span>
         </span>
@@ -90,7 +112,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      className="group inline-flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-blue)]/40"
+      className="group inline-flex min-w-0 max-w-full items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-blue)]/40"
       aria-label="ShelfSEO home"
     >
       {content}

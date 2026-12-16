@@ -19,40 +19,42 @@ export default function HomePage() {
     <MarketingShell>
       <section className="relative overflow-hidden border-b border-[var(--ss-border)] bg-white">
         <div className="ss-grid-fade pointer-events-none absolute inset-0 opacity-70" />
-        <div className="ss-container relative grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
+        <div className="ss-container relative grid gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
           <div>
             <p className="ss-eyebrow">Nationwide U.S. · NYC headquarters</p>
-            <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight text-[var(--ss-ink)] sm:text-5xl lg:text-[3.15rem] lg:leading-[1.08]">
+            <h1 className="mt-3 max-w-xl text-[1.85rem] font-semibold leading-[1.12] tracking-tight text-[var(--ss-ink)] sm:mt-4 sm:text-5xl lg:text-[3.15rem] lg:leading-[1.08]">
               {company.heroHeadline}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ss-ink-soft)] sm:text-lg">
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--ss-ink-soft)] sm:mt-5 sm:text-lg">
               {company.heroSubheadline}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 grid gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
               <Link
                 href="/audit"
-                className="inline-flex h-11 items-center rounded-md bg-[var(--ss-blue)] px-5 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-md bg-[var(--ss-blue)] px-5 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)] sm:h-11 sm:w-auto"
               >
                 Analyze my website
               </Link>
               <Link
                 href="/websites"
-                className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)] sm:h-11 sm:w-auto"
               >
                 Start a website project
               </Link>
               <Link
                 href="/contact#book"
-                className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)] sm:h-11 sm:w-auto"
               >
                 Book a consultation
               </Link>
             </div>
-            <p className="mt-5 text-sm font-medium text-[var(--ss-ink-soft)]">
+            <p className="mt-4 text-sm font-medium text-[var(--ss-ink-soft)] sm:mt-5">
               NYC-based team serving businesses nationwide.
             </p>
           </div>
-          <HeroDashboard />
+          <div className="min-w-0 overflow-hidden">
+            <HeroDashboard />
+          </div>
         </div>
       </section>
 
