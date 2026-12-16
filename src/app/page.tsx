@@ -1,84 +1,90 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroDashboard } from "@/components/marketing/hero-dashboard";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { DualPathsSection } from "@/components/marketing/dual-paths-section";
+import { SearchVisibilityField } from "@/components/marketing/search-visibility-field";
+import { HomeServices } from "@/components/marketing/home-services";
 import { company } from "@/lib/content/company";
-import { caseStudies } from "@/lib/content/case-studies";
+import { caseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "Websites built to be found — SEO and apps for U.S. businesses",
+  title: "Digital experiences built to be found — websites, SEO, AI visibility",
   description: company.positioning,
 });
 
-const processSteps = [
-  "Audit",
+const methodSteps = [
+  "Detect",
   "Prioritize",
-  "Build or fix",
-  "Approve",
-  "Deploy",
-  "Re-scan",
-  "Report",
+  "Design",
+  "Build",
+  "Optimize",
+  "Verify",
 ];
 
-const metricPlaceholders = [
-  { label: "Pages audited", value: "—" },
-  { label: "Issues detected", value: "—" },
-  { label: "Fixes completed", value: "—" },
-  { label: "Keywords tracked", value: "—" },
-  { label: "AI queries tested", value: "—" },
-  { label: "Case studies", value: String(caseStudies.length) },
+const premiumMetrics = [
+  { value: "5 pages", label: "Starter website scope" },
+  { value: "7–10 days", label: "Typical starter delivery" },
+  { value: "$1,000", label: "Website entry point" },
+  { value: "Google + AI", label: "Visibility focus" },
 ];
 
-const portfolioVisuals: Record<
-  string,
-  { accent: string; industry: string; role: string; services: string }
-> = {
-  "stevdan-prints": {
-    accent: "#0B1220",
-    industry: "Print & merchandise ecommerce",
-    role: "Ecommerce website + SEO foundations",
-    services: "Storefront, pricing, SEO paths",
-  },
-  "petshiwu-ecommerce": {
-    accent: "#0F766E",
-    industry: "Pet products ecommerce",
-    role: "Full ecommerce platform",
-    services: "Catalog, checkout, SEO growth path",
-  },
-  "petalswift-nyc-local": {
-    accent: "#2563EB",
+const featuredWork = [
+  {
+    slug: "petalswift-nyc-local",
+    name: "Petalswift",
     industry: "Local flower delivery",
-    role: "Local brand website + SEO",
-    services: "Site, local pages, conversion CTAs",
+    role: "Local SEO website",
+    idea:
+      "A local flower delivery brand redesigned around same-day search intent, clear order cutoffs, and expansion-ready city pages.",
+    accent: "#2563EB",
   },
-  "jetaeris-national-charter": {
-    accent: "#1D4ED8",
+  {
+    slug: "stevdan-prints",
+    name: "Stevdan Prints",
+    industry: "Print ecommerce",
+    role: "Ecommerce website",
+    idea:
+      "A Hicksville print facility given a live-priced nationwide storefront — artwork upload, checkout, and SEO product paths.",
+    accent: "#0B1220",
+  },
+  {
+    slug: "jetaeris-national-charter",
+    name: "JetAeris",
     industry: "Private aviation",
-    role: "National marketing site",
-    services: "Website, national SEO architecture",
+    role: "National website + SEO structure",
+    idea:
+      "A USA charter brand with trip-first quote intake, route and city SEO surfaces, and calm high-ticket trust.",
+    accent: "#1D4ED8",
   },
-};
+  {
+    slug: "petshiwu-ecommerce",
+    name: "Petshiwu",
+    industry: "Pet ecommerce",
+    role: "Ecommerce platform",
+    idea:
+      "A full pet commerce stack — catalog, admin, nationwide delivery messaging, and growth-ready category SEO.",
+    accent: "#0F766E",
+  },
+];
 
 export default function HomePage() {
   return (
     <MarketingShell>
-      {/* 1. Premium dark hero */}
-      <section className="ss-hero-panel relative overflow-hidden border-b border-white/5 text-white">
-        <div className="ss-container relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-24">
-          <div className="ss-fade-up">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/50">
-              Premium digital growth · United States
+      {/* Opening — immersive identity + visibility field */}
+      <section className="ss-hero-panel relative overflow-hidden text-white">
+        <div className="ss-container relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:py-28">
+          <div className="ss-fade-up relative z-10">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+              NYC · USA · Website · SEO · AI visibility
             </p>
-            <h1 className="mt-5 max-w-xl text-[2.1rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-6 max-w-xl text-[2.35rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]">
               {company.heroHeadline}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 sm:text-lg">
               {company.heroSubheadline}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/websites/starter"
                 className="inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
@@ -86,181 +92,127 @@ export default function HomePage() {
                 Start a website
               </Link>
               <Link
-                href="/audit"
+                href="/portfolio"
                 className="inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
               >
-                Get an SEO audit
+                Explore our work
               </Link>
             </div>
-            <p className="mt-6 text-sm text-white/45">
-              SEO work you can see. AI visibility you can measure.
-            </p>
           </div>
-          <div className="min-w-0">
-            <HeroDashboard />
-          </div>
+          <SearchVisibilityField />
         </div>
       </section>
 
-      {/* 2. Three service cards */}
-      <DualPathsSection />
-
-      {/* 3. Numbers */}
-      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
-        <div className="ss-container py-16 sm:py-20">
-          <div className="max-w-2xl">
-            <p className="ss-eyebrow">Measured work</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              SEO work you can see.
-            </h2>
-            <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
-              Live customer data will appear here as projects are completed. Sample figures stay
-              labeled SAMPLE elsewhere on the site.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {metricPlaceholders.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl border border-[var(--ss-border)] bg-white px-5 py-6"
-              >
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-                  {metric.label}
-                </p>
-                <p className="mt-3 font-mono text-3xl font-semibold tracking-tight text-[var(--ss-ink)]">
-                  {metric.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Process */}
+      {/* Identity */}
       <section className="border-b border-[var(--ss-border)] bg-white">
-        <div className="ss-container py-16 sm:py-20">
-          <div className="max-w-2xl">
-            <p className="ss-eyebrow">Operating system</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Organized. Approvals first. Verified after.
-            </h2>
-          </div>
-          <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
-            {processSteps.map((step, index) => (
-              <li
-                key={step}
-                className="rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-5"
-              >
-                <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[var(--ss-blue)]">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <p className="mt-3 text-sm font-semibold tracking-tight">{step}</p>
-              </li>
-            ))}
-          </ol>
+        <div className="ss-container py-20 sm:py-28">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ss-ink-soft)]">
+            ShelfSEO
+          </p>
+          <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
+            Website design, SEO, and AI search visibility.
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
+            We build digital experiences that are clear, discoverable, and measurable.
+          </p>
         </div>
       </section>
 
-      {/* 5. Portfolio */}
+      {/* Selected work — large editorial cards */}
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
-        <div className="ss-container py-16 sm:py-20">
+        <div className="ss-container py-20 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
+            <div>
               <p className="ss-eyebrow">Selected work</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Real projects. Live sites.
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Projects with a clear idea.
               </h2>
             </div>
             <Link href="/portfolio" className="text-sm font-semibold text-[var(--ss-blue)]">
-              View portfolio →
+              View all work →
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {caseStudies.map((study) => {
-              const visual = portfolioVisuals[study.slug] ?? {
-                accent: "#0B1220",
-                industry: "Digital growth",
-                role: "Website & SEO",
-                services: "Design, development, SEO",
-              };
-              const host = study.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+          <div className="mt-14 space-y-8">
+            {featuredWork.map((project, index) => {
+              const study = getCaseStudy(project.slug);
+              const host = study?.url
+                ? study.url.replace(/^https?:\/\//, "").replace(/\/$/, "")
+                : "";
+              const large = index % 2 === 0;
               return (
                 <article
-                  key={study.slug}
-                  className="overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-white shadow-[var(--ss-shadow)]"
+                  key={project.slug}
+                  className={`ss-work-card overflow-hidden rounded-[1.25rem] border border-[var(--ss-border)] bg-white shadow-[var(--ss-shadow)] ${
+                    large ? "lg:grid lg:grid-cols-[1.35fr_1fr]" : "lg:grid lg:grid-cols-[1fr_1.35fr]"
+                  }`}
                 >
                   <div
-                    className="relative aspect-[16/10] overflow-hidden"
+                    className={`relative min-h-[260px] overflow-hidden sm:min-h-[320px] ${
+                      large ? "" : "lg:order-2"
+                    }`}
                     style={{
-                      background: `linear-gradient(145deg, ${visual.accent} 0%, #070B14 70%)`,
+                      background: `linear-gradient(155deg, ${project.accent} 0%, #070B14 72%)`,
                     }}
                   >
-                    <div className="absolute inset-x-6 top-6 rounded-xl border border-white/15 bg-white/95 shadow-2xl">
-                      <div className="flex items-center gap-1.5 border-b border-black/5 px-3 py-2">
+                    <div className="absolute inset-6 rounded-xl border border-white/15 bg-white/[0.97] shadow-2xl sm:inset-8">
+                      <div className="flex items-center gap-1.5 border-b border-black/5 px-3 py-2.5">
                         <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
                         <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
                         <span className="h-2 w-2 rounded-full bg-[#28C840]" />
-                        <span className="ml-3 truncate font-mono text-[10px] text-black/45">
+                        <span className="ml-3 truncate font-mono text-[10px] text-black/40">
                           {host}
                         </span>
                       </div>
-                      <div className="space-y-2 px-4 py-5">
-                        <div className="h-2 w-1/3 rounded bg-black/10" />
-                        <div className="h-2 w-2/3 rounded bg-black/8" />
-                        <div className="mt-4 grid grid-cols-3 gap-2">
-                          <div className="aspect-[4/3] rounded-md bg-black/5" />
-                          <div className="aspect-[4/3] rounded-md bg-black/5" />
-                          <div className="aspect-[4/3] rounded-md bg-black/5" />
+                      <div className="space-y-3 px-5 py-6">
+                        <div className="h-2.5 w-1/3 rounded bg-black/10" />
+                        <div className="h-2.5 w-2/3 rounded bg-black/8" />
+                        <div className="mt-6 grid grid-cols-3 gap-3">
+                          <div className="aspect-[4/3] rounded-lg bg-black/[0.04]" />
+                          <div className="aspect-[4/3] rounded-lg bg-black/[0.04]" />
+                          <div className="aspect-[4/3] rounded-lg bg-black/[0.04]" />
                         </div>
                       </div>
                     </div>
-                    <p className="absolute bottom-4 left-6 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
-                      Live site preview frame
-                    </p>
                   </div>
-                  <div className="p-6">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ss-teal)]">
-                      {visual.industry}
+                  <div className={`flex flex-col justify-center p-8 sm:p-10 ${large ? "" : "lg:order-1"}`}>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ss-teal)]">
+                      {project.industry}
                     </p>
-                    <h3 className="mt-2 text-xl font-semibold tracking-tight">{study.client}</h3>
-                    <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{study.title}</p>
-                    <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-                      <div>
-                        <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
-                          Role
-                        </dt>
-                        <dd className="mt-1 font-medium">{visual.role}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
-                          Services
-                        </dt>
-                        <dd className="mt-1 font-medium">{visual.services}</dd>
-                      </div>
-                    </dl>
-                    <div className="mt-4">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
-                        Result
-                      </p>
-                      <p className="mt-1 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                    <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+                      {project.name}
+                    </h3>
+                    <p className="mt-2 text-sm font-medium text-[var(--ss-ink-soft)]">
+                      {project.role}
+                    </p>
+                    <p className="mt-5 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+                      {project.idea}
+                    </p>
+                    {study?.results ? (
+                      <p className="mt-4 text-sm leading-relaxed text-[var(--ss-ink)]">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
+                          Result ·{" "}
+                        </span>
                         {study.results}
                       </p>
-                    </div>
-                    <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+                    ) : null}
+                    <div className="mt-8 flex flex-wrap gap-4 text-sm font-semibold">
                       <Link
-                        href={`/case-studies/${study.slug}`}
+                        href={`/case-studies/${project.slug}`}
                         className="text-[var(--ss-blue)]"
                       >
-                        View case study →
+                        View project →
                       </Link>
-                      <a
-                        href={study.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
-                      >
-                        Open live site
-                      </a>
+                      {study?.url ? (
+                        <a
+                          href={study.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+                        >
+                          Open live site
+                        </a>
+                      ) : null}
                     </div>
                   </div>
                 </article>
@@ -270,95 +222,177 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Pricing entry */}
+      {/* Services */}
+      <HomeServices />
+
+      {/* Method */}
+      <section className="ss-hero-panel border-b border-white/5 text-white">
+        <div className="ss-container py-20 sm:py-24">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
+            The ShelfSEO method
+          </p>
+          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
+            Detected work. Verified outcomes.
+          </h2>
+          <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {methodSteps.map((step, index) => (
+              <li
+                key={step}
+                className="ss-method-step rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-6 backdrop-blur-sm"
+                style={{ animationDelay: `${index * 80}ms` }}
+              >
+                <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#60A5FA]">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-4 text-lg font-semibold tracking-tight">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Metrics — restrained, product-like */}
       <section className="border-b border-[var(--ss-border)] bg-white">
-        <div className="ss-container grid gap-10 py-16 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:items-center">
-          <div>
-            <p className="ss-eyebrow">Practical entry point</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Premium agency quality. Clear starting price.
+        <div className="ss-container py-20 sm:py-24">
+          <div className="max-w-2xl">
+            <p className="ss-eyebrow">Measured offers</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Numbers that explain the business.
             </h2>
-            <p className="mt-4 max-w-xl text-base text-[var(--ss-ink-soft)]">
-              The Website Starter is controlled and professional — not a cheap package dressed up as
-              a discount.
+            <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
+              Customer ranking lifts appear only when verified. Sample report figures elsewhere are
+              labeled fictional sample data. Live delivery metrics will fill in as projects complete.
             </p>
           </div>
-          <aside className="rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-near-black)] p-7 text-white shadow-[var(--ss-shadow)]">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-border)] sm:grid-cols-2 lg:grid-cols-4">
+            {premiumMetrics.map((metric) => (
+              <div key={metric.label} className="bg-white px-6 py-10 sm:px-8">
+                <p className="ss-metric-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                  {metric.value}
+                </p>
+                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
+                  {metric.label}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 font-mono text-[11px] text-[var(--ss-ink-soft)]">
+            Live customer data will appear here as projects are completed · Case studies:{" "}
+            {caseStudies.length}
+          </p>
+        </div>
+      </section>
+
+      {/* Website offer */}
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div>
+            <p className="ss-eyebrow">Website Starter</p>
+            <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">
+              A focused website for businesses ready to look professional and get found.
+            </h2>
+            <p className="mt-5 max-w-lg text-base text-[var(--ss-ink-soft)]">
+              Premium agency quality with a practical entry point — controlled packaging, not a
+              discount gimmick.
+            </p>
+          </div>
+          <aside className="rounded-[1.25rem] border border-white/10 bg-[var(--ss-near-black)] p-8 text-white shadow-[var(--ss-shadow)] sm:p-10">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
-              Website Starter
+              Product offer
             </p>
             <p className="mt-3 text-4xl font-semibold tracking-tight">From $1,000</p>
-            <ul className="mt-6 space-y-2.5 text-sm text-white/75">
+            <ul className="mt-8 space-y-3 text-sm text-white/75">
               {[
-                "Up to 5 pages",
+                "Up to five pages",
                 "Mobile design",
                 "Contact form",
                 "Basic SEO",
                 "Analytics",
                 "One revision",
+                "Launch support",
                 "7–10 business days",
               ].map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="text-[var(--ss-green)]">✓</span>
+                <li key={item} className="flex gap-3">
+                  <span className="mt-0.5 text-[#22C55E]" aria-hidden>
+                    ✓
+                  </span>
                   {item}
                 </li>
               ))}
             </ul>
             <Link
               href="/websites/starter"
-              className="mt-8 inline-flex h-11 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
+              className="mt-9 inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Start my website
+              Start a website
             </Link>
           </aside>
         </div>
       </section>
 
-      {/* 7. Corporate */}
-      <section className="ss-hero-panel border-b border-white/5 text-white">
-        <div className="ss-container py-16 sm:py-20">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
-            Corporate teams
-          </p>
-          <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
-            For teams that need more than a website.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base text-white/65">
-            Enterprise SEO, corporate websites, ecommerce, apps, digital platforms, and
-            executive-ready reporting.
-          </p>
-          <Link
-            href="/corporate"
-            className="mt-8 inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
-          >
-            Explore corporate services
-          </Link>
+      {/* AI visibility */}
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container grid gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div>
+            <p className="ss-eyebrow">AI search</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Search is becoming an answer.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+              ShelfSEO helps businesses improve how they show up when people ask AI systems — with
+              clear brand information, structured content, and monitoring. We do not promise
+              guaranteed placement in any AI product.
+            </p>
+            <Link
+              href="/ai-search-visibility"
+              className="mt-8 inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+            >
+              Explore AI visibility →
+            </Link>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {[
+              "Brand clarity",
+              "Service information",
+              "Structured content",
+              "Search citations",
+              "AI answer readiness",
+              "Visibility monitoring",
+            ].map((item) => (
+              <li
+                key={item}
+                className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-5 py-4 text-sm font-medium"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="bg-white">
-        <div className="ss-container flex flex-col gap-6 py-16 sm:flex-row sm:items-center sm:justify-between sm:py-20">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Ready for measurable digital growth?
+      <section className="ss-hero-panel text-white">
+        <div className="ss-container flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+              Have a website to build or improve?
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[var(--ss-ink-soft)]">
-              Start a website or request an SEO audit. We respond within one business day.
+            <p className="mt-4 text-base text-white/60">
+              Beautiful, discoverable, and measurable — start a website or request an SEO audit.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/websites/starter"
-              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+              className="inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Start a website
             </Link>
             <Link
-              href="/contact"
-              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+              href="/audit"
+              className="inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Contact us
+              Get an SEO audit
             </Link>
           </div>
         </div>
