@@ -45,17 +45,23 @@ export default async function PortfolioDetailPage({
             {project.title}
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">{project.summary}</p>
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+          >
+            Visit live site
+          </a>
         </div>
       </section>
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] text-white">
         <div className="ss-container py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
-            Visual concept
+            Live project
           </p>
           <p className="mt-4 max-w-3xl text-xl leading-relaxed text-white/85">{project.visual}</p>
-          <p className="mt-6 text-sm text-white/55">
-            Sample mockup description — replace with real screenshots when client permission exists.
-          </p>
+          <p className="mt-6 text-sm text-white/55">{project.url}</p>
         </div>
       </section>
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">

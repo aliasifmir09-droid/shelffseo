@@ -42,6 +42,14 @@ export default async function CaseStudyPage({
             {study.title}
           </h1>
           <p className="mt-4 text-sm font-medium text-[var(--ss-ink-soft)]">{study.client}</p>
+          <a
+            href={study.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+          >
+            Visit live site →
+          </a>
         </div>
       </section>
       <section className="ss-container max-w-3xl space-y-8 py-14">

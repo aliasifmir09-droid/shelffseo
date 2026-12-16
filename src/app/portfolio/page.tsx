@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/portfolio",
-  title: "Portfolio",
+  title: "Portfolio — live projects",
   description:
-    "Sample-labeled ShelfSEO website concepts and case studies for local, law, medical, ecommerce, SaaS, and corporate projects.",
+    "Live ShelfSEO portfolio: Stevdan Prints, Petshiwu, Petalswift, and JetAeris — ecommerce, local, and national websites.",
 });
 
 export default function PortfolioPage() {
@@ -16,28 +16,35 @@ export default function PortfolioPage() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Portfolio · sample-labeled</p>
+          <p className="ss-eyebrow">Portfolio · live projects</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            SEO-first website concepts with honest labels
+            Real websites we built and operate
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Real customer work replaces these concepts with permission. Until then, every project
-            is clearly marked Sample.
+            Petshiwu, Petalswift, JetAeris, and Stevdan Prints are live properties with honest
+            delivery notes — no invented rankings or stock client logos.
           </p>
-          <Link
-            href={`/case-studies/${flagshipCaseStudy.slug}`}
-            className="mt-8 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
-          >
-            Read the flagship sample case study
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={`/case-studies/${flagshipCaseStudy.slug}`}
+              className="inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Read the Petshiwu case study
+            </Link>
+            <Link
+              href="/case-studies"
+              className="inline-flex rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              All case studies
+            </Link>
+          </div>
         </div>
       </section>
-      <section className="ss-container grid gap-4 py-14 md:grid-cols-2 xl:grid-cols-3">
+      <section className="ss-container grid gap-4 py-14 md:grid-cols-2">
         {portfolioProjects.map((project) => (
-          <Link
+          <article
             key={project.slug}
-            href={`/portfolio/${project.slug}`}
-            className="ss-card block overflow-hidden hover:border-[var(--ss-blue)]"
+            className="ss-card overflow-hidden hover:border-[var(--ss-blue)]"
           >
             <div className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] px-5 py-10 text-white">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/55">
@@ -48,8 +55,21 @@ export default function PortfolioPage() {
             <div className="p-5">
               <h2 className="text-lg font-semibold tracking-tight">{project.title}</h2>
               <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{project.summary}</p>
+              <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+                <Link href={`/portfolio/${project.slug}`} className="text-[var(--ss-blue)]">
+                  Project details →
+                </Link>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ss-ink)]"
+                >
+                  Live site ↗
+                </a>
+              </div>
             </div>
-          </Link>
+          </article>
         ))}
       </section>
     </MarketingShell>

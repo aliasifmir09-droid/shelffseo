@@ -168,12 +168,12 @@ export default function WebsiteStarterPage() {
             </ul>
             <p className="mt-5 text-sm text-[var(--ss-ink-soft)]">
               Visual example: see the{" "}
-              <Link href="/case-studies/sample-website-project" className="font-medium text-[var(--ss-ink)]">
-                sample website case study
+              <Link href="/case-studies/stevdan-prints" className="font-medium text-[var(--ss-ink)]">
+                Stevdan Prints case study
               </Link>{" "}
               and{" "}
               <Link href="/portfolio" className="font-medium text-[var(--ss-ink)]">
-                portfolio samples
+                live portfolio
               </Link>
               . Applicable terms:{" "}
               <Link href="/service-agreement" className="font-medium text-[var(--ss-ink)]">

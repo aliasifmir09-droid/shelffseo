@@ -94,16 +94,16 @@ export default function HomePage() {
         <div className="ss-container py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="ss-eyebrow">Sample proof</p>
+              <p className="ss-eyebrow">Live portfolio</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-                Three case studies — labeled until real clients publish
+                Real projects — Petshiwu, Petalswift, JetAeris, Stevdan
               </h2>
             </div>
             <Link href="/case-studies" className="text-sm font-semibold text-[var(--ss-blue)]">
               All case studies →
             </Link>
           </div>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {caseStudies.map((study) => (
               <Link
                 key={study.slug}
@@ -114,7 +114,7 @@ export default function HomePage() {
                   {study.label}
                 </p>
                 <h3 className="mt-2 text-lg font-semibold tracking-tight">{study.title}</h3>
-                <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{study.problem}</p>
+                <p className="mt-3 text-sm text-[var(--ss-ink-soft)] line-clamp-3">{study.problem}</p>
               </Link>
             ))}
           </div>

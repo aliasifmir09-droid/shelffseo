@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import {
-  sampleCaseStudies,
-  sampleDashboardExample,
-  sampleTestimonials,
-} from "@/lib/content/proof";
+import { caseStudies } from "@/lib/content/case-studies";
+import { sampleDashboardExample } from "@/lib/content/proof";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/work",
-  title: "Work and sample proof",
+  title: "Work — live portfolio projects",
   description:
-    "Sample-labeled case studies, testimonials, and dashboard examples. Real customer proof is added only with permission.",
+    "Live ShelfSEO portfolio: Stevdan Prints, Petshiwu, Petalswift, and JetAeris, plus a fictional sample reporting demo.",
 });
 
 export default function WorkPage() {
@@ -20,21 +17,21 @@ export default function WorkPage() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Work · sample-labeled</p>
+          <p className="ss-eyebrow">Work · live portfolio</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Proof that shows the work — not invented logos or awards
+            Real projects we built — plus honest reporting demos
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Until real customer permission is available, every example below is clearly labeled
-            Sample. Competitors show charts; ShelfSEO shows detected issues, approved fixes,
-            deployments, and verified results.
+            Petshiwu, Petalswift, JetAeris, and Stevdan Prints are live sites. Delivery notes describe
+            what shipped. The sample report remains fictional so prospects can see Detected →
+            Verified without mistaking it for client data.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/audit"
+              href="/case-studies"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Analyze my website
+              Browse case studies
             </Link>
             <Link
               href="/sample-report"
@@ -47,50 +44,30 @@ export default function WorkPage() {
       </section>
 
       <section className="ss-container py-14">
-        <h2 className="text-2xl font-semibold tracking-tight">Sample case studies</h2>
-        <div className="mt-6 grid gap-4 lg:grid-cols-3">
-          {sampleCaseStudies.map((study) => (
-            <article key={study.id} className="ss-card flex h-full flex-col p-6">
+        <h2 className="text-2xl font-semibold tracking-tight">Live case studies</h2>
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          {caseStudies.map((study) => (
+            <Link
+              key={study.slug}
+              href={`/case-studies/${study.slug}`}
+              className="ss-card flex h-full flex-col p-6 hover:border-[var(--ss-blue)]"
+            >
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
-                {study.type}
+                {study.label}
               </p>
               <h3 className="mt-2 text-lg font-semibold tracking-tight">{study.title}</h3>
-              <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{study.industry}</p>
-              <p className="mt-4 text-sm text-[var(--ss-ink-soft)]">
-                <span className="font-semibold text-[var(--ss-ink)]">Challenge:</span>{" "}
-                {study.challenge}
-              </p>
-              <ul className="mt-3 space-y-1 text-sm text-[var(--ss-ink-soft)]">
-                {study.work.map((item) => (
-                  <li key={item}>• {item}</li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm text-[var(--ss-ink-soft)]">{study.result}</p>
-            </article>
+              <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{study.client}</p>
+              <p className="mt-4 text-sm text-[var(--ss-ink-soft)]">{study.problem}</p>
+              <p className="mt-4 text-sm font-semibold text-[var(--ss-blue)]">Read case study →</p>
+            </Link>
           ))}
-        </div>
-      </section>
-
-      <section className="border-y border-[var(--ss-border)] bg-[var(--ss-bg)]">
-        <div className="ss-container py-14">
-          <h2 className="text-2xl font-semibold tracking-tight">Sample testimonials</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {sampleTestimonials.map((item) => (
-              <blockquote key={item.role} className="ss-card p-6">
-                <p className="text-sm leading-relaxed text-[var(--ss-ink)]">“{item.quote}”</p>
-                <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ss-ink-soft)]">
-                  {item.role}
-                </footer>
-              </blockquote>
-            ))}
-          </div>
         </div>
       </section>
 
       <section className="ss-container py-14">
         <article className="ss-card border-[var(--ss-violet)] p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-violet)]">
-            Dashboard reporting example
+            Fictional reporting demo
           </p>
           <h2 className="mt-2 text-xl font-semibold tracking-tight">
             {sampleDashboardExample.title}

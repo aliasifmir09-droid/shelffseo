@@ -98,7 +98,7 @@ export default function WebsitesPage() {
           <div>
             <p className="ss-eyebrow">Sample portfolio</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Project concepts labeled honestly
+              Live portfolio websites
             </h2>
           </div>
           <Link href="/portfolio" className="text-sm font-semibold text-[var(--ss-blue)]">

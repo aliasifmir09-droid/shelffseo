@@ -1,7 +1,7 @@
 export type PortfolioProject = {
   slug: string;
   title: string;
-  label: "Sample concept" | "Sample case study";
+  label: "Live portfolio project";
   category: string;
   summary: string;
   challenge: string;
@@ -9,160 +9,151 @@ export type PortfolioProject = {
   seoWork: string[];
   result: string;
   visual: string;
+  url: string;
 };
 
+/** Live ShelfSEO-related properties — no invented client concepts. */
 export const portfolioProjects: PortfolioProject[] = [
   {
-    slug: "local-business-website",
-    title: "Local service business website",
-    label: "Sample concept",
-    category: "Local business",
+    slug: "stevdan-prints",
+    title: "Stevdan Prints",
+    label: "Live portfolio project",
+    category: "Ecommerce · print",
     summary:
-      "A clean five-page site with estimate CTAs, service-area structure, and basic SEO foundations.",
-    challenge: "Outdated brochure site with buried mobile CTAs and no service-area pages.",
+      "Nationwide online print store with live prices, artwork upload, checkout, and Hicksville, NY facility fulfillment.",
+    challenge:
+      "Move print sales online with live quantity pricing, proofs, and shipping — not a static brochure.",
     work: [
-      "Mobile-first homepage and services IA",
-      "Click-to-call and estimate form",
-      "Photo-led proof sections",
-      "Fast launch package",
+      "Product catalog with live qty pricing",
+      "Artwork upload and browser design tool",
+      "Checkout, accounts, and order status",
+      "Admin CMS for products, prices, and homepage",
     ],
-    seoWork: ["Basic metadata", "LocalBusiness schema plan", "Service + city page outline"],
-    result: "Sample outcome: crawlable local structure ready for Maps and monthly SEO.",
-    visual: "Warm service-business mockup · navy header · teal CTA · before/after mobile frames",
+    seoWork: [
+      "Product / goal / industry shop paths",
+      "Local Hicksville and Long Island intent pages",
+      "Generated sitemap and robots",
+    ],
+    result:
+      "Live at stevdanprints.com — business cards, flyers, banners, stickers, U.S. shipping, free ship at $75.",
+    visual: "Print ecommerce · live prices · facility fulfillment from Hicksville, NY",
+    url: "https://www.stevdanprints.com/",
   },
   {
-    slug: "law-firm-website",
-    title: "Law firm website",
-    label: "Sample concept",
-    category: "Law firm",
+    slug: "petshiwu",
+    title: "Petshiwu",
+    label: "Live portfolio project",
+    category: "Ecommerce · pets",
     summary:
-      "Practice-area architecture with intake-focused CTAs and credibility-first presentation.",
-    challenge: "Thin practice pages and intake forms that did not capture matter type.",
+      "Full-stack pet ecommerce: storefront, admin, inventory, and nationwide delivery messaging with NYC same-day options.",
+    challenge:
+      "Launch a complete owned commerce stack for 10,000+ pet products — not a thin landing page.",
     work: [
-      "Practice-area templates",
-      "Attorney profile system",
-      "Consultation intake form",
-      "Trust and process sections",
+      "Customer storefront with search, cart, checkout",
+      "Admin dashboard for catalog and orders",
+      "Stock validation, reviews, autoship",
+      "Nationwide + NYC same-day delivery messaging",
     ],
-    seoWork: ["Practice keyword map", "Internal linking hubs", "Schema for LegalService"],
-    result: "Sample outcome: clearer intake path and SEO-ready practice architecture.",
-    visual: "Corporate serif accents · navy authority palette · intake sidebar mockup",
+    seoWork: [
+      "Category and pet-type architecture",
+      "Blog and care-guide content surfaces",
+      "SEO implementation path for catalog growth",
+    ],
+    result: "Live at petshiwu.com — nationwide shipping and NYC same-day on locally stocked items.",
+    visual: "Pet ecommerce · mega-menu catalog · delivery nationwide",
+    url: "https://www.petshiwu.com/",
   },
   {
-    slug: "medical-website",
-    title: "Medical practice website",
-    label: "Sample concept",
-    category: "Medical",
+    slug: "petalswift",
+    title: "Petalswift",
+    label: "Live portfolio project",
+    category: "Local · NYC",
     summary:
-      "Service clarity, location visibility, and appointment CTAs for a multi-location clinic concept.",
-    challenge: "Patients could not find services or book on mobile without calling.",
+      "Same-day NYC flower delivery site with clear cutoff, delivery fees, and expansion messaging.",
+    challenge:
+      "Win high-intent local flower searches with transparent same-day rules and a strong brand presence.",
     work: [
-      "Service page system",
-      "Location pages",
-      "Mobile booking CTA",
-      "Accessibility-minded layout",
+      "Local-first conversion homepage",
+      "Delivery pricing and 2:00pm ET cutoff clarity",
+      "Mobile-ready order path messaging",
+      "Los Angeles expansion note without fake inventory",
     ],
-    seoWork: ["Local SEO foundations", "MedicalBusiness schema plan", "FAQ blocks"],
-    result: "Sample outcome: faster path from search intent to appointment request.",
-    visual: "Clinical light surfaces · teal accents · location cards · booking bar",
+    seoWork: [
+      "Same-day NYC flower delivery positioning",
+      "Local offer clarity for Maps and organic intent",
+      "Honest launch timing on-site",
+    ],
+    result: "Live at petalswift.com — NYC same-day flowers, free delivery at $100+.",
+    visual: "NYC local flower delivery · same-day rules · brand-first hero",
+    url: "https://www.petalswift.com/",
   },
   {
-    slug: "ecommerce-website",
-    title: "Ecommerce website concept",
-    label: "Sample concept",
-    category: "Ecommerce",
+    slug: "jetaeris",
+    title: "JetAeris",
+    label: "Live portfolio project",
+    category: "National · charter",
     summary:
-      "Collection and PDP templates with schema readiness and conversion-minded product pages.",
-    challenge: "Thin product SEO and weak collection uniqueness.",
+      "USA private jet charter website with trip-first quote funnel, city/route SEO, and Part 135 partner disclosure.",
+    challenge:
+      "Compete with premium charter brands using trust, calm UI, and a measurable quote path.",
     work: [
-      "PDP and collection templates",
-      "Merchandising blocks",
-      "Trust and shipping modules",
-      "Checkout friction notes",
+      "Cinematic brand-first Next.js site",
+      "Trip quote funnel and lead API",
+      "Empty-leg and FBO limo messaging",
+      "Broker / Part 135 disclosure",
     ],
-    seoWork: ["Product/Offer schema", "Facet canonical plan", "Internal linking rules"],
-    result: "Sample outcome: templates ready for Fix Sprint deployment and re-scan.",
-    visual: "Product grid mockup · teal commerce accents · schema callouts",
-  },
-  {
-    slug: "saas-website",
-    title: "SaaS marketing website",
-    label: "Sample concept",
-    category: "SaaS",
-    summary:
-      "Product-led marketing site with comparison pages, docs/blog architecture, and demo CTAs.",
-    challenge: "Vague positioning and weak bottom-funnel pages.",
-    work: [
-      "Homepage narrative",
-      "Feature and comparison pages",
-      "Pricing clarity",
-      "Demo request path",
+    seoWork: [
+      "City and route SEO page architecture",
+      "National USA charter positioning",
+      "Quote conversion as primary CTA",
     ],
-    seoWork: ["Commercial intent map", "Docs/blog linking", "AI visibility readiness notes"],
-    result: "Sample outcome: evaluation pages that support SEO and sales conversations.",
-    visual: "Product UI frames · blue primary CTAs · violet AI callouts",
-  },
-  {
-    slug: "corporate-website",
-    title: "Corporate website concept",
-    label: "Sample concept",
-    category: "Corporate",
-    summary:
-      "Stakeholder-ready corporate site with design system, SEO migration notes, and reporting hooks.",
-    challenge: "Brochure CMS with poor performance and no SEO migration plan.",
-    work: [
-      "IA and stakeholder workshops",
-      "Design system starter",
-      "Template library",
-      "Launch and redirect plan",
-    ],
-    seoWork: ["Migration map", "Core Web Vitals budget", "Executive reporting hooks"],
-    result: "Sample outcome: corporate site structure prepared for SEO and ongoing growth.",
-    visual: "Enterprise navy system · template gallery · dashboard proof strip",
+    result: "Live at jetaeris.com — quote requests for on-demand USA charter.",
+    visual: "Premium charter · trip quote · national city/route SEO",
+    url: "https://www.jetaeris.com/",
   },
 ];
 
 export const flagshipCaseStudy = {
-  slug: "sample-local-growth-website",
-  label: "Sample case study",
-  client: "Sample · Multi-borough NYC local service brand",
+  slug: "petshiwu-ecommerce",
+  label: "Live portfolio project" as const,
+  client: "Petshiwu · nationwide pet delivery",
+  url: "https://www.petshiwu.com/",
   challenge:
-    "An outdated New York website generated brand searches but lost high-intent borough queries and mobile leads.",
+    "Build a production ecommerce platform for nationwide pet delivery — storefront, admin, inventory, and clear NYC same-day options.",
   found: [
-    "14 pages with duplicate titles",
-    "Missing LocalBusiness schema",
-    "Mobile LCP below target on homepage",
-    "No dedicated Brooklyn/Manhattan service pages",
+    "Need for full catalog + admin operations",
+    "Cart and stock validation requirements",
+    "Nationwide vs NYC same-day messaging",
+    "Category SEO and content growth surfaces",
   ],
   strategy:
-    "Rebuild on an SEO Starter/Growth hybrid for NYC, prioritize conversion CTAs, run an SEO Fix Sprint, and connect dashboard reporting.",
+    "Ship a full-stack commerce platform with SEO-ready category architecture and honest delivery rules.",
   design:
-    "Clear service hierarchy, borough proof sections, mobile sticky call/estimate bar, and location cards.",
+    "Modern pet retail UX with mega-menu navigation, PDP galleries, and conversion-minded checkout.",
   development:
-    "Five core templates, analytics events, form routing, and performance budget for mobile.",
+    "Customer site, admin dashboard, API, inventory, reviews, autoship, and order lifecycle.",
   seoWork: [
-    "Metadata system",
-    "Schema",
-    "Internal links",
-    "Borough service-area outline",
-    "Re-scan after launch",
+    "Pet-type and category IA",
+    "Care guides and blog surfaces",
+    "National acquisition messaging",
+    "Continuous catalog SEO path",
   ],
   technology: [
-    "Modern responsive frontend",
-    "Analytics connection",
-    "Search Console setup path",
-    "Dashboard issue tracking",
+    "React + TypeScript storefront",
+    "Admin analytics dashboard",
+    "Node/Express API + MongoDB",
+    "CDN image pipeline",
   ],
   beforeAfter: {
-    before: "Brochure homepage · buried CTAs · thin service pages · no verification loop",
+    before: "No complete owned Petshiwu ecommerce + admin stack",
     after:
-      "Service-led IA · mobile CTAs · borough pages · Detected→Verified workflow in dashboard",
+      "Live petshiwu.com · 10,000+ products messaging · nationwide shipping · NYC same-day options",
   },
   results:
-    "Sample labeled outcome: clearer NYC lead path, technical issues moved to verified, and a monthly local SEO retainer started after launch.",
+    "Production pet ecommerce platform live for national acquisition — no invented ranking claims.",
   quote:
-    "We did not need another pretty mockup. We needed to see what was wrong, what shipped, and what improved.",
-  quoteRole: "Sample · NYC marketing lead",
+    "Catalog, stock, and orders stay connected across storefront and admin.",
+  quoteRole: "ShelfSEO delivery note · Petshiwu",
 };
 
 export function getPortfolioProject(slug: string) {

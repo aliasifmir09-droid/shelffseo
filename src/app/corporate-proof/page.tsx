@@ -12,13 +12,13 @@ export const metadata: Metadata = pageMetadata({
 
 const evidenceOrder = [
   "Named founder profile with photo and experience (publishing when ready)",
-  "Three real case studies (sample-labeled until client permission)",
-  "Client quotes with permission",
+  "Four live portfolio case studies (Petshiwu, Petalswift, JetAeris, Stevdan) — done",
+  "Client quotes with permission from third-party buyers",
   "Third-party reviews",
   "Technology and integration screenshots from real deliveries",
   "Security controls that are actually implemented for the engagement",
   "Downloadable capability deck",
-  "Sample executive report using clearly fictional data",
+  "Sample executive report using clearly fictional data (/sample-report)",
 ];
 
 const links = [
@@ -33,7 +33,7 @@ const links = [
   { href: "/support-policy", label: "Support process", detail: "Support policy" },
   { href: "/service-agreement", label: "Service agreement", detail: "Scope, IP, payment, liability" },
   { href: "/integrations", label: "Integrations", detail: "Connected only when credentials exist" },
-  { href: "/case-studies", label: "Case studies", detail: "Sample-labeled until real clients" },
+  { href: "/case-studies", label: "Case studies", detail: "Live: Petshiwu, Petalswift, JetAeris, Stevdan" },
 ];
 
 export default function CorporateProofPage() {
