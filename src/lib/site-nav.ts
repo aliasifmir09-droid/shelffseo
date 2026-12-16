@@ -1,0 +1,196 @@
+/** Competitor-style IA — Semrush / Ahrefs / Profound page & option map. */
+
+export type NavLink = {
+  href: string;
+  label: string;
+  blurb?: string;
+};
+
+export const platformLinks: NavLink[] = [
+  {
+    href: "/features",
+    label: "Platform overview",
+    blurb: "Google + AI shopping visibility in one engine",
+  },
+  {
+    href: "/projects",
+    label: "Projects",
+    blurb: "Semrush-style project hub for each storefront",
+  },
+  {
+    href: "/workspace",
+    label: "Workspace & Autopilot",
+    blurb: "No-code + code studio · Auto-approve OFF",
+  },
+  {
+    href: "/reports",
+    label: "Reports",
+    blurb: "Weekly digests, pitch decks, executive PDFs",
+  },
+];
+
+export const toolkitLinks: NavLink[] = [
+  { href: "/tools#competitive", label: "Competitive research" },
+  { href: "/tools#keywords", label: "Keyword research" },
+  { href: "/tools#tracking", label: "Rank tracking" },
+  { href: "/tools#links", label: "Backlinks" },
+  { href: "/tools#onpage", label: "Site audit & on-page" },
+  { href: "/tools#content", label: "Content toolkit" },
+  { href: "/tools#geo", label: "AI Visibility / GEO" },
+  { href: "/tools#agentic", label: "Agentic commerce" },
+  { href: "/tools#ads", label: "Advertising research" },
+  { href: "/tools#local", label: "Local SEO" },
+  { href: "/tools#social", label: "Social insights" },
+  { href: "/tools#traffic", label: "Traffic & market" },
+];
+
+export const solutionLinks: NavLink[] = [
+  {
+    href: "/solutions/ecommerce",
+    label: "Ecommerce & Shopify",
+    blurb: "PDPs, Merchant feeds, UCP/ACP, Shopping",
+  },
+  {
+    href: "/solutions/agencies",
+    label: "Agencies & freelancers",
+    blurb: "White-label digests, prospect pitch, client portals",
+  },
+  {
+    href: "/solutions/brands",
+    label: "DTC brands",
+    blurb: "AI shopping readiness + US Google presence",
+  },
+];
+
+export const resourceLinks: NavLink[] = [
+  { href: "/free-url-test?scan=1", label: "Free URL test" },
+  { href: "/prospect-pitch", label: "Prospect pitch" },
+  { href: "/compare", label: "Compare vs Semrush & Ahrefs" },
+  { href: "/competitive-audit", label: "Market audit" },
+  { href: "/integrations", label: "Integrations" },
+  { href: "/pricing", label: "Pricing" },
+];
+
+export const footerColumns: { title: string; links: NavLink[] }[] = [
+  {
+    title: "Product",
+    links: [
+      { href: "/features", label: "Features" },
+      { href: "/tools", label: "All tools" },
+      { href: "/projects", label: "Projects" },
+      { href: "/workspace", label: "Workspace" },
+      { href: "/reports", label: "Reports" },
+      { href: "/pricing", label: "Pricing" },
+    ],
+  },
+  {
+    title: "Solutions",
+    links: solutionLinks,
+  },
+  {
+    title: "Resources",
+    links: [
+      { href: "/free-url-test", label: "Free URL test" },
+      { href: "/prospect-pitch", label: "Prospect pitch" },
+      { href: "/compare", label: "Compare" },
+      { href: "/integrations", label: "Integrations" },
+      { href: "/competitive-audit", label: "Market audit" },
+      { href: "/settings", label: "Settings" },
+    ],
+  },
+];
+
+/** Left-rail options like Semrush Projects sidebar. */
+export const appSidebar: { title: string; links: NavLink[] }[] = [
+  {
+    title: "Workspace",
+    links: [
+      { href: "/projects", label: "Projects" },
+      { href: "/workspace", label: "Site & code studio" },
+      { href: "/workspace?tab=autopilot", label: "Autopilot" },
+      { href: "/reports", label: "Reports" },
+      { href: "/settings", label: "Project settings" },
+    ],
+  },
+  {
+    title: "SEO toolkit",
+    links: [
+      { href: "/tools#competitive", label: "Competitive" },
+      { href: "/tools#keywords", label: "Keywords" },
+      { href: "/tools#tracking", label: "Tracking" },
+      { href: "/tools#links", label: "Backlinks" },
+      { href: "/tools#onpage", label: "On-page" },
+      { href: "/tools#content", label: "Content" },
+    ],
+  },
+  {
+    title: "AI & shopping",
+    links: [
+      { href: "/tools#geo", label: "AI Visibility" },
+      { href: "/tools#agentic", label: "Agentic commerce" },
+      { href: "/tools/agent-readiness", label: "Agent Readiness" },
+      { href: "/tools/ai-engine-matrix", label: "Engine matrix" },
+      { href: "/tools/diff-pusher", label: "Shopify / GitHub push" },
+    ],
+  },
+  {
+    title: "Growth",
+    links: [
+      { href: "/tools#ads", label: "Ads research" },
+      { href: "/tools#local", label: "Local" },
+      { href: "/tools#traffic", label: "Traffic" },
+      { href: "/prospect-pitch", label: "Prospect pitch" },
+      { href: "/free-url-test", label: "Free URL test" },
+    ],
+  },
+];
+
+export const pricingTiers = [
+  {
+    id: "free",
+    name: "Free",
+    price: "$0",
+    period: "forever",
+    blurb: "URL test + sample toolkit — Semrush-trial analog.",
+    cta: { href: "/free-url-test?scan=1", label: "Start free URL test" },
+    features: [
+      "Free URL + Agent Readiness scan",
+      "Sample data on all tools",
+      "Prospect pitch preview",
+      "Auto-approve OFF always",
+    ],
+    highlighted: false,
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: "$99",
+    period: "/mo",
+    blurb: "Store owners who need fixes that ship — not charts.",
+    cta: { href: "/workspace", label: "Open workspace" },
+    features: [
+      "Full SEO + AI Visibility toolkit",
+      "No-code fixes + code studio",
+      "UCP/ACP feed validator",
+      "One-click Shopify / GitHub diffs",
+      "Hallucination guard",
+    ],
+    highlighted: true,
+  },
+  {
+    id: "agency",
+    name: "Agency",
+    price: "$249",
+    period: "/mo",
+    blurb: "White-label digests and multi-project hubs for client work.",
+    cta: { href: "/solutions/agencies", label: "See agency solution" },
+    features: [
+      "Everything in Pro",
+      "White-label weekly win digests",
+      "Multi-project / client workspaces",
+      "Prospect pitch share links",
+      "Bot → revenue attribution",
+    ],
+    highlighted: false,
+  },
+] as const;
