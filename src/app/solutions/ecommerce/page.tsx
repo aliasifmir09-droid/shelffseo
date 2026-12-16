@@ -15,7 +15,7 @@ export default function EcommerceSolutionPage() {
     <MarketingPage
       eyebrow="Solutions · Ecommerce"
       title="Built for storefronts that need AI shopping readiness"
-      description="Semrush helps you research. ShelfSEO audits UCP/ACP feeds, rewrites constraint titles, generates /llms.txt, and pushes Shopify/GitHub patches with Auto-approve OFF."
+      description="Research suites help you research. ShelfSEO audits UCP/ACP feeds, rewrites constraint titles, generates /llms.txt, and pushes Shopify/GitHub patches with Auto-approve OFF."
       primaryCta={{ href: "/tools/agentic-feed-validator", label: "Run agentic feed audit" }}
     >
       <ol className="space-y-4">

@@ -41,8 +41,8 @@ export function ProspectPitchPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
           Instant shareable audit + live diff preview for any prospect domain.
-          Shows Semrush-class gaps plus ShelfSEO exclusives Semrush, Ahrefs,
-          Profound, Otterly, and Scrunch leave on the table. Sample labeled
+          Shows research-suite gaps plus ShelfSEO exclusives research suites,
+          AI visibility trackers leave on the table. Sample labeled
           until live secrets.
         </p>
 

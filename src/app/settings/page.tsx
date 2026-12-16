@@ -15,7 +15,7 @@ export default function SettingsPage() {
   return (
     <AppShell eyebrow="Settings · project options" title="Project settings">
       <p className="max-w-2xl text-sm text-[#4A5B73]">
-        Options buyers expect from Semrush project settings — domain targets,
+        Options buyers expect from research-suite project settings — domain targets,
         Autopilot safety, and integrations. Grok Build sign-in covers access for
         private apps; sample labels stay until live secrets.
       </p>

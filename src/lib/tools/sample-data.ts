@@ -597,7 +597,7 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
       ],
     }),
 
-  "seoquake": (tool) =>
+  "page-metrics": (tool) =>
     base(tool, {
       subtitle: `On-page grade · /products/${meridianTrailShoe.slug}`,
       estimatedCostCents: 1,
@@ -756,7 +756,7 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
       },
       insights: [
         "US commercial prompts cite rivals with clearer specs — ship Product + FAQ schema next.",
-        "Pair with Agent Readiness: Semrush charts stop here; ShelfSEO opens UCP diffs.",
+        "Pair with Agent Readiness: research-suite charts stop here; ShelfSEO opens UCP diffs.",
       ],
     }),
 

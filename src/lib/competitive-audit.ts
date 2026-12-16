@@ -9,7 +9,7 @@ export type CompetitorRow = {
 
 export const competitorAudit: CompetitorRow[] = [
   {
-    name: "Semrush",
+    name: "Research SEO suites",
     strength:
       "Broadest suite: SEO + Content + Ads + Social + Local + AI Visibility Toolkit + Traffic/Market",
     mustHaveParity: [
@@ -30,8 +30,8 @@ export const competitorAudit: CompetitorRow[] = [
     freeHook: "Limited free reports / trials — ShelfSEO counter: free URL test + prospect pitch",
   },
   {
-    name: "Ahrefs",
-    strength: "Best-in-class backlinks, Site Explorer, Content Gap, Brand Radar (AI)",
+    name: "backlink research platforms",
+    strength: "Best-in-class backlinks, Site Explorer, Content Gap, AI brand monitoring",
     mustHaveParity: [
       "Backlink index depth",
       "Content / keyword gap",
@@ -40,10 +40,10 @@ export const competitorAudit: CompetitorRow[] = [
       "AI brand mentions",
     ],
     freeHook:
-      "Ahrefs Free for verified sites — ShelfSEO: free URL test without verification friction",
+      "Free tiers that require site verification — ShelfSEO: free URL test without verification friction",
   },
   {
-    name: "Profound / OtterlyAI / Scrunch / Surfacd / XFunnel",
+    name: "AI visibility tracker platforms",
     strength:
       "GEO-native: 12+ engines, prompt funnels, citation/sentiment maps, agency portals — thin on ecom execution",
     mustHaveParity: [
@@ -58,13 +58,13 @@ export const competitorAudit: CompetitorRow[] = [
       "They charge for GEO charts — ShelfSEO adds agentic feeds, /llms.txt, Shopify/GitHub diffs, and revenue proof",
   },
   {
-    name: "Moz Pro",
-    strength: "Approachable suite + Domain Authority + MozBar",
+    name: "authority-focused SEO suites",
+    strength: "Approachable suite + Domain Authority + browser SEO bars",
     mustHaveParity: ["DA-style authority proxy", "Crawl", "Rank tracking", "Link metrics"],
-    freeHook: "MozBar free metrics — ShelfSEO: free URL on-page score",
+    freeHook: "browser SEO bars free metrics — ShelfSEO: free URL on-page score",
   },
   {
-    name: "Surfer",
+    name: "content optimization tools",
     strength: "Content score + AI search citations (ChatGPT, Perplexity, Gemini, AI Overviews)",
     mustHaveParity: [
       "Content editor score",
@@ -76,7 +76,7 @@ export const competitorAudit: CompetitorRow[] = [
     freeHook: "Limited trials — ShelfSEO: free URL + agent prompt",
   },
   {
-    name: "Screaming Frog",
+    name: "desktop crawlers",
     strength: "Desktop technical crawl, JS rendering, custom extraction",
     mustHaveParity: [
       "Technical crawl issues",
@@ -87,7 +87,7 @@ export const competitorAudit: CompetitorRow[] = [
     freeHook: "Free 500 URLs — ShelfSEO: free single-URL deep test in browser",
   },
   {
-    name: "Similarweb",
+    name: "traffic-intelligence platforms",
     strength: "Traffic, channel mix, market share beside SEO",
     mustHaveParity: ["Traffic estimates", "Channel mix", "Audience / market overview"],
     freeHook: "Limited free lookups — ShelfSEO sample traffic insights",
@@ -95,25 +95,25 @@ export const competitorAudit: CompetitorRow[] = [
 ];
 
 export const shelfSeoDifferentiators = [
-  "Full-Spectrum AI Engine Matrix across 10+ surfaces (Profound-class coverage + execution)",
-  "Funnel-Stage Visibility & Comparison Trap Analyzer (XFunnel-style → order prompts)",
+  "Full-Spectrum AI Engine Matrix across 10+ surfaces (multi-engine coverage + execution)",
+  "Funnel-Stage Visibility & Comparison Trap Analyzer (funnel-prompt → order prompts)",
   "Information Gain Gap & Spec Enricher with HTML/Liquid diffs",
-  "Local AI & Multi-City Grid Tracker (Yext/DBM-class local AI + Map Pack)",
-  "AI Sentiment & Narrative Monitor (Surfacd/Bluefish-class themes)",
-  "White-Label Agency Win Digest (Otterly/Peec portal alternative)",
+  "Local AI & Multi-City Grid Tracker (local listing local AI + Map Pack)",
+  "AI Sentiment & Narrative Monitor (narrative monitoring-class themes)",
+  "White-Label Agency Win Digest (agency AI digests portal alternative)",
   "Agentic Feed & UCP/ACP + /llms.txt/AXP + Shopify/GitHub Diff Pusher",
   "Hallucination guard, prospect pitch, bot→revenue attribution in one product",
 ] as const;
 
 export const toolkitExpansionPlan = [
   {
-    toolkit: "SEO (Semrush SEO Toolkit)",
+    toolkit: "SEO (classic SEO toolkit)",
     status: "shipped",
     notes:
       "Competitive, keywords, tracking, backlinks, site audit, on-page — full /tools catalog",
   },
   {
-    toolkit: "AI Visibility / GEO (Semrush + Profound/Otterly/XFunnel/Surfacd)",
+    toolkit: "AI Visibility / GEO (research and AI-visibility suites/AI mention trackers/funnel-visibility tools/AI narrative tools)",
     status: "shipped",
     notes:
       "10+ engine matrix, funnel traps, sentiment narratives, hallucination guard, personas, citation seeding, AI answer ads",

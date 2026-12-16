@@ -59,7 +59,7 @@ export function sampleProspectPitch(
       {
         title: "Organic keyword gaps",
         before: "Rivals own commercial head terms.",
-        after: "Keyword Gap hubs + internal links queued (Semrush-class).",
+        after: "Keyword Gap hubs + internal links queued (research-suite).",
         exclusive: false,
       },
     ],

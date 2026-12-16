@@ -96,7 +96,7 @@ function readUnlocked(): boolean {
   }
 }
 
-/** Cool digital signal palette — cyan + ink, not Semrush orange. */
+/** Cool digital signal palette — cyan + ink, not research-suite orange. */
 const ink = "text-[#07111F]";
 const mute = "text-[#4A5B73]";
 const cyan = "bg-[#00B8D4] text-[#04131A] hover:bg-[#33CBE0]";
@@ -344,7 +344,7 @@ export function ShelfSeoLandingPage({
               href="/tools"
               className="rounded-md border border-[#C5D3E8] bg-white/80 px-5 py-3.5 text-sm font-semibold text-[#07111F] transition hover:border-[#00B8D4]"
             >
-              Open Semrush-class toolkit
+              Open research-suite toolkit
             </Link>
           </div>
           <p className={`animate-rise-delay-2 mt-3 text-xs ${mute}`}>
@@ -396,7 +396,7 @@ export function ShelfSeoLandingPage({
               {
                 n: "01",
                 t: "Get found in search & AI",
-                b: `Clarity, schema, and agent readiness so shoppers and AI assistants understand your offer. ${toolCount()} Semrush-class tools for keywords, ranks, links, ads, local, and GEO.`,
+                b: `Clarity, schema, and agent readiness so shoppers and AI assistants understand your offer. ${toolCount()} research-suite tools for keywords, ranks, links, ads, local, and GEO.`,
                 href: "/tools",
                 link: "Browse full toolkit →",
               },
@@ -436,7 +436,7 @@ export function ShelfSeoLandingPage({
         </div>
       </section>
 
-      {/* Free URL Check — Semrush-grade analytics panel on the actual site */}
+      {/* Free URL Check — analytics-grade analytics panel on the actual site */}
       <section
         id="free-check"
         className="scroll-mt-6 border-t border-[#D7E0EE] bg-[#F4F7FB]"

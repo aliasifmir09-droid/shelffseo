@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 export default function PricingPage() {
   return (
     <MarketingPage
-      eyebrow="Pricing · Semrush-style tiers"
+      eyebrow="Pricing · Free, Pro, Agency"
       title="Start free. Pay when you ship fixes."
       description="Competitors sell dashboards. ShelfSEO prices around execution — no-code + code diffs with Auto-approve OFF. Sample mode until secrets and billing are live."
     >
@@ -70,7 +70,7 @@ export default function PricingPage() {
         </Link>{" "}
         or compare{" "}
         <Link href="/compare" className="font-semibold text-[#008CA3]">
-          vs Semrush / Ahrefs / Profound
+          vs research suites and AI trackers
         </Link>
         .
       </p>

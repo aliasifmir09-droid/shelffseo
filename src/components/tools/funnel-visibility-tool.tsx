@@ -24,7 +24,7 @@ export function FunnelVisibilityTool({ tool }: { tool: ShelfSeoTool }) {
           ← All tools
         </Link>
         <p className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
-          XFunnel-style · ecom orders
+          funnel-prompt · ecom orders
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl">
           {tool.name}

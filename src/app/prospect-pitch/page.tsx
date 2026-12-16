@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/prospect-pitch",
   title: "Free prospect pitch — Before vs After",
   description:
-    "Shareable Before vs After SEO + Agent Readiness pitch for agencies. ShelfSEO exclusives Semrush and GEO trackers miss.",
+    "Shareable Before vs After SEO + Agent Readiness pitch for agencies. ShelfSEO exclusives research suites and GEO trackers miss.",
 });
 
 export default function Page() {

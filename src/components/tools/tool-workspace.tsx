@@ -47,7 +47,7 @@ export function ToolWorkspace({
               ← All tools
             </Link>
             <p className="mt-1 text-sm text-[#6B7C94]">
-              Sample / live refresh · Semrush equivalent: {tool.semrushEquivalent}
+              Sample / live refresh · suite equivalent: {tool.suiteEquivalent}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

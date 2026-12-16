@@ -163,7 +163,7 @@
     animation: scan 4.5s ease-in-out infinite;
   }
 
-  /* Cool digital lattice — not Semrush orange, not forest-green glow */
+  /* Cool digital lattice — cyan + ink */
   .digital-lattice {
     background-color: #f2f6fc;
     background-image:

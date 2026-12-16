@@ -19,7 +19,7 @@ const features = [
   },
   {
     title: "AI Visibility / GEO",
-    body: "10+ engine matrix, funnel traps, hallucination guard, sentiment, citation seeding — Profound-class coverage with execution.",
+    body: "10+ engine matrix, funnel traps, hallucination guard, sentiment, citation seeding — multi-engine coverage with execution.",
     href: "/tools#geo",
   },
   {
@@ -47,9 +47,9 @@ const features = [
 export default function FeaturesPage() {
   return (
     <MarketingPage
-      eyebrow="Platform · like Semrush SEO Toolkit + AI"
+      eyebrow="Platform · SEO toolkit + AI"
       title="Everything competitors chart — plus fixes that ship"
-      description="ShelfSEO mirrors the options buyers compare on Semrush, Ahrefs, and Profound, then wins on agentic shopping readiness and reviewable code diffs."
+      description="ShelfSEO mirrors the options buyers compare on research suites and AI trackers, then wins on agentic shopping readiness and reviewable code diffs."
       primaryCta={{ href: "/free-url-test?scan=1", label: "Try free URL test" }}
     >
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

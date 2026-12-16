@@ -136,7 +136,7 @@ export function FreeTrialOverview() {
           href="/compare"
           className="h-11 shrink-0 rounded-xl border border-[#D7E0EE] bg-white px-4 text-center text-sm font-semibold leading-[2.75rem] text-[#0B1220] hover:border-[#00B8D4]"
         >
-          Compare vs Semrush
+          Compare vs research suites
         </Link>
       </form>
 

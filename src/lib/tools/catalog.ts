@@ -15,7 +15,7 @@ export type ToolCategoryId =
 export type ShelfSeoTool = {
   slug: string;
   name: string;
-  semrushEquivalent: string;
+  suiteEquivalent: string;
   category: ToolCategoryId;
   summary: string;
   dataforseo: string[];
@@ -30,7 +30,7 @@ export const toolCategories: {
   {
     id: "competitive",
     title: "Competitive research",
-    blurb: "Domain, organic, and gap views vs storefront rivals (Semrush + Ahrefs).",
+    blurb: "Domain, organic, and gap views vs storefront rivals.",
   },
   {
     id: "keywords",
@@ -45,29 +45,29 @@ export const toolCategories: {
   {
     id: "links",
     title: "Link building",
-    blurb: "Backlink profiles, toxicity, and competitor link gaps (Ahrefs-class).",
+    blurb: "Backlink profiles, toxicity, and competitor link gaps (backlink-class).",
   },
   {
     id: "onpage",
     title: "On-page & technical",
-    blurb: "Crawl health and page-level SEO/schema fixes (Screaming Frog-class).",
+    blurb: "Crawl health and page-level SEO/schema fixes (desktop crawlers-class).",
   },
   {
     id: "content",
     title: "Content toolkit",
-    blurb: "Topics, briefs, optimizer, and Surfer-style content scores.",
+    blurb: "Topics, briefs, optimizer, and content optimization tools-style content scores.",
   },
   {
     id: "geo",
     title: "GEO / AI visibility",
     blurb:
-      "US Google AI Overviews, ChatGPT, Gemini, Perplexity prompts & citations — plus hallucination guard and persona simulators Semrush doesn’t ship.",
+      "US Google AI Overviews, ChatGPT, Gemini, Perplexity prompts & citations — plus hallucination guard and persona simulators research suites don’t ship.",
   },
   {
     id: "agentic",
     title: "Agentic commerce",
     blurb:
-      "UCP/ACP feeds, constraint titles, /llms.txt, and one-click Shopify/GitHub diffs — the ecom hook Semrush, Ahrefs, and GEO-only tools miss.",
+      "UCP/ACP feeds, constraint titles, /llms.txt, and one-click Shopify/GitHub diffs — the ecom hook research suites, and GEO-only tools miss.",
   },
   {
     id: "ads",
@@ -77,7 +77,7 @@ export const toolCategories: {
   {
     id: "local",
     title: "Local SEO",
-    blurb: "Map pack, GBP checklist, and review themes (Semrush Local).",
+    blurb: "Map pack, GBP checklist, and review themes (local SEO suites).",
   },
   {
     id: "social",
@@ -87,25 +87,25 @@ export const toolCategories: {
   {
     id: "traffic",
     title: "Traffic & market",
-    blurb: "Traffic estimates and market share (Similarweb-class).",
+    blurb: "Traffic estimates and market share (traffic-intelligence platforms-class).",
   },
 ];
 
-/** Rough Semrush SEO + AI + Ads + Local + Content toolkit coverage ShelfSEO mirrors. */
-export const SEMRUSH_TOOLKIT_SCOPE =
+/** Rough research-suite SEO + AI + Ads + Local + Content toolkit coverage ShelfSEO mirrors. */
+export const SUITE_TOOLKIT_SCOPE =
   "Competitive · Keywords · Rank tracking · Backlinks · Site audit · On-page · Content · AI visibility · Agentic commerce · Ads · Local · Social · Traffic · US Google presence";
 
-/** Launch moat vs Semrush / Ahrefs / Profound / Otterly / Scrunch. */
+/** Launch moat vs research suites and AI trackers / AI mention trackers / AI citation trackers. */
 export const LAUNCH_COMPETITIVE_MOAT = [
   {
     title: "12+ AI engines + funnel traps",
     detail:
-      "Full-spectrum matrix (Claude, Copilot, AI Mode, DeepSeek, Grok, Meta…) plus XFunnel-style comparison traps that drive orders.",
+      "Full-spectrum matrix (Claude, Copilot, AI Mode, DeepSeek, Grok, Meta…) plus funnel-prompt comparison traps that drive orders.",
   },
   {
     title: "Agentic shopping (ShelfSEO exclusive)",
     detail:
-      "UCP/ACP feeds, /llms.txt + AXP, info-gain spec enricher, local AI grids — Semrush and GEO-only tools miss the buy path.",
+      "UCP/ACP feeds, /llms.txt + AXP, info-gain spec enricher, local AI grids — research suites and GEO-only tools miss the buy path.",
   },
   {
     title: "Agencies switch for execution",
@@ -114,12 +114,12 @@ export const LAUNCH_COMPETITIVE_MOAT = [
   },
 ] as const;
 
-/** Semrush SEO Toolkit parity — maps to ShelfSEO + DataForSEO, not Semrush licensing. */
+/** classic SEO toolkit parity — maps to ShelfSEO + DataForSEO, not research suites licensing. */
 export const tools: ShelfSeoTool[] = [
   {
     slug: "domain-overview",
     name: "Domain Overview",
-    semrushEquivalent: "Domain Overview",
+    suiteEquivalent: "Domain Overview",
     category: "competitive",
     summary:
       "Authority, organic keywords, traffic estimate, and top landing pages for a storefront domain.",
@@ -129,7 +129,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "compare-domains",
     name: "Compare Domains",
-    semrushEquivalent: "Compare Domains",
+    suiteEquivalent: "Compare Domains",
     category: "competitive",
     summary: "Side-by-side organic, paid, and backlink metrics for up to four competitors.",
     dataforseo: ["dataforseo_labs/google/competitors_domain", "backlinks/bulk_ranks"],
@@ -138,7 +138,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "organic-rankings",
     name: "Organic Rankings",
-    semrushEquivalent: "Organic Research / Organic Rankings",
+    suiteEquivalent: "Organic Research / Organic Rankings",
     category: "competitive",
     summary: "Keywords a domain ranks for, positions, SERP features, and intent mix.",
     dataforseo: ["dataforseo_labs/google/ranked_keywords"],
@@ -147,7 +147,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "top-pages",
     name: "Top Pages",
-    semrushEquivalent: "Top Pages",
+    suiteEquivalent: "Top Pages",
     category: "competitive",
     summary: "Highest-traffic organic URLs with keyword counts and estimated visits.",
     dataforseo: ["dataforseo_labs/google/relevant_pages"],
@@ -156,7 +156,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "keyword-gap",
     name: "Keyword Gap",
-    semrushEquivalent: "Keyword Gap",
+    suiteEquivalent: "Keyword Gap",
     category: "competitive",
     summary: "Missing, weak, and shared keywords vs competitors — e-commerce intent filtered.",
     dataforseo: ["dataforseo_labs/google/domain_intersection", "keywords_data/google_ads/search_volume"],
@@ -165,7 +165,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "backlink-gap",
     name: "Backlink Gap",
-    semrushEquivalent: "Backlink Gap",
+    suiteEquivalent: "Backlink Gap",
     category: "links",
     summary: "Domains that link to rivals but not you — prospect list for outreach.",
     dataforseo: ["backlinks/domain_intersection"],
@@ -174,7 +174,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "keyword-overview",
     name: "Keyword Overview",
-    semrushEquivalent: "Keyword Overview",
+    suiteEquivalent: "Keyword Overview",
     category: "keywords",
     summary: "Volume, KD, CPC, intent, and SERP snapshot for a seed term.",
     dataforseo: ["keywords_data/google_ads/search_volume", "serp/google/organic/live"],
@@ -183,7 +183,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "keyword-magic",
     name: "Keyword Magic",
-    semrushEquivalent: "Keyword Magic Tool",
+    suiteEquivalent: "Keyword Magic Tool",
     category: "keywords",
     summary: "Thousands of related, question, and long-tail terms from one seed.",
     dataforseo: ["dataforseo_labs/google/keyword_suggestions", "dataforseo_labs/google/related_keywords"],
@@ -192,7 +192,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "keyword-strategy",
     name: "Keyword Strategy Builder",
-    semrushEquivalent: "Keyword Strategy Builder",
+    suiteEquivalent: "Keyword Strategy Builder",
     category: "keywords",
     summary: "Pillar + cluster map for categories, buying guides, and PDPs.",
     dataforseo: ["dataforseo_labs/google/keyword_ideas", "content_analysis/search"],
@@ -201,7 +201,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "position-tracking",
     name: "Position Tracking",
-    semrushEquivalent: "Position Tracking",
+    suiteEquivalent: "Position Tracking",
     category: "tracking",
     summary: "Daily ranks by location/device with visibility % and SERP features.",
     dataforseo: ["serp/google/organic/live", "dataforseo_labs/google/historical_rank_overview"],
@@ -210,7 +210,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "organic-traffic-insights",
     name: "Organic Traffic Insights",
-    semrushEquivalent: "Organic Traffic Insights",
+    suiteEquivalent: "Organic Traffic Insights",
     category: "tracking",
     summary: "Estimated organic clicks by landing page and query intent.",
     dataforseo: ["dataforseo_labs/google/relevant_pages", "dataforseo_labs/google/ranked_keywords"],
@@ -219,7 +219,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "backlinks",
     name: "Backlinks Analytics",
-    semrushEquivalent: "Backlinks Tool",
+    suiteEquivalent: "Backlinks Tool",
     category: "links",
     summary: "Referring domains, anchors, new/lost links, and authority distribution.",
     dataforseo: ["backlinks/backlinks", "backlinks/referring_domains", "backlinks/anchors"],
@@ -228,7 +228,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "backlink-audit",
     name: "Backlink Audit",
-    semrushEquivalent: "Backlink Audit",
+    suiteEquivalent: "Backlink Audit",
     category: "links",
     summary: "Toxic / spammy link scoring with disavow-ready export shape.",
     dataforseo: ["backlinks/toxic_backlinks", "backlinks/spam_score"],
@@ -237,7 +237,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "site-audit",
     name: "Site Audit",
-    semrushEquivalent: "Site Audit",
+    suiteEquivalent: "Site Audit",
     category: "onpage",
     summary: "Crawl health: broken links, duplicates, indexability, CWV proxies.",
     dataforseo: ["on_page/task_post", "on_page/summary", "on_page/pages"],
@@ -246,7 +246,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "on-page-checker",
     name: "On-Page SEO Checker",
-    semrushEquivalent: "On Page SEO Checker",
+    suiteEquivalent: "On Page SEO Checker",
     category: "onpage",
     summary: "Page vs SERP competitors: content, UX, and technical recommendations.",
     dataforseo: ["on_page/instant_pages", "serp/google/organic/live", "content_analysis/search"],
@@ -255,7 +255,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "topic-research",
     name: "Topic Research",
-    semrushEquivalent: "Topic Research",
+    suiteEquivalent: "Topic Research",
     category: "content",
     summary: "Headlines, questions, and related topics for category content.",
     dataforseo: ["content_analysis/search", "keywords_data/google_ads/search_volume"],
@@ -264,7 +264,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "seo-writing-assistant",
     name: "SEO Writing Assistant",
-    semrushEquivalent: "SEO Writing Assistant",
+    suiteEquivalent: "SEO Writing Assistant",
     category: "content",
     summary: "Readability, semantics, and originality checklist for PDP copy.",
     dataforseo: ["content_analysis/summary", "content_analysis/phrase_trends"],
@@ -273,7 +273,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-visibility",
     name: "AI Visibility (GEO)",
-    semrushEquivalent: "AI Visibility / Position Tracking AI answers",
+    suiteEquivalent: "AI Visibility / Position Tracking AI answers",
     category: "geo",
     summary: "Whether AI Overviews and answer engines cite your brand or rivals.",
     dataforseo: ["serp/google/organic/live", "ai_optimization"],
@@ -282,7 +282,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "agent-readiness",
     name: "Agent Readiness Scanner",
-    semrushEquivalent: "— (ShelfSEO exclusive)",
+    suiteEquivalent: "— (ShelfSEO exclusive)",
     category: "geo",
     summary:
       "Can an AI shopping agent buy here? UCP/ACP discovery, payment handlers, policies, bot walls — then Agent-Ready Diffs.",
@@ -293,7 +293,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "serp-sensor",
     name: "SERP Sensor",
-    semrushEquivalent: "Sensor",
+    suiteEquivalent: "Sensor",
     category: "tracking",
     summary: "Volatility pulse for your category SERPs — know when to re-audit.",
     dataforseo: ["serp/google/organic/live", "dataforseo_labs/google/serp_competitors"],
@@ -302,7 +302,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "link-building",
     name: "Link Building Prospects",
-    semrushEquivalent: "Link Building Tool",
+    suiteEquivalent: "Link Building Tool",
     category: "links",
     summary: "Prospect domains with relevance notes for outreach campaigns.",
     dataforseo: ["backlinks/domain_pages_summary", "backlinks/competitors"],
@@ -311,7 +311,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "content-gap",
     name: "Content Gap",
-    semrushEquivalent: "Ahrefs Content Gap / Semrush Keyword Gap",
+    suiteEquivalent: "Keyword / content gap analysis",
     category: "competitive",
     summary: "Pages and topics competitors rank for that your catalog lacks.",
     dataforseo: ["dataforseo_labs/google/domain_intersection", "content_analysis/search"],
@@ -320,7 +320,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "seo-brief",
     name: "SEO Brief Generator",
-    semrushEquivalent: "Semrush SEO Brief Generator",
+    suiteEquivalent: "SEO Brief Generator",
     category: "content",
     summary: "Structured brief: keywords, outline, SERP intent, and schema checklist.",
     dataforseo: ["serp/google/organic/live", "keywords_data/google_ads/search_volume"],
@@ -329,7 +329,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "content-optimizer",
     name: "Content Optimizer",
-    semrushEquivalent: "Semrush Content Optimizer / Surfer Content Editor",
+    suiteEquivalent: "Content Optimizer",
     category: "content",
     summary: "Content score vs top SERP + AI-answer facts without inventing product claims.",
     dataforseo: ["content_analysis/summary", "serp/google/organic/live"],
@@ -338,7 +338,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-article-outline",
     name: "AI Article Outline",
-    semrushEquivalent: "Semrush AI Article Generator",
+    suiteEquivalent: "AI Article Generator",
     category: "content",
     summary: "Outline for guides that link into live PDPs — not hallucinated prices.",
     dataforseo: ["content_analysis/search", "dataforseo_labs/google/keyword_ideas"],
@@ -347,7 +347,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "advertising-research",
     name: "Advertising Research",
-    semrushEquivalent: "Semrush Advertising Research",
+    suiteEquivalent: "Advertising Research",
     category: "ads",
     summary: "Competitor paid keywords, ad copies, and landing URLs.",
     dataforseo: ["keywords_data/google_ads/ad_traffic_by_keywords", "dataforseo_labs/google/competitors_domain"],
@@ -356,7 +356,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "pla-research",
     name: "Shopping / PLA Research",
-    semrushEquivalent: "Semrush PLA Research",
+    suiteEquivalent: "PLA Research",
     category: "ads",
     summary: "Shopping pack titles, prices, and merchants for your category.",
     dataforseo: ["serp/google/organic/live", "merchant/google/products/spec"],
@@ -365,7 +365,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "map-rank-tracker",
     name: "Map Rank Tracker",
-    semrushEquivalent: "Semrush Map Rank Tracker",
+    suiteEquivalent: "Map Rank Tracker",
     category: "local",
     summary: "Local pack positions for store/category queries by geo grid.",
     dataforseo: ["serp/google/organic/live", "serp/google/maps/live"],
@@ -374,7 +374,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "gbp-checklist",
     name: "GBP Optimization Checklist",
-    semrushEquivalent: "Semrush GBP Optimization",
+    suiteEquivalent: "GBP Optimization",
     category: "local",
     summary: "Google Business Profile completeness and category/product cues.",
     dataforseo: ["business_data/google/my_business_info"],
@@ -383,7 +383,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "review-themes",
     name: "Review Themes",
-    semrushEquivalent: "Semrush Review Management",
+    suiteEquivalent: "Review Management",
     category: "local",
     summary: "Theme clusters from store reviews to feed PDP FAQ copy.",
     dataforseo: ["business_data/google/reviews"],
@@ -392,7 +392,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "social-competitors",
     name: "Social Competitor Insights",
-    semrushEquivalent: "Semrush Social Tracker",
+    suiteEquivalent: "Social Tracker",
     category: "social",
     summary: "Themes and CTAs rivals push on social that map to PDP angles.",
     dataforseo: ["content_analysis/search"],
@@ -401,7 +401,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "traffic-analytics",
     name: "Traffic Analytics",
-    semrushEquivalent: "Semrush Traffic Analytics / Similarweb",
+    suiteEquivalent: "Traffic Analytics",
     category: "traffic",
     summary: "Estimated visits, channels, and top pages for a domain.",
     dataforseo: ["dataforseo_labs/google/domain_rank_overview", "dataforseo_labs/google/relevant_pages"],
@@ -410,17 +410,17 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "market-overview",
     name: "Market Overview",
-    semrushEquivalent: "Semrush Market Overview / Similarweb",
+    suiteEquivalent: "Market Overview",
     category: "traffic",
     summary: "Category players, share of voice, and growth direction.",
     dataforseo: ["dataforseo_labs/google/competitors_domain"],
     codeHook: "Pick which competitor PDPs to tear down in the coding agent next.",
   },
-  // —— Additional Semrush-class tools (max toolkit coverage) ——
+  // —— Additional research-suite tools (max toolkit coverage) ——
   {
     slug: "organic-research",
     name: "Organic Research",
-    semrushEquivalent: "Organic Research",
+    suiteEquivalent: "Organic Research",
     category: "competitive",
     summary:
       "Full competitor organic footprint: positions, landing pages, SERP features, and traffic share.",
@@ -433,7 +433,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "authority-score",
     name: "Authority Score",
-    semrushEquivalent: "Semrush Rank / Authority Score",
+    suiteEquivalent: "Rank / Authority Score",
     category: "competitive",
     summary:
       "Domain authority proxy, referring domains, and organic visibility trend for a storefront.",
@@ -441,9 +441,9 @@ export const tools: ShelfSeoTool[] = [
     codeHook: "Prioritize schema/GEO wins when authority is mid-pack vs category leaders.",
   },
   {
-    slug: "seoquake",
-    name: "Page Metrics (SEOquake-class)",
-    semrushEquivalent: "SEOquake",
+    slug: "page-metrics",
+    name: "Page Metrics",
+    suiteEquivalent: "Browser SEO metrics",
     category: "onpage",
     summary:
       "Quick on-page grade: title, meta, headings, indexability, and density for any URL.",
@@ -453,7 +453,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "log-file-analyzer",
     name: "Log File Analyzer",
-    semrushEquivalent: "Log File Analyzer",
+    suiteEquivalent: "Log File Analyzer",
     category: "onpage",
     summary:
       "Crawl-budget view of how bots hit your store (sample patterns until log upload is wired).",
@@ -463,7 +463,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "bulk-analysis",
     name: "Bulk Analysis",
-    semrushEquivalent: "Bulk Analysis",
+    suiteEquivalent: "Bulk Analysis",
     category: "competitive",
     summary: "Score many competitor URLs or domains in one pass for quick triage.",
     dataforseo: ["backlinks/bulk_ranks", "dataforseo_labs/google/domain_rank_overview"],
@@ -472,7 +472,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "keyword-manager",
     name: "Keyword Manager",
-    semrushEquivalent: "Keyword Manager",
+    suiteEquivalent: "Keyword Manager",
     category: "keywords",
     summary: "Saved keyword lists, tags, and volume snapshots for campaigns and PDPs.",
     dataforseo: ["keywords_data/google_ads/search_volume"],
@@ -481,7 +481,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "keyword-clustering",
     name: "Keyword Clustering",
-    semrushEquivalent: "Keyword Strategy / Clustering",
+    suiteEquivalent: "Keyword Strategy / Clustering",
     category: "keywords",
     summary: "Group related terms into pillar + cluster maps for site architecture.",
     dataforseo: [
@@ -493,7 +493,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "batch-keyword-analysis",
     name: "Batch Keyword Analysis",
-    semrushEquivalent: "Batch Analysis",
+    suiteEquivalent: "Batch Analysis",
     category: "keywords",
     summary: "Volume, KD, and CPC for a pasted list of keywords in one report.",
     dataforseo: ["keywords_data/google_ads/search_volume"],
@@ -502,7 +502,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "serp-features",
     name: "SERP Features",
-    semrushEquivalent: "SERP Features report",
+    suiteEquivalent: "SERP Features report",
     category: "tracking",
     summary:
       "Which SERP features (AI Overview, shopping, PAA, video) appear for your keywords.",
@@ -512,7 +512,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "historical-rankings",
     name: "Historical Rankings",
-    semrushEquivalent: "Position Tracking history",
+    suiteEquivalent: "Position Tracking history",
     category: "tracking",
     summary: "Week-over-week position and visibility trends for tracked keywords.",
     dataforseo: ["dataforseo_labs/google/historical_rank_overview"],
@@ -521,7 +521,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "cannibalization",
     name: "Keyword Cannibalization",
-    semrushEquivalent: "Cannibalization report",
+    suiteEquivalent: "Cannibalization report",
     category: "onpage",
     summary: "URLs competing for the same keyword and which page should own the intent.",
     dataforseo: [
@@ -533,7 +533,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "internal-linking",
     name: "Internal Linking",
-    semrushEquivalent: "Site Audit · Internal linking",
+    suiteEquivalent: "Site Audit · Internal linking",
     category: "onpage",
     summary: "Orphan pages, thin link equity, and suggested hub→PDP link paths.",
     dataforseo: ["on_page/links", "on_page/pages"],
@@ -542,7 +542,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "core-web-vitals",
     name: "Core Web Vitals",
-    semrushEquivalent: "Site Audit · CWV / PageSpeed",
+    suiteEquivalent: "Site Audit · CWV / PageSpeed",
     category: "onpage",
     summary: "LCP, INP, CLS proxies and fix cues for slow storefront templates.",
     dataforseo: ["on_page/lighthouse", "on_page/pages"],
@@ -551,7 +551,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "sitemap-audit",
     name: "Sitemap Audit",
-    semrushEquivalent: "Site Audit · Sitemap",
+    suiteEquivalent: "Site Audit · Sitemap",
     category: "onpage",
     summary: "Missing, orphaned, or non-indexable URLs vs your XML sitemap.",
     dataforseo: ["on_page/pages", "on_page/non_indexable"],
@@ -560,7 +560,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "robots-checker",
     name: "robots.txt Checker",
-    semrushEquivalent: "Site Audit · robots.txt",
+    suiteEquivalent: "Site Audit · robots.txt",
     category: "onpage",
     summary: "Detect blocks that hide PDPs, agents, or AI crawlers from critical paths.",
     dataforseo: ["on_page/instant_pages"],
@@ -569,7 +569,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "redirect-checker",
     name: "Redirect Checker",
-    semrushEquivalent: "Site Audit · Redirects",
+    suiteEquivalent: "Site Audit · Redirects",
     category: "onpage",
     summary: "Chains, loops, and soft-404 redirects that leak ranking equity.",
     dataforseo: ["on_page/redirect_chains", "on_page/pages"],
@@ -578,7 +578,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "hreflang-audit",
     name: "International / hreflang Audit",
-    semrushEquivalent: "Site Audit · hreflang",
+    suiteEquivalent: "Site Audit · hreflang",
     category: "onpage",
     summary: "Locale mismatches and missing return tags across language/region storefronts.",
     dataforseo: ["on_page/pages", "on_page/duplicate_tags"],
@@ -587,7 +587,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-search-site-health",
     name: "AI Search Site Health",
-    semrushEquivalent: "AI Search Site Health / AI-readiness audit",
+    suiteEquivalent: "AI Search Site Health / AI-readiness audit",
     category: "geo",
     summary:
       "Bot access, citation readiness, and AI Overview eligibility gaps for modern search.",
@@ -597,7 +597,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "brand-monitoring",
     name: "Brand Monitoring",
-    semrushEquivalent: "Brand Monitoring / Mentions",
+    suiteEquivalent: "Brand Monitoring / Mentions",
     category: "geo",
     summary: "Brand and product mentions across web and AI answers (sample until live).",
     dataforseo: ["content_analysis/search", "serp/google/organic/live"],
@@ -606,16 +606,16 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "seo-content-template",
     name: "SEO Content Template",
-    semrushEquivalent: "SEO Content Template",
+    suiteEquivalent: "SEO Content Template",
     category: "content",
     summary: "Competitor-based brief: word count, semantics, and SERP intent checklist.",
     dataforseo: ["serp/google/organic/live", "content_analysis/summary"],
     codeHook: "Convert template sections into props-safe Product/FAQ schema patches.",
   },
   {
-    slug: "contentshake",
-    name: "ContentShake-class Drafts",
-    semrushEquivalent: "ContentShake AI",
+    slug: "ai-content-drafts",
+    name: "AI Content Drafts",
+    suiteEquivalent: "AI content drafts",
     category: "content",
     summary:
       "Outline + draft angles for guides that link to live PDPs — no invented prices.",
@@ -625,7 +625,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ppc-keyword-tool",
     name: "PPC Keyword Tool",
-    semrushEquivalent: "PPC Keyword Tool",
+    suiteEquivalent: "PPC Keyword Tool",
     category: "ads",
     summary: "Paid search volume, competition, and suggested bids for commercial terms.",
     dataforseo: [
@@ -637,7 +637,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "display-advertising",
     name: "Display Advertising Research",
-    semrushEquivalent: "Display Advertising",
+    suiteEquivalent: "Display Advertising",
     category: "ads",
     summary: "Display/publisher themes rivals use that can inform on-site merchandising.",
     dataforseo: ["content_analysis/search"],
@@ -646,7 +646,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "listing-management",
     name: "Listing Management",
-    semrushEquivalent: "Listing Management",
+    suiteEquivalent: "Listing Management",
     category: "local",
     summary: "Directory/NAP consistency checklist for store locations (sample).",
     dataforseo: ["business_data/google/my_business_info"],
@@ -655,16 +655,16 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "social-poster-calendar",
     name: "Social Calendar Insights",
-    semrushEquivalent: "Social Poster",
+    suiteEquivalent: "Social Poster",
     category: "social",
     summary: "Theme calendar cues from competitor posts mapped to PDP angles.",
     dataforseo: ["content_analysis/search"],
     codeHook: "Feed winning angles into on-page copy diffs — no fake engagement metrics.",
   },
   {
-    slug: "eyeon-alerts",
-    name: "EyeOn Alerts",
-    semrushEquivalent: "EyeOn",
+    slug: "serp-change-alerts",
+    name: "SERP Change Alerts",
+    suiteEquivalent: "SERP change alerts",
     category: "tracking",
     summary: "Alert-style digest when rivals gain keywords, links, or AI citations.",
     dataforseo: [
@@ -676,7 +676,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "traffic-journey",
     name: "Traffic Journey",
-    semrushEquivalent: "Traffic Analytics · Journey",
+    suiteEquivalent: "Traffic Analytics · Journey",
     category: "traffic",
     summary: "Estimated channel mix and top entry pages for a storefront domain.",
     dataforseo: [
@@ -685,11 +685,11 @@ export const tools: ShelfSeoTool[] = [
     ],
     codeHook: "Fix conversion blockers on the highest-entry PDPs first.",
   },
-  // —— Pre-launch: Semrush AI Visibility Toolkit + US Google presence ——
+  // —— Pre-launch: research-suite AI Visibility Toolkit + US Google presence ——
   {
     slug: "ai-visibility-overview",
     name: "AI Visibility Overview",
-    semrushEquivalent: "AI Visibility Overview",
+    suiteEquivalent: "AI Visibility Overview",
     category: "geo",
     summary:
       "Baseline AI Visibility Score across Google AI Overviews, ChatGPT, Gemini, and Perplexity for a US brand.",
@@ -699,7 +699,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-brand-performance",
     name: "AI Brand Performance",
-    semrushEquivalent: "AI Brand Performance",
+    suiteEquivalent: "AI Brand Performance",
     category: "geo",
     summary:
       "Share of voice, sentiment, and narrative themes when AI answers talk about your brand vs rivals.",
@@ -709,7 +709,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-competitor-research",
     name: "AI Competitor Research",
-    semrushEquivalent: "AI Competitor Research",
+    suiteEquivalent: "AI Competitor Research",
     category: "geo",
     summary:
       "Side-by-side AI mentions/citations vs up to four US competitors — where they win prompts you miss.",
@@ -719,7 +719,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-prompt-research",
     name: "AI Prompt Research",
-    semrushEquivalent: "Prompt Research",
+    suiteEquivalent: "Prompt Research",
     category: "geo",
     summary:
       "Keyword research for AI: prompts and topics shoppers ask ChatGPT / AI Mode / Perplexity in your category.",
@@ -729,7 +729,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-prompt-tracking",
     name: "AI Prompt Tracking",
-    semrushEquivalent: "Prompt Tracking / Position Tracking AI",
+    suiteEquivalent: "Prompt Tracking / Position Tracking AI",
     category: "geo",
     summary:
       "Daily visibility for custom prompts on Google AI Overviews, AI Mode, and ChatGPT (sample until live).",
@@ -739,7 +739,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "google-ai-overviews",
     name: "Google AI Overviews",
-    semrushEquivalent: "AI Overviews in Position Tracking",
+    suiteEquivalent: "AI Overviews in Position Tracking",
     category: "geo",
     summary:
       "US Google AI Overview presence for commercial queries — who gets cited and which URLs feed answers.",
@@ -749,7 +749,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "chatgpt-citations",
     name: "ChatGPT Citations",
-    semrushEquivalent: "AI Visibility · ChatGPT",
+    suiteEquivalent: "AI Visibility · ChatGPT",
     category: "geo",
     summary: "Whether ChatGPT-style answers mention your brand/domain for category prompts.",
     dataforseo: ["ai_optimization", "content_analysis/search"],
@@ -758,7 +758,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "gemini-visibility",
     name: "Gemini Visibility",
-    semrushEquivalent: "AI Visibility · Gemini",
+    suiteEquivalent: "AI Visibility · Gemini",
     category: "geo",
     summary: "Gemini / Google AI Mode mention and citation gaps for US shopping prompts.",
     dataforseo: ["ai_optimization", "serp/google/organic/live"],
@@ -767,7 +767,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "perplexity-mentions",
     name: "Perplexity Mentions",
-    semrushEquivalent: "AI Visibility · Perplexity",
+    suiteEquivalent: "AI Visibility · Perplexity",
     category: "geo",
     summary: "Perplexity-style citation opportunities and competitor domains winning answers.",
     dataforseo: ["content_analysis/search", "ai_optimization"],
@@ -776,7 +776,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "featured-snippets",
     name: "Featured Snippets",
-    semrushEquivalent: "Featured Snippet report / SERP Features",
+    suiteEquivalent: "Featured Snippet report / SERP Features",
     category: "tracking",
     summary: "US Google featured snippet ownership and format (paragraph, list, table) by keyword.",
     dataforseo: ["serp/google/organic/live"],
@@ -785,7 +785,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "people-also-ask",
     name: "People Also Ask",
-    semrushEquivalent: "PAA / SERP Features",
+    suiteEquivalent: "PAA / SERP Features",
     category: "keywords",
     summary: "US PAA questions for seed terms — map to FAQ schema and no-code copy.",
     dataforseo: ["serp/google/organic/live", "dataforseo_labs/google/related_keywords"],
@@ -794,7 +794,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "intent-analyzer",
     name: "Search Intent Analyzer",
-    semrushEquivalent: "Keyword Overview · Intent",
+    suiteEquivalent: "Keyword Overview · Intent",
     category: "keywords",
     summary: "Informational / commercial / transactional mix for US Google keywords.",
     dataforseo: [
@@ -806,7 +806,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "share-of-voice",
     name: "Organic Share of Voice",
-    semrushEquivalent: "Position Tracking · Visibility / SoV",
+    suiteEquivalent: "Position Tracking · Visibility / SoV",
     category: "tracking",
     summary: "Estimated US organic share of voice vs rivals for a tracked keyword set.",
     dataforseo: [
@@ -818,7 +818,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "content-decay",
     name: "Content Decay",
-    semrushEquivalent: "Organic Traffic Insights · decay",
+    suiteEquivalent: "Organic Traffic Insights · decay",
     category: "content",
     summary: "Pages losing estimated US organic clicks — refresh or consolidate candidates.",
     dataforseo: [
@@ -830,7 +830,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "eeat-trust",
     name: "E-E-A-T Trust Signals",
-    semrushEquivalent: "On Page · trust / author signals",
+    suiteEquivalent: "On Page · trust / author signals",
     category: "onpage",
     summary:
       "Author, about, policy, and review clarity checks Google quality systems reward for US ecom.",
@@ -840,7 +840,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "merchant-center-readiness",
     name: "Merchant Center Readiness",
-    semrushEquivalent: "Shopping / Merchant Center checklist",
+    suiteEquivalent: "Shopping / Merchant Center checklist",
     category: "ads",
     summary:
       "Google Shopping / Merchant feed readiness: Offer schema, GTIN gaps, availability grounding.",
@@ -850,7 +850,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "gsc-insights",
     name: "Search Console Insights",
-    semrushEquivalent: "Organic Traffic Insights / GSC-style",
+    suiteEquivalent: "Organic Traffic Insights / GSC-style",
     category: "tracking",
     summary:
       "Query × page opportunity shape (sample until GSC OAuth) for US Google Search performance.",
@@ -860,7 +860,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "us-local-grid",
     name: "US Local Rank Grid",
-    semrushEquivalent: "Map Rank Tracker · geo grid",
+    suiteEquivalent: "Map Rank Tracker · geo grid",
     category: "local",
     summary: "Google Maps pack positions across a US city grid for store/category queries.",
     dataforseo: ["serp/google/maps/live", "serp/google/organic/live"],
@@ -869,7 +869,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "mobile-usability",
     name: "Mobile Usability",
-    semrushEquivalent: "Site Audit · Mobile usability",
+    suiteEquivalent: "Site Audit · Mobile usability",
     category: "onpage",
     summary: "Mobile viewport, tap targets, and intrusive-interstitial risks on PDPs.",
     dataforseo: ["on_page/lighthouse", "on_page/pages"],
@@ -878,7 +878,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "index-coverage",
     name: "Index Coverage",
-    semrushEquivalent: "Site Audit · Indexability",
+    suiteEquivalent: "Site Audit · Indexability",
     category: "onpage",
     summary: "Indexable vs blocked US storefront URLs — soft 404s, noindex, canonical clashes.",
     dataforseo: ["on_page/non_indexable", "on_page/pages"],
@@ -887,7 +887,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "competitor-content-score",
     name: "Competitor Content Score",
-    semrushEquivalent: "Surfer / Semrush Content Optimizer vs rivals",
+    suiteEquivalent: "Content Optimizer vs rivals",
     category: "content",
     summary: "Content score vs top US SERP rivals for a target keyword — props-safe recommendations.",
     dataforseo: ["content_analysis/summary", "serp/google/organic/live"],
@@ -896,18 +896,18 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "organic-competitors",
     name: "Organic Competitors",
-    semrushEquivalent: "Organic Competitors",
+    suiteEquivalent: "Organic Competitors",
     category: "competitive",
     summary: "Domains competing in US Google for your keyword footprint and overlap strength.",
     dataforseo: ["dataforseo_labs/google/competitors_domain"],
     codeHook: "Queue the closest SERP rivals into Keyword Gap + Agent Readiness scans.",
   },
 
-  // —— Moat vs Semrush/Ahrefs/Profound/Otterly/Scrunch ——
+  // —— Moat vs research suites/backlink research platforms/AI visibility platforms/AI mention trackers/AI citation trackers ——
   {
     slug: "agentic-feed-validator",
     name: "Agentic Feed & UCP/ACP Validator",
-    semrushEquivalent: "— (ShelfSEO exclusive · ChatGPT Merchant / Perplexity Buy)",
+    suiteEquivalent: "— (ShelfSEO exclusive · ChatGPT Merchant / Perplexity Buy)",
     category: "agentic",
     summary:
       "Audit whether catalog attributes meet OpenAI ChatGPT Merchant, Perplexity Buy, and Shopify Agentic Storefront feed rules — material, measurements, shipping, returns.",
@@ -918,7 +918,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "constraint-title-rewriter",
     name: "Constraint Title & Attribute Rewriter",
-    semrushEquivalent: "— (ShelfSEO exclusive · AI shopping constraints)",
+    suiteEquivalent: "— (ShelfSEO exclusive · AI shopping constraints)",
     category: "agentic",
     summary:
       "Bulk-rewrite thin SKU titles/descriptions into multi-constraint buyer language AI shoppers match — then export Shopify CSV / code diff.",
@@ -929,7 +929,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "llms-txt-generator",
     name: "/llms.txt & Agent-Ready Page (AXP)",
-    semrushEquivalent: "— (ShelfSEO exclusive · AXP)",
+    suiteEquivalent: "— (ShelfSEO exclusive · AXP)",
     category: "agentic",
     summary:
       "Auto-generate /llms.txt plus clean machine-readable product summaries so AI crawlers extract accurate specs and pricing without bloated theme HTML.",
@@ -939,7 +939,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "hallucination-guard",
     name: "AI Brand Hallucination Guard",
-    semrushEquivalent: "— (beats Profound / Otterly alerts)",
+    suiteEquivalent: "— (ShelfSEO exclusive · grounded alerts)",
     category: "geo",
     summary:
       "Alert when ChatGPT, Gemini, or Perplexity states wrong prices, discontinued SKUs, fake shipping, or brand claims — then ship the schema/FAQ override.",
@@ -950,7 +950,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "persona-prompt-simulator",
     name: "Persona & Buyer-Intent Prompt Simulator",
-    semrushEquivalent: "— (ShelfSEO exclusive · GEO personas)",
+    suiteEquivalent: "— (ShelfSEO exclusive · GEO personas)",
     category: "geo",
     summary:
       "Test how AI engines answer across buyer personas (price-sensitive, gift, B2B bulk) and score citation quality — #1 recommend vs footnote.",
@@ -960,7 +960,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "citation-seeding-finder",
     name: "Off-Site Citation & Review Seeding",
-    semrushEquivalent: "— (vs Scrunch / Otterly citation maps)",
+    suiteEquivalent: "— (ShelfSEO exclusive · citation maps)",
     category: "geo",
     summary:
       "Show Reddit threads, YouTube reviews, and comparison listicles LLMs cite in your category — where to earn third-party consensus.",
@@ -970,7 +970,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-answer-ad-monitor",
     name: "ChatGPT & AI Answer Ad Monitor",
-    semrushEquivalent: "— (ShelfSEO exclusive · AI answer ads)",
+    suiteEquivalent: "— (ShelfSEO exclusive · AI answer ads)",
     category: "ads",
     summary:
       "Track when competitors run paid placements or sponsored product cards inside AI answers for your top commercial prompts.",
@@ -980,7 +980,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "prospect-pitch",
     name: "Free Prospect Pitch Workspace",
-    semrushEquivalent: "— (agency magnet · Before vs After)",
+    suiteEquivalent: "— (agency magnet · Before vs After)",
     category: "competitive",
     summary:
       "Instant shareable Before vs After audit + live diff preview on any prospect domain — viral GEO agency growth engine.",
@@ -990,7 +990,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "diff-pusher",
     name: "One-Click Shopify / GitHub Diff Pusher",
-    semrushEquivalent: "— (ShelfSEO exclusive · execution)",
+    suiteEquivalent: "— (ShelfSEO exclusive · execution)",
     category: "agentic",
     summary:
       "Turn every audit finding into a one-click Shopify theme/metafield patch or GitHub PR — Auto-approve stays OFF.",
@@ -1001,7 +1001,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "bot-revenue-attribution",
     name: "AI Crawler Bot Log + Revenue Attribution",
-    semrushEquivalent: "— (ShelfSEO exclusive · proof)",
+    suiteEquivalent: "— (ShelfSEO exclusive · proof)",
     category: "traffic",
     summary:
       "Combine GPTBot / ClaudeBot / PerplexityBot crawl tracking with GA4 + Shopify order webhooks to prove revenue after ShelfSEO fixes.",
@@ -1010,11 +1010,11 @@ export const tools: ShelfSeoTool[] = [
       "Surface crawl → citation → order attribution; TODO real GA4/Shopify webhook binding.",
   },
 
-  // —— Landscape close: Profound 12+ engines, XFunnel, Surfacd, Yext/DBM local ——
+  // —— Landscape close: AI visibility platforms 12+ engines, funnel-visibility tools, AI narrative tools, local listing monitors ——
   {
     slug: "ai-engine-matrix",
     name: "Full-Spectrum AI Engine Matrix",
-    semrushEquivalent: "— (vs Profound 12+ engines)",
+    suiteEquivalent: "— (ShelfSEO exclusive · 12+ engines)",
     category: "geo",
     summary:
       "Visibility across ChatGPT, Gemini, Perplexity, AI Overviews, Claude, Copilot, Google AI Mode, DeepSeek, Grok, and Meta AI — no agency blind spots.",
@@ -1025,7 +1025,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "funnel-stage-visibility",
     name: "Funnel-Stage Visibility & Comparison Trap",
-    semrushEquivalent: "— (inspired by XFunnel)",
+    suiteEquivalent: "— (ShelfSEO exclusive · funnel traps)",
     category: "geo",
     summary:
       "Map prompts into Discovery → Comparison → Ready-to-Buy; flag every Brand A vs B trap where AI picks a rival; ship comparison table / spec-block diffs.",
@@ -1036,7 +1036,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "information-gain-enricher",
     name: "Information Gain Gap & Spec Enricher",
-    semrushEquivalent: "— (vs Surfer / generic rewriters)",
+    suiteEquivalent: "— (ShelfSEO exclusive · grounded rewrites)",
     category: "content",
     summary:
       "Compare your PDP/category page to top pages cited by Google AI and ChatGPT; highlight missing unique specs and output a ready-to-merge HTML/Liquid diff.",
@@ -1047,7 +1047,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "local-ai-grid",
     name: "Local AI & Multi-City Grid Tracker",
-    semrushEquivalent: "— (vs Yext Scout / DBM Local Watch)",
+    suiteEquivalent: "— (ShelfSEO exclusive · local watch)",
     category: "local",
     summary:
       "Track AI answers + Google Local/Map Pack across cities and neighborhoods; flag missing LocalBusiness schema and inconsistent delivery zones.",
@@ -1058,7 +1058,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "ai-sentiment-narrative",
     name: "AI Sentiment & Narrative Monitor",
-    semrushEquivalent: "— (vs Surfacd / Bluefish)",
+    suiteEquivalent: "— (ShelfSEO exclusive · narrative monitor)",
     category: "geo",
     summary:
       "Track themes AI repeats (fast shipping vs expensive), split Owned / Earned / Third-Party citations, and prioritize which review threads need fresh proof.",
@@ -1069,7 +1069,7 @@ export const tools: ShelfSeoTool[] = [
   {
     slug: "agency-win-digest",
     name: "White-Label Agency Win Digest",
-    semrushEquivalent: "— (vs Otterly / Peec / Surfacd portals)",
+    suiteEquivalent: "— (ShelfSEO exclusive · agency digests)",
     category: "competitive",
     summary:
       "Agency logo/domain branding plus automated weekly digest of new AI citations, code diffs shipped, and attributed traffic/orders — sample preview until email binding.",

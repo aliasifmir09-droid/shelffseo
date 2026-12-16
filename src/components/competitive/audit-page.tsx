@@ -17,7 +17,7 @@ export function CompetitiveAuditPage() {
       title="What top SEO suites offer — and what ShelfSEO includes"
     >
       <p className="max-w-2xl text-sm text-[#4A5B73]">
-        Pre-launch checklist vs Semrush, Ahrefs, Surfer, and the rest:{" "}
+        Pre-launch checklist vs research suites, content optimization tools, and the rest:{" "}
         {tools.length} tools for US Google + AI answers, then ShelfSEO
         exclusives — free URL test, no-code fixes, and Agent-Ready code diffs
         those suites never ship.

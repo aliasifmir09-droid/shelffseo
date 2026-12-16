@@ -5,21 +5,21 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/compare",
-  title: "Compare ShelfSEO vs Semrush, Ahrefs & AI trackers",
+  title: "Compare ShelfSEO vs research suites & AI trackers",
   description:
-    "ShelfSEO vs Semrush, Ahrefs, Profound, Otterly, Scrunch — charts vs reviewable fixes that ship.",
+    "ShelfSEO vs research suites and AI visibility trackers — charts vs reviewable fixes that ship.",
 });
 
 const rows = [
   {
     capability: "SEO toolkit breadth",
-    shelf: "Yes — full Semrush-class suite",
-    others: "Semrush / Ahrefs strong",
+    shelf: "Yes — full research toolkit",
+    others: "Strong in classic suites",
   },
   {
     capability: "AI Visibility (10+ engines)",
     shelf: "Yes — matrix + funnel traps",
-    others: "Profound / Otterly / Scrunch",
+    others: "AI visibility trackers",
   },
   {
     capability: "UCP/ACP + /llms.txt + AXP",
@@ -39,7 +39,7 @@ const rows = [
   {
     capability: "White-label agency digests",
     shelf: "Yes",
-    others: "Otterly / Surfacd portals",
+    others: "Agency AI portals",
   },
   {
     capability: "Free URL top-of-funnel",
@@ -52,7 +52,7 @@ export default function ComparePage() {
   return (
     <MarketingPage
       eyebrow="Compare · buyer checklist"
-      title="ShelfSEO vs Semrush, Ahrefs, Profound & GEO trackers"
+      title="ShelfSEO vs research suites and AI visibility trackers"
       description="Same options buyers compare — then execution those suites leave broken: agentic feeds, grounded diffs, and Autopilot with Auto-approve OFF."
       primaryCta={{ href: "/competitive-audit", label: "Open full market audit" }}
     >
@@ -62,7 +62,7 @@ export default function ComparePage() {
             <tr>
               <th className="px-4 py-3">Capability</th>
               <th className="px-4 py-3">ShelfSEO</th>
-              <th className="px-4 py-3">Typical competitor</th>
+              <th className="px-4 py-3">Typical alternative</th>
             </tr>
           </thead>
           <tbody>

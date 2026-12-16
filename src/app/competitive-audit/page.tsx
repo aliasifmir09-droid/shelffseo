@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/competitive-audit",
   title: "SEO market audit — competitor parity map",
   description:
-    "What Semrush, Ahrefs, Moz, Surfer, Screaming Frog, and Similarweb offer — and ShelfSEO parity.",
+    "What leading SEO, crawl, content, and traffic platforms offer — and ShelfSEO parity.",
 });
 
 export default function CompetitiveAuditRoute() {

@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { AppShell } from "@/components/site/app-shell";
 import {
   LAUNCH_COMPETITIVE_MOAT,
-  SEMRUSH_TOOLKIT_SCOPE,
+  SUITE_TOOLKIT_SCOPE,
   toolCategories,
   toolCount,
   tools,
@@ -19,7 +19,7 @@ export function ToolsHub() {
       eyebrow={`Toolkit · ${count} tools`}
     >
         <p className="max-w-2xl text-sm text-[#4A5B73]">
-          {count} customer tools spanning {SEMRUSH_TOOLKIT_SCOPE}. Track
+          {count} customer tools spanning {SUITE_TOOLKIT_SCOPE}. Track
           visibility, fix gaps, and grow across Google and AI shopping — then
           ship no-code fixes and Agent-Ready code diffs. Sample data until
           DataForSEO secrets are bound.
@@ -110,7 +110,7 @@ export function ToolsHub() {
                             variant="outline"
                             className="font-mono text-[10px]"
                           >
-                            ≈ {tool.semrushEquivalent}
+                            ≈ {tool.suiteEquivalent}
                           </Badge>
                         </div>
                         <p className="mt-2 text-sm leading-relaxed text-[#4A5B73]">

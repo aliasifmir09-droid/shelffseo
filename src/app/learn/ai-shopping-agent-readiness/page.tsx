@@ -84,8 +84,8 @@ export default function AiShoppingAgentReadinessPage() {
             <>
               <ul>
                 <li>
-                  <strong>“We already have Semrush.”</strong> Keep it for
-                  research. ShelfSEO is for shipping storefront fixes Semrush
+                  <strong>“We already have a research suite.”</strong> Keep it for
+                  research. ShelfSEO is for shipping storefront fixes research suites
                   will not deploy.
                 </li>
                 <li>

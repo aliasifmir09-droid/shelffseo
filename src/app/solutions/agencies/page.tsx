@@ -14,7 +14,7 @@ export default function AgenciesSolutionPage() {
     <MarketingPage
       eyebrow="Solutions · Agencies"
       title="Win clients with Before vs After — not another dashboard login"
-      description="Otterly and Surfacd sell portals. ShelfSEO gives agencies prospect pitch links, white-label win digests, and diffs you can show in the sales call."
+      description="Agency AI portals sell dashboards. ShelfSEO gives agencies prospect pitch links, white-label win digests, and diffs you can show in the sales call."
       primaryCta={{ href: "/prospect-pitch", label: "Open prospect pitch" }}
     >
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -29,7 +29,7 @@ export default function AgenciesSolutionPage() {
           },
           {
             t: "Multi-project hub",
-            d: "Semrush-style Projects rail for each client storefront.",
+            d: "A project hub rail for each client storefront.",
           },
           {
             t: "Execution proof",

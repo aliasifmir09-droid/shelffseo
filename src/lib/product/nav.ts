@@ -1,4 +1,4 @@
-/** Execution-dashboard IA — Overview → Workspace (not a Semrush tool dump). */
+/** Execution-dashboard IA — Overview → Workspace (not a research-suite tool dump). */
 
 export type ProductNavLink = {
   href: string;

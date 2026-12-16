@@ -1,4 +1,4 @@
-/** Competitor-style IA — Semrush / Ahrefs / Profound page & option map. */
+/** Competitor-style IA — research suites and AI trackers page & option map. */
 
 export type NavLink = {
   href: string;
@@ -66,7 +66,7 @@ export const resourceLinks: NavLink[] = [
   { href: "/learn", label: "High-intent guides" },
   { href: "/learn/ai-shopping-agent-readiness", label: "AI shopping readiness" },
   { href: "/learn/product-schema-rich-results", label: "Product schema fixes" },
-  { href: "/compare/shelfseo-vs-semrush", label: "ShelfSEO vs Semrush" },
+  { href: "/compare/shelfseo-vs-research-suites", label: "ShelfSEO vs research suites" },
   { href: "/methodology", label: "Methodology" },
   { href: "/integrations", label: "Integrations" },
   { href: "/security", label: "Security" },
@@ -100,7 +100,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     links: [
       { href: "/learn", label: "Guides" },
       { href: "/learn/ai-shopping-agent-readiness", label: "AI shopping readiness" },
-      { href: "/compare/shelfseo-vs-semrush", label: "vs Semrush" },
+      { href: "/compare/shelfseo-vs-research-suites", label: "vs research suites" },
       { href: "/integrations", label: "Integrations" },
       { href: "/security", label: "Security" },
       { href: "/privacy", label: "Privacy" },
@@ -108,7 +108,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   },
 ];
 
-/** Left-rail options like Semrush Projects sidebar. */
+/** Left-rail options like research-suite Projects sidebar. */
 export const appSidebar: { title: string; links: NavLink[] }[] = [
   {
     title: "Workspace",
@@ -159,7 +159,7 @@ export const pricingTiers = [
     name: "Free",
     price: "$0",
     period: "forever",
-    blurb: "URL test + sample toolkit — Semrush-trial analog.",
+    blurb: "URL test + sample toolkit — no card required.",
     cta: { href: "/free-url-test?scan=1", label: "Start free URL test" },
     features: [
       "Free URL + Agent Readiness scan",

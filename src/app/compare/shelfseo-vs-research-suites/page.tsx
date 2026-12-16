@@ -3,29 +3,29 @@ import { IntentGuide } from "@/components/site/intent-guide";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
-  path: "/compare/shelfseo-vs-semrush",
-  title: "ShelfSEO vs Semrush for ecommerce execution",
+  path: "/compare/shelfseo-vs-research-suites",
+  title: "ShelfSEO vs research suites for ecommerce execution",
   description:
-    "Honest comparison: Semrush for research breadth; ShelfSEO for storefront AI shopping readiness, schema/feed fixes, and reviewable code diffs with Auto-approve OFF.",
+    "Honest comparison: research suites for keyword and competitive breadth; ShelfSEO for storefront AI shopping readiness, schema/feed fixes, and reviewable code diffs with Auto-approve OFF.",
 });
 
 const faqs = [
   {
-    q: "Should I replace Semrush with ShelfSEO?",
-    a: "Usually no. Keep Semrush (or Ahrefs) for keyword and competitive research. Add ShelfSEO when you need storefront execution: schema/feeds, agent readiness, and approved diffs.",
+    q: "Should I replace my research suite with ShelfSEO?",
+    a: "Usually no. Keep a research suite for keyword and competitive research. Add ShelfSEO when you need storefront execution: schema/feeds, agent readiness, and approved diffs.",
   },
   {
-    q: "Who should buy ShelfSEO instead of more Semrush seats?",
+    q: "Who should buy ShelfSEO instead of more research seats?",
     a: "Ecommerce teams and agencies that already know the issues and need a safe path to ship fixes across PDPs and feeds — especially AI shopping readiness.",
   },
 ];
 
-export default function VsSemrushPage() {
+export default function VsResearchSuitesPage() {
   return (
     <IntentGuide
       eyebrow="Compare · Bottom-funnel"
-      h1="ShelfSEO vs Semrush for ecommerce brands that need fixes shipped"
-      lede="Semrush is a research powerhouse. ShelfSEO is an execution layer for Google and AI shopping visibility — diagnose blockers, review diffs, deploy with Auto-approve OFF, re-scan."
+      h1="ShelfSEO vs research suites for ecommerce brands that need fixes shipped"
+      lede="Research suites are built for discovery and reporting. ShelfSEO is an execution layer for Google and AI shopping visibility — diagnose blockers, review diffs, deploy with Auto-approve OFF, re-scan."
       audience="SEO leads and ecommerce operators evaluating whether another research seat solves the problem — or whether they need storefront execution."
       notFor="Buyers only shopping for the cheapest keyword tool trial."
       sections={[
@@ -34,7 +34,7 @@ export default function VsSemrushPage() {
           body: (
             <ul>
               <li>
-                <strong>Semrush:</strong> unmatched database breadth, projects,
+                <strong>Research suites:</strong> unmatched database breadth, projects,
                 rank tracking, content and backlink research.
               </li>
               <li>
@@ -43,8 +43,8 @@ export default function VsSemrushPage() {
                 hallucination guard on product facts.
               </li>
               <li>
-                <strong>Overlap:</strong> both surface technical issues. Semrush
-                reports; ShelfSEO is built to ship the fix safely.
+                <strong>Overlap:</strong> both surface technical issues. Research suites
+                report; ShelfSEO is built to ship the fix safely.
               </li>
             </ul>
           ),
@@ -76,19 +76,10 @@ export default function VsSemrushPage() {
         {
           "@context": "https://schema.org",
           "@type": "WebPage",
-          name: "ShelfSEO vs Semrush for ecommerce execution",
+          name: "ShelfSEO vs research suites for ecommerce execution",
           description:
-            "Research suite vs storefront execution with reviewable diffs.",
-          url: "https://www.shelfseo.com/compare/shelfseo-vs-semrush",
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
+            "Compare research suites (breadth) vs ShelfSEO (storefront execution with reviewable diffs).",
+          url: "https://www.shelfseo.com/compare/shelfseo-vs-research-suites",
         },
       ]}
     />

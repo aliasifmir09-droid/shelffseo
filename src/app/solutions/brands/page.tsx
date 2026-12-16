@@ -14,7 +14,7 @@ export default function BrandsSolutionPage() {
     <MarketingPage
       eyebrow="Solutions · DTC brands"
       title="Own Google and AI answers without a full SEO team"
-      description="Get Semrush-breadth research, AI Visibility across 10+ engines, and Autopilot that ships grounded fixes — Auto-approve OFF so brand ops stay in control."
+      description="Get research-suite breadth, AI Visibility across 10+ engines, and Autopilot that ships grounded fixes — Auto-approve OFF so brand ops stay in control."
       primaryCta={{ href: "/workspace", label: "Open brand workspace" }}
     >
       <ul className="space-y-3 text-sm text-[#4A5B73]">

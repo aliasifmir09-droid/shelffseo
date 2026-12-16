@@ -45,9 +45,9 @@ const integrations = [
 export default function IntegrationsPage() {
   return (
     <MarketingPage
-      eyebrow="Integrations · competitor parity"
+      eyebrow="Integrations · stack connectors"
       title="Connect the stack buyers already use"
-      description="Semrush and Ahrefs sell connectors; ShelfSEO wires Shopify, GitHub, and AI shopping feeds so findings become deployable patches."
+      description="Research suites sell connectors; ShelfSEO wires Shopify, GitHub, and AI shopping feeds so findings become deployable patches."
       primaryCta={{ href: "/tools/diff-pusher", label: "Open Shopify / GitHub pusher" }}
     >
       <ul className="grid gap-3 sm:grid-cols-2">

@@ -9,7 +9,7 @@ export async function GET() {
       slug: t.slug,
       name: t.name,
       category: t.category,
-      semrushEquivalent: t.semrushEquivalent,
+      suiteEquivalent: t.suiteEquivalent,
       summary: t.summary,
       dataforseo: t.dataforseo,
     })),

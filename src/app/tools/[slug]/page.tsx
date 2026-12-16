@@ -69,7 +69,7 @@ async function ToolPageBody({
 
   return (
     <AppShell
-      eyebrow={`Digital tool · ≈ ${tool.semrushEquivalent}`}
+      eyebrow={`Digital tool · ≈ ${tool.suiteEquivalent}`}
       title={tool.name}
     >
       <p className="mb-5 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>

@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/tools",
     "/compare",
-    "/compare/shelfseo-vs-semrush",
+    "/compare/shelfseo-vs-research-suites",
     "/learn",
     "/learn/ai-shopping-agent-readiness",
     "/learn/product-schema-rich-results",
