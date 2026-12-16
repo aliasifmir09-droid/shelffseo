@@ -69,7 +69,7 @@ export const sampleTestimonials = [
   },
   {
     quote:
-      "National SEO plus AI visibility in one workflow helped our team stop guessing what to do next.",
+      "National SEO with clear Detected → Verified reporting helped our team stop guessing what to do next.",
     role: "Sample · B2B marketing manager",
   },
   {

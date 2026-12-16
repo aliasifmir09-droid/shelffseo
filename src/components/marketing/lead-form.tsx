@@ -19,7 +19,6 @@ const corporateServices = [
   "Enterprise SEO",
   "Corporate website",
   "Ecommerce platform",
-  "AI visibility",
   "Custom software",
   "Mobile app",
   "Digital transformation",
@@ -74,12 +73,11 @@ const usStates = [
 ];
 
 const auditGoals = [
-  "More Google visibility",
+  "More Google rankings and traffic",
   "More calls and leads",
   "Fix technical SEO",
   "New or redesigned website",
-  "Ecommerce growth",
-  "AI search visibility",
+  "Ecommerce SEO growth",
   "Not sure yet",
 ];
 

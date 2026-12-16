@@ -14,7 +14,7 @@ const bookingTypes = [
   },
   {
     title: "45-minute corporate growth assessment",
-    detail: "Enterprise SEO, platforms, AI visibility, and reporting fit.",
+    detail: "Enterprise SEO, platforms, and reporting fit.",
     duration: "45 min",
   },
 ];

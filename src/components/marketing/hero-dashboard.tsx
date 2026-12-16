@@ -2,10 +2,10 @@ export function HeroDashboard() {
   const metrics = [
     { label: "SEO health score", value: "72", suffix: "/100" },
     { label: "Pages analyzed", value: "1,284", suffix: "" },
-    { label: "Critical issues", value: "3", suffix: "" },
-    { label: "AI visibility", value: "41", suffix: "%" },
+    { label: "Critical SEO issues", value: "3", suffix: "" },
+    { label: "Organic keywords", value: "186", suffix: "" },
     { label: "Fixes completed", value: "18", suffix: "" },
-    { label: "Remaining work", value: "27", suffix: "" },
+    { label: "Remaining SEO work", value: "27", suffix: "" },
   ];
 
   return (
@@ -13,10 +13,10 @@ export function HeroDashboard() {
       <div className="flex items-center justify-between border-b border-[var(--ss-border)] px-5 py-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-            Sample report
+            Sample SEO report
           </p>
           <p className="text-sm font-semibold text-[var(--ss-ink)]">
-            SEO and AI visibility overview
+            Google ranking and technical SEO overview
           </p>
         </div>
         <span className="rounded-full bg-[var(--ss-muted)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ss-ink-soft)]">
@@ -43,7 +43,7 @@ export function HeroDashboard() {
 
       <div className="grid gap-3 border-t border-[var(--ss-border)] p-5 sm:grid-cols-4">
         {[
-          { label: "Detected", detail: "Issues found on crawl" },
+          { label: "Detected", detail: "SEO issues found on crawl" },
           { label: "Recommended", detail: "Prioritized fix plan" },
           { label: "In progress", detail: "Work under review" },
           { label: "Verified", detail: "Re-scanned and closed" },

@@ -2,8 +2,9 @@ export const legalPages = {
   "about": {
     slug: "about",
     title: "About ShelfSEO",
-    description: "ShelfSEO is a NYC-based SEO and digital growth agency helping businesses across the United States improve Google visibility, AI visibility, websites, and digital growth.",
-    body: "ShelfSEO is a NYC-based SEO and digital growth agency helping businesses across the United States improve Google visibility, AI visibility, websites, and digital growth. Local starter packages and corporate engagements are packaged separately. Headquarters: New York, NY.",
+    description:
+      "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, websites, and digital growth.",
+    body: "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, organic traffic, websites, and digital growth. Local starter packages and corporate engagements are packaged separately. Headquarters: New York, NY.",
   },
   "privacy": {
     slug: "privacy",

@@ -1,8 +1,8 @@
 # ShelfSEO
 
-SEO, websites, and AI visibility for businesses across the United States.
+Nationwide U.S. SEO agency — audits, ranking fixes, SEO-first websites, and verified results.
 
-ShelfSEO helps U.S. businesses improve Google visibility, appear in AI answers, build professional websites, and develop the digital products they need to grow.
+ShelfSEO helps U.S. businesses improve Google rankings, organic traffic, websites, and digital growth systems.
 
 **NYC-based team serving businesses nationwide.** HQ: New York, NY
 
@@ -28,7 +28,7 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - `/audit` — free website/SEO check with report lead gate
 - `/seo-fix-sprint` — fixed-scope SEO remediation
 - `/websites/starter` — $1,000 U.S. Website and SEO Growth Starter
-- `/usa-seo-services`, `/national-seo`, `/ai-search-visibility`, `/ecommerce-seo`, `/saas-seo`, `/b2b-seo`, `/multi-location-seo`
+- `/usa-seo-services`, `/national-seo`, `/ecommerce-seo`, `/saas-seo`, `/b2b-seo`, `/multi-location-seo`
 - `/website-development`, `/website-redesign`, `/mobile-app-development`, `/custom-software-development`
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)

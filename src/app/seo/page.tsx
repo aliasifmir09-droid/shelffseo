@@ -6,31 +6,31 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/seo",
-  title: "SEO services",
+  title: "SEO services — audit, local, national, technical, websites",
   description:
-    "SEO audit and fix, local and national SEO, AI search visibility, SEO-first websites, and corporate SEO programs for U.S. businesses.",
+    "ShelfSEO SEO services: audits, Fix Sprints, local and national SEO, technical SEO, SEO-first websites, and corporate SEO programs for U.S. businesses.",
 });
 
 const primary = [
   {
     href: "/seo/seo-audit",
     name: "SEO audit and fix",
-    detail: "Find the highest-impact problems, then scope a Fix Sprint.",
+    detail: "Find the highest-impact ranking problems, then scope a Fix Sprint.",
   },
   {
     href: "/seo/local-seo",
-    name: "Local and national SEO",
-    detail: "Maps, service-area pages, and category demand across the U.S.",
+    name: "Local SEO",
+    detail: "Maps, service-area pages, and local demand across the U.S.",
   },
   {
-    href: "/ai-search-visibility",
-    name: "AI search visibility",
-    detail: "Appear in AI answers with technical and content readiness.",
+    href: "/national-seo",
+    name: "National SEO",
+    detail: "Category and commercial demand capture across U.S. markets.",
   },
   {
     href: "/websites/starter",
     name: "SEO-first websites",
-    detail: "Starter from $1,000 — built to be discovered and improved.",
+    detail: "Starter from $1,000 — built to rank and convert.",
   },
   {
     href: "/corporate",
@@ -44,20 +44,20 @@ export default function Page() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Services</p>
+          <p className="ss-eyebrow">SEO company</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            SEO and AI visibility
+            SEO services that find problems, fix them, and prove results
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Five core offers — not an endless catalog. Specialized services stay available as
-            supporting pages when a project needs them.
+            ShelfSEO is an SEO agency first. Audits, technical fixes, local and national growth,
+            and SEO-ready websites — with Detected → Verified reporting.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/audit"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Get a free audit
+              Get a free SEO audit
             </Link>
             <Link
               href="/contact"
@@ -70,7 +70,7 @@ export default function Page() {
       </section>
 
       <section className="ss-container py-14">
-        <h2 className="text-2xl font-semibold tracking-tight">Core offers</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Core SEO offers</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {primary.map((item) => (
             <Link
@@ -87,7 +87,7 @@ export default function Page() {
 
       <section className="border-y border-[var(--ss-border)] bg-[var(--ss-bg)]">
         <div className="ss-container py-14">
-          <h2 className="text-2xl font-semibold tracking-tight">How delivery works</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">How SEO delivery works</h2>
           <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {seoJourney.map((step) => (
               <li
@@ -103,11 +103,10 @@ export default function Page() {
 
       <section className="ss-container py-14">
         <div className="max-w-2xl">
-          <h2 className="text-2xl font-semibold tracking-tight">Supporting services</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Supporting SEO services</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
             Technical SEO, schema, migrations, Core Web Vitals, content, and related specialties
-            are quoted when they support a core engagement — not positioned as equal top-level
-            promises.
+            support the core SEO engagement — not equal top-level promises.
           </p>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,6 +121,13 @@ export default function Page() {
             </Link>
           ))}
         </div>
+        <p className="mt-8 text-xs text-[var(--ss-ink-soft)]">
+          Optional add-on only:{" "}
+          <Link href="/ai-search-visibility" className="underline-offset-2 hover:underline">
+            AI search visibility
+          </Link>{" "}
+          when a client specifically needs it after core SEO is in place.
+        </p>
       </section>
     </MarketingShell>
   );

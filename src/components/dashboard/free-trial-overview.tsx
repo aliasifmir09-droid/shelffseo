@@ -47,7 +47,7 @@ const upcoming = [
 ];
 
 /**
- * Free-trial customer dashboard — Tallylane-grade overview for SEO/AI visibility.
+ * Free-trial customer dashboard — overview for SEO performance.
  * Soft cards, dark hero, KPI sparklines, and a what-if fix simulator.
  */
 export function FreeTrialOverview() {
@@ -99,7 +99,7 @@ export function FreeTrialOverview() {
         </p>
         <p className="mt-1 text-xs leading-relaxed sm:text-sm">
           Scores below use curated <strong>{DEMO_PLATFORM.brand}</strong> sample
-          metrics (readiness, AI visibility, forecast). They do not reflect your
+          metrics (readiness, organic coverage, forecast). They do not reflect your
           crawl, indexation, or real LLM citations. Paste your domain to verify
           on a real URL before you commit.
         </p>
@@ -201,7 +201,7 @@ export function FreeTrialOverview() {
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-white/10 bg-white/5 p-3 backdrop-blur-sm">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-[#8A9BB3]">
-                AI visibility
+                Organic coverage
               </p>
               <p className="mt-1 text-2xl font-bold tabular-nums">
                 {aiVisibility}

@@ -42,7 +42,7 @@ export function ProspectPitchPage() {
         <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
           Instant shareable audit + live diff preview for any prospect domain.
           Shows research-suite gaps plus ShelfSEO exclusives research suites,
-          AI visibility trackers leave on the table. Sample labeled
+          research suites leave on the table. Sample labeled
           until live secrets.
         </p>
 

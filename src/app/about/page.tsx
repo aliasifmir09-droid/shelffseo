@@ -36,8 +36,8 @@ export default function AboutPage() {
           </p>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             Local businesses use our starter website and SEO path. Nationwide brands use
-            national SEO and AI visibility. Corporate teams use enterprise assessments,
-            platforms, and software systems — with separate packaging and pricing.
+            national SEO programs. Corporate teams use enterprise assessments, platforms, and
+            software systems — with separate packaging and pricing.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

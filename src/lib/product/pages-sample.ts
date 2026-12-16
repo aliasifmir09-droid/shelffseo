@@ -142,7 +142,7 @@ export const pageFilters = [
   { id: "schema", label: "Schema problems" },
   { id: "slow", label: "Slow pages" },
   { id: "no-links", label: "No internal links" },
-  { id: "ai", label: "Poor AI visibility" },
+  { id: "ai", label: "Thin content / weak entities" },
   { id: "product", label: "Product pages" },
   { id: "blog", label: "Blog pages" },
   { id: "category", label: "Category pages" },

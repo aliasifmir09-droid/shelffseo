@@ -12,7 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         "/contact",
         "/seo",
         "/national-seo",
-        "/ai-search-visibility",
         "/seo-fix-sprint",
         "/case-studies",
         "/sample-report",

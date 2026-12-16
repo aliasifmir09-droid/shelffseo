@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ShelfSEO — SEO and AI visibility for U.S. businesses";
+export const alt = "ShelfSEO — Nationwide U.S. SEO agency";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -67,10 +67,10 @@ export default function OpenGraphImage() {
               marginBottom: 16,
             }}
           >
-            Technology transformation for search visibility.
+            Nationwide U.S. SEO agency.
           </div>
           <div style={{ fontSize: 26, color: "rgba(255,255,255,0.72)", maxWidth: 820 }}>
-            SEO, websites, and AI visibility — with Detected → Verified reporting.
+            Audits, ranking fixes, SEO-first websites — with Detected → Verified reporting.
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 20, color: "rgba(255,255,255,0.55)" }}>

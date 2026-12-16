@@ -71,7 +71,7 @@ export function BrandMark({
         strokeLinejoin="round"
       />
 
-      {/* Digital node / AI visibility pulse */}
+      {/* Digital node pulse */}
       <circle cx="51.5" cy="23.5" r="4" fill={signal} />
       <circle cx="51.5" cy="23.5" r="1.6" fill={node} />
 

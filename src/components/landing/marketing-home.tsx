@@ -6,7 +6,7 @@ import { MarketingHeader } from "@/components/site/marketing-header";
 const pillars = [
   {
     title: "Find",
-    body: "Crawl every public page — titles, canonicals, schema, performance, AI visibility, and competitor gaps.",
+    body: "Crawl every public page — titles, canonicals, schema, performance, and competitor gaps.",
   },
   {
     title: "Fix",

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 const points = [
   {
     title: "Modern storefront + SEO together",
-    body: "Ship pages with today’s structure, then check what’s holding back search and AI visibility in the same platform.",
+    body: "Ship pages with today’s structure, then check what’s holding back search visibility in the same platform.",
   },
   {
     title: "Agent-Ready Diffs (UCP)",

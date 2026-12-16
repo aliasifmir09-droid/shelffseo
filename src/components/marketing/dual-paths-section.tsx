@@ -3,14 +3,14 @@ import Link from "next/link";
 const paths = [
   {
     eyebrow: "Local business",
-    title: "Get more calls, bookings, and customers from Google.",
+    title: "Get more calls and customers from Google search and Maps.",
     body: "For U.S. small businesses and local service companies that need websites, local SEO, and clear lead paths.",
     items: [
       "Website Starter from $1,000",
       "Free website and SEO check",
       "Local SEO and Maps visibility",
       "SEO Fix Sprint",
-      "Monthly local growth",
+      "Monthly local SEO growth",
     ],
     href: "/audit",
     cta: "Get a free local SEO review",
@@ -18,14 +18,14 @@ const paths = [
   },
   {
     eyebrow: "Nationwide brand",
-    title: "Grow organic traffic, rankings, and AI visibility across the United States.",
+    title: "Grow organic traffic and rankings across the United States.",
     body: "For ecommerce, SaaS, B2B, and multi-market brands competing beyond a single city.",
     items: [
       "National SEO programs",
-      "AI search visibility",
+      "Technical and on-page SEO",
       "Ecommerce and SaaS SEO",
       "Multi-location SEO",
-      "Dashboard reporting",
+      "Dashboard ranking reports",
     ],
     href: "/contact#website-seo-form",
     cta: "Request a national SEO assessment",
@@ -33,7 +33,7 @@ const paths = [
   },
   {
     eyebrow: "Corporate team",
-    title: "Improve enterprise SEO, digital platforms, and AI search visibility.",
+    title: "Enterprise SEO, websites, and digital platforms for growing organizations.",
     body: "For marketing and digital leaders who need enterprise SEO, platforms, apps, and executive-ready reporting.",
     items: [
       "Corporate Growth Assessment",
@@ -43,7 +43,7 @@ const paths = [
       "Digital transformation",
     ],
     href: "/contact#corporate-form",
-    cta: "Request a corporate growth assessment",
+    cta: "Request a corporate SEO assessment",
     tone: "navy" as const,
   },
 ];
@@ -53,12 +53,12 @@ export function DualPathsSection() {
     <section className="border-b border-[var(--ss-border)] bg-white">
       <div className="ss-container py-10 sm:py-14">
         <div className="max-w-2xl">
-          <p className="ss-eyebrow">Choose your path</p>
+          <p className="ss-eyebrow">Choose your SEO path</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Local, nationwide, and corporate buyers need different offers
+            Local, nationwide, and corporate SEO — packaged separately
           </h2>
           <p className="mt-4 text-sm text-[var(--ss-ink-soft)] sm:text-base">
-            ShelfSEO keeps these funnels separate so scope, pricing, and CTAs stay clear.
+            ShelfSEO is an SEO company. Scope, pricing, and CTAs stay clear for each buyer type.
           </p>
         </div>
         <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-3">

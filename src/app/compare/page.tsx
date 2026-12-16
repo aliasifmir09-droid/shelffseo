@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/compare",
   title: "Compare ShelfSEO vs research suites & AI trackers",
   description:
-    "ShelfSEO vs research suites and AI visibility trackers — charts vs reviewable fixes that ship.",
+    "ShelfSEO vs research suites — charts vs reviewable SEO fixes that ship.",
 });
 
 const rows = [
@@ -19,7 +19,7 @@ const rows = [
   {
     capability: "AI Visibility (10+ engines)",
     shelf: "Yes — matrix + funnel traps",
-    others: "AI visibility trackers",
+    others: "Ranking trackers",
   },
   {
     capability: "UCP/ACP + /llms.txt + AXP",
@@ -52,7 +52,7 @@ export default function ComparePage() {
   return (
     <MarketingPage
       eyebrow="Compare · buyer checklist"
-      title="ShelfSEO vs research suites and AI visibility trackers"
+      title="ShelfSEO vs research suites and ranking trackers"
       description="Same options buyers compare — then execution those suites leave broken: agentic feeds, grounded diffs, and Autopilot with Auto-approve OFF."
       primaryCta={{ href: "/competitive-audit", label: "Open full market audit" }}
     >

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/dashboard",
-  title: "SEO and AI visibility dashboard",
+  title: "SEO dashboard",
   description:
     "ShelfSEO dashboard showing detected issues, recommended fixes, work in progress, and verified results.",
   noIndex: true,

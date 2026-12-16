@@ -14,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
 
 const roles = [
   {
-    title: "SEO and AI visibility",
-    detail: "Audits, prioritization, Fix Sprints, local/national programs, and AI visibility work.",
+    title: "SEO specialists",
+    detail: "Audits, prioritization, Fix Sprints, local and national ranking programs.",
   },
   {
     title: "Website and product delivery",

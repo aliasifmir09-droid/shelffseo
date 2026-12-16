@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "SEO, websites, and AI visibility for U.S. businesses",
+  title: "Nationwide U.S. SEO agency — audits, fixes, websites",
   description: company.positioning,
 });
 
@@ -144,12 +144,12 @@ export default function HomePage() {
             },
             {
               title: "Growing companies",
-              offer: "National SEO and AI visibility with actionable reporting",
+              offer: "National SEO programs with actionable ranking reports",
               href: "/national-seo",
             },
             {
               title: "Corporate companies",
-              offer: "Enterprise SEO, digital platforms, and AI visibility",
+              offer: "Enterprise SEO, websites, and digital platforms",
               href: "/corporate",
             },
           ].map((item) => (

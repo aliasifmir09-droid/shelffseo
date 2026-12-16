@@ -774,7 +774,7 @@ export function ShelfSeoLandingPage({
               ShelfSEO
             </p>
             <p className="mt-1 text-sm text-[#8A9BB3]">
-              Digital SEO, AI visibility, and site &amp; code in one platform.
+              Digital SEO and site &amp; code in one platform.
             </p>
           </div>
           <div className="flex flex-wrap gap-4 text-sm">

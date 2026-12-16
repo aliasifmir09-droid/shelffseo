@@ -16,7 +16,7 @@ export function WebsiteProcess({ compact = false }: { compact?: boolean }) {
             Discover → Plan → Design → Build → Optimize → Launch → Grow
           </h2>
           <p className="mt-4 text-[var(--ss-ink-soft)]">
-            SEO and AI visibility are built into every phase — not bolted on after launch.
+            SEO is built into every phase — not bolted on after launch.
           </p>
         </div>
         <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">

@@ -17,11 +17,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shelfseo.com"),
   title: {
-    default: "ShelfSEO — SEO and AI visibility audits that show what to fix",
+    default: "ShelfSEO — Nationwide U.S. SEO agency | audits, fixes, websites",
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO helps businesses get found in Google and AI search. We audit every page, show what needs to be fixed, implement high-impact improvements, and report what changed.",
+    "ShelfSEO is an SEO company. We audit websites, fix ranking problems, build SEO-ready sites, and prove what improved with Detected → Verified reporting.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   creator: "ShelfSEO",
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
   category: "business",
   keywords: [
     "SEO agency",
-    "AI visibility",
-    "website development",
     "national SEO",
     "local SEO",
+    "SEO audit",
+    "website development",
     "New York SEO",
   ],
   openGraph: {
@@ -40,15 +40,15 @@ export const metadata: Metadata = {
     url: "https://www.shelfseo.com",
     siteName: "ShelfSEO",
     locale: "en_US",
-    title: "ShelfSEO — SEO and AI visibility audits that show what to fix",
+    title: "ShelfSEO — Nationwide U.S. SEO agency",
     description:
-      "Audit every important page, track fixes from detected to verified, and get development support when SEO needs a bigger build.",
+      "Audit every important page, fix ranking problems, and prove what improved — with SEO-first websites when you need a new site.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShelfSEO — SEO and AI visibility audits that show what to fix",
+    title: "ShelfSEO — Nationwide U.S. SEO agency",
     description:
-      "Audit every important page, track fixes from detected to verified, and get development support when SEO needs a bigger build.",
+      "Audit every important page, fix ranking problems, and prove what improved — with SEO-first websites when you need a new site.",
   },
   icons: {
     icon: [{ url: "/brand/logo.svg", type: "image/svg+xml" }],

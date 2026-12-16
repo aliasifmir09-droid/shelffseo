@@ -269,7 +269,7 @@ export function CustomerDashboard({
         label: "AI mentions",
         value: "41%",
         state: "Sample",
-        note: "Prompt tracking connects in AI visibility phase",
+        note: "Optional mention tracking available on request"
       },
       {
         label: "AI citations",
@@ -450,7 +450,7 @@ export function CustomerDashboard({
         <div className="space-y-5">
           <section className="ss-card p-5">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-              SEO and AI visibility report
+              SEO report
             </p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight">{hostLabel}</h1>
             <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
@@ -824,7 +824,7 @@ function PageDetail({ page, onClose }: { page: PageRow; onClose: () => void }) {
           ["Internal links", "Sample · opportunities available"],
           ["Mobile usability", "Pass with notes"],
           ["Keyword opportunities", "Sample · commercial + local"],
-          ["AI visibility", "Sample · not consistently cited"],
+          ["Organic coverage", "Sample · expanding keyword set"],
           ["Conversion problems", "CTA clarity / form friction notes"],
           ["Completed fixes", page.status === "Healthy" ? "Mostly complete" : "Partial"],
           ["Remaining fixes", `${page.issues} open`],
@@ -842,7 +842,7 @@ function PageDetail({ page, onClose }: { page: PageRow; onClose: () => void }) {
 function AiVisibilityPanel() {
   return (
     <section className="ss-card p-5">
-      <h2 className="text-xl font-semibold tracking-tight">AI visibility</h2>
+      <h2 className="text-xl font-semibold tracking-tight">Organic visibility</h2>
       <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
         Your brand was mentioned in 41% of tracked buyer questions.
       </p>

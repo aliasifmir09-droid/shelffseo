@@ -100,8 +100,8 @@ export default function ContactPage() {
             Corporate growth form
           </h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            Enterprise SEO, corporate websites, ecommerce platforms, AI visibility, custom
-            software, apps, and digital transformation.
+            Enterprise SEO, corporate websites, ecommerce platforms, custom software, apps, and
+            digital transformation.
           </p>
           <div className="mt-6">
             <LeadForm

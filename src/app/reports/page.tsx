@@ -63,7 +63,7 @@ export default function ReportsPage() {
               "Technical SEO",
               "Content",
               "Rankings",
-              "AI visibility",
+              "Organic keywords",
               "Competitors",
               "Page audit",
               "Fixes",

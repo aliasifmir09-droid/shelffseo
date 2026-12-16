@@ -4,22 +4,18 @@ export type NavItem = {
   description?: string;
 };
 
-/** Marketing website navigation — nationwide U.S. first. */
+/** Marketing website navigation — SEO company first. */
 export const primaryNav: NavItem[] = [
+  { href: "/seo", label: "SEO Services", description: "Audits, fixes, growth" },
   { href: "/national-seo", label: "National SEO", description: "U.S. organic growth" },
-  {
-    href: "/ai-search-visibility",
-    label: "AI Visibility",
-    description: "Mentions, citations, and gaps",
-  },
   { href: "/seo/local-seo", label: "Local SEO", description: "U.S. local search" },
   {
     href: "/corporate",
-    label: "Corporate",
+    label: "Corporate SEO",
     description: "Enterprise SEO, websites, software",
   },
   { href: "/websites", label: "Websites", description: "SEO-first packages" },
-  { href: "/portfolio", label: "Portfolio", description: "Sample projects" },
+  { href: "/portfolio", label: "Portfolio", description: "Live projects" },
   { href: "/contact", label: "Contact", description: "Full lead forms" },
 ];
 
@@ -37,7 +33,6 @@ export const dashboardNav: NavItem[] = [
   { href: "/dashboard", label: "Overview" },
   { href: "/dashboard?tab=seo-audit", label: "SEO Audit" },
   { href: "/dashboard?tab=pages", label: "Pages" },
-  { href: "/dashboard?tab=ai-visibility", label: "AI Visibility" },
   { href: "/dashboard?tab=local-seo", label: "Local SEO" },
   { href: "/dashboard?tab=competitors", label: "Competitors" },
   { href: "/dashboard?tab=content", label: "Content" },
@@ -51,7 +46,6 @@ export const corporateDashboardNav: NavItem[] = [
   { href: "/corporate-dashboard", label: "Executive summary" },
   { href: "/corporate-dashboard?tab=marketing", label: "Marketing performance" },
   { href: "/corporate-dashboard?tab=seo", label: "SEO performance" },
-  { href: "/corporate-dashboard?tab=ai", label: "AI visibility" },
   { href: "/corporate-dashboard?tab=technical", label: "Technical health" },
   { href: "/corporate-dashboard?tab=content", label: "Content performance" },
   { href: "/corporate-dashboard?tab=competitors", label: "Competitor comparison" },
@@ -63,11 +57,11 @@ export const corporateDashboardNav: NavItem[] = [
 
 export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
-    title: "SEO & AI",
+    title: "SEO",
     links: [
       { href: "/usa-seo-services", label: "USA SEO services" },
       { href: "/national-seo", label: "National SEO" },
-      { href: "/ai-search-visibility", label: "AI search visibility" },
+      { href: "/seo/local-seo", label: "Local SEO" },
       { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
       { href: "/multi-location-seo", label: "Multi-location SEO" },
       { href: "/case-studies", label: "Case studies" },

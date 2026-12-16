@@ -4,7 +4,7 @@ export const corporate = {
   supporting:
     "ShelfSEO helps companies improve organic growth, modernize digital experiences, and build the websites, applications, and systems their teams depend on.",
   agencyPositioning:
-    "SEO, websites, and AI visibility for businesses across the United States. ShelfSEO helps U.S. businesses improve Google visibility, appear in AI answers, build professional websites, and develop the digital products they need to grow.",
+    "SEO and websites for businesses across the United States. ShelfSEO helps U.S. businesses improve Google rankings, build professional websites, and develop the digital products they need to grow.",
   cta: {
     href: "/contact?intent=corporate-assessment",
     label: "Request a corporate growth assessment",
@@ -16,7 +16,6 @@ export const corporate = {
     includes: [
       "Website and SEO audit",
       "Technical review",
-      "AI visibility review",
       "Competitor analysis",
       "Conversion review",
       "Stakeholder interview",
@@ -66,9 +65,9 @@ export const corporate = {
       summary: "Ecommerce rebuilds and growth systems for catalogs, feeds, and conversion.",
     },
     {
-      name: "AI search visibility",
+      name: "AI search visibility (optional)",
       href: "/enterprise-ai-visibility",
-      summary: "Programs that measure mentions, citations, gaps, and content readiness across AI surfaces.",
+      summary: "Optional add-on after core SEO — mention and citation tracking when a client specifically requests it.",
     },
     {
       name: "Custom analytics dashboards",
@@ -101,7 +100,7 @@ export const corporate = {
     { service: "Corporate Digital Opportunity Assessment", range: "$2,500–$7,500" },
     { service: "Corporate website redesign", range: "$15,000–$75,000+" },
     { service: "Ecommerce rebuild", range: "$25,000–$150,000+" },
-    { service: "AI visibility program", range: "$3,000–$15,000/month" },
+    { service: "AI visibility add-on (optional)", range: "Scoped only when requested" },
     { service: "Custom dashboard", range: "$15,000–$100,000+" },
     { service: "Mobile app", range: "$30,000–$250,000+" },
     { service: "Enterprise SEO retainer", range: "$3,000–$15,000+/month" },
@@ -172,7 +171,7 @@ export const corporatePages: CorporatePage[] = [
       "ShelfSEO runs enterprise SEO for companies that need governance, multi-stakeholder delivery, and clear reporting — not a list of 200 unresolved errors.",
     audience: "CMOs, Heads of SEO, digital directors, and marketing ops leaders",
     bullets: [
-      "Technical, content, and AI visibility programs",
+      "Technical and content SEO programs",
       "Multi-site and multi-brand governance",
       "Executive, marketing, and technical report layers",
       "Roadmaps with budget ranges and ownership",
@@ -229,19 +228,19 @@ export const corporatePages: CorporatePage[] = [
   {
     slug: "enterprise-ai-visibility",
     path: "/enterprise-ai-visibility",
-    title: "Enterprise AI visibility",
-    headline: "AI search visibility programs with measurable mention and citation tracking",
+    title: "Enterprise AI visibility (optional)",
+    headline: "Optional AI visibility add-on after core enterprise SEO",
     description:
-      "Track how AI systems mention and cite your brand, identify content gaps, and prioritize work without unsupported ranking promises.",
+      "ShelfSEO leads with enterprise SEO. AI mention and citation tracking is available only as an optional add-on when leadership specifically requests it.",
     audience: "Marketing and digital leadership teams",
     bullets: [
       "Prompt and mention baselines",
       "Competitor citation gaps",
       "Content and entity readiness",
-      "Executive AI visibility reporting",
+      "Optional executive mention reporting",
     ],
     process: [
-      "Baseline AI visibility review",
+      "Optional baseline review (after SEO roadmap)",
       "Opportunity and content roadmap",
       "Implementation sprints",
       "Ongoing monitoring and reporting",
@@ -295,10 +294,10 @@ export const corporatePages: CorporatePage[] = [
     title: "Manhattan digital agency",
     headline: "NYC and Manhattan digital growth for companies that need serious delivery",
     description:
-      "ShelfSEO serves Manhattan and major U.S. markets with enterprise SEO, corporate websites, AI visibility, and software systems — separate from our local starter packages.",
+      "ShelfSEO serves Manhattan and major U.S. markets with enterprise SEO, corporate websites, and software systems — separate from our local starter packages.",
     audience: "Manhattan companies and multi-market brands",
     bullets: [
-      "Enterprise SEO and AI visibility",
+      "Enterprise SEO programs",
       "Corporate website and ecommerce work",
       "Custom software and dashboards",
       "Executive reporting and stakeholder process",
@@ -325,7 +324,7 @@ export const manhattanPages: CorporatePage[] = [
       "Local and national demand capture",
       "Service-line and location architecture",
       "Technical and content programs",
-      "AI visibility alongside classic SEO",
+      "Technical and content SEO programs",
     ],
     process: [
       "Opportunity assessment",
@@ -442,13 +441,13 @@ export const manhattanPages: CorporatePage[] = [
   {
     slug: "nyc-ai-visibility-consulting",
     path: "/nyc-ai-visibility-consulting",
-    title: "NYC AI visibility consulting",
-    headline: "NYC AI visibility consulting for brands that need clarity, not hype",
+    title: "NYC SEO consulting",
+    headline: "NYC SEO consulting for brands that need rankings and clarity, not hype",
     description:
       "Measure AI mentions and citations, identify gaps versus competitors, and prioritize content and entity work without guaranteed ranking claims.",
     audience: "Marketing and digital leaders in NYC",
     bullets: [
-      "AI visibility baselines",
+      "SEO baselines and opportunity maps",
       "Competitor citation analysis",
       "Content readiness",
       "Executive reporting",
@@ -524,12 +523,12 @@ export const caseStudies = [
 
 export const capabilityDeckSections = [
   { title: "Company overview", body: "ShelfSEO is a NYC-based SEO and digital growth agency serving local businesses and growing companies across major U.S. markets." },
-  { title: "What ShelfSEO does", body: "Enterprise SEO, AI visibility, corporate websites, ecommerce systems, custom software, and ongoing support — with separate packaging from local starter offers." },
+  { title: "What ShelfSEO does", body: "Enterprise SEO, corporate websites, ecommerce systems, custom software, and ongoing support — with separate packaging from local starter offers." },
   { title: "Core capabilities", body: "Search visibility programs, digital platform delivery, integrations, dashboards, and measurable reporting for marketing and executive stakeholders." },
   { title: "Delivery process", body: "Discovery → written scope → RACI and milestones → approvals → delivery → verification → support." },
   { title: "Security and privacy", body: "Secure development practices, least-privilege access, and human approval before production deployment. Security controls and compliance requirements are reviewed during project discovery." },
   { title: "Technology experience", body: "React, Next.js, TypeScript, Node.js, Python, PostgreSQL, Supabase, Firebase, Stripe, Shopify, WordPress, Webflow, AWS, Cloudflare, GitHub, Docker — selected per project needs." },
-  { title: "SEO methodology", body: "Page-by-page audits, prioritized remediation, AI visibility review, and Detected → Recommended → In progress → Verified reporting." },
+  { title: "SEO methodology", body: "Page-by-page audits, prioritized remediation, and Detected → Recommended → In progress → Verified reporting." },
   { title: "Website and app methodology", body: "Requirements, UX, design systems, development, QA, launch, and maintenance with change control." },
   { title: "Reporting and dashboards", body: "Executive, marketing, and technical report layers with exportable summaries for internal forwarding." },
   { title: "Example project structure", body: "Assessment, roadmap, sprint backlog, approvals, deployment notes, and support handoff." },

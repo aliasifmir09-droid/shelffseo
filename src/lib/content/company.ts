@@ -1,25 +1,23 @@
 export const company = {
   name: "ShelfSEO",
-  tagline:
-    "SEO-first website development with AI visibility and measurable client reporting.",
+  tagline: "A nationwide U.S. SEO agency — audits, fixes, websites, and verified results.",
   positioning:
-    "ShelfSEO builds SEO-ready websites and digital products that are designed to be discovered, trusted, and improved over time.",
+    "ShelfSEO is an SEO company. We audit websites, fix ranking problems, build SEO-ready sites, and prove what improved.",
   differentiation:
     "We design the website, fix the SEO, connect the data, and show you what improved.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO helps U.S. businesses improve Google visibility, appear in AI answers, build professional websites, and develop the digital products they need to grow.",
+    "ShelfSEO helps U.S. businesses rank higher on Google, win more organic traffic, and convert search demand into leads — with websites and development support when needed.",
   footerMessage:
-    "ShelfSEO is a NYC-based SEO and digital growth agency serving businesses across the United States. We improve Google visibility, AI search visibility, websites, ecommerce experiences, apps, and custom digital systems.",
+    "ShelfSEO is a NYC-based SEO agency serving businesses across the United States. We improve Google rankings, local and national search visibility, websites, ecommerce SEO, and digital growth systems.",
   supporting:
-    "We audit your website, show what needs to be fixed, improve your visibility, and build the websites, apps, and software your business needs.",
-  heroHeadline:
-    "Get found across Google and AI search, wherever your customers are in the U.S.",
+    "We audit your website, show what is blocking rankings, fix the highest-impact SEO problems, and build the sites your business needs to grow.",
+  heroHeadline: "Rank higher on Google. Get more leads from search.",
   heroSubheadline:
-    "We audit your website, show what needs to be fixed, improve your visibility, and build the websites, apps, and software your business needs.",
+    "ShelfSEO is an SEO agency. We audit every important page, fix what is costing you traffic, and build SEO-ready websites — with Detected → Verified reporting.",
   coreMessage:
-    "National SEO, local SEO, AI visibility, websites, ecommerce, and custom development — with a dashboard that shows what was found, what is being fixed, and what improved.",
+    "National SEO, local SEO, technical SEO, SEO-first websites, ecommerce SEO, and monthly growth — with a dashboard that shows what was found, what is being fixed, and what improved.",
   developmentSupportMessage:
     "Use the $1,000 Website Starter to get online quickly. Upsell SEO Fix Sprints, local SEO, monthly growth, ecommerce, apps, and custom software when the business is ready.",
   websiteEntryOffer:
@@ -32,8 +30,8 @@ export const company = {
   location: "New York, NY (headquarters)",
   serviceArea: "Businesses across the United States · HQ in New York City",
   nycNiche:
-    "SEO-first websites and AI visibility for NYC professional-service companies and growing businesses.",
-  nycHeadline: "SEO-first websites and AI visibility for New York businesses.",
+    "SEO-first websites and Google ranking programs for NYC professional-service companies and growing businesses.",
+  nycHeadline: "SEO agency for New York businesses that need rankings and leads.",
   nycSupporting:
     "ShelfSEO audits your website, shows what is blocking search visibility, fixes the highest-impact problems, and builds the digital experiences your business needs to grow.",
   nycAdvantage:
@@ -49,9 +47,9 @@ export const company = {
   googleBusinessProfileNote:
     "Google Business Profile for the NYC headquarters should be claimed and maintained as trust proof — publish a real phone and address there once available.",
   trustPoints: [
-    "NYC-based team serving businesses nationwide",
+    "NYC-based SEO team serving businesses nationwide",
     "SEO-first websites with Detected → Verified reporting",
-    "AI visibility alongside classic SEO",
+    "Page-by-page audits and Fix Sprints",
     "$1,000 starter for local acquisition",
     "Human approval before deployment",
     "Before-and-after proof after re-scan",
@@ -70,10 +68,10 @@ export const company = {
       cta: "Get a free local SEO review",
     },
     {
-      name: "AI search visibility",
-      summary: "Track mentions and citations across Google AI, ChatGPT, Gemini, and more.",
-      href: "/ai-search-visibility",
-      cta: "See AI visibility",
+      name: "SEO audits and fixes",
+      summary: "Page-by-page findings plus Fix Sprints that ship remediation.",
+      href: "/seo-fix-sprint",
+      cta: "Fix my SEO problems",
     },
     {
       name: "Website design and development",
@@ -88,14 +86,8 @@ export const company = {
       cta: "Improve ecommerce SEO",
     },
     {
-      name: "SEO audits and fixes",
-      summary: "Page-by-page findings plus Fix Sprints that ship remediation.",
-      href: "/seo-fix-sprint",
-      cta: "Fix my SEO problems",
-    },
-    {
       name: "Monthly SEO growth",
-      summary: "Ongoing rankings, content, technical health, and AI visibility.",
+      summary: "Ongoing rankings, content, technical health, and reporting.",
       href: "/seo/seo-maintenance",
       cta: "Start monthly SEO",
     },
@@ -146,11 +138,6 @@ export const company = {
       href: "/custom-software-development",
       summary: "Systems and integrations required to support SEO-driven growth.",
     },
-    {
-      name: "AI automation",
-      href: "/ai-solutions",
-      summary: "Practical automation that reduces repetitive work around SEO ops.",
-    },
   ],
   offers: [
     {
@@ -177,7 +164,7 @@ export const company = {
       href: "/contact#corporate-form",
       label: "Corporate Growth Assessment",
       summary:
-        "SEO audit, AI visibility audit, conversion review, competitor analysis, technical review, 90-day roadmap, executive presentation.",
+        "SEO audit, conversion review, competitor analysis, technical review, 90-day roadmap, executive presentation.",
       cta: "Request a corporate assessment",
     },
   ],

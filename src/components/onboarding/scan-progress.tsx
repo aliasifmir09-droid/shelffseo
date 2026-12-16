@@ -12,7 +12,7 @@ const STAGES = [
   "Checking canonicals and indexation",
   "Checking structured data",
   "Checking performance",
-  "Checking AI visibility",
+  "Checking ranking signals",
   "Checking competitor gaps",
   "Preparing your report",
 ] as const;

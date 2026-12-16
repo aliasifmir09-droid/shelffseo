@@ -22,7 +22,7 @@ export default function CapabilityDeckPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-[var(--ss-ink-soft)]">
             A forwardable overview for stakeholders evaluating ShelfSEO for enterprise SEO,
-            corporate websites, AI visibility, and software systems.
+            corporate websites, and software systems.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

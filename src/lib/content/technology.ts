@@ -110,17 +110,7 @@ export const technologyStack = {
       ],
     },
     {
-      name: "Phase 3 · AI visibility",
-      items: [
-        "Prompt and model tracking",
-        "Mention and citation tracking",
-        "Competitor comparison",
-        "Sentiment and source analysis",
-        "AI visibility trends and recommendation reports",
-      ],
-    },
-    {
-      name: "Phase 4 · Enterprise",
+      name: "Phase 3 · Enterprise reporting",
       items: [
         "Multi-site workspaces",
         "Multi-location reporting",
@@ -128,6 +118,7 @@ export const technologyStack = {
         "API and webhooks",
         "White-label agency portals",
         "Security questionnaires and audit logs",
+        "Optional AI mention tracking (add-on only)",
       ],
     },
   ],

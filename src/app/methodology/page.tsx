@@ -15,7 +15,7 @@ export default function MethodologyPage() {
     <MarketingPage
       eyebrow="Methodology"
       title="Find → Fix → Prove"
-      description="A memorable operating loop for commerce teams: diagnose Google and AI visibility gaps, ship approved fixes, then measure what changed."
+      description="A memorable operating loop for commerce teams: diagnose Google SEO gaps, ship approved fixes, then measure what changed."
       primaryCta={{ href: "/free-url-test", label: "Run a free URL test" }}
     >
       <ol className="space-y-4">
