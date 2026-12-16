@@ -3,7 +3,9 @@ export const company = {
   tagline:
     "SEO and AI visibility that shows customers what is wrong, what has been fixed, and what needs to happen next.",
   positioning:
-    "ShelfSEO is a NYC-based SEO and digital growth agency. We help local businesses and growing companies get found, improve their websites, build digital products, and measure the results.",
+    "ShelfSEO is a NYC-based SEO and AI visibility agency serving businesses nationwide.",
+  nationwidePositioning:
+    "ShelfSEO is a NYC-based SEO and digital growth agency helping businesses across the United States improve Google visibility, AI visibility, websites, and digital growth.",
   supporting:
     "ShelfSEO audits every important page, finds the problems affecting visibility and conversions, and gives you a clear plan to fix them. Our team can implement the SEO, website, and app work your business needs.",
   heroHeadline: "See exactly what is holding your website back in Google and AI search.",
@@ -14,16 +16,16 @@ export const company = {
   developmentSupportMessage:
     "We help local businesses get online quickly with professional websites, SEO, and digital growth support. When the solution needs ecommerce, an app, or custom software, we scope that separately.",
   websiteEntryOffer:
-    "NYC Starter Website — from $1,000. Built in 7–10 business days. Mobile-friendly, SEO-ready, and designed to generate calls and leads.",
+    "Website Starter — from $1,000. Built in 7–10 business days. Mobile-friendly, SEO-ready, and designed to generate calls and leads for businesses nationwide.",
   email: "hello@shelfseo.com",
   /** Real business phone only — never publish a 555 placeholder. */
   phone: "",
   phoneHref: "mailto:hello@shelfseo.com",
-  phoneNote: "Schedule a call through the contact form or email hello@shelfseo.com",
-  location: "New York, NY",
-  serviceArea: "Manhattan, New York City, and major U.S. markets",
+  phoneNote: "Use the contact form on this page — or email hello@shelfseo.com",
+  location: "New York, NY (headquarters)",
+  serviceArea: "Businesses nationwide · HQ in New York City",
   trustPoints: [
-    "NYC-based SEO and AI visibility team",
+    "NYC-based team serving businesses nationwide",
     "Page-by-page audits with clear priorities",
     "Detected → recommended → in progress → verified",
     "Human approval before deployment",
@@ -53,7 +55,7 @@ export const company = {
     },
     {
       name: "Local SEO",
-      summary: "Improve visibility for NYC businesses and local service searches.",
+      summary: "Improve visibility for local service searches in priority U.S. markets.",
       href: "/seo/nyc-local-seo",
       cta: "Improve local SEO",
     },
@@ -61,7 +63,7 @@ export const company = {
       name: "Ecommerce SEO",
       summary:
         "Improve product pages, collections, schema, feeds, and shopping visibility.",
-      href: "/seo/ecommerce-seo",
+      href: "/ecommerce-seo",
       cta: "Improve ecommerce SEO",
     },
     {
@@ -110,31 +112,32 @@ export const company = {
     },
   ],
   offers: [
-    { href: "/audit", label: "Analyze my website", cta: "See top problems" },
+    {
+      href: "/audit",
+      label: "Free website and SEO check",
+      summary: "See the top three problems affecting your website visibility.",
+      cta: "Analyze my website",
+    },
     {
       href: "/websites/starter",
       label: "Website Starter from $1,000",
+      summary:
+        "Up to 5 pages, mobile responsive, contact form, basic SEO, analytics, one revision, 7–10 business-day target.",
       cta: "Start my $1,000 website",
     },
     {
-      href: "/contact?intent=seo-consultation",
-      label: "Book an SEO consultation",
-      cta: "Talk to an SEO specialist",
+      href: "/seo-fix-sprint",
+      label: "SEO Fix Sprint",
+      summary:
+        "Page-by-page findings, technical fixes, metadata, schema, internal links, performance, and a re-scan report.",
+      cta: "Fix my SEO problems",
     },
     {
-      href: "/pricing#seo-fix",
-      label: "SEO fix sprint",
-      cta: "Get help fixing it",
-    },
-    {
-      href: "/pricing#monthly-growth",
-      label: "Monthly SEO and website care",
-      cta: "See packages",
-    },
-    {
-      href: "/start-project",
-      label: "Build the website or app I need",
-      cta: "Start a project",
+      href: "/contact#corporate-form",
+      label: "Corporate Growth Assessment",
+      summary:
+        "SEO audit, AI visibility audit, conversion review, competitor analysis, technical review, 90-day roadmap, executive presentation.",
+      cta: "Request a corporate assessment",
     },
   ],
 } as const;

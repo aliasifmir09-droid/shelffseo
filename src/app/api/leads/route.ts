@@ -2,16 +2,19 @@ import { NextResponse } from "next/server";
 
 type LeadBody = {
   intent?: string;
+  path?: string;
   name?: string;
   company?: string;
   email?: string;
   phone?: string;
   website?: string;
+  cityState?: string;
   service?: string;
   businessType?: string;
   location?: string;
   budget?: string;
   timeline?: string;
+  consultation?: string;
   message?: string;
 };
 
@@ -35,26 +38,55 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const required = ["name", "company", "email", "phone", "service", "businessType", "location", "budget", "timeline"] as const;
-  for (const key of required) {
-    if (!body[key] || String(body[key]).trim().length < 1) {
-      return NextResponse.json({ error: `Missing ${key}` }, { status: 400 });
+  const location = body.cityState || body.location;
+  const isAuditGate = body.path === "audit-gate";
+
+  if (isAuditGate) {
+    const auditRequired = ["name", "company", "email", "phone", "website", "message"] as const;
+    for (const key of auditRequired) {
+      if (!body[key] || String(body[key]).trim().length < 1) {
+        return NextResponse.json({ error: `Missing ${key}` }, { status: 400 });
+      }
+    }
+    if (!location || String(location).trim().length < 1) {
+      return NextResponse.json({ error: "Missing city/state" }, { status: 400 });
+    }
+  } else {
+    const required = [
+      "name",
+      "company",
+      "email",
+      "phone",
+      "service",
+      "businessType",
+      "budget",
+      "timeline",
+    ] as const;
+    for (const key of required) {
+      if (!body[key] || String(body[key]).trim().length < 1) {
+        return NextResponse.json({ error: `Missing ${key}` }, { status: 400 });
+      }
+    }
+    if (!location || String(location).trim().length < 1) {
+      return NextResponse.json({ error: "Missing city/state" }, { status: 400 });
     }
   }
 
   // Sample mode until CRM/email secrets are bound.
   console.info("[lead]", {
     intent: body.intent ?? "general",
+    path: body.path ?? "general",
     name: body.name,
     company: body.company,
     email: body.email,
     phone: body.phone,
     website: body.website ?? "",
-    service: body.service,
-    businessType: body.businessType,
-    location: body.location,
-    budget: body.budget,
-    timeline: body.timeline,
+    cityState: location,
+    service: body.service ?? "",
+    businessType: body.businessType ?? "",
+    budget: body.budget ?? "",
+    timeline: body.timeline ?? "",
+    consultation: body.consultation ?? "",
     message: body.message ?? "",
     receivedAt: new Date().toISOString(),
   });

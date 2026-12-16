@@ -4,6 +4,7 @@ import { ecommerceServices } from "./ecommerce-services";
 import { industries } from "./industries";
 import { maintenanceServices } from "./maintenance-services";
 import { mobileServices } from "./mobile-services";
+import { nationalLandings } from "./national-landings";
 import { seoServices } from "./seo-services";
 import { softwareServices } from "./software-services";
 import { websiteServices } from "./website-services";
@@ -25,6 +26,7 @@ export * from "./pricing";
 export * from "./website-packages";
 export * from "./corporate";
 export * from "./legal";
+export * from "./national-landings";
 
 export const serviceCollections = {
   seo: { path: "/seo", label: "SEO", items: seoServices },
@@ -66,6 +68,7 @@ export function allMarketingPaths(): string[] {
     "/contact",
     "/about",
     "/audit",
+    "/seo-fix-sprint",
     "/websites/starter",
     "/start-project",
     "/corporate",
@@ -110,6 +113,9 @@ export function allMarketingPaths(): string[] {
   }
   for (const industry of industries) {
     paths.push(`/industries/${industry.slug}`);
+  }
+  for (const landing of nationalLandings) {
+    if (!paths.includes(landing.path)) paths.push(landing.path);
   }
   return paths;
 }

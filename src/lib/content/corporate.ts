@@ -4,7 +4,7 @@ export const corporate = {
   supporting:
     "ShelfSEO helps companies improve organic growth, modernize digital experiences, and build the websites, applications, and systems their teams depend on.",
   agencyPositioning:
-    "ShelfSEO is a NYC-based SEO and digital growth agency. We help local businesses and growing companies get found, improve their websites, build digital products, and measure the results.",
+    "ShelfSEO is a NYC-based SEO and digital growth agency helping businesses across the United States improve Google visibility, AI visibility, websites, and digital growth.",
   cta: {
     href: "/contact?intent=corporate-assessment",
     label: "Request a corporate growth assessment",

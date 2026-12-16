@@ -20,15 +20,15 @@ export default function HomePage() {
         <div className="ss-grid-fade pointer-events-none absolute inset-0 opacity-70" />
         <div className="ss-container relative grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-20">
           <div>
-            <p className="ss-eyebrow">SEO & AI visibility · NYC</p>
+            <p className="ss-eyebrow">SEO & AI visibility · NYC HQ · Nationwide</p>
             <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight text-[var(--ss-ink)] sm:text-5xl lg:text-[3.15rem] lg:leading-[1.08]">
               {company.heroHeadline}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--ss-ink-soft)] sm:text-lg">
-              {company.heroSubheadline}
+              {company.nationwidePositioning}
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-              {company.supporting}
+              {company.heroSubheadline}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -38,16 +38,20 @@ export default function HomePage() {
                 Analyze my website
               </Link>
               <Link
-                href="/contact?intent=seo-consultation"
+                href="/contact#website-seo-form"
                 className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
               >
-                Book an SEO consultation
+                Get a free website and SEO review
               </Link>
             </div>
             <p className="mt-5 text-sm text-[var(--ss-ink-soft)]">
-              Need a website or app?{" "}
+              Corporate team?{" "}
+              <Link href="/contact#corporate-form" className="font-semibold text-[var(--ss-blue)]">
+                Request a corporate growth assessment
+              </Link>
+              {" · "}
               <Link href="/start-project" className="font-semibold text-[var(--ss-blue)]">
-                Start a project
+                Start a website, app, or software project
               </Link>
             </p>
           </div>
@@ -71,6 +75,33 @@ export default function HomePage() {
       <DualPathsSection />
 
       <WebsiteStarterSection compact />
+
+      <section className="border-y border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="ss-eyebrow">Nationwide offers</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Clear next steps for local businesses and growing companies
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {company.offers.map((offer) => (
+              <article key={offer.href} className="ss-card flex h-full flex-col p-6">
+                <h3 className="text-lg font-semibold tracking-tight">{offer.label}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                  {offer.summary}
+                </p>
+                <Link
+                  href={offer.href}
+                  className="mt-5 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+                >
+                  {offer.cta}
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="ss-container py-16 sm:py-20">
         <div className="max-w-2xl">
@@ -177,10 +208,16 @@ export default function HomePage() {
               Analyze my website
             </Link>
             <Link
-              href="/contact?intent=seo-consultation"
+              href="/seo-fix-sprint"
               className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Get help fixing it
+              Fix my SEO problems
+            </Link>
+            <Link
+              href="/contact#website-seo-form"
+              className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Request a national SEO assessment
             </Link>
           </div>
         </div>

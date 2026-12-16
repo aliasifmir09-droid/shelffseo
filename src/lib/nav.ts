@@ -12,7 +12,7 @@ export const primaryNav: NavItem[] = [
     label: "AI Visibility",
     description: "Mentions, citations, and gaps",
   },
-  { href: "/seo/local-seo", label: "Local SEO", description: "NYC and local search" },
+  { href: "/national-seo", label: "National SEO", description: "U.S. organic growth" },
   {
     href: "/corporate",
     label: "Corporate",
@@ -20,13 +20,13 @@ export const primaryNav: NavItem[] = [
   },
   { href: "/websites/starter", label: "Starter Website", description: "From $1,000" },
   { href: "/pricing", label: "Pricing", description: "Local and corporate ranges" },
-  { href: "/contact", label: "Contact", description: "Local review or corporate assessment" },
+  { href: "/contact", label: "Contact", description: "Full lead forms" },
 ];
 
 export const headerCtas = {
   primary: { href: "/audit", label: "Analyze my website" },
   secondary: {
-    href: "/contact?intent=corporate-assessment",
+    href: "/contact#corporate-form",
     label: "Corporate assessment",
   },
   tertiary: { href: "/websites/starter", label: "Starter website" },
@@ -66,10 +66,12 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     title: "SEO & AI",
     links: [
       { href: "/seo", label: "SEO overview" },
-      { href: "/seo/seo-audit", label: "SEO audit" },
+      { href: "/national-seo", label: "National SEO" },
+      { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
       { href: "/seo/ai-search-visibility", label: "AI visibility" },
-      { href: "/seo/local-seo", label: "Local SEO" },
       { href: "/websites/starter", label: "Website Starter from $1,000" },
+      { href: "/seo-for-law-firms", label: "SEO for law firms" },
+      { href: "/seo/new-york", label: "New York SEO" },
     ],
   },
   {
@@ -79,7 +81,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/enterprise-seo", label: "Enterprise SEO" },
       { href: "/corporate-website-development", label: "Corporate websites" },
       { href: "/capability-deck", label: "Capability deck" },
-      { href: "/manhattan-digital-agency", label: "Manhattan digital agency" },
+      { href: "/contact#corporate-form", label: "Corporate growth form" },
       { href: "/corporate-dashboard", label: "Corporate dashboard sample" },
     ],
   },
@@ -91,7 +93,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/sla", label: "SLA" },
       { href: "/support-policy", label: "Support" },
       { href: "/terms", label: "Terms" },
-      { href: "/contact", label: "Contact" },
+      { href: "/contact", label: "Contact forms" },
     ],
   },
 ];

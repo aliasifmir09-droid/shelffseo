@@ -15,13 +15,14 @@ export default function AuditPage() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">Analyze my website</p>
+          <p className="ss-eyebrow">Free website and SEO check</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Get free initial findings, then see what needs to be fixed
+            See the top three problems affecting your website visibility
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Enter your URL to open a sample SEO and AI visibility report. The full customer
-            experience shows detected issues, recommended work, progress, and verified results.
+            Enter your URL for initial findings. Unlock the complete report after you share
+            contact details — then we follow up with audit, Website Starter, SEO Fix Sprint, or
+            monthly options.
           </p>
         </div>
       </section>

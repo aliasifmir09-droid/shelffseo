@@ -18,9 +18,12 @@ export default function AboutPage() {
         <div className="ss-container max-w-3xl py-14">
           <p className="ss-eyebrow">About</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight">
-            NYC-based SEO and digital growth agency
+            NYC-based SEO and AI visibility agency serving businesses nationwide
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-[var(--ss-ink-soft)]">
+            {company.nationwidePositioning}
+          </p>
+          <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             {corporate.agencyPositioning}
           </p>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
