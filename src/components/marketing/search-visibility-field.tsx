@@ -1,13 +1,14 @@
 /**
  * Decorative search-visibility field for the homepage hero.
  * Pure CSS motion — real copy stays in the server-rendered page.
+ * Query chips are placed in fixed safe zones so they never overlap
+ * each other or the center report card.
  */
 const floatingQueries = [
-  { text: "same-day flower delivery NYC", x: "8%", y: "18%", delay: "0s", dur: "22s" },
-  { text: "private jet charter USA", x: "62%", y: "12%", delay: "2s", dur: "26s" },
-  { text: "custom business cards online", x: "18%", y: "58%", delay: "4s", dur: "24s" },
-  { text: "pet supplies free shipping", x: "55%", y: "48%", delay: "1s", dur: "28s" },
-  { text: "best SEO agency near me", x: "72%", y: "72%", delay: "3s", dur: "20s" },
+  { text: "same-day flower delivery NYC", side: "left", top: "12%" },
+  { text: "private jet charter USA", side: "right", top: "14%" },
+  { text: "custom business cards online", side: "left", top: "78%" },
+  { text: "pet supplies free shipping", side: "right", top: "82%" },
 ];
 
 const signalLabels = [
@@ -15,34 +16,34 @@ const signalLabels = [
   "AI answer visibility",
   "Local search",
   "Qualified leads",
-  "Verified fixes",
 ];
 
 export function SearchVisibilityField() {
   return (
     <div
-      className="ss-visibility-field relative isolate min-h-[320px] overflow-hidden rounded-2xl border border-white/10 sm:min-h-[420px]"
+      className="ss-visibility-field relative isolate min-h-[340px] overflow-hidden rounded-2xl border border-white/10 sm:min-h-[420px]"
       aria-hidden="true"
     >
       <div className="ss-visibility-glow absolute inset-0" />
 
-      {floatingQueries.map((query) => (
+      {floatingQueries.map((query, index) => (
         <span
           key={query.text}
-          className="ss-float-query absolute max-w-[200px] truncate rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] text-white/55 backdrop-blur-sm sm:max-w-none sm:text-[11px]"
+          className={`ss-float-query absolute z-[1] max-w-[min(220px,46%)] truncate rounded-full border border-white/10 bg-[#070B14]/75 px-3 py-1.5 font-mono text-[10px] text-white/55 backdrop-blur-sm sm:text-[11px] ${
+            query.side === "left" ? "left-3 sm:left-4" : "right-3 sm:right-4"
+          }`}
           style={{
-            left: query.x,
-            top: query.y,
-            animationDelay: query.delay,
-            animationDuration: query.dur,
+            top: query.top,
+            animationDelay: `${index * 1.2}s`,
+            animationDuration: `${20 + index * 2}s`,
           }}
         >
           {query.text}
         </span>
       ))}
 
-      <div className="absolute inset-x-6 bottom-6 top-auto sm:inset-x-8 sm:bottom-8 sm:top-1/2 sm:-translate-y-1/2">
-        <div className="ss-site-card mx-auto max-w-md overflow-hidden rounded-xl border border-white/15 bg-[#0B1220]/90 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur">
+      <div className="absolute inset-x-4 bottom-5 top-auto z-[2] sm:inset-x-10 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2">
+        <div className="ss-site-card mx-auto max-w-md overflow-hidden rounded-xl border border-white/15 bg-[#0B1220]/95 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2.5">
             <span className="h-2 w-2 rounded-full bg-white/25" />
             <span className="h-2 w-2 rounded-full bg-white/25" />
@@ -61,7 +62,7 @@ export function SearchVisibilityField() {
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              {signalLabels.slice(0, 4).map((label) => (
+              {signalLabels.map((label) => (
                 <div
                   key={label}
                   className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5"
@@ -80,18 +81,6 @@ export function SearchVisibilityField() {
             </p>
           </div>
         </div>
-      </div>
-
-      <div className="pointer-events-none absolute right-4 top-4 hidden flex-col gap-2 sm:flex">
-        {signalLabels.map((label, i) => (
-          <span
-            key={label}
-            className="ss-signal-chip rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-white/50"
-            style={{ animationDelay: `${i * 0.35}s` }}
-          >
-            {label}
-          </span>
-        ))}
       </div>
     </div>
   );
