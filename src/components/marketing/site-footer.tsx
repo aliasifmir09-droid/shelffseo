@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { company } from "@/lib/content/company";
+import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { footerColumns } from "@/lib/nav";
 
 export function SiteFooter() {
@@ -21,14 +22,21 @@ export function SiteFooter() {
           </p>
           <div className="mt-5 space-y-1 text-sm text-[var(--ss-ink-soft)]">
             <p>
-              <a className="hover:text-[var(--ss-ink)]" href={`mailto:${company.email}`}>
-                {company.email}
+              <a className="hover:text-[var(--ss-ink)]" href={`mailto:${companyContact.email}`}>
+                {companyContact.email}
               </a>
             </p>
-            <p>{company.phoneNote}</p>
-            <p>
-              {company.location} · {company.serviceArea}
-            </p>
+            {hasLivePhone() ? (
+              <p>
+                <a className="hover:text-[var(--ss-ink)]" href={companyContact.phoneHref}>
+                  {companyContact.phone}
+                </a>
+              </p>
+            ) : (
+              <p>Phone published when a real business line is set</p>
+            )}
+            <p>{companyContact.locationStatement}</p>
+            <p>{companyContact.hours}</p>
           </div>
         </div>
         {footerColumns.map((col) => (

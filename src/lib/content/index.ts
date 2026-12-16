@@ -32,6 +32,12 @@ export * from "./technology";
 export * from "./integrations";
 export * from "./portfolio";
 export * from "./nyc-landings";
+export {
+  caseStudies as proofCaseStudies,
+  getCaseStudy,
+  type CaseStudy,
+} from "./case-studies";
+export * from "./company-contact";
 
 export const serviceCollections = {
   seo: { path: "/seo", label: "SEO", items: seoServices },
@@ -84,7 +90,12 @@ export function allMarketingPaths(): string[] {
     "/websites/growth",
     "/websites/corporate",
     "/portfolio",
+    "/case-studies",
+    "/case-studies/sample-website-project",
+    "/case-studies/sample-seo-fix-sprint",
+    "/case-studies/sample-local-nationwide-growth",
     "/case-studies/sample-local-growth-website",
+    "/corporate-proof",
     "/start-project",
     "/work",
     "/team",

@@ -38,9 +38,18 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 `POST /api/leads` logs inquiries in sample mode until CRM or email secrets are bound. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
 
+## Acquisition setup
+
+Set these in Vercel / `.env` when ready (see `.env.example`):
+
+- `NEXT_PUBLIC_CALENDAR_URL` — Calendly, Cal.com, or HubSpot Meetings
+- `NEXT_PUBLIC_BUSINESS_PHONE` — real business phone only (no placeholders)
+- `NEXT_PUBLIC_BUSINESS_ADDRESS` — optional HQ / service-area line
+
 ## Notes
 
 - Starting prices are ranges; final quotes depend on scope.
 - No fake logos, awards, reviews, or guaranteed rankings.
+- Case studies are sample-labeled until real clients approve publication.
 - Dashboard findings are labeled sample until a live project crawl is connected.
-- Local, nationwide, and corporate CTAs stay on separate paths.
+- Next growth stage: connect booking → publish real phone → close first clients → replace sample proof.
