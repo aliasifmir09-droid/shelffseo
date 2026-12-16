@@ -7,6 +7,7 @@ const seoServices = [
   "SEO audit",
   "Local SEO",
   "National SEO",
+  "AI search visibility",
   "Website Starter ($1,000)",
   "Website redesign",
   "Ecommerce SEO",
@@ -17,6 +18,7 @@ const seoServices = [
 
 const corporateServices = [
   "Enterprise SEO",
+  "AI search visibility",
   "Corporate website",
   "Ecommerce platform",
   "Custom software",
@@ -74,6 +76,7 @@ const usStates = [
 
 const auditGoals = [
   "More Google rankings and traffic",
+  "More AI search visibility",
   "More calls and leads",
   "Fix technical SEO",
   "New or redesigned website",

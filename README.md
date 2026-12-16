@@ -1,8 +1,8 @@
 # ShelfSEO
 
-Nationwide U.S. SEO agency — audits, ranking fixes, SEO-first websites, and verified results.
+Nationwide U.S. SEO agency — max reach on Google and AI search, with verified results.
 
-ShelfSEO helps U.S. businesses improve Google rankings, organic traffic, websites, and digital growth systems.
+ShelfSEO helps U.S. businesses improve Google rankings, AI answer visibility, organic traffic, websites, and digital growth systems.
 
 **NYC-based team serving businesses nationwide.** HQ: New York, NY
 

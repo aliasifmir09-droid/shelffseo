@@ -17,7 +17,7 @@ export default function ServicesPage() {
         <div className="ss-container py-14">
           <p className="ss-eyebrow">Services</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            SEO first. Development when you need it.
+            SEO and AI search reach first. Development when you need it.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             {company.coreMessage}

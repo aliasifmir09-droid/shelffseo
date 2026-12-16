@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/seo",
-  title: "SEO services — audit, local, national, technical, websites",
+  title: "SEO services — Google rankings and AI search reach",
   description:
-    "ShelfSEO SEO services: audits, Fix Sprints, local and national SEO, technical SEO, SEO-first websites, and corporate SEO programs for U.S. businesses.",
+    "ShelfSEO SEO services: audits, Fix Sprints, local and national SEO, AI search visibility, technical SEO, and SEO-first websites for max reach.",
 });
 
 const primary = [
@@ -28,14 +28,19 @@ const primary = [
     detail: "Category and commercial demand capture across U.S. markets.",
   },
   {
+    href: "/ai-search-visibility",
+    name: "AI search visibility",
+    detail: "Maximize mentions and citations in AI answers alongside classic SEO.",
+  },
+  {
     href: "/websites/starter",
     name: "SEO-first websites",
-    detail: "Starter from $1,000 — built to rank and convert.",
+    detail: "Starter from $1,000 — built to rank, convert, and get found.",
   },
   {
     href: "/corporate",
     name: "Corporate SEO and platforms",
-    detail: "Enterprise SEO, digital platforms, and executive reporting.",
+    detail: "Enterprise SEO, AI reach programs, and executive reporting.",
   },
 ];
 
@@ -44,13 +49,13 @@ export default function Page() {
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
-          <p className="ss-eyebrow">SEO company</p>
+          <p className="ss-eyebrow">SEO company · max reach</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            SEO services that find problems, fix them, and prove results
+            SEO services that maximize Google and AI search reach
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            ShelfSEO is an SEO agency first. Audits, technical fixes, local and national growth,
-            and SEO-ready websites — with Detected → Verified reporting.
+            ShelfSEO is an SEO agency. We grow rankings, AI answer visibility, and leads — with
+            Detected → Verified reporting so you see what improved.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -58,6 +63,12 @@ export default function Page() {
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
               Get a free SEO audit
+            </Link>
+            <Link
+              href="/ai-search-visibility"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Grow AI search reach
             </Link>
             <Link
               href="/contact"
@@ -70,7 +81,7 @@ export default function Page() {
       </section>
 
       <section className="ss-container py-14">
-        <h2 className="text-2xl font-semibold tracking-tight">Core SEO offers</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Core SEO + AI reach offers</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {primary.map((item) => (
             <Link
@@ -87,7 +98,7 @@ export default function Page() {
 
       <section className="border-y border-[var(--ss-border)] bg-[var(--ss-bg)]">
         <div className="ss-container py-14">
-          <h2 className="text-2xl font-semibold tracking-tight">How SEO delivery works</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">How delivery works</h2>
           <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {seoJourney.map((step) => (
               <li
@@ -106,7 +117,7 @@ export default function Page() {
           <h2 className="text-2xl font-semibold tracking-tight">Supporting SEO services</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
             Technical SEO, schema, migrations, Core Web Vitals, content, and related specialties
-            support the core SEO engagement — not equal top-level promises.
+            support maximum Google and AI reach.
           </p>
         </div>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -121,13 +132,6 @@ export default function Page() {
             </Link>
           ))}
         </div>
-        <p className="mt-8 text-xs text-[var(--ss-ink-soft)]">
-          Optional add-on only:{" "}
-          <Link href="/ai-search-visibility" className="underline-offset-2 hover:underline">
-            AI search visibility
-          </Link>{" "}
-          when a client specifically needs it after core SEO is in place.
-        </p>
       </section>
     </MarketingShell>
   );

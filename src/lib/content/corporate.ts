@@ -4,7 +4,7 @@ export const corporate = {
   supporting:
     "ShelfSEO helps companies improve organic growth, modernize digital experiences, and build the websites, applications, and systems their teams depend on.",
   agencyPositioning:
-    "SEO and websites for businesses across the United States. ShelfSEO helps U.S. businesses improve Google rankings, build professional websites, and develop the digital products they need to grow.",
+    "SEO, websites, and AI search reach for businesses across the United States. ShelfSEO helps U.S. businesses improve Google rankings, appear in AI answers, build professional websites, and grow digital products.",
   cta: {
     href: "/contact?intent=corporate-assessment",
     label: "Request a corporate growth assessment",
@@ -65,9 +65,9 @@ export const corporate = {
       summary: "Ecommerce rebuilds and growth systems for catalogs, feeds, and conversion.",
     },
     {
-      name: "AI search visibility (optional)",
+      name: "AI search visibility",
       href: "/enterprise-ai-visibility",
-      summary: "Optional add-on after core SEO — mention and citation tracking when a client specifically requests it.",
+      summary: "Maximize mentions, citations, and answer readiness across AI surfaces alongside enterprise SEO.",
     },
     {
       name: "Custom analytics dashboards",
@@ -100,7 +100,7 @@ export const corporate = {
     { service: "Corporate Digital Opportunity Assessment", range: "$2,500–$7,500" },
     { service: "Corporate website redesign", range: "$15,000–$75,000+" },
     { service: "Ecommerce rebuild", range: "$25,000–$150,000+" },
-    { service: "AI visibility add-on (optional)", range: "Scoped only when requested" },
+    { service: "AI visibility program", range: "$3,000–$15,000/month" },
     { service: "Custom dashboard", range: "$15,000–$100,000+" },
     { service: "Mobile app", range: "$30,000–$250,000+" },
     { service: "Enterprise SEO retainer", range: "$3,000–$15,000+/month" },
@@ -228,19 +228,19 @@ export const corporatePages: CorporatePage[] = [
   {
     slug: "enterprise-ai-visibility",
     path: "/enterprise-ai-visibility",
-    title: "Enterprise AI visibility (optional)",
-    headline: "Optional AI visibility add-on after core enterprise SEO",
+    title: "Enterprise AI visibility",
+    headline: "Enterprise AI search reach with measurable mention and citation tracking",
     description:
-      "ShelfSEO leads with enterprise SEO. AI mention and citation tracking is available only as an optional add-on when leadership specifically requests it.",
+      "Maximize how AI systems mention and cite your brand, close content gaps, and report progress alongside enterprise SEO.",
     audience: "Marketing and digital leadership teams",
     bullets: [
       "Prompt and mention baselines",
       "Competitor citation gaps",
       "Content and entity readiness",
-      "Optional executive mention reporting",
+      "Executive AI visibility reporting",
     ],
     process: [
-      "Optional baseline review (after SEO roadmap)",
+      "Baseline AI visibility review",
       "Opportunity and content roadmap",
       "Implementation sprints",
       "Ongoing monitoring and reporting",

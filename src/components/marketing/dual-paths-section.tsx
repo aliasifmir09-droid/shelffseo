@@ -22,10 +22,10 @@ const paths = [
     body: "For ecommerce, SaaS, B2B, and multi-market brands competing beyond a single city.",
     items: [
       "National SEO programs",
+      "AI search visibility for max reach",
       "Technical and on-page SEO",
       "Ecommerce and SaaS SEO",
-      "Multi-location SEO",
-      "Dashboard ranking reports",
+      "Dashboard ranking + AI reports",
     ],
     href: "/contact#website-seo-form",
     cta: "Request a national SEO assessment",
@@ -55,10 +55,11 @@ export function DualPathsSection() {
         <div className="max-w-2xl">
           <p className="ss-eyebrow">Choose your SEO path</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Local, nationwide, and corporate SEO — packaged separately
+            Local, nationwide, and corporate — max Google and AI reach
           </h2>
           <p className="mt-4 text-sm text-[var(--ss-ink-soft)] sm:text-base">
-            ShelfSEO is an SEO company. Scope, pricing, and CTAs stay clear for each buyer type.
+            ShelfSEO is an SEO company. We grow classic rankings and AI answer visibility —
+            packaged clearly for each buyer type.
           </p>
         </div>
         <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-3">

@@ -61,7 +61,7 @@ export function organizationJsonLd() {
       name: "United States",
     },
     description:
-      "Nationwide U.S. SEO agency. Audits, ranking fixes, SEO-first websites, and verified reporting. NYC headquarters serving businesses nationwide.",
+      "Nationwide U.S. SEO agency maximizing Google rankings and AI search reach. Audits, ranking fixes, AI visibility, SEO-first websites, and verified reporting. NYC headquarters serving businesses nationwide.",
     sameAs: [
       "https://www.petshiwu.com",
       "https://www.petalswift.com",

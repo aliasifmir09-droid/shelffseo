@@ -1,23 +1,24 @@
 export const company = {
   name: "ShelfSEO",
-  tagline: "A nationwide U.S. SEO agency — audits, fixes, websites, and verified results.",
+  tagline:
+    "A nationwide U.S. SEO agency — max reach on Google and AI search, with verified results.",
   positioning:
-    "ShelfSEO is an SEO company. We audit websites, fix ranking problems, build SEO-ready sites, and prove what improved.",
+    "ShelfSEO is an SEO company. We maximize your reach on Google rankings and AI search answers — then prove what improved.",
   differentiation:
-    "We design the website, fix the SEO, connect the data, and show you what improved.",
+    "We design the website, fix the SEO, expand AI answer readiness, connect the data, and show you what improved.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO helps U.S. businesses rank higher on Google, win more organic traffic, and convert search demand into leads — with websites and development support when needed.",
+    "ShelfSEO helps U.S. businesses rank higher on Google, appear in AI answers, win more organic demand, and convert search into leads — with websites and development support when needed.",
   footerMessage:
-    "ShelfSEO is a NYC-based SEO agency serving businesses across the United States. We improve Google rankings, local and national search visibility, websites, ecommerce SEO, and digital growth systems.",
+    "ShelfSEO is a NYC-based SEO agency serving businesses across the United States. We maximize Google rankings, AI search visibility, local and national reach, websites, ecommerce SEO, and digital growth systems.",
   supporting:
-    "We audit your website, show what is blocking rankings, fix the highest-impact SEO problems, and build the sites your business needs to grow.",
-  heroHeadline: "Rank higher on Google. Get more leads from search.",
+    "We audit your website, show what is blocking Google and AI reach, fix the highest-impact problems, and build the sites your business needs to grow.",
+  heroHeadline: "Max reach on Google and AI search.",
   heroSubheadline:
-    "ShelfSEO is an SEO agency. We audit every important page, fix what is costing you traffic, and build SEO-ready websites — with Detected → Verified reporting.",
+    "ShelfSEO is an SEO company. We grow rankings, citations, and qualified leads — with SEO-first websites and Detected → Verified reporting.",
   coreMessage:
-    "National SEO, local SEO, technical SEO, SEO-first websites, ecommerce SEO, and monthly growth — with a dashboard that shows what was found, what is being fixed, and what improved.",
+    "National SEO, local SEO, AI search visibility, technical SEO, SEO-first websites, ecommerce SEO, and monthly growth — with a dashboard that shows what was found, what is being fixed, and what improved.",
   developmentSupportMessage:
     "Use the $1,000 Website Starter to get online quickly. Upsell SEO Fix Sprints, local SEO, monthly growth, ecommerce, apps, and custom software when the business is ready.",
   websiteEntryOffer:
@@ -48,11 +49,11 @@ export const company = {
     "Google Business Profile for the NYC headquarters should be claimed and maintained as trust proof — publish a real phone and address there once available.",
   trustPoints: [
     "NYC-based SEO team serving businesses nationwide",
+    "Max reach across Google rankings and AI answers",
     "SEO-first websites with Detected → Verified reporting",
     "Page-by-page audits and Fix Sprints",
     "$1,000 starter for local acquisition",
     "Human approval before deployment",
-    "Before-and-after proof after re-scan",
   ],
   primaryServices: [
     {
@@ -66,6 +67,12 @@ export const company = {
       summary: "Maps, service-area pages, and local demand for U.S. service businesses.",
       href: "/seo/local-seo",
       cta: "Get a free local SEO review",
+    },
+    {
+      name: "AI search visibility",
+      summary: "Maximize mentions and citations in AI answers alongside classic SEO.",
+      href: "/ai-search-visibility",
+      cta: "Grow AI search reach",
     },
     {
       name: "SEO audits and fixes",

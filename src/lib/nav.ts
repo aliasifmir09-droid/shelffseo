@@ -4,18 +4,22 @@ export type NavItem = {
   description?: string;
 };
 
-/** Marketing website navigation — SEO company first. */
+/** Marketing website navigation — SEO company maximizing Google + AI reach. */
 export const primaryNav: NavItem[] = [
   { href: "/seo", label: "SEO Services", description: "Audits, fixes, growth" },
   { href: "/national-seo", label: "National SEO", description: "U.S. organic growth" },
   { href: "/seo/local-seo", label: "Local SEO", description: "U.S. local search" },
+  {
+    href: "/ai-search-visibility",
+    label: "AI Visibility",
+    description: "Max reach in AI answers",
+  },
   {
     href: "/corporate",
     label: "Corporate SEO",
     description: "Enterprise SEO, websites, software",
   },
   { href: "/websites", label: "Websites", description: "SEO-first packages" },
-  { href: "/portfolio", label: "Portfolio", description: "Live projects" },
   { href: "/contact", label: "Contact", description: "Full lead forms" },
 ];
 
@@ -62,9 +66,9 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/usa-seo-services", label: "USA SEO services" },
       { href: "/national-seo", label: "National SEO" },
       { href: "/seo/local-seo", label: "Local SEO" },
+      { href: "/ai-search-visibility", label: "AI search visibility" },
       { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
       { href: "/multi-location-seo", label: "Multi-location SEO" },
-      { href: "/case-studies", label: "Case studies" },
       { href: "/websites/starter", label: "Website Starter from $1,000" },
     ],
   },

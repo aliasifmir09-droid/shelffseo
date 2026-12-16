@@ -17,11 +17,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shelfseo.com"),
   title: {
-    default: "ShelfSEO — Nationwide U.S. SEO agency | audits, fixes, websites",
+    default: "ShelfSEO — SEO agency for max Google & AI search reach",
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO is an SEO company. We audit websites, fix ranking problems, build SEO-ready sites, and prove what improved with Detected → Verified reporting.",
+    "ShelfSEO is an SEO company. Maximize Google rankings and AI search visibility — audits, fixes, websites, and Detected → Verified reporting.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   creator: "ShelfSEO",
@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     "SEO agency",
     "national SEO",
     "local SEO",
+    "AI search visibility",
     "SEO audit",
     "website development",
     "New York SEO",
@@ -40,15 +41,15 @@ export const metadata: Metadata = {
     url: "https://www.shelfseo.com",
     siteName: "ShelfSEO",
     locale: "en_US",
-    title: "ShelfSEO — Nationwide U.S. SEO agency",
+    title: "ShelfSEO — Max reach on Google and AI search",
     description:
-      "Audit every important page, fix ranking problems, and prove what improved — with SEO-first websites when you need a new site.",
+      "SEO company for Google rankings and AI answer visibility — audits, fixes, SEO-first websites, verified results.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShelfSEO — Nationwide U.S. SEO agency",
+    title: "ShelfSEO — Max reach on Google and AI search",
     description:
-      "Audit every important page, fix ranking problems, and prove what improved — with SEO-first websites when you need a new site.",
+      "SEO company for Google rankings and AI answer visibility — audits, fixes, SEO-first websites, verified results.",
   },
   icons: {
     icon: [{ url: "/brand/logo.svg", type: "image/svg+xml" }],
