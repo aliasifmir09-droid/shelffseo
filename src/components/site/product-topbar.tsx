@@ -56,7 +56,7 @@ export function ProductTopbar() {
             Pricing
           </Link>
           <Link
-            href="/free-url-test?scan=1"
+            href="/projects"
             className="rounded-md bg-[#00B8D4] px-3 py-1.5 text-sm font-bold text-[#04131A] hover:bg-[#33CBE0]"
           >
             Start free trial

@@ -158,10 +158,10 @@ export function MarketingHeader({
             Log in
           </Link>
           <Link
-            href="/free-url-test?scan=1"
+            href="/projects"
             className={cn(buttonVariants({ size: "sm" }), "rounded-md")}
           >
-            Free URL test
+            Free trial dashboard
           </Link>
         </div>
       </div>
