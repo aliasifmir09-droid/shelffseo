@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { footerColumns } from "@/lib/site-nav";
 
 export function MarketingFooter() {
@@ -6,9 +7,7 @@ export function MarketingFooter() {
     <footer className="border-t border-[#0A1524] bg-[#07111F] text-[#E8EEF8]">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.2fr_2fr]">
         <div>
-          <p className="font-[family-name:var(--font-display)] text-lg font-bold">
-            ShelfSEO
-          </p>
+          <BrandLogo tone="dark" size="md" />
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#8BA3C4]">
             Find what blocks Google, AI answers, and agentic shopping — then
             ship reviewable Shopify/GitHub fixes with Auto-approve OFF.

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { CookiePrefsButton } from "@/components/site/cookie-prefs-button";
 import { legalPages } from "@/lib/content/legal";
 import { pageMetadata } from "@/lib/seo/site";
 
-const page = legalPages["cookies"];
+const page = legalPages.cookies;
 
 export const metadata: Metadata = pageMetadata({
   path: "/cookies",
@@ -11,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   description: page.description,
 });
 
-export default function LegalPage() {
+export default function CookiesPage() {
   return (
     <MarketingShell>
       <section className="border-b border-[var(--ss-border)] bg-white">
@@ -20,7 +22,21 @@ export default function LegalPage() {
           <h1 className="mt-3 text-4xl font-semibold tracking-tight">{page.title}</h1>
           <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             <p>{page.body}</p>
-            <p>Questions: <a className="font-medium text-[var(--ss-ink)]" href="mailto:hello@shelfseo.com">hello@shelfseo.com</a></p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <CookiePrefsButton className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white" />
+              <Link
+                href="/privacy"
+                className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+              >
+                Privacy policy
+              </Link>
+            </div>
+            <p>
+              Questions:{" "}
+              <a className="font-medium text-[var(--ss-ink)]" href="mailto:hello@shelfseo.com">
+                hello@shelfseo.com
+              </a>
+            </p>
           </div>
         </div>
       </section>

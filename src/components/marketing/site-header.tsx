@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { headerCtas, primaryNav } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
@@ -12,14 +13,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--ss-border)] bg-white/90 backdrop-blur-md">
       <div className="ss-container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ss-navy)] text-sm font-bold text-white">
-            S
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight text-[var(--ss-ink)]">
-            ShelfSEO
-          </span>
-        </Link>
+        <BrandLogo size="md" />
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {primaryNav.map((item) => (

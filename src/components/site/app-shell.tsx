@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
 import { ProductTopbar } from "@/components/site/product-topbar";
 import { overviewSample } from "@/lib/product/overview-sample";
 import { productNav } from "@/lib/product/nav";
@@ -38,18 +39,10 @@ export function AppShell({
       >
         <div className="flex items-center justify-between border-b border-[var(--ss-border)] px-3 py-3">
           {!collapsed ? (
-            <Link
-              href="/overview"
-              className="text-[15px] font-bold tracking-tight text-[var(--ss-ink)]"
-            >
-              ShelfSEO
-            </Link>
+            <BrandLogo href="/sample-report" size="sm" />
           ) : (
-            <Link
-              href="/overview"
-              className="mx-auto text-xs font-bold text-[var(--ss-brand)]"
-            >
-              SS
+            <Link href="/sample-report" className="mx-auto" aria-label="ShelfSEO">
+              <BrandMark size={28} />
             </Link>
           )}
           <button

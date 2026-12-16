@@ -1,19 +1,27 @@
+"use client";
+
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand/brand-logo";
+import { openCookiePreferences } from "@/components/site/cookie-consent";
 import { company } from "@/lib/content/company";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { footerColumns } from "@/lib/nav";
 
+const legalLinks = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/cookies", label: "Cookies" },
+  { href: "/security", label: "Security" },
+  { href: "/accessibility", label: "Accessibility" },
+  { href: "/service-agreement", label: "Service agreement" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-[var(--ss-border)] bg-white">
-      <div className="ss-container grid gap-10 py-14 md:grid-cols-[1.2fr_repeat(3,1fr)]">
+      <div className="ss-container grid gap-10 py-14 md:grid-cols-[1.25fr_repeat(3,1fr)]">
         <div>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--ss-navy)] text-sm font-bold text-white">
-              S
-            </span>
-            <span className="text-[15px] font-semibold tracking-tight">ShelfSEO</span>
-          </div>
+          <BrandLogo size="md" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--ss-ink-soft)]">
             {company.footerMessage}
           </p>
@@ -65,10 +73,26 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="border-t border-[var(--ss-border)]">
-        <div className="ss-container flex flex-col gap-2 py-5 text-xs text-[var(--ss-ink-soft)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container flex flex-col gap-4 py-5 text-xs text-[var(--ss-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
           <p>© 2026 ShelfSEO. All rights reserved.</p>
-          <p>Detected → recommended → in progress → verified</p>
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Legal">
+            {legalLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-[var(--ss-ink)]">
+                {link.label}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={() => openCookiePreferences()}
+              className="hover:text-[var(--ss-ink)]"
+            >
+              Cookie settings
+            </button>
+          </nav>
+          <p className="font-medium text-[var(--ss-ink)]">
+            Detected → recommended → in progress → verified
+          </p>
         </div>
       </div>
     </footer>

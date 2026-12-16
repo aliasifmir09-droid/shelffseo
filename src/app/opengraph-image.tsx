@@ -1,0 +1,70 @@
+import { ImageResponse } from "next/og";
+
+export const alt = "ShelfSEO — SEO and AI visibility for U.S. businesses";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
+
+export default function OpenGraphImage() {
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          background: "linear-gradient(135deg, #0B1220 0%, #132033 55%, #0F766E 160%)",
+          color: "white",
+          padding: 64,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <div
+            style={{
+              width: 64,
+              height: 64,
+              borderRadius: 16,
+              background: "#0B1220",
+              border: "1px solid rgba(255,255,255,0.15)",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              paddingLeft: 14,
+              marginRight: 18,
+            }}
+          >
+            <div style={{ width: 36, height: 5, borderRadius: 3, background: "#2563EB", marginBottom: 6 }} />
+            <div style={{ width: 28, height: 5, borderRadius: 3, background: "#E8EEF8", marginBottom: 6 }} />
+            <div style={{ width: 20, height: 5, borderRadius: 3, background: "#0F766E" }} />
+          </div>
+          <div style={{ display: "flex", fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>
+            <span>Shelf</span>
+            <span style={{ color: "#93C5FD" }}>SEO</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            style={{
+              fontSize: 58,
+              fontWeight: 700,
+              letterSpacing: -2,
+              lineHeight: 1.05,
+              maxWidth: 900,
+              marginBottom: 18,
+            }}
+          >
+            Get found across Google and AI search.
+          </div>
+          <div style={{ fontSize: 26, color: "rgba(255,255,255,0.72)", maxWidth: 820 }}>
+            Nationwide SEO, websites, and AI visibility — with Detected → Verified reporting.
+          </div>
+        </div>
+        <div style={{ display: "flex", fontSize: 20, color: "rgba(255,255,255,0.55)" }}>
+          NYC headquarters · Serving businesses across the United States · shelfseo.com
+        </div>
+      </div>
+    ),
+    size,
+  );
+}

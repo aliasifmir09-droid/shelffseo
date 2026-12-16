@@ -45,7 +45,10 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "ShelfSEO",
+    legalName: "ShelfSEO",
     url: SITE_HOST,
+    logo: absoluteUrl("/brand/logo.svg"),
+    image: absoluteUrl("/brand/logo.svg"),
     email: "hello@shelfseo.com",
     address: {
       "@type": "PostalAddress",
@@ -53,9 +56,18 @@ export function organizationJsonLd() {
       addressRegion: "NY",
       addressCountry: "US",
     },
-    areaServed: "United States",
+    areaServed: {
+      "@type": "Country",
+      name: "United States",
+    },
     description:
       "SEO, websites, and AI visibility for businesses across the United States. NYC-based team serving businesses nationwide.",
+    sameAs: [
+      "https://www.petshiwu.com",
+      "https://www.petalswift.com",
+      "https://www.jetaeris.com",
+      "https://www.stevdanprints.com",
+    ],
   };
 }
 

@@ -20,8 +20,17 @@ export const legalPages = {
   "cookies": {
     slug: "cookies",
     title: "Cookie policy",
-    description: "ShelfSEO may use essential cookies for site functionality and optional analytics cookies to understand aggregate traffic. You can control cookies through y...",
-    body: "ShelfSEO may use essential cookies for site functionality and optional analytics cookies to understand aggregate traffic. You can control cookies through your browser settings. Non-essential analytics are used only when enabled.",
+    description:
+      "ShelfSEO cookie categories: essential, analytics, and marketing. Manage preferences anytime from the site footer.",
+    body: [
+      "ShelfSEO uses cookies and similar technologies to run the website, remember privacy choices, and — only with consent — measure traffic or advertising performance.",
+      "Essential cookies are always on. They cover security, load balancing, consent storage (ss_consent), and basic form abuse protection. The site cannot operate correctly without them.",
+      "Analytics cookies stay off until you accept them. When enabled and a measurement tool is connected, they help us understand aggregate page usage and conversion paths.",
+      "Marketing cookies stay off until you accept them. When advertising is active, they may support attribution and remarketing. We do not sell personal information.",
+      "You can Accept all, Reject non-essential, or Manage preferences from the cookie banner. Re-open preferences anytime via Cookie settings in the footer. Browser controls can also block cookies.",
+      "Lead forms collect the information you submit under the privacy policy. Cookie choices do not replace consent for email or phone contact on forms.",
+      "Questions: hello@shelfseo.com.",
+    ].join(" "),
   },
   "security": {
     slug: "security",

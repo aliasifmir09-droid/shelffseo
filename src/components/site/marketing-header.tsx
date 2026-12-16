@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { buttonVariants } from "@/components/ui/button";
 import {
   platformLinks,
@@ -44,12 +45,7 @@ export function MarketingHeader({
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-[#0B1220]"
-          >
-            ShelfSEO
-          </Link>
+          <BrandLogo size="md" />
           <nav className="hidden items-center gap-1 lg:flex">
             {[
               { id: "platform", label: "Platform", links: platformLinks },
