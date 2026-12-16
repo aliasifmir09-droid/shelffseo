@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ShelfSEO — Max reach on Google and AI search";
+export const alt = "ShelfSEO — Websites, SEO, and apps for U.S. businesses";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,10 +54,10 @@ export default function OpenGraphImage() {
               marginBottom: 16,
             }}
           >
-            Max reach on Google and AI search.
+            Websites, SEO, and apps for U.S. businesses.
           </div>
           <div style={{ fontSize: 26, color: "rgba(255,255,255,0.72)", maxWidth: 820 }}>
-            SEO company for rankings, AI answers, and SEO-first websites — Detected → Verified.
+            SEO-ready websites, measurable SEO, and custom apps — with clear reporting.
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 20, color: "rgba(255,255,255,0.55)" }}>

@@ -64,7 +64,7 @@ export function organizationJsonLd() {
       name: "United States",
     },
     description:
-      "Nationwide U.S. SEO agency maximizing Google rankings and AI search reach. Audits, ranking fixes, AI visibility, SEO-first websites, and verified reporting. Headquarters: 37-68 74th St, Jackson Heights, NY 11372.",
+      "U.S. website, SEO, and app development agency. SEO-ready websites, Google and AI search visibility, and mobile apps for businesses nationwide. Headquarters: 37-68 74th St, Jackson Heights, NY 11372.",
     sameAs: [
       "https://www.petshiwu.com",
       "https://www.petalswift.com",

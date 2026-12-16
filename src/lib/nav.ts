@@ -4,32 +4,24 @@ export type NavItem = {
   description?: string;
 };
 
-/** Marketing website navigation — SEO company maximizing Google + AI reach. */
+/** Simple primary nav — Websites, SEO, Apps first. */
 export const primaryNav: NavItem[] = [
-  { href: "/seo", label: "SEO Services", description: "Audits, fixes, growth" },
-  { href: "/national-seo", label: "National SEO", description: "U.S. organic growth" },
-  { href: "/seo/local-seo", label: "Local SEO", description: "U.S. local search" },
+  { href: "/websites", label: "Websites", description: "Starter to corporate sites" },
+  { href: "/seo", label: "SEO", description: "Audits, local, national, AI visibility" },
   {
-    href: "/ai-search-visibility",
-    label: "AI Visibility",
-    description: "Max reach in AI answers",
+    href: "/mobile-app-development",
+    label: "Apps",
+    description: "Mobile apps and digital products",
   },
-  {
-    href: "/corporate",
-    label: "Corporate SEO",
-    description: "Enterprise SEO, websites, software",
-  },
-  { href: "/websites", label: "Websites", description: "SEO-first packages" },
-  { href: "/contact", label: "Contact", description: "Full lead forms" },
+  { href: "/portfolio", label: "Work", description: "Portfolio and case studies" },
+  { href: "/about", label: "About", description: "Who we are" },
+  { href: "/contact", label: "Contact", description: "Start a project" },
 ];
 
 export const headerCtas = {
-  primary: { href: "/audit", label: "Analyze my website" },
-  secondary: {
-    href: "/start-project",
-    label: "Start a project",
-  },
-  tertiary: { href: "/websites/starter", label: "Starter website" },
+  primary: { href: "/audit", label: "Get an SEO audit" },
+  secondary: { href: "/websites/starter", label: "Start a website" },
+  tertiary: { href: "/mobile-app-development", label: "Build an app" },
 } as const;
 
 /** Product / customer dashboard navigation. */
@@ -61,39 +53,39 @@ export const corporateDashboardNav: NavItem[] = [
 
 export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
-    title: "SEO",
+    title: "Services",
     links: [
-      { href: "/usa-seo-services", label: "USA SEO services" },
-      { href: "/national-seo", label: "National SEO" },
+      { href: "/websites", label: "Websites" },
+      { href: "/websites/starter", label: "Starter from $1,000" },
+      { href: "/seo", label: "SEO services" },
       { href: "/seo/local-seo", label: "Local SEO" },
+      { href: "/national-seo", label: "National SEO" },
       { href: "/ai-search-visibility", label: "AI search visibility" },
-      { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
-      { href: "/multi-location-seo", label: "Multi-location SEO" },
-      { href: "/websites/starter", label: "Website Starter from $1,000" },
+      { href: "/mobile-app-development", label: "Apps" },
     ],
   },
   {
-    title: "Industries & cities",
+    title: "Solutions",
     links: [
-      { href: "/industries/law-firms", label: "Law firms" },
-      { href: "/industries/dentists", label: "Dentists" },
+      { href: "/websites/starter", label: "Local businesses" },
+      { href: "/national-seo", label: "Growing brands" },
+      { href: "/mobile-app-development", label: "Companies building apps" },
+      { href: "/seo-for-law-firms", label: "Law firms" },
+      { href: "/seo-for-dentists", label: "Dentists" },
       { href: "/nyc-seo-agency", label: "NYC SEO agency" },
-      { href: "/seo/new-york", label: "New York SEO" },
-      { href: "/seo/los-angeles", label: "Los Angeles SEO" },
-      { href: "/seo/chicago", label: "Chicago SEO" },
     ],
   },
   {
     title: "Company",
     links: [
-      { href: "/company", label: "Content system index" },
       { href: "/about", label: "About" },
       { href: "/why-shelfseo", label: "Why ShelfSEO" },
-      { href: "/our-process", label: "Our process" },
+      { href: "/portfolio", label: "Portfolio" },
+      { href: "/case-studies", label: "Case studies" },
+      { href: "/sample-report", label: "Sample report" },
+      { href: "/pricing", label: "Pricing" },
       { href: "/faq", label: "FAQ" },
-      { href: "/team", label: "Team" },
-      { href: "/security", label: "Security" },
-      { href: "/contact#book", label: "Book a consultation" },
+      { href: "/contact", label: "Contact" },
     ],
   },
 ];

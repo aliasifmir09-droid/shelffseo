@@ -4,8 +4,8 @@ export function HeroDashboard() {
     { label: "Pages analyzed", value: "1,284", suffix: "" },
     { label: "Critical SEO issues", value: "3", suffix: "" },
     { label: "Organic keywords", value: "186", suffix: "" },
-    { label: "AI answer mentions", value: "12", suffix: "" },
     { label: "Fixes completed", value: "18", suffix: "" },
+    { label: "Lead-ready pages", value: "24", suffix: "" },
   ];
 
   return (
@@ -13,10 +13,10 @@ export function HeroDashboard() {
       <div className="flex items-center justify-between border-b border-[var(--ss-border)] px-5 py-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-            Sample SEO + AI reach report
+            Sample website & SEO overview
           </p>
           <p className="text-sm font-semibold text-[var(--ss-ink)]">
-            Google rankings and AI answer visibility
+            Rankings, technical health, and lead readiness
           </p>
         </div>
         <span className="rounded-full bg-[var(--ss-muted)] px-2.5 py-1 text-[11px] font-semibold text-[var(--ss-ink-soft)]">

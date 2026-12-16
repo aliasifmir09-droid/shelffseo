@@ -17,39 +17,39 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shelfseo.com"),
   title: {
-    default: "ShelfSEO — SEO agency for max Google & AI search reach",
+    default: "ShelfSEO — Websites, SEO, and apps for U.S. businesses",
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO is an SEO company. Maximize Google rankings and AI search visibility — audits, fixes, websites, and Detected → Verified reporting.",
+    "ShelfSEO is a U.S. website, SEO, and app development agency. SEO-ready websites, Google and AI search visibility, and mobile apps for growing businesses.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   creator: "ShelfSEO",
   publisher: "ShelfSEO",
   category: "business",
   keywords: [
-    "SEO agency",
-    "national SEO",
-    "local SEO",
-    "AI search visibility",
-    "SEO audit",
     "website development",
-    "New York SEO",
+    "SEO agency",
+    "mobile app development",
+    "local SEO",
+    "national SEO",
+    "SEO audit",
+    "New York",
   ],
   openGraph: {
     type: "website",
     url: "https://www.shelfseo.com",
     siteName: "ShelfSEO",
     locale: "en_US",
-    title: "ShelfSEO — Max reach on Google and AI search",
+    title: "ShelfSEO — Websites, SEO, and apps for U.S. businesses",
     description:
-      "SEO company for Google rankings and AI answer visibility — audits, fixes, SEO-first websites, verified results.",
+      "SEO-ready websites, measurable SEO (including AI search visibility), and custom apps for local businesses, growing brands, and corporate teams.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShelfSEO — Max reach on Google and AI search",
+    title: "ShelfSEO — Websites, SEO, and apps for U.S. businesses",
     description:
-      "SEO company for Google rankings and AI answer visibility — audits, fixes, SEO-first websites, verified results.",
+      "SEO-ready websites, measurable SEO (including AI search visibility), and custom apps for local businesses, growing brands, and corporate teams.",
   },
   icons: {
     icon: [{ url: "/brand/logo.svg", type: "image/svg+xml" }],

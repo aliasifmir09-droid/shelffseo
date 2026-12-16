@@ -1,24 +1,23 @@
 export const company = {
   name: "ShelfSEO",
-  tagline:
-    "A nationwide U.S. SEO agency — max reach on Google and AI search, with verified results.",
+  tagline: "Websites, SEO, and apps for businesses across the United States.",
   positioning:
-    "ShelfSEO is an SEO company. We maximize your reach on Google rankings and AI search answers — then prove what improved.",
+    "ShelfSEO is a U.S. website, SEO, and app development agency. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps and digital products.",
   differentiation:
-    "We design the website, fix the SEO, expand AI answer readiness, connect the data, and show you what improved.",
+    "We design the website, improve the SEO, and build the app or product when growth needs more than a site — then show what improved.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO helps U.S. businesses rank higher on Google, appear in AI answers, win more organic demand, and convert search into leads — with websites and development support when needed.",
+    "ShelfSEO designs SEO-ready websites, improves Google and AI search visibility, and builds mobile apps and digital products that help U.S. businesses grow.",
   footerMessage:
-    "ShelfSEO is a NYC-based SEO agency serving businesses across the United States. We maximize Google rankings, AI search visibility, local and national reach, websites, ecommerce SEO, and digital growth systems.",
+    "ShelfSEO is a U.S. website, SEO, and app development agency based in New York. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps for local businesses, growing brands, and corporate teams.",
   supporting:
-    "We audit your website, show what is blocking Google and AI reach, fix the highest-impact problems, and build the sites your business needs to grow.",
-  heroHeadline: "Max reach on Google and AI search.",
+    "Start with a website, an SEO audit, or an app conversation — clear packaging, clear pricing ranges, and Detected → Verified reporting for SEO work.",
+  heroHeadline: "Websites, SEO, and apps built for U.S. businesses.",
   heroSubheadline:
-    "ShelfSEO is an SEO company. We grow rankings, citations, and qualified leads — with SEO-first websites and Detected → Verified reporting.",
+    "We design websites, improve Google and AI search visibility, and build mobile apps for local businesses, growing brands, and corporate teams.",
   coreMessage:
-    "National SEO, local SEO, AI search visibility, technical SEO, SEO-first websites, ecommerce SEO, and monthly growth — with a dashboard that shows what was found, what is being fixed, and what improved.",
+    "Primary services: websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
   developmentSupportMessage:
     "Use the $1,000 Website Starter to get online quickly. Upsell SEO Fix Sprints, local SEO, monthly growth, ecommerce, apps, and custom software when the business is ready.",
   websiteEntryOffer:
