@@ -23,16 +23,21 @@ export function FreeUrlTest() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const unlockRef = useRef<HTMLDivElement | null>(null);
-  const initialUrl =
-    searchParams.get("url") ||
+  const DEMO_URL =
     "https://app.lumina-digital.example/products/aurora-analytics-suite";
+  const rawParamUrl = searchParams.get("url");
+  const blockedHost =
+    Boolean(rawParamUrl) &&
+    /stevdanprints/i.test(rawParamUrl || "");
+  const initialUrl = blockedHost ? DEMO_URL : rawParamUrl || DEMO_URL;
   const autoCompile =
     searchParams.get("compile") === "1" || searchParams.get("rankdiff") === "1";
   const autoAgentReady = searchParams.get("agent") === "1";
   const autoScan =
     searchParams.get("scan") === "1" ||
     autoAgentReady ||
-    Boolean(searchParams.get("url"));
+    Boolean(rawParamUrl && !blockedHost) ||
+    blockedHost;
 
   const [url, setUrl] = useState(initialUrl);
   const [result, setResult] = useState<UrlTestResult | null>(null);
@@ -184,36 +189,40 @@ export function FreeUrlTest() {
 
   return (
     <div className="atmosphere min-h-[100svh]">
-      <div className="mx-auto max-w-3xl px-5 py-14 sm:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#1E5631]">
-          Free store check · no coding needed
+      <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-12">
+        <div className="rounded-xl border border-[#D7E0EE] bg-white p-5 shadow-[0_1px_0_rgba(15,23,42,0.04)] sm:p-7">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#008CA3]">
+          Free store check · Semrush-grade clarity
         </p>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[#1A1A1A]">
-          Free Store Check: See What&apos;s Costing You Traffic
+        <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#0B1220] sm:text-4xl">
+          Free store check: see what&apos;s costing you traffic
         </h1>
-        <p className="mt-4 text-[#5c5a52]">
+        <p className="mt-3 max-w-2xl text-sm text-[#4A5B73] sm:text-base">
           Paste your store URL to see what&apos;s blocking search engines and AI
           shopping agents—in plain English. Subscribe to unlock step-by-step
           fixes, developer briefs, and code patches.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Input
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://yoursite.com/products/…"
-            className="h-11 flex-1 rounded-md border-[#d4cbb8] bg-[#fffcf6]"
+            placeholder="https://your-digital-store.com"
+            autoComplete="off"
+            name="shelfseo-free-url-test"
+            className="h-11 flex-1 rounded-md border-[#D7E0EE] bg-[#F8FAFD]"
             onKeyDown={(e) => {
               if (e.key === "Enter") runFreeScan();
             }}
           />
           <Button
-            className="h-11 rounded-md bg-[#1E5631] px-5 text-[#F5EFE2] hover:bg-[#174528]"
+            className="h-11 rounded-md bg-[#00B8D4] px-5 font-bold text-[#04131A] hover:bg-[#33CBE0]"
             onClick={() => runFreeScan()}
             disabled={busy}
           >
-            {busy ? "Checking…" : "Run Free URL Test"}
+            {busy ? "Checking…" : "Run free URL test"}
           </Button>
+        </div>
         </div>
 
         {error ? (
@@ -272,17 +281,17 @@ export function FreeUrlTest() {
 
             {fixesUnlocked ? (
               <div className="space-y-4">
-                <div className="rounded-md border border-[#1E5631]/25 bg-[#dce8df]/60 p-4">
-                  <p className="text-sm font-semibold text-[#1A1A1A]">
+                <div className="rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+                  <p className="text-sm font-semibold text-[#0B1220]">
                     AI fixes unlocked — compile code when you have a developer
                   </p>
-                  <p className="mt-1 text-sm text-[#5c5a52]">
+                  <p className="mt-1 text-sm text-[#4A5B73]">
                     Store owners can copy plain-English fixes above. Optional:
                     open reviewable patches in the ShelfSEO workspace.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button
-                      className="rounded-md bg-[#1E5631] text-[#F5EFE2] hover:bg-[#174528]"
+                      className="rounded-md bg-[#00B8D4] font-bold text-[#04131A] hover:bg-[#33CBE0]"
                       onClick={() => runCompile()}
                       disabled={compilePending}
                     >
@@ -291,7 +300,7 @@ export function FreeUrlTest() {
                         : "Compile ShelfSEO patches"}
                     </Button>
                     <Button
-                      className="rounded-md bg-[#1E5631] text-[#F5EFE2] hover:bg-[#174528]"
+                      className="rounded-md bg-[#0B1220] text-[#7AD4E4] hover:bg-[#152036]"
                       onClick={() => router.push("/workspace?tab=autopilot")}
                     >
                       Open Autopilot in workspace
@@ -299,7 +308,7 @@ export function FreeUrlTest() {
                     {agentReady ? (
                       <Button
                         variant="outline"
-                        className="rounded-md border-[#1E5631]/30"
+                        className="rounded-md border-[#D7E0EE]"
                         onClick={() =>
                           openAgentPatches(toCodePatches(agentReady.patches))
                         }
@@ -331,22 +340,22 @@ export function FreeUrlTest() {
         ) : null}
 
         {compiled && fixesUnlocked ? (
-          <div className="mt-10 space-y-4 rounded-md border border-[#174528] bg-[#1E5631] p-5 text-[#F5EFE2]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#dce8df]/80">
+          <div className="mt-10 space-y-4 rounded-xl border border-[#1A2438] bg-[#0B1220] p-5 text-[#E8EEF8]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#00B8D4]">
               ShelfSEO compiled
             </p>
-            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">
+            <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-white">
               {compiled.tagline}
             </h2>
-            <ul className="space-y-2 text-sm text-[#dce8df]/85">
+            <ul className="space-y-2 text-sm text-[#A8B6CC]">
               {compiled.revolution.map((line) => (
                 <li key={line}>· {line}</li>
               ))}
             </ul>
-            <p className="text-sm text-[#dce8df]">{compiled.agent.message}</p>
+            <p className="text-sm text-[#C5D3E8]">{compiled.agent.message}</p>
             <div className="flex flex-wrap gap-2 pt-2">
               <Button
-                className="rounded-md bg-[#F5EFE2] text-[#1E5631] hover:bg-white"
+                className="rounded-md bg-[#00B8D4] font-bold text-[#04131A] hover:bg-[#33CBE0]"
                 onClick={() => {
                   try {
                     sessionStorage.setItem(
@@ -365,7 +374,7 @@ export function FreeUrlTest() {
                 href="/tools/agent-readiness"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "default" }),
-                  "rounded-md border-[#F5EFE2]/35 bg-transparent text-[#F5EFE2] hover:bg-[#F5EFE2]/10",
+                  "rounded-md border-white/25 bg-transparent text-white hover:bg-white/10",
                 )}
               >
                 Agent readiness tool

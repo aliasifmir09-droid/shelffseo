@@ -54,44 +54,45 @@
 }
 
 :root {
-  --bg-cream: #f5efe2;
-  --accent-green: #1e5631;
-  --background: #f5efe2;
-  --foreground: #1a1a1a;
-  --card: #fbf7ee;
-  --card-foreground: #1a1a1a;
-  --popover: #fffcf6;
-  --popover-foreground: #1a1a1a;
-  --primary: #1e5631;
-  --primary-foreground: #f5efe2;
-  --secondary: #e8dfcf;
-  --secondary-foreground: #1e5631;
-  --muted: #ebe3d4;
-  --muted-foreground: #5c5a52;
-  --accent: #dce8df;
-  --accent-foreground: #1e5631;
+  /* Cool digital product chrome — sharp Semrush-grade clarity, cyan accent */
+  --bg-cream: #f4f7fb;
+  --accent-green: #00b8d4;
+  --background: #f4f7fb;
+  --foreground: #0b1220;
+  --card: #ffffff;
+  --card-foreground: #0b1220;
+  --popover: #ffffff;
+  --popover-foreground: #0b1220;
+  --primary: #00b8d4;
+  --primary-foreground: #04131a;
+  --secondary: #e8eef8;
+  --secondary-foreground: #0b1220;
+  --muted: #e8eef8;
+  --muted-foreground: #4a5b73;
+  --accent: #e6fafd;
+  --accent-foreground: #0b1220;
   --destructive: #b42318;
-  --border: #d4cbb8;
-  --input: #d4cbb8;
-  --ring: #1e5631;
-  --rank: #1e5631;
-  --rank-foreground: #f5efe2;
-  --diff-add: #dce8df;
-  --diff-del: #f3d6d2;
-  --chart-1: #1e5631;
-  --chart-2: #3d7a4a;
-  --chart-3: #c45c26;
+  --border: #d7e0ee;
+  --input: #d7e0ee;
+  --ring: #00b8d4;
+  --rank: #00b8d4;
+  --rank-foreground: #04131a;
+  --diff-add: #dcfce7;
+  --diff-del: #fee2e2;
+  --chart-1: #00b8d4;
+  --chart-2: #155eef;
+  --chart-3: #0f766e;
   --chart-4: #334155;
   --chart-5: #94a3b8;
   --radius: 0.5rem;
-  --sidebar: #efe7d8;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #1e5631;
-  --sidebar-primary-foreground: #f5efe2;
-  --sidebar-accent: #e2eadf;
-  --sidebar-accent-foreground: #1e5631;
-  --sidebar-border: #d4cbb8;
-  --sidebar-ring: #1e5631;
+  --sidebar: #0b1220;
+  --sidebar-foreground: #c5d3e8;
+  --sidebar-primary: #00b8d4;
+  --sidebar-primary-foreground: #04131a;
+  --sidebar-accent: #152036;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #1a2438;
+  --sidebar-ring: #00b8d4;
 }
 
 @layer base {
@@ -100,8 +101,8 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-color: var(--bg-cream);
-    color: #1a1a1a;
+    background-color: #f4f7fb;
+    color: #0b1220;
   }
   html {
     @apply font-sans;
@@ -110,22 +111,23 @@
 
 @layer utilities {
   .atmosphere {
-    background-color: var(--bg-cream);
+    /* Reuse cool digital lattice — no cream/green haze */
+    background-color: #f4f7fb;
     background-image:
-      radial-gradient(ellipse 80% 50% at 12% -8%, rgba(30, 86, 49, 0.12), transparent 55%),
-      radial-gradient(ellipse 55% 40% at 92% 8%, rgba(61, 122, 74, 0.1), transparent 50%),
-      linear-gradient(180deg, rgba(255, 252, 246, 0.65), transparent 42%),
+      radial-gradient(ellipse 70% 55% at 50% -10%, rgba(0, 184, 212, 0.12), transparent 58%),
+      radial-gradient(ellipse 45% 40% at 100% 20%, rgba(21, 94, 239, 0.08), transparent 55%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent 42%),
       repeating-linear-gradient(
         0deg,
         transparent,
-        transparent 23px,
-        rgba(26, 26, 26, 0.03) 24px
+        transparent 31px,
+        rgba(7, 17, 31, 0.04) 32px
       ),
       repeating-linear-gradient(
         90deg,
         transparent,
-        transparent 23px,
-        rgba(26, 26, 26, 0.03) 24px
+        transparent 31px,
+        rgba(7, 17, 31, 0.04) 32px
       );
   }
 

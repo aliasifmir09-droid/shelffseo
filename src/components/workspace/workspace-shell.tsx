@@ -426,35 +426,35 @@ export function WorkspaceShell({
   const patches = audit?.patches ?? [];
 
   return (
-    <div className="flex h-[100svh] flex-col overflow-hidden bg-[#eef5f2]">
-      <header className="z-20 shrink-0 border-b border-border/80 bg-[#f7fbf9]/95 backdrop-blur">
+    <div className="flex h-[100svh] flex-col overflow-hidden bg-[#F4F7FB]">
+      <header className="z-20 shrink-0 border-b border-[#D7E0EE] bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1600px] items-center justify-between gap-3 px-3 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="font-[family-name:var(--font-display)] text-base font-bold tracking-tight"
+              className="font-[family-name:var(--font-display)] text-base font-bold tracking-tight text-[#0B1220]"
             >
               ShelfSEO
             </Link>
-            <span className="hidden truncate text-xs text-muted-foreground sm:inline">
+            <span className="hidden truncate text-xs text-[#6B7C94] sm:inline">
               Site & Code Builder · SEO · UCP
             </span>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/free-url-test?scan=1"
-              className="hidden text-xs text-muted-foreground hover:text-foreground md:inline"
+              className="hidden text-xs text-[#6B7C94] hover:text-[#0B1220] md:inline"
             >
               Free URL test
             </Link>
             <Link
               href="/tools"
-              className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline"
+              className="hidden text-xs text-[#6B7C94] hover:text-[#0B1220] sm:inline"
             >
               SEO tools
             </Link>
-            <span className="hidden rounded-md bg-accent px-2 py-1 font-mono text-[10px] text-accent-foreground lg:inline">
-              product · {meridianTrailShoe.sku}
+            <span className="hidden rounded-md border border-[#D7E0EE] bg-[#F8FAFD] px-2 py-1 font-mono text-[10px] font-semibold text-[#008CA3] lg:inline">
+              demo · Lumina Digital
             </span>
             <Button
               size="sm"

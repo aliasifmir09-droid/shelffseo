@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${manrope.variable} ${syne.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-screen flex-col bg-[#F5EFE2] text-[#1A1A1A] font-sans">
+      <body className="flex min-h-screen flex-col bg-[#F4F7FB] text-[#0B1220] font-sans">
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>
