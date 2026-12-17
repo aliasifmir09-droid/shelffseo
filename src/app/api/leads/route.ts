@@ -150,15 +150,25 @@ export async function POST(request: Request) {
     message:
       mailed.mode === "live"
         ? "Lead emailed to ShelfSEO. A specialist will follow up within one business day."
-        : "Lead received (email sample mode until Resend secrets are set). A specialist will follow up within one business day.",
+        : mailed.error
+          ? `Lead saved, but email send failed (${mailed.error}). Check Resend domain/from address on Vercel.`
+          : "Lead received (email sample mode — RESEND_API_KEY missing on this host). A specialist will follow up within one business day.",
     thankYouPath: "/thank-you",
     emailId: mailed.id,
+    emailConfigured: Boolean(process.env.RESEND_API_KEY),
   });
 }
 
 export async function GET() {
   return NextResponse.json({
     ok: true,
-    hint: "POST lead JSON → notifies ShelfSEO via Resend when RESEND_API_KEY is bound.",
+    emailConfigured: Boolean(process.env.RESEND_API_KEY),
+    fromConfigured: Boolean(
+      process.env.RESEND_FROM_EMAIL || process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
+    ),
+    notifyConfigured: Boolean(
+      process.env.LEADS_NOTIFY_EMAIL || process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
+    ),
+    hint: "POST lead JSON → emails via Resend when RESEND_API_KEY is set on this host (Vercel Production).",
   });
 }
