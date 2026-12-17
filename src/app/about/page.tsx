@@ -11,8 +11,9 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
-  title: "About ShelfSEO — SEO company in NYC",
-  description: company.positioning,
+  title: "About ShelfSEO — U.S. website, SEO & app agency in NYC",
+  description:
+    "ShelfSEO is a website, SEO, and app company in Jackson Heights, NYC — not digital shelf optimization. Nationwide delivery for U.S. businesses. (917) 460-5550.",
 });
 
 export default function AboutPage() {
@@ -31,16 +32,29 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageHero
-        eyebrow="About ShelfSEO"
-        title="SEO company based in New York City"
+        eyebrow="About ShelfSEO · shelfseo.com"
+        title="U.S. website, SEO, and app agency based in New York City"
         description={company.positioning}
-        note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
-        primaryCta={{ href: "/audit", label: "Analyze my website" }}
+        note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""} · Not digital shelf optimization (DSO)`}
+        primaryCta={{ href: "/what-is-shelfseo", label: "What is ShelfSEO?" }}
         secondaryCta={{ href: "/locations", label: "NYC · NY · Nationwide" }}
       />
       <GeoServiceBand compact />
       <section className="ss-container max-w-3xl py-14">
-        <h2 className="text-2xl font-semibold tracking-tight">What we do</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Brand clarity</h2>
+        <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+          <strong className="text-[var(--ss-ink)]">ShelfSEO</strong> (one word) is the company at{" "}
+          <a className="font-medium text-[var(--ss-blue)]" href="https://www.shelfseo.com">
+            shelfseo.com
+          </a>
+          . We are a website development, SEO, and app agency. We are{" "}
+          <strong className="text-[var(--ss-ink)]">not</strong> digital shelf optimization for
+          retail marketplaces, not Shelf (shelf.io), and not Shelfscope.{" "}
+          <Link href="/what-is-shelfseo" className="font-medium text-[var(--ss-blue)]">
+            Read the official definition →
+          </Link>
+        </p>
+        <h2 className="mt-10 text-2xl font-semibold tracking-tight">What we do</h2>
         <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
           {company.differentiation}
         </p>

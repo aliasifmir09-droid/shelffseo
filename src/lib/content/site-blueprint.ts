@@ -27,6 +27,7 @@ export const siteBlueprint: BlueprintPage[] = [
   // —— Core (1–12) ——
   { path: "/", title: "Homepage", group: "core", purpose: "Primary offer and path selection", priority: 1, wave: 1 },
   { path: "/about", title: "About ShelfSEO", group: "core", purpose: "Who we are", priority: 0.9, wave: 1 },
+  { path: "/what-is-shelfseo", title: "What is ShelfSEO?", group: "core", purpose: "Brand entity disambiguation for AI/search", priority: 1, wave: 1 },
   { path: "/team", title: "Founder and team", group: "core", purpose: "People and delivery ownership", priority: 0.75, wave: 1 },
   { path: "/why-shelfseo", title: "Why ShelfSEO", group: "core", purpose: "Differentiation", priority: 0.85, wave: 1 },
   { path: "/our-process", title: "Our process", group: "core", purpose: "Operating loop", priority: 0.85, wave: 1 },

@@ -2,7 +2,7 @@ export const company = {
   name: "ShelfSEO",
   tagline: "Nationwide websites, SEO, and apps from NYC.",
   positioning:
-    "ShelfSEO is a nationwide website development, SEO, and app company based in New York City. We help U.S. businesses get more qualified calls, leads, and sales with SEO-ready websites, Google and AI search visibility, and digital products.",
+    "ShelfSEO (shelfseo.com) is a nationwide website development, SEO, and app company based in New York City — not digital shelf optimization. We help U.S. businesses get more qualified calls, leads, and sales with SEO-ready websites, Google and AI search visibility, and digital products.",
   differentiation:
     "We design the website, improve the SEO, and build the app or product when growth needs more than a site — then show what improved.",
   workflow:

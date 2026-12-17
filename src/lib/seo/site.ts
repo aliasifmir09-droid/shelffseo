@@ -47,7 +47,12 @@ export function organizationJsonLd() {
     "@id": `${SITE_HOST}/#organization`,
     name: "ShelfSEO",
     legalName: "ShelfSEO",
-    alternateName: ["Shelf SEO", "ShelfSEO NYC", "ShelfSEO New York"],
+    alternateName: [
+      "Shelf SEO",
+      "ShelfSEO NYC",
+      "ShelfSEO New York",
+      "ShelfSEO.com",
+    ],
     url: SITE_HOST,
     logo: absoluteUrl("/brand/icon-512.png"),
     image: absoluteUrl("/brand/icon-512.png"),
@@ -55,9 +60,16 @@ export function organizationJsonLd() {
       "@type": "Brand",
       name: "ShelfSEO",
       logo: absoluteUrl("/brand/icon-512.png"),
+      url: SITE_HOST,
+      slogan:
+        "Nationwide websites, SEO, and apps for U.S. businesses — not digital shelf optimization.",
     },
     email: "hello@shelfseo.com",
     telephone: "+19174605550",
+    foundingLocation: {
+      "@type": "Place",
+      name: "Jackson Heights, Queens, New York City",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "37-68 74th St",
@@ -66,12 +78,24 @@ export function organizationJsonLd() {
       postalCode: "11372",
       addressCountry: "US",
     },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+19174605550",
+        email: "hello@shelfseo.com",
+        contactType: "sales",
+        areaServed: "US",
+        availableLanguage: ["English"],
+      },
+    ],
     areaServed: [
       { "@type": "City", name: "New York City" },
       { "@type": "State", name: "New York" },
       { "@type": "Country", name: "United States" },
     ],
     knowsAbout: [
+      "ShelfSEO website development agency",
+      "ShelfSEO SEO company NYC",
       "SEO company NYC",
       "SEO agency New York",
       "nationwide SEO company",
@@ -79,14 +103,20 @@ export function organizationJsonLd() {
       "national SEO",
       "AI search visibility",
       "website development",
+      "mobile app development",
       "free SEO report",
       "free SEO checker",
       "free website SEO audit",
       "website SEO test",
     ],
     description:
-      "ShelfSEO is an SEO company and website agency based in New York City. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550.",
-    sameAs: [SITE_HOST],
+      "ShelfSEO is a U.S. website development, SEO, and app agency based in New York City (Jackson Heights, Queens). Official site: https://www.shelfseo.com. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps for businesses nationwide. ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · hello@shelfseo.com.",
+    disambiguatingDescription:
+      "ShelfSEO (shelfseo.com) is a website, SEO, and app development agency. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
+    slogan:
+      "SEO-ready websites, Google rankings, AI search visibility, and apps for U.S. businesses.",
+    sameAs: [SITE_HOST, absoluteUrl("/what-is-shelfseo"), absoluteUrl("/about")],
+    mainEntityOfPage: absoluteUrl("/what-is-shelfseo"),
   };
 }
 

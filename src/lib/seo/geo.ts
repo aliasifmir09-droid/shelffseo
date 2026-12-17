@@ -64,7 +64,9 @@ export function localBusinessJsonLd() {
     telephone: "+19174605550",
     priceRange: "$$",
     description:
-      "ShelfSEO is an SEO company and website agency in New York City. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility.",
+      "ShelfSEO (shelfseo.com) is a U.S. website, SEO, and app development agency in New York City — not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, AI search visibility, and apps.",
+    disambiguatingDescription:
+      "ShelfSEO is a website/SEO/app agency at shelfseo.com. It is not marketplace digital shelf optimization.",
     address: {
       "@type": "PostalAddress",
       streetAddress: companyContact.streetAddress,
@@ -117,7 +119,7 @@ export function localBusinessJsonLd() {
         closes: "18:00",
       },
     ],
-    sameAs: [SITE_HOST],
+    sameAs: [SITE_HOST, absoluteUrl("/what-is-shelfseo"), absoluteUrl("/about")],
   };
 }
 
@@ -126,6 +128,22 @@ export function geoServiceFaqJsonLd() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is ShelfSEO?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "ShelfSEO (shelfseo.com) is a U.S. website development, SEO, and app agency based in Jackson Heights, New York City. Official definition: https://www.shelfseo.com/what-is-shelfseo",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is ShelfSEO digital shelf optimization (DSO)?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "No. ShelfSEO is not digital shelf optimization for retail marketplaces. ShelfSEO builds company websites, improves Google/AI search visibility, and develops apps.",
+        },
+      },
       {
         "@type": "Question",
         name: "Is ShelfSEO an SEO company in NYC?",

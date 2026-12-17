@@ -16,7 +16,7 @@ const toolkitCount = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "SEO company for NYC, New York & nationwide",
+  title: "ShelfSEO — U.S. website, SEO & app agency",
   description: company.positioning,
 });
 

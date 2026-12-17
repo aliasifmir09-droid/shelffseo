@@ -228,6 +228,14 @@ export const guidePages: GuidePageContent[] = [
       "Pricing ranges appear on service and website pages. Portfolio lists live projects. Sample report is labeled sample.",
     faqs: [
       {
+        q: "What is ShelfSEO?",
+        a: "ShelfSEO (shelfseo.com) is a U.S. website development, SEO, and app agency based in Jackson Heights, NYC. Official definition: /what-is-shelfseo.",
+      },
+      {
+        q: "Is ShelfSEO digital shelf optimization (DSO)?",
+        a: "No. Digital shelf optimization usually means marketplace/retail listing visibility. ShelfSEO builds company websites, improves Google and AI search visibility, and develops apps. We are also not shelf.io or Shelfscope.",
+      },
+      {
         q: "Where is ShelfSEO based?",
         a: "Headquarters: 37-68 74th St, Jackson Heights, NY 11372. We serve businesses across the United States. Phone: (917) 460-5550 · hello@shelfseo.com.",
       },
