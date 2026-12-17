@@ -26,41 +26,44 @@ import { mapPassedChecks } from "@/lib/url-test/report-categories";
 const HOW_STEPS = [
   {
     n: "1",
-    t: "Paste your URL",
-    d: "Any public website — no signup, no verification.",
+    t: "Paste your website",
+    d: "Any public site — no signup needed.",
   },
   {
     n: "2",
-    t: "Get the free full report",
-    d: "SEO score, Core Web Vitals, robots/sitemap/llms.txt, and AI feed gaps.",
+    t: "Get the free report",
+    d: "Score plus a clear list of problems.",
   },
   {
     n: "3",
-    t: "Call us for the solution",
-    d: `Talk to ShelfSEO at ${companyContact.phone} — websites and SEO fixes.`,
+    t: "Call us to fix it",
+    d: `ShelfSEO ships the fixes — ${companyContact.phone}.`,
   },
 ];
 
 export function FreeUrlTest() {
   const searchParams = useSearchParams();
-  const DEMO_URL =
-    "https://app.lumina-digital.example/products/aurora-analytics-suite";
+  const DEMO_URL = "https://www.petalswift.com/";
   const rawParamUrl = searchParams.get("url");
   const rawCompareParam = searchParams.get("compare");
   const blockedHost =
     Boolean(rawParamUrl) && /stevdanprints/i.test(rawParamUrl || "");
-  const initialUrl = blockedHost ? DEMO_URL : rawParamUrl || DEMO_URL;
+  const hasIncomingUrl = Boolean(rawParamUrl && !blockedHost);
+  const initialUrl = blockedHost ? DEMO_URL : rawParamUrl || "";
   const autoScan =
     searchParams.get("scan") === "1" ||
     searchParams.get("compile") === "1" ||
     searchParams.get("agent") === "1" ||
     searchParams.get("rankdiff") === "1" ||
-    Boolean(rawParamUrl && !blockedHost) ||
+    hasIncomingUrl ||
     blockedHost;
 
   const [url, setUrl] = useState(initialUrl);
   const [compareUrl, setCompareUrl] = useState(rawCompareParam || "");
   const [feedUrl, setFeedUrl] = useState(searchParams.get("feed") || "");
+  const [showAdvanced, setShowAdvanced] = useState(
+    Boolean(rawCompareParam || searchParams.get("feed")),
+  );
   const [result, setResult] = useState<UrlTestResult | null>(null);
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
@@ -259,140 +262,160 @@ export function FreeUrlTest() {
 
   return (
     <div className="space-y-5">
-      {/* How it works — competitor landing parity */}
       <div className="grid gap-3 sm:grid-cols-3">
         {HOW_STEPS.map((step) => (
           <div
             key={step.n}
-            className="rounded-xl border border-[#E8EAF2] bg-white p-4"
+            className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
           >
-            <p className="font-mono text-[11px] font-bold text-[#008CA3]">
+            <p className="font-mono text-[11px] font-bold text-[var(--ss-blue)]">
               Step {step.n}
             </p>
-            <p className="mt-1 text-sm font-semibold text-[#0B1220]">{step.t}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#4A5B73]">
+            <p className="mt-1 text-sm font-semibold text-[var(--ss-ink)]">{step.t}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
               {step.d}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
-          {freeReportSlogans.chip}
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#0B1220]">
-          Free full report of your website problems
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
-          {freeReportSlogans.support}
-        </p>
-
-        {/* Trust strip */}
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]">
-          <li>No signup for full report</li>
-          <li>Score + CWV + links + images</li>
-          <li>Optional competitor compare</li>
-          <li>Call {companyContact.phone} to fix</li>
-          <li>NYC HQ · nationwide</li>
-        </ul>
-
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <Input
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://yourwebsite.com"
-            autoComplete="off"
-            name="shelfseo-free-url-test"
-            className="h-11 flex-1 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
-            onKeyDown={(e) => {
-              if (e.key === "Enter") runFreeScan();
-            }}
-          />
-          <Button
-            className="h-11 rounded-xl bg-[#00B8D4] px-5 font-bold text-[#04131A] hover:bg-[#33CBE0]"
-            onClick={() => runFreeScan()}
-            disabled={busy}
-          >
-            {busy ? "Checking…" : "Get free full report"}
-          </Button>
-        </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="shelfseo-feed-url"
-              className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]"
-            >
-              Optional — Merchant / ACP feed URL
-            </label>
-            <Input
-              id="shelfseo-feed-url"
-              value={feedUrl}
-              onChange={(e) => setFeedUrl(e.target.value)}
-              placeholder="https://…/products.tsv or /acp-feed.json"
-              autoComplete="off"
-              name="shelfseo-feed-url"
-              className="mt-1.5 h-10 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
-            />
+      <div className="ss-free-scan-panel relative overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-near-black)] p-5 text-white shadow-[0_20px_50px_rgba(11,18,32,0.18)] sm:p-6">
+        <div className="ss-scan-band-grid absolute inset-0 opacity-60" aria-hidden />
+        <div className="ss-scan-band-scan absolute inset-0" aria-hidden />
+        <div className="relative z-10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
+              {freeReportSlogans.chip}
+            </p>
+            <p className="ss-scan-live inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#86EFAC]">
+              <i aria-hidden /> Systems live
+            </p>
           </div>
-          <div>
-            <label
-              htmlFor="shelfseo-compare-url"
-              className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]"
-            >
-              Optional — compare vs competitor URL
-            </label>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+            {freeReportSlogans.hero}
+          </h2>
+          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/70">
+            {freeReportSlogans.support}
+          </p>
+
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-xs text-white/65 sm:flex sm:flex-wrap sm:gap-x-4">
+            <li>No signup</li>
+            <li>Score + problem list</li>
+            <li>Instant scan</li>
+            <li>Call {companyContact.phone} to fix</li>
+          </ul>
+
+          <label
+            htmlFor="shelfseo-free-url-test"
+            className="mt-5 block text-sm font-semibold text-white"
+          >
+            Your website URL
+          </label>
+          <div className="mt-2 flex flex-col gap-3">
             <Input
-              id="shelfseo-compare-url"
-              value={compareUrl}
-              onChange={(e) => setCompareUrl(e.target.value)}
-              placeholder="https://competitor.com"
-              autoComplete="off"
-              name="shelfseo-compare-url"
-              className="mt-1.5 h-10 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
+              id="shelfseo-free-url-test"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="yourbusiness.com"
+              autoComplete="url"
+              inputMode="url"
+              name="shelfseo-free-url-test"
+              className="min-h-12 flex-1 rounded-xl border-white/15 bg-white/5 text-base !text-white placeholder:!text-white/35"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") runFreeScan();
+              }}
             />
+            <Button
+              className="ss-scan-cta min-h-12 rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
+              onClick={() => runFreeScan()}
+              disabled={busy || !url.trim()}
+            >
+              {busy ? "Scanning your site…" : freeReportSlogans.ctaPrimary}
+            </Button>
           </div>
+
+          <button
+            type="button"
+            className="mt-4 text-sm font-semibold text-[#93C5FD]"
+            onClick={() => setShowAdvanced((v) => !v)}
+            aria-expanded={showAdvanced}
+          >
+            {showAdvanced ? "Hide extra options" : "More options (optional)"}
+          </button>
+
+          {showAdvanced ? (
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="shelfseo-compare-url"
+                  className="text-xs font-semibold text-white/60"
+                >
+                  Compare vs competitor website
+                </label>
+                <Input
+                  id="shelfseo-compare-url"
+                  value={compareUrl}
+                  onChange={(e) => setCompareUrl(e.target.value)}
+                  placeholder="competitor.com"
+                  autoComplete="off"
+                  name="shelfseo-compare-url"
+                  className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="shelfseo-feed-url"
+                  className="text-xs font-semibold text-white/60"
+                >
+                  Product / feed URL (advanced)
+                </label>
+                <Input
+                  id="shelfseo-feed-url"
+                  value={feedUrl}
+                  onChange={(e) => setFeedUrl(e.target.value)}
+                  placeholder="Optional product feed link"
+                  autoComplete="off"
+                  name="shelfseo-feed-url"
+                  className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
+                />
+              </div>
+            </div>
+          ) : null}
+
+          <p className="mt-4 text-xs text-white/55">
+            Preview a{" "}
+            <Link href="/sample-report" className="font-semibold text-[#93C5FD] hover:underline">
+              sample report
+            </Link>
+            {" · "}
+            Ready for a fix?{" "}
+            <a
+              href={companyContact.phoneHref}
+              className="font-semibold text-[#93C5FD] hover:underline"
+            >
+              Call {companyContact.phone}
+            </a>
+            {" · "}
+            <Link href="/contact" className="font-semibold text-[#93C5FD] hover:underline">
+              Contact
+            </Link>
+          </p>
         </div>
-        <p className="mt-3 text-xs text-[#6B7C94]">
-          Preview a{" "}
-          <Link
-            href="/sample-report"
-            className="font-semibold text-[#008CA3] hover:underline"
-          >
-            sample report
-          </Link>
-          {" · "}
-          Ready for a fix?{" "}
-          <a
-            href={companyContact.phoneHref}
-            className="font-semibold text-[#008CA3] hover:underline"
-          >
-            Call {companyContact.phone}
-          </a>
-          {" · "}
-          <Link
-            href="/contact"
-            className="font-semibold text-[#008CA3] hover:underline"
-          >
-            Contact
-          </Link>
-        </p>
       </div>
 
-      {/* What you will see */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          ["SEO score /100", "Overall health snapshot"],
-          ["Mini-crawl", "Up to 12 sitemap URLs"],
-          ["Page snapshot", "Title · H1 · og:image proof"],
-          ["Compare mode", "Your URL vs a competitor"],
+          ["SEO score", "0–100 health snapshot"],
+          ["Problem list", "Errors, warnings, notices"],
+          ["Page checks", "Titles, links, speed signals"],
+          ["Fix path", "Call ShelfSEO to ship fixes"],
         ].map(([t, d]) => (
           <div
             key={t}
-            className="rounded-xl border border-dashed border-[#D7E0EE] bg-[#F8FAFD] px-4 py-3"
+            className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3"
           >
-            <p className="text-sm font-semibold text-[#0B1220]">{t}</p>
-            <p className="mt-1 text-xs text-[#4A5B73]">{d}</p>
+            <p className="text-sm font-semibold text-[var(--ss-ink)]">{t}</p>
+            <p className="mt-1 text-xs text-[var(--ss-ink-soft)]">{d}</p>
           </div>
         ))}
       </div>

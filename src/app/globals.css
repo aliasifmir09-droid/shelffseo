@@ -3076,9 +3076,87 @@
     min-height: 1.2em;
   }
 
+  /* —— Free report scanner band —— */
+  .ss-scan-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .ss-scan-band-grid {
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse at center, black 25%, transparent 78%);
+    animation: ss-grid-drift 22s linear infinite;
+    pointer-events: none;
+  }
+
+  .ss-scan-band-scan {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(96, 165, 250, 0.1) 48%,
+      transparent 52%
+    );
+    background-size: 100% 220%;
+    animation: ss-tech-scan 5.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .ss-scan-live i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+    animation: ss-tech-pulse 1.8s ease-out infinite;
+  }
+
+  .ss-scan-step {
+    animation: ss-fade-up 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ss-scan-step:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .ss-scan-step:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .ss-scan-console {
+    position: relative;
+  }
+
+  .ss-scan-console::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.12);
+  }
+
+  .ss-scan-cta {
+    animation: ss-soft-pulse 3s ease-in-out infinite;
+  }
+
+  .ss-free-scan-panel input {
+    color: #fff;
+  }
+
   /* —— Mobile-friendly homepage actions + clarity —— */
   .ss-mobile-action-bar {
     display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .ss-site-header .ss-dev-status {
+      display: none !important;
+    }
   }
 
   @media (max-width: 767px) {
@@ -3502,7 +3580,12 @@
     .ss-method-seq-link,
     .ss-work-scan,
     .ss-work-hud,
-    .ss-identity-tel-card {
+    .ss-identity-tel-card,
+    .ss-scan-band-grid,
+    .ss-scan-band-scan,
+    .ss-scan-live i,
+    .ss-scan-step,
+    .ss-scan-cta {
       animation: none !important;
     }
 

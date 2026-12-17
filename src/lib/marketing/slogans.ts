@@ -1,13 +1,15 @@
 /**
  * Free report → call us for the solution.
+ * Keep mobile copy plain: what to do, what you get, what happens next.
  */
 export const freeReportSlogans = {
-  hero: "Get a free full SEO report of your website problems",
+  hero: "Free SEO report — see what’s wrong on your website",
   support:
-    "Paste your URL. See what’s wrong — score, errors, warnings, and notices. For the solution, call ShelfSEO.",
-  chip: "Free full report · call us to fix it",
-  ctaCall: "Call us for the solution",
-  ctaContact: "Request a fix",
+    "Paste your website link. Get a free score and problem list in seconds. No signup. Call ShelfSEO when you want the fixes done.",
+  chip: "Free report · no signup",
+  ctaPrimary: "Run free report",
+  ctaCall: "Call us to fix it",
+  ctaContact: "Request a call-back",
   vsSoftware:
     "Free full problem report. When you’re ready to fix it, call us.",
   market:
