@@ -14,6 +14,13 @@ export type CaseStudy = {
   quote: string;
   quoteRole: string;
   type: "website" | "seo-fix" | "local-nationwide" | "ecommerce";
+  /** Honest delivery facts — not invented ranking or revenue lifts. */
+  platform: string;
+  scope: string;
+  teamRole: string;
+  launchStatus: string;
+  evidence: string[];
+  evidenceNote: string;
 };
 
 /**
@@ -27,7 +34,12 @@ export const caseStudies: CaseStudy[] = [
     title: "Stevdan Prints — nationwide online print store",
     client: "Stevdan Prints, Inc. · Hicksville, NY",
     url: "https://www.stevdanprints.com/",
-    type: "website",
+    type: "ecommerce",
+    platform: "Custom Next.js ecommerce + facility admin CMS",
+    scope:
+      "Product catalog, live quantity pricing, artwork upload, checkout, order tickets, local + U.S. shipping messaging, SEO foundations",
+    teamRole: "Full build — design, front-end, checkout path, admin, SEO structure",
+    launchStatus: "Live production storefront · continuous catalog iteration",
     problem:
       "A print facility needed a live-priced online store that could take artwork, collect orders, and ship nationwide — not a brochure site that only collected phone calls.",
     audited: [
@@ -44,12 +56,21 @@ export const caseStudies: CaseStudy[] = [
       "Local intent pages for Hicksville pickup and Long Island / NYC shipping",
       "Generated sitemap/robots and indexed commercial shop paths",
     ],
-    timeline: "Ongoing production storefront · continuous catalog and ops iteration",
+    timeline: "Production storefront shipped · ongoing catalog and ops releases",
     before: "Facility-first print sales without a complete self-serve ecommerce path",
     after:
       "Live storefront at stevdanprints.com with live prices, U.S. shipping from Hicksville, and admin order tools",
     results:
       "Shipped a production ecommerce print site: business cards, flyers, banners, stickers, and related products with 1–3 day turnaround messaging and free shipping threshold at $75.",
+    evidence: [
+      "Live self-serve checkout with artwork upload (capability result)",
+      "Live quantity pricing on commercial product paths",
+      "Facility admin for products, prices, shipping, and order tickets",
+      "U.S. shipping + Hicksville pickup messaging on the live store",
+      "Public sitemap/robots for commercial shop URLs",
+    ],
+    evidenceNote:
+      "This is a website/ecommerce delivery case study. Public organic traffic, revenue, and ranking deltas are not published here without client-approved measurement windows.",
     quote:
       "Customers can price the job, upload a file, and checkout online — the facility still owns proofing and production.",
     quoteRole: "ShelfSEO delivery note · Stevdan Prints",
@@ -61,6 +82,11 @@ export const caseStudies: CaseStudy[] = [
     client: "Petshiwu · nationwide pet delivery",
     url: "https://www.petshiwu.com/",
     type: "ecommerce",
+    platform: "Full-stack ecommerce (storefront + admin + API)",
+    scope:
+      "Catalog, cart/checkout, inventory admin, nationwide delivery messaging, NYC same-day notes, content/SEO surfaces",
+    teamRole: "Platform build — storefront, admin, API, delivery positioning, SEO path",
+    launchStatus: "Live nationwide ecommerce platform",
     problem:
       "A pet retailer needed a full ecommerce platform — customer storefront, admin, inventory, and nationwide delivery messaging — not a thin marketing page.",
     audited: [
@@ -83,6 +109,15 @@ export const caseStudies: CaseStudy[] = [
       "Live site at petshiwu.com promoting 10,000+ pet products with nationwide shipping and NYC same-day options",
     results:
       "Production pet ecommerce platform with storefront, admin, API, and delivery positioning for national acquisition.",
+    evidence: [
+      "Live storefront + admin connected for catalog, stock, and orders",
+      "Nationwide delivery positioning (2–5 day messaging on site)",
+      "NYC same-day option messaging for locally stocked items",
+      "Category and content surfaces ready for SEO expansion",
+      "Autoship / wishlist / stock-alert flows present on the live product experience",
+    ],
+    evidenceNote:
+      "National ecommerce capability proof. Order volume, conversion rate, and organic click lifts are not invented or published without approved analytics windows.",
     quote:
       "The storefront and admin are one system — catalog, stock, and orders stay connected.",
     quoteRole: "ShelfSEO delivery note · Petshiwu",
@@ -94,6 +129,11 @@ export const caseStudies: CaseStudy[] = [
     client: "Petalswift · New York City flower delivery",
     url: "https://www.petalswift.com/",
     type: "local-nationwide",
+    platform: "Marketing / conversion site (Next.js)",
+    scope:
+      "Local SEO-ready homepage, delivery rules, cutoff messaging, brand-forward design, honest expansion copy",
+    teamRole: "Local acquisition website — design, conversion copy, SEO-ready structure",
+    launchStatus: "Live marketing site · opens May 1, 2027 (stated on site)",
     problem:
       "A flower delivery brand needed a local SEO-ready site that sells same-day NYC delivery clearly — order cutoff, free-delivery threshold, and expansion messaging for Los Angeles.",
     audited: [
@@ -114,6 +154,14 @@ export const caseStudies: CaseStudy[] = [
       "Live petalswift.com focused on same-day NYC flowers with transparent delivery terms",
     results:
       "Local lead-generation website positioned for NYC same-day flower searches, with honest launch timing and expansion copy.",
+    evidence: [
+      "Primary landing experience states same-day NYC intent",
+      "Delivery threshold and 2:00pm ET cutoff published on-site",
+      "Honest opening date stated (May 1, 2027) — no fake “open now” claim",
+      "Expansion note for Los Angeles without fake inventory claims",
+    ],
+    evidenceNote:
+      "Local website capability and conversion clarity. Local pack rankings and call volume are not claimed without measured post-launch data.",
     quote:
       "Local offers only work when delivery rules are obvious before checkout.",
     quoteRole: "ShelfSEO delivery note · Petalswift",
@@ -125,6 +173,11 @@ export const caseStudies: CaseStudy[] = [
     client: "JetAeris · USA private jet charter",
     url: "https://www.jetaeris.com/",
     type: "local-nationwide",
+    platform: "National marketing site (Next.js) + quote lead API",
+    scope:
+      "Trip-first quote funnel, route/city SEO architecture, Part 135 partner disclosure, national USA positioning",
+    teamRole: "National website + SEO structure — brand, quote path, route/city IA",
+    launchStatus: "Live national site · bookings open 1 April 2027 (stated on site)",
     problem:
       "A national charter brand needed a premium, trip-first website with quote intake, route/city SEO surfaces, and honest Part 135 partner disclosure — not a generic marketplace template.",
     audited: [
@@ -147,6 +200,14 @@ export const caseStudies: CaseStudy[] = [
       "Live jetaeris.com with quote requests, empty-leg messaging, and national city/route SEO structure",
     results:
       "Corporate-quality national website with measurable quote intake and SEO-ready route/city expansion.",
+    evidence: [
+      "Live trip quote funnel (from/to/date/passengers) with lead capture",
+      "Route and city SEO page architecture for national expansion",
+      "Explicit Part 135 / broker disclosure on the live site",
+      "National USA charter positioning with honest booking-open date",
+    ],
+    evidenceNote:
+      "National website + SEO architecture proof. Quote volume and organic traffic before/after are not published without approved analytics windows.",
     quote:
       "High-ticket services need calm trust and a clear trip quote — not a crowded marketplace UI.",
     quoteRole: "ShelfSEO delivery note · JetAeris",

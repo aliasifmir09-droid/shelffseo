@@ -47,6 +47,9 @@ export default async function CaseStudyPage({
             {study.title}
           </h1>
           <p className="mt-4 text-sm font-medium text-[var(--ss-ink-soft)]">{study.client}</p>
+          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+            {study.platform} · {study.launchStatus}
+          </p>
           <a
             href={study.url}
             target="_blank"
@@ -58,6 +61,16 @@ export default async function CaseStudyPage({
         </div>
       </section>
       <section className="ss-container max-w-3xl space-y-8 py-14">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+            <h2 className="text-sm font-semibold tracking-tight">Scope</h2>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{study.scope}</p>
+          </div>
+          <div className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+            <h2 className="text-sm font-semibold tracking-tight">ShelfSEO role</h2>
+            <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{study.teamRole}</p>
+          </div>
+        </div>
         <div>
           <h2 className="text-xl font-semibold tracking-tight">Problem</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{study.problem}</p>
@@ -97,8 +110,21 @@ export default async function CaseStudyPage({
           </div>
         </div>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Results</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Delivery evidence</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{study.results}</p>
+          <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+            {study.evidence.map((item) => (
+              <li
+                key={item}
+                className="rounded-xl border border-[var(--ss-teal)]/30 bg-white px-4 py-3"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
+            {study.evidenceNote}
+          </p>
         </div>
         <blockquote className="ss-card border-[var(--ss-blue)] p-6">
           <p className="text-base text-[var(--ss-ink)]">“{study.quote}”</p>

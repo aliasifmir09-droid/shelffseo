@@ -13,9 +13,10 @@ export const company = {
     "ShelfSEO is an SEO company headquartered in Jackson Heights, Queens (NYC). We help businesses rank in New York City, across New York, and nationwide — with SEO-ready websites, measurable SEO, and clear reporting.",
   supporting:
     "Start with a website, an SEO audit, or an app conversation — clear packaging, clear pricing ranges, and Detected → Verified reporting for SEO work.",
-  heroHeadline: "The SEO company for NYC, New York, and nationwide.",
+  heroHeadline:
+    "SEO websites and growth programs for U.S. businesses that need more qualified calls, leads, and sales.",
   heroSubheadline:
-    "ShelfSEO builds SEO-ready websites and ranking programs so customers find you in Google and AI search — from our New York City headquarters.",
+    "We find the issue, implement the fix, and verify the change — SEO-ready websites, Google rankings, and AI search visibility from our New York City headquarters.",
   coreMessage:
     "Primary services: websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
   developmentSupportMessage:

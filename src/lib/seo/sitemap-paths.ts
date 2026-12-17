@@ -36,11 +36,23 @@ export function canonicalSitemapPaths(): {
     add(page.path, page.priority, page.wave === 1 ? "weekly" : "monthly");
   }
 
+  // Prefer top-level commercial winners over /seo/* and /websites/* duplicates.
+  const seoHubSkip = new Set([
+    "enterprise-seo",
+    "ecommerce-seo",
+    "saas-seo",
+    "b2b-seo",
+    "ai-search-visibility",
+    "nyc-local-seo",
+    "national-seo",
+  ]);
   for (const service of seoServices) {
+    if (seoHubSkip.has(service.slug)) continue;
     add(`/seo/${service.slug}`, 0.75);
   }
 
   for (const service of websiteServices) {
+    if (service.slug === "website-redesign") continue;
     add(`/websites/${service.slug}`, 0.7);
   }
 

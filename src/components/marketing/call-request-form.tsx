@@ -59,7 +59,10 @@ export function CallRequestForm({
             email: data.get("email") || "",
             website: data.get("website") || "",
             company: data.get("name"),
-            message: data.get("note") || "Call request — please call this number.",
+            service: String(data.get("intent") || intent),
+            message:
+              String(data.get("note") || "").trim() ||
+              `Call request (${String(data.get("intent") || intent)}) — please call this number.`,
             consent: data.get("consent") === "on",
           }),
         });

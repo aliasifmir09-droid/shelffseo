@@ -19,24 +19,7 @@ export const websiteServices: ServiceItem[] = [
       { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
     ],
   },
-  {
-    slug: "website-redesign",
-    name: "Website redesign",
-    title: "Website redesign \u2014 ShelfSEO",
-    description: "Rebuild outdated sites with modern UX, SEO continuity, and clearer conversion paths.",
-    whoFor: "Companies stuck on aging templates.",
-    timeline: "2\u20136 weeks",
-    startingPrice: "Starting at $2,500",
-    deliverables: [
-      "Migration-aware redesign",
-      "Content reuse plan",
-      "Launch QA",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach website redesign?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
+
   {
     slug: "business-websites",
     name: "Business websites",

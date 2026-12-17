@@ -55,60 +55,9 @@ export const seoServices: ServiceItem[] = [
       { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
     ],
   },
-  {
-    slug: "nyc-local-seo",
-    name: "NYC local SEO",
-    title: "NYC local SEO \u2014 ShelfSEO",
-    description: "Local SEO tailored to New York City competition, borough intent, and high-CPC service categories.",
-    whoFor: "NYC restaurants, clinics, firms, and contractors.",
-    timeline: "2\u20136 weeks",
-    startingPrice: "Starting at $750\u2013$2,000",
-    deliverables: [
-      "Borough keyword map",
-      "GBP + location UX",
-      "Competitive gap notes",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach nyc local seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
-  {
-    slug: "national-seo",
-    name: "National SEO",
-    title: "National SEO \u2014 ShelfSEO",
-    description: "Category and informational demand capture for brands selling across the United States.",
-    whoFor: "National ecommerce and service brands.",
-    timeline: "4\u201312 weeks",
-    startingPrice: "Custom quote",
-    deliverables: [
-      "Topic clusters",
-      "Authority content plan",
-      "National tracking setup",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach national seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
-  {
-    slug: "ecommerce-seo",
-    name: "Ecommerce SEO",
-    title: "Ecommerce SEO \u2014 ShelfSEO",
-    description: "Catalog SEO for products, collections, filters, and faceted navigation without index bloat.",
-    whoFor: "Online stores with large catalogs.",
-    timeline: "3\u201310 weeks",
-    startingPrice: "Custom quote",
-    deliverables: [
-      "Template SEO fixes",
-      "Collection strategy",
-      "Product schema plan",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach ecommerce seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
+
+
+
   {
     slug: "shopify-seo",
     name: "Shopify SEO",
@@ -145,60 +94,9 @@ export const seoServices: ServiceItem[] = [
       { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
     ],
   },
-  {
-    slug: "saas-seo",
-    name: "SaaS SEO",
-    title: "SaaS SEO \u2014 ShelfSEO",
-    description: "Bottom-funnel SEO for product pages, comparisons, docs, and signup conversion paths.",
-    whoFor: "B2B SaaS companies.",
-    timeline: "4\u201312 weeks",
-    startingPrice: "Custom quote",
-    deliverables: [
-      "ICP keyword map",
-      "Product page SEO",
-      "Docs/blog architecture",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach saas seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
-  {
-    slug: "b2b-seo",
-    name: "B2B SEO",
-    title: "B2B SEO \u2014 ShelfSEO",
-    description: "Account-based and high-intent SEO for longer sales cycles and multi-stakeholder buyers.",
-    whoFor: "B2B service and industrial firms.",
-    timeline: "4\u201312 weeks",
-    startingPrice: "Custom quote",
-    deliverables: [
-      "Intent mapping",
-      "Landing page system",
-      "Lead-gen SEO plan",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach b2b seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
-  {
-    slug: "enterprise-seo",
-    name: "Enterprise SEO",
-    title: "Enterprise SEO \u2014 ShelfSEO",
-    description: "Governance, templates, and multi-site SEO programs for large organizations.",
-    whoFor: "Enterprises and multi-brand groups.",
-    timeline: "Ongoing",
-    startingPrice: "Custom quote",
-    deliverables: [
-      "SEO operating model",
-      "Template standards",
-      "Reporting cadence",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach enterprise seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
+
+
+
   {
     slug: "international-seo",
     name: "International SEO",
@@ -397,24 +295,7 @@ export const seoServices: ServiceItem[] = [
       { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
     ],
   },
-  {
-    slug: "ai-search-visibility",
-    name: "AI search visibility",
-    title: "AI search visibility \u2014 ShelfSEO",
-    description: "Maximize mentions and content readiness across AI answer surfaces \u2014 without guaranteed placement claims.",
-    whoFor: "Brands that need max reach in Google and AI answers.",
-    timeline: "2\u20136 weeks",
-    startingPrice: "Custom quote",
-    deliverables: [
-      "Mention and citation baseline",
-      "Content and entity gaps that also lift SEO",
-      "Monitoring and reporting plan",
-    ],
-    faqs: [
-      { q: "How does ShelfSEO approach AI search visibility?", a: "As an SEO company, we grow Google rankings and AI answer reach together — baselines, content gaps, and verified reporting." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
-    ],
-  },
+
   {
     slug: "chatgpt-visibility",
     name: "ChatGPT visibility",

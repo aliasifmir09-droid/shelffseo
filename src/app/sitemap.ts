@@ -3,14 +3,37 @@ import { canonicalSitemapPaths } from "@/lib/seo/sitemap-paths";
 
 const host = "https://www.shelfseo.com";
 
-/** Content registry last rebuilt for commercial sitemap accuracy. */
-const REGISTRY_UPDATED = new Date("2026-12-17T00:00:00.000Z");
+/**
+ * Material content dates only — not “today on every deploy”.
+ * Paths missing from this map omit lastmod rather than faking freshness.
+ */
+const MATERIAL_LASTMOD: Record<string, string> = {
+  "/": "2026-12-17",
+  "/contact": "2026-12-17",
+  "/faq": "2026-12-17",
+  "/national-seo": "2026-12-17",
+  "/case-studies": "2026-12-17",
+  "/case-studies/stevdan-prints": "2026-12-17",
+  "/case-studies/petshiwu-ecommerce": "2026-12-17",
+  "/case-studies/petalswift-nyc-local": "2026-12-17",
+  "/case-studies/jetaeris-national-charter": "2026-12-17",
+  "/commercial-seo-websites": "2026-12-17",
+  "/websites/starter": "2026-12-16",
+  "/pricing": "2026-12-16",
+  "/free-seo-report": "2026-12-16",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return canonicalSitemapPaths().map((item) => ({
-    url: `${host}${item.path === "/" ? "" : item.path}`,
-    lastModified: REGISTRY_UPDATED,
-    changeFrequency: item.changeFrequency,
-    priority: item.priority,
-  }));
+  return canonicalSitemapPaths().map((item) => {
+    const entry: MetadataRoute.Sitemap[number] = {
+      url: `${host}${item.path === "/" ? "" : item.path}`,
+      changeFrequency: item.changeFrequency,
+      priority: item.priority,
+    };
+    const lastmod = MATERIAL_LASTMOD[item.path];
+    if (lastmod) {
+      entry.lastModified = new Date(`${lastmod}T12:00:00.000Z`);
+    }
+    return entry;
+  });
 }

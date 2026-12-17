@@ -149,10 +149,11 @@ export default function HomePage() {
               ShelfSEO
             </p>
             <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
-              Website design, SEO, and AI search visibility.
+              More qualified calls, leads, and sales — from a site that ranks and converts.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
-              We build digital experiences that are clear, discoverable, and measurable.
+              ShelfSEO builds SEO-ready websites and ranking programs for U.S. businesses, then
+              verifies what improved after the fix — Google and AI search, not vanity traffic.
             </p>
           </MotionReveal>
         </div>
@@ -472,8 +473,14 @@ export default function HomePage() {
           </MotionReveal>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/free-seo-report"
+              href="/contact?intent=seo-opportunity#request-call"
               className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Get a 15-minute SEO opportunity call
+            </Link>
+            <Link
+              href="/free-seo-report"
+              className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
               Free SEO report
             </Link>
@@ -481,7 +488,7 @@ export default function HomePage() {
               href="/websites/starter"
               className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Start a website
+              Website from $1,000
             </Link>
           </div>
         </div>

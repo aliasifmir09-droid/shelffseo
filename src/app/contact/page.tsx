@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { CallRequestForm } from "@/components/marketing/call-request-form";
+import { ContactIntake } from "@/components/marketing/contact-intake";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { company } from "@/lib/content/company";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
@@ -10,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact ShelfSEO — we'll call you",
   description:
-    "Request a call from ShelfSEO in Jackson Heights, NYC. Drop your number — we call you shortly. Or dial (917) 460-5550.",
+    "Request a call from ShelfSEO in Jackson Heights, NYC. Choose website, SEO, AI visibility, ecommerce, or corporate — we call you back. Or dial (917) 460-5550.",
 });
 
 export default function ContactPage() {
@@ -20,7 +22,7 @@ export default function ContactPage() {
     name: "Contact ShelfSEO",
     url: "https://www.shelfseo.com/contact",
     description:
-      "Contact ShelfSEO — request a call-back for website, SEO, and app projects.",
+      "Contact ShelfSEO — request a call-back for website, SEO, AI visibility, ecommerce, and corporate projects.",
     mainEntity: {
       "@type": "Organization",
       name: "ShelfSEO",
@@ -55,8 +57,8 @@ export default function ContactPage() {
             We’ll call you
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Drop your number. A ShelfSEO specialist calls you shortly — usually within minutes on
-            weekdays. {company.nationwidePositioning}
+            Pick what you need, drop your number, and a ShelfSEO specialist calls you shortly —
+            usually within minutes on weekdays (ET). {company.nationwidePositioning}
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
             {hasLivePhone() ? (
@@ -66,7 +68,7 @@ export default function ContactPage() {
             ) : null}
             <span className="text-white/35">·</span>
             <a href={`mailto:${companyContact.email}`} className="text-white/55">
-              {companyContact.email}
+              Email {companyContact.email}
             </a>
           </div>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{companyContact.addressLine}</p>
@@ -76,48 +78,55 @@ export default function ContactPage() {
       <section id="request-call" className="scroll-mt-24 border-b border-[var(--ss-border)]">
         <div className="ss-container grid gap-10 py-14 lg:grid-cols-[1fr_1.05fr] lg:items-start">
           <div>
-            <p className="ss-eyebrow">Call-back</p>
+            <p className="ss-eyebrow">Call-back paths</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              Why wait? We’ll ring you
+              Route by project type
             </h2>
             <p className="mt-4 max-w-md text-[var(--ss-ink-soft)]">
-              No calendar to book. Leave your name and phone — we call you back. Optional website
-              helps us prepare before we dial.
+              Website, SEO, AI visibility, ecommerce, and corporate buyers get different next-step
+              framing — same short call-back form, clearer prep on our side.
             </p>
-            <ul className="mt-6 space-y-2 text-sm text-[var(--ss-ink-soft)]">
-              <li>· Websites from $1,000</li>
-              <li>· SEO audits and fix sprints</li>
-              <li>· Apps and corporate growth</li>
+            <ul className="mt-6 space-y-3 text-sm text-[var(--ss-ink-soft)]">
+              <li>
+                <span className="font-semibold text-[var(--ss-ink)]">After you submit:</span> we
+                call the number you leave. First call is about ~15 minutes.
+              </li>
+              <li>
+                <span className="font-semibold text-[var(--ss-ink)]">What to have ready:</span>{" "}
+                website URL (if you have one), primary market, and what “success” means for you.
+              </li>
+              <li>
+                <span className="font-semibold text-[var(--ss-ink)]">What you receive:</span> clear
+                next steps — starter package, audit/fix sprint, national scope, or corporate
+                assessment options.
+              </li>
             </ul>
-            {hasLivePhone() ? (
-              <p className="mt-8 text-sm">
-                Prefer to dial us?{" "}
+            <div className="mt-8 space-y-2 text-sm">
+              <p>
+                Prefer email detail?{" "}
                 <a
                   className="font-semibold text-[var(--ss-blue)]"
-                  href={companyContact.phoneHref}
+                  href={`mailto:${companyContact.email}?subject=ShelfSEO%20project%20question`}
                 >
-                  {companyContact.phone}
+                  {companyContact.email}
                 </a>
               </p>
-            ) : null}
+              <p>
+                Prefer a free self-serve check first?{" "}
+                <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)]">
+                  Run a free SEO report
+                </Link>
+              </p>
+            </div>
           </div>
           <div className="ss-card p-6 sm:p-8">
-            <CallRequestForm intent="contact-call" />
+            <Suspense
+              fallback={<CallRequestForm intent="contact-call" submitLabel="Call me about this" />}
+            >
+              <ContactIntake />
+            </Suspense>
           </div>
         </div>
-      </section>
-
-      <section className="ss-container py-12">
-        <p className="text-center text-sm text-[var(--ss-ink-soft)]">
-          Prefer email detail? Write{" "}
-          <a className="font-medium text-[var(--ss-ink)]" href={`mailto:${companyContact.email}`}>
-            {companyContact.email}
-          </a>
-          {" · "}
-          <Link href="/free-seo-report" className="font-medium text-[var(--ss-ink)]">
-            Free SEO report
-          </Link>
-        </p>
       </section>
     </MarketingShell>
   );

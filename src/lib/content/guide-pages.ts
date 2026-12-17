@@ -229,7 +229,11 @@ export const guidePages: GuidePageContent[] = [
     faqs: [
       {
         q: "Where is ShelfSEO based?",
-        a: "Headquarters: 37-68 74th St, Jackson Heights, NY 11372. We serve businesses across the United States. Phone: (917) 460-5550.",
+        a: "Headquarters: 37-68 74th St, Jackson Heights, NY 11372. We serve businesses across the United States. Phone: (917) 460-5550 · hello@shelfseo.com.",
+      },
+      {
+        q: "Who is ShelfSEO a fit for?",
+        a: "U.S. businesses that need more qualified calls, leads, or sales from a clearer website and SEO program — local NYC/New York companies through nationwide ecommerce, SaaS, and multi-location brands. Best fit when you want implementation plus verification, not reports-only.",
       },
       {
         q: "What is the cheapest way to start?",
@@ -240,12 +244,36 @@ export const guidePages: GuidePageContent[] = [
         a: "Yes. NYC is HQ. Delivery is nationwide for local and national programs.",
       },
       {
+        q: "What happens in the first 90 days?",
+        a: "Days 1–30: baseline crawl, market map, blockers, prioritized fix list. Days 31–60: ship highest-ROI fixes and reporting definitions. Days 61–90: re-scan what changed, expand winning topics/markets, lock monthly cadence.",
+      },
+      {
+        q: "What is included every month on a growth retainer?",
+        a: "A scoped backlog (technical, on-page, content, or conversion), implementation of approved items, a Detected → Verified re-scan of shipped work, and a written summary of what changed. Page/market volume is scoped up front — not an unlimited content factory.",
+      },
+      {
+        q: "What do clients need to provide?",
+        a: "Website and analytics access (or CMS credentials), Google Business Profile where relevant, brand assets, target markets/services, and a decision-maker for approvals. Corporate work may also need stakeholder list and security requirements.",
+      },
+      {
+        q: "What is typically excluded?",
+        a: "Guaranteed rankings or AI placement, paid media spend, link schemes, inventing reviews, and unlimited redesign scope outside the package. Platform rebuilds, migrations, and large content production are quoted separately.",
+      },
+      {
+        q: "How do contracts and cancellation work?",
+        a: "Fixed packages (starter sites, audits, fix sprints) are scoped and billed as agreed. Monthly retainers are month-to-month after the initial scoped period unless a longer term is written in the proposal. Cancel with written notice per the agreement — no surprise auto-renew traps in the marketing copy.",
+      },
+      {
+        q: "What if the strategy is not working?",
+        a: "We re-baseline with crawl and analytics evidence, change priorities, and document what was tried. We do not invent results. If scope or fit is wrong, we say so and adjust or stop cleanly.",
+      },
+      {
         q: "How do you handle AI search visibility?",
-        a: "As an SEO company maximizing Google and AI reach together. See AI search visibility and our AI visibility approach.",
+        a: "As an SEO company maximizing Google and AI reach together. See AI search visibility and our AI visibility approach. We do not promise placement in AI products.",
       },
       {
         q: "Will you publish fake reviews or awards?",
-        a: "No. Proof is live portfolio or clearly sample-labeled.",
+        a: "No. Proof is live portfolio, delivery evidence, or clearly sample-labeled data.",
       },
     ],
     related: [

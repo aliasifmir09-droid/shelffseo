@@ -324,13 +324,16 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             <span className="ss-dual-pill ss-dual-pill-ai">AI visibility</span>
           </div>
           <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
-            NYC · USA · Website · SEO · AI search
+            Ideal clients · U.S. businesses that need qualified calls, leads, and sales
           </p>
           <h1 className="ss-obs-headline mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             {headline}
           </h1>
           <p className="ss-obs-subhead mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {subheadline}
+          </p>
+          <p className="mx-auto mt-4 max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+            Detect → prioritize → design/build → optimize → verify
           </p>
         </div>
 
@@ -528,8 +531,14 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="/free-seo-report"
+              href="/contact?intent=seo-opportunity#request-call"
               className="ss-cta ss-cta-solid inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Get a 15-minute SEO opportunity call
+            </Link>
+            <Link
+              href="/free-seo-report"
+              className="ss-cta inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
             >
               Free SEO report
             </Link>
@@ -537,7 +546,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               href="/websites/starter"
               className="ss-cta inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Start a website
+              Website from $1,000
             </Link>
           </div>
         </div>
