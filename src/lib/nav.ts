@@ -57,6 +57,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     links: [
       { href: "/websites", label: "Websites" },
       { href: "/websites/starter", label: "Starter from $1,000" },
+      { href: "/website-cost-estimator", label: "Cost estimator" },
       { href: "/seo", label: "SEO services" },
       { href: "/free-seo-report", label: "Free SEO report" },
       { href: "/free-seo-checker", label: "Free SEO checker" },

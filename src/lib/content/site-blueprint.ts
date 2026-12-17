@@ -38,6 +38,11 @@ export const siteBlueprint: BlueprintPage[] = [
   { path: "/pricing", title: "Pricing overview", group: "core", purpose: "Ranges and packaging", priority: 0.85, wave: 2 },
   { path: "/faq", title: "Frequently asked questions", group: "core", purpose: "Buyer objections", priority: 0.8, wave: 2 },
   { path: "/compare/website-app-agency", title: "Website & app agency checklist", group: "core", purpose: "Buyer comparison without naming competitors", priority: 0.85, wave: 1 },
+  { path: "/website-cost-estimator", title: "Website & app cost estimator", group: "websites", purpose: "Free quote-range tool for web/app buyers", priority: 0.9, wave: 1 },
+  { path: "/website-design-for-restaurants", title: "Website design for restaurants", group: "websites", purpose: "Restaurant website landing", priority: 0.8, wave: 2 },
+  { path: "/website-design-for-contractors", title: "Website design for contractors", group: "websites", purpose: "Contractor website landing", priority: 0.8, wave: 2 },
+  { path: "/website-design-for-dentists", title: "Website design for dentists", group: "websites", purpose: "Dental website landing", priority: 0.8, wave: 2 },
+  { path: "/website-design-for-real-estate", title: "Website design for real estate", group: "websites", purpose: "Real estate website landing", priority: 0.8, wave: 2 },
 
   // —— SEO services (13–41) ——
   { path: "/seo", title: "SEO services", group: "seo", purpose: "SEO hub", priority: 0.95, wave: 1 },

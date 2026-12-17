@@ -46,7 +46,10 @@ export default function WebsitesPage() {
         note={company.differentiation}
         showBuildCue
         primaryCta={{ href: "/websites/starter", label: "Start my $1,000 website" }}
-        secondaryCta={{ href: "/portfolio", label: "View sample portfolio" }}
+        secondaryCta={{
+          href: "/website-cost-estimator",
+          label: "Free cost estimator",
+        }}
       />
 
       <section className="ss-dev-rail">

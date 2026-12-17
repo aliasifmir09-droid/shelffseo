@@ -80,6 +80,11 @@ export function canonicalSitemapPaths(): {
   add("/websites/corporate", 0.9, "weekly");
   add("/mobile-apps", 0.92, "weekly");
   add("/software-development", 0.88, "weekly");
+  add("/website-cost-estimator", 0.9, "weekly");
+  add("/website-design-for-restaurants", 0.85, "monthly");
+  add("/website-design-for-contractors", 0.85, "monthly");
+  add("/website-design-for-dentists", 0.85, "monthly");
+  add("/website-design-for-real-estate", 0.85, "monthly");
 
   // Selective city pages already in product — keep a focused set, not every auto city.
   for (const path of [

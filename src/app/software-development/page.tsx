@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { softwareDeliveryPatterns } from "@/lib/content/app-delivery-patterns";
 import { companyContact } from "@/lib/content/company-contact";
 import { softwareServices, techStack } from "@/lib/content/software-services";
 import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
@@ -86,6 +87,38 @@ export default function Page() {
       </section>
 
       <section className="ss-container py-14">
+        <div className="max-w-2xl">
+          <p className="ss-eyebrow">Delivery patterns</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            Common software scopes we quote
+          </h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+            Honest patterns — not invented case studies. Final timelines follow
+            written discovery.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {softwareDeliveryPatterns.map((pattern) => (
+            <article key={pattern.id} className="ss-card p-5">
+              <h3 className="text-lg font-semibold tracking-tight">
+                {pattern.title}
+              </h3>
+              <p className="mt-2 font-mono text-[11px] text-[var(--ss-teal)]">
+                {pattern.stack}
+              </p>
+              <p className="mt-2 text-xs text-[var(--ss-ink-soft)]">
+                {pattern.timeline}
+              </p>
+              <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+                {pattern.outcome}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container py-14">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {softwareServices.map((item) => (
             <Link
@@ -104,6 +137,7 @@ export default function Page() {
               </p>
             </Link>
           ))}
+        </div>
         </div>
       </section>
     </MarketingShell>

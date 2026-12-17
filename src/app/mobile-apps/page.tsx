@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { companyContact } from "@/lib/content/company-contact";
+import { appDeliveryPatterns } from "@/lib/content/app-delivery-patterns";
 import {
   mobileBuyerFaqs,
   mobileDeliveryStack,
@@ -164,6 +165,48 @@ export default function Page() {
               , and more as needed.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="ss-container py-14">
+        <div className="max-w-2xl">
+          <p className="ss-eyebrow">Delivery patterns</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            How we scope apps (honest patterns)
+          </h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+            We do not invent app case studies. These are the delivery patterns we
+            actually quote — with website pairing options.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {appDeliveryPatterns.map((pattern) => (
+            <article key={pattern.id} className="ss-card flex h-full flex-col p-5">
+              <h3 className="text-lg font-semibold tracking-tight">
+                {pattern.title}
+              </h3>
+              <p className="mt-2 font-mono text-[11px] text-[var(--ss-teal)]">
+                {pattern.stack}
+              </p>
+              <p className="mt-2 text-xs text-[var(--ss-ink-soft)]">
+                Timeline: {pattern.timeline}
+              </p>
+              <ul className="mt-4 flex-1 space-y-1.5 text-sm text-[var(--ss-ink-soft)]">
+                {pattern.includes.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs text-[var(--ss-ink-soft)]">
+                Website pair: {pattern.websitePair}
+              </p>
+              <Link
+                href={pattern.href}
+                className="mt-4 text-sm font-semibold text-[var(--ss-blue)]"
+              >
+                Explore this type →
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
