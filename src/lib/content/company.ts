@@ -1,26 +1,26 @@
 export const company = {
   name: "ShelfSEO",
-  tagline: "SEO company for NYC, New York, and nationwide growth.",
+  tagline: "Nationwide websites, SEO, and apps from NYC.",
   positioning:
-    "ShelfSEO is an SEO company and website agency based in New York City. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility.",
+    "ShelfSEO is a nationwide website development, SEO, and app company based in New York City. We help U.S. businesses get more qualified calls, leads, and sales with SEO-ready websites, Google and AI search visibility, and digital products.",
   differentiation:
     "We design the website, improve the SEO, and build the app or product when growth needs more than a site — then show what improved.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO is a nationwide SEO company based in NYC. We design SEO-ready websites, improve Google and AI search visibility, and build digital products that help U.S. businesses grow.",
+    "ShelfSEO is a nationwide web development, SEO, and app company based in NYC. We ship SEO-ready websites from $1,000, mobile MVPs from $8,000, and custom software — with Google and AI search visibility for U.S. businesses.",
   footerMessage:
-    "ShelfSEO is an SEO company headquartered in Jackson Heights, Queens (NYC). We help businesses rank in New York City, across New York, and nationwide — with SEO-ready websites, measurable SEO, and clear reporting.",
+    "ShelfSEO is a website, SEO, and app company headquartered in Jackson Heights, Queens (NYC). We help businesses across the United States with SEO-ready websites, measurable SEO, and product builds.",
   supporting:
-    "Start with a website, an SEO audit, or an app conversation — clear packaging, clear pricing ranges, and Detected → Verified reporting for SEO work.",
+    "Start with a nationwide website, an SEO audit, or an app conversation — published packages, clear pricing ranges, and Detected → Verified reporting for SEO work.",
   heroHeadline:
     "SEO websites and growth programs for U.S. businesses that need more qualified calls, leads, and sales.",
   heroSubheadline:
-    "We find the issue, implement the fix, and verify the change — SEO-ready websites, Google rankings, and AI search visibility from our New York City headquarters.",
+    "We find the issue, implement the fix, and verify the change — nationwide website development, Google rankings, AI search visibility, and apps from our New York City headquarters.",
   coreMessage:
-    "Primary services: websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
+    "Primary services: nationwide websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
   developmentSupportMessage:
-    "Use the $1,000 Website Starter to get online quickly. Upsell SEO Fix Sprints, local SEO, monthly growth, ecommerce, apps, and custom software when the business is ready.",
+    "Use the $1,000 Website Starter to get online quickly nationwide. Upsell SEO Fix Sprints, local SEO, monthly growth, ecommerce, apps from $8,000, and custom software when the business is ready.",
   websiteEntryOffer:
     "U.S. Website and SEO Growth Starter — website from $1,000, up to 5 pages, mobile-responsive, contact form, basic SEO, analytics, one revision, and launch support.",
   email: "hello@shelfseo.com",
@@ -80,10 +80,10 @@ export const company = {
       cta: "Fix my SEO problems",
     },
     {
-      name: "Website design and development",
-      summary: "Professional sites from the $1,000 starter through custom builds.",
-      href: "/website-development",
-      cta: "Start my $1,000 website",
+      name: "Nationwide website development",
+      summary: "Professional sites from the $1,000 starter through custom and ecommerce builds.",
+      href: "/usa-website-development",
+      cta: "Call me about a website",
     },
     {
       name: "Ecommerce SEO and development",
@@ -98,10 +98,10 @@ export const company = {
       cta: "Start monthly SEO",
     },
     {
-      name: "Mobile apps and custom software",
-      summary: "Apps, portals, and systems when growth needs more than a website.",
-      href: "/custom-software-development",
-      cta: "Start a project",
+      name: "Nationwide apps and custom software",
+      summary: "Mobile MVPs from $8,000 plus portals and systems when growth needs more than a website.",
+      href: "/usa-app-development",
+      cta: "Call me about an app",
     },
   ],
   customerGroups: [

@@ -11,7 +11,13 @@ const intents = [
     id: "website",
     label: "Website",
     intent: "website-starter",
-    next: "We call to confirm pages, timeline, and the $1,000+ package that fits.",
+    next: "We call to confirm pages, timeline, and the $1,000+ nationwide package that fits.",
+  },
+  {
+    id: "apps",
+    label: "Apps",
+    intent: "app-development",
+    next: "We call about MVP scope, platform, timeline, and whether a website should ship beside the app.",
   },
   {
     id: "seo",
@@ -40,16 +46,21 @@ const intents = [
 ] as const;
 
 function matchIntent(raw: string | null) {
-  if (!raw) return intents[1];
+  if (!raw) return intents[2];
   const key = raw.toLowerCase();
-  if (key.includes("website") || key.includes("starter")) return intents[0];
-  if (key.includes("ai")) return intents[2];
-  if (key.includes("ecom") || key.includes("shop")) return intents[3];
-  if (key.includes("corp") || key.includes("enter")) return intents[4];
-  if (key.includes("seo") || key.includes("national") || key.includes("opportunity")) {
+  if (key.includes("website") || key.includes("starter") || key.includes("web-dev")) {
+    return intents[0];
+  }
+  if (key.includes("app") || key.includes("software") || key.includes("mobile")) {
     return intents[1];
   }
-  return intents[1];
+  if (key.includes("ai")) return intents[3];
+  if (key.includes("ecom") || key.includes("shop")) return intents[4];
+  if (key.includes("corp") || key.includes("enter")) return intents[5];
+  if (key.includes("seo") || key.includes("national") || key.includes("opportunity")) {
+    return intents[2];
+  }
+  return intents[2];
 }
 
 export function ContactIntake() {

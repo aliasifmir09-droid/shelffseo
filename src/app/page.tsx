@@ -149,11 +149,12 @@ export default function HomePage() {
               ShelfSEO
             </p>
             <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
-              More qualified calls, leads, and sales — from a site that ranks and converts.
+              Nationwide websites, SEO, and apps — built to win more calls, leads, and sales.
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
-              ShelfSEO builds SEO-ready websites and ranking programs for U.S. businesses, then
-              verifies what improved after the fix — Google and AI search, not vanity traffic.
+              ShelfSEO ships SEO-ready websites from $1,000 and mobile MVPs from $8,000 for U.S.
+              businesses, then verifies what improved — Google, AI search, and product delivery from
+              one NYC team.
             </p>
           </MotionReveal>
         </div>

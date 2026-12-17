@@ -6,14 +6,15 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/commercial-seo-websites",
-  title: "SEO & website commercial pages · ShelfSEO",
+  title: "SEO, website & app commercial pages · ShelfSEO",
   description:
-    "Browse ShelfSEO commercial landing pages for hiring an SEO agency, NYC website design, Shopify SEO, Google Business Profile, and more.",
+    "Browse ShelfSEO commercial landing pages for nationwide website development, app developers, SEO agencies, NYC web design, Shopify, and more.",
 });
 
 const groups = [
   { id: "seo", label: "Hire SEO / rankings" },
   { id: "websites", label: "Web design / development" },
+  { id: "apps", label: "Apps / software" },
   { id: "local", label: "Local SEO / NYC neighborhoods" },
   { id: "ecommerce", label: "Shopify / ecommerce" },
 ] as const;

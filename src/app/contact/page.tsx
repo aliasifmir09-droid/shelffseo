@@ -83,8 +83,8 @@ export default function ContactPage() {
               Route by project type
             </h2>
             <p className="mt-4 max-w-md text-[var(--ss-ink-soft)]">
-              Website, SEO, AI visibility, ecommerce, and corporate buyers get different next-step
-              framing — same short call-back form, clearer prep on our side.
+              Website, apps, SEO, AI visibility, ecommerce, and corporate buyers get different
+              next-step framing — same short call-back form, clearer prep on our side.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-[var(--ss-ink-soft)]">
               <li>

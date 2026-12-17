@@ -4,6 +4,7 @@ import { GeoServiceBand } from "@/components/marketing/geo-service-band";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { PageHero } from "@/components/marketing/page-hero";
 import type { NationalLanding } from "@/lib/content/national-landings";
+import { appAdjacentPortfolioProof } from "@/lib/content/app-delivery-patterns";
 import { caseStudies } from "@/lib/content/case-studies";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { geoServiceFaqJsonLd } from "@/lib/seo/geo";
@@ -11,6 +12,15 @@ import { breadcrumbJsonLd } from "@/lib/seo/site";
 
 const nationalProof = caseStudies.filter((study) =>
   ["jetaeris-national-charter", "petshiwu-ecommerce", "stevdan-prints"].includes(study.slug),
+);
+
+const websiteProof = caseStudies.filter((study) =>
+  [
+    "stevdan-prints",
+    "petshiwu-ecommerce",
+    "petalswift-nyc-local",
+    "jetaeris-national-charter",
+  ].includes(study.slug),
 );
 
 const first90Days = [
@@ -28,6 +38,36 @@ const first90Days = [
   },
 ];
 
+const websiteDeliverySteps = [
+  {
+    label: "Week 1",
+    body: "Discovery, IA, keyword map, and written scope with pages, stack, and acceptance criteria.",
+  },
+  {
+    label: "Build",
+    body: "Design + development on staging — mobile CTAs, forms, analytics, SEO foundations.",
+  },
+  {
+    label: "Launch",
+    body: "QA, redirects if redesigning, go-live, Search Console/sitemap, and optional Fix Sprint.",
+  },
+];
+
+const appDeliverySteps = [
+  {
+    label: "Discovery",
+    body: "Product goals, MVP boundaries, stack recommendation, and fixed-scope estimate.",
+  },
+  {
+    label: "Build",
+    body: "Design system, core flows, API/admin, and weekly demos against the written scope.",
+  },
+  {
+    label: "Ship",
+    body: "QA, store submission support, ownership handoff, and optional website + SEO beside the app.",
+  },
+];
+
 export function NationalLandingView({
   page,
   showBuildCue = false,
@@ -35,17 +75,22 @@ export function NationalLandingView({
   page: NationalLanding;
   showBuildCue?: boolean;
 }) {
+  const isAppPath =
+    page.path.includes("app-development") || page.path.includes("mobile-app");
   const isWebsitePath =
-    page.path.includes("website") ||
-    page.path.includes("web-design") ||
-    page.path.includes("development");
+    !isAppPath &&
+    (page.path.includes("website") ||
+      page.path.includes("web-design") ||
+      page.path === "/website-development" ||
+      page.path === "/usa-website-development");
   const isNewYork = page.path === "/seo/new-york" || page.path.includes("new-york");
   const isNationwide =
     page.path === "/national-seo" ||
     page.path === "/usa-seo-services" ||
     page.path === "/multi-location-seo";
-  const active = isNewYork ? "ny" : isNationwide ? "nationwide" : undefined;
-  const showGeo = Boolean(active) || isWebsitePath;
+  const isBuildNationwide = isWebsitePath || isAppPath;
+  const active = isNewYork ? "ny" : isNationwide || isBuildNationwide ? "nationwide" : undefined;
+  const showGeo = Boolean(active);
 
   const jsonLd = [
     breadcrumbJsonLd([
@@ -166,6 +211,89 @@ export function NationalLandingView({
               </p>
             </>
           ) : null}
+          {isWebsitePath ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Nationwide website proof (live builds)
+              </h2>
+              <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+                Real ShelfSEO websites shipping for U.S. buyers — ecommerce, national brand, and local
+                acquisition. Delivery evidence only; no invented traffic lifts.
+              </p>
+              <ul className="mt-5 space-y-3">
+                {websiteProof.map((study) => (
+                  <li
+                    key={study.slug}
+                    className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-4"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-semibold tracking-tight">{study.client}</p>
+                      <Link
+                        href={`/case-studies/${study.slug}`}
+                        className="text-sm font-medium text-[var(--ss-blue)]"
+                      >
+                        Case study →
+                      </Link>
+                    </div>
+                    <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{study.evidence[0]}</p>
+                    <p className="mt-1 text-xs text-[var(--ss-ink-soft)]">{study.platform}</p>
+                  </li>
+                ))}
+              </ul>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">How a website ships</h2>
+              <ol className="mt-5 space-y-3">
+                {websiteDeliverySteps.map((step) => (
+                  <li
+                    key={step.label}
+                    className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm"
+                  >
+                    <span className="font-semibold text-[var(--ss-ink)]">{step.label}.</span>{" "}
+                    <span className="text-[var(--ss-ink-soft)]">{step.body}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : null}
+          {isAppPath ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                App / software proof we can stand behind
+              </h2>
+              <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+                We do not invent App Store case studies. These are live ShelfSEO software surfaces —
+                the same class of work as internal apps and commerce platforms.
+              </p>
+              <ul className="mt-5 space-y-3">
+                {appAdjacentPortfolioProof.map((item) => (
+                  <li
+                    key={item.href}
+                    className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-4"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-semibold tracking-tight">{item.title}</p>
+                      <Link href={item.href} className="text-sm font-medium text-[var(--ss-blue)]">
+                        Portfolio →
+                      </Link>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-[var(--ss-teal)]">{item.kind}</p>
+                    <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">How an app ships</h2>
+              <ol className="mt-5 space-y-3">
+                {appDeliverySteps.map((step) => (
+                  <li
+                    key={step.label}
+                    className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm"
+                  >
+                    <span className="font-semibold text-[var(--ss-ink)]">{step.label}.</span>{" "}
+                    <span className="text-[var(--ss-ink-soft)]">{step.body}</span>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : null}
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Related pages</h2>
           <ul className="mt-4 flex flex-wrap gap-3 text-sm">
             <li>
@@ -173,31 +301,68 @@ export function NationalLandingView({
                 NYC · NY · Nationwide
               </Link>
             </li>
-            <li>
-              <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
-                NYC SEO company
-              </Link>
-            </li>
-            <li>
-              <Link href="/seo/new-york" className="font-medium text-[var(--ss-blue)]">
-                New York SEO
-              </Link>
-            </li>
-            <li>
-              <Link href="/national-seo" className="font-medium text-[var(--ss-blue)]">
-                Nationwide SEO
-              </Link>
-            </li>
-            <li>
-              <Link href="/seo/local-seo" className="font-medium text-[var(--ss-blue)]">
-                Local SEO
-              </Link>
-            </li>
-            <li>
-              <Link href="/seo" className="font-medium text-[var(--ss-blue)]">
-                SEO services
-              </Link>
-            </li>
+            {isWebsitePath || isAppPath ? (
+              <>
+                <li>
+                  <Link href="/websites" className="font-medium text-[var(--ss-blue)]">
+                    Website packages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/mobile-apps" className="font-medium text-[var(--ss-blue)]">
+                    App packages
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/software-development" className="font-medium text-[var(--ss-blue)]">
+                    Custom software
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/hire-web-developer" className="font-medium text-[var(--ss-blue)]">
+                    Hire a web developer
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/usa-website-development" className="font-medium text-[var(--ss-blue)]">
+                    USA website development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/usa-app-development" className="font-medium text-[var(--ss-blue)]">
+                    USA app development
+                  </Link>
+                </li>
+              </>
+            ) : (
+              <>
+                <li>
+                  <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
+                    NYC SEO company
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/seo/new-york" className="font-medium text-[var(--ss-blue)]">
+                    New York SEO
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/national-seo" className="font-medium text-[var(--ss-blue)]">
+                    Nationwide SEO
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/seo/local-seo" className="font-medium text-[var(--ss-blue)]">
+                    Local SEO
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/seo" className="font-medium text-[var(--ss-blue)]">
+                    SEO services
+                  </Link>
+                </li>
+              </>
+            )}
           </ul>
         </div>
         <aside className="ss-card h-fit p-6">

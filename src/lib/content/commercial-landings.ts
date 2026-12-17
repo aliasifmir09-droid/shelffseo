@@ -10,7 +10,7 @@ export type CommercialLanding = {
   examples: string[];
   faqs: { q: string; a: string }[];
   related: string[];
-  intent: "seo" | "websites" | "local" | "ecommerce";
+  intent: "seo" | "websites" | "local" | "ecommerce" | "apps";
 };
 
 /**
@@ -610,21 +610,21 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-web-developer",
-    title: "Hire a web developer · ShelfSEO",
-    headline: "Hire a web developer who understands SEO and delivery",
+    title: "Hire a web developer · nationwide · ShelfSEO",
+    headline: "Hire a web developer who ships SEO-ready sites nationwide",
     description:
-      "Hire ShelfSEO for web development with SEO baked in: marketing sites, WordPress, Shopify, and custom Next.js builds—with call-back intake and clear scopes.",
-    eyebrow: "Hire web developer · NYC HQ",
+      "Hire ShelfSEO for nationwide web development with SEO baked in: marketing sites, WordPress, Shopify, and custom Next.js builds — published packages from $1,000, call-back intake, and clear scopes.",
+    eyebrow: "Hire web developer · NYC HQ · nationwide",
     bullets: [
-      "Fixed-scope website packages",
+      "Fixed-scope website packages from $1,000",
       "Custom development when templates are not enough",
       "SEO and analytics at launch",
       "Human approval before go-live",
-      "Maintenance options",
+      "U.S.-wide remote delivery from NYC",
     ],
     context:
-      "Hiring a developer is risky without scope. We define pages, integrations, and acceptance criteria up front.",
-    pricing: "Starter from $1,000 · custom quotes for apps and complex builds.",
+      "Nationwide “hire a web developer” searches reward teams that publish price, process, and live work. We define pages, integrations, and acceptance criteria up front — then call you back.",
+    pricing: "Starter from $1,000 · Growth $2,500–$5,000 · apps and complex builds quoted after a call.",
     examples: [
       "Endless hourly bills with no milestone plan",
       "Dev handoff missing redirects",
@@ -632,11 +632,21 @@ export const commercialLandings: CommercialLanding[] = [
     ],
     faqs: [
       {
-        q: "Do you build web apps?",
-        a: "Yes—custom software and app work is available under Corporate / software packages.",
+        q: "Do you build web apps and mobile apps?",
+        a: "Yes — custom software from $5,000 and mobile MVPs from $8,000, with website + SEO in the same company.",
+      },
+      {
+        q: "Do you work outside New York?",
+        a: "Yes. NYC is HQ; delivery is nationwide across the United States.",
       },
     ],
-    related: ["/custom-software-development", "/websites", "/web-design-agency"],
+    related: [
+      "/usa-website-development",
+      "/websites",
+      "/web-design-agency",
+      "/hire-app-developer",
+      "/software-development",
+    ],
     intent: "websites",
   },
   {
@@ -1103,6 +1113,171 @@ export const commercialLandings: CommercialLanding[] = [
     ],
     related: ["/web-design-agency", "/websites", "/website-design-cost"],
     intent: "websites",
+  },
+  {
+    path: "/nationwide-website-development",
+    title: "Nationwide website development",
+    headline: "Nationwide website development with published packages and live proof",
+    description:
+      "ShelfSEO delivers nationwide website development from NYC — Starter from $1,000, Growth and Corporate builds, SEO at launch, and live U.S. portfolio properties.",
+    eyebrow: "Nationwide website development · NYC HQ",
+    bullets: [
+      "U.S.-wide delivery",
+      "Starter · Growth · Corporate packages",
+      "SEO-ready launch checklist",
+      "Live ecommerce and national brand builds",
+      "Weekday call-backs — usually within minutes",
+    ],
+    context:
+      "Nationwide website development buyers compare transparency. We compete on published floors, shipping ability, and SEO ownership — not mystery retainers.",
+    pricing: "From $1,000 Starter · Growth from $2,500 · Corporate from $10,000+.",
+    examples: [
+      "Agencies that only design",
+      "Builders who skip redirects and analytics",
+      "No proof beyond stock mockups",
+    ],
+    faqs: [
+      {
+        q: "Can you rebuild an existing national site?",
+        a: "Yes — redesigns include SEO migration planning, redirects, and launch QA.",
+      },
+    ],
+    related: [
+      "/usa-website-development",
+      "/website-development",
+      "/hire-web-developer",
+      "/websites/starter",
+    ],
+    intent: "websites",
+  },
+  {
+    path: "/usa-web-development",
+    title: "USA web development company",
+    headline: "USA web development company for sites that convert and get found",
+    description:
+      "ShelfSEO is a USA web development company building Next.js, WordPress, Webflow, and Shopify sites with SEO foundations — nationwide from Jackson Heights, NY.",
+    eyebrow: "USA web development · NYC HQ",
+    bullets: [
+      "Modern stacks chosen per project",
+      "Published website packages",
+      "Ecommerce and custom options",
+      "Analytics and Search Console setup",
+      "Optional SEO Fix Sprint after launch",
+    ],
+    context:
+      "USA web development should mean clear scope and ownership. You keep the domain, CMS, and repo — we ship the site.",
+    pricing: "Starter from $1,000 · custom and ecommerce scoped on a call.",
+    examples: [
+      "Locked proprietary builders",
+      "No source handoff",
+      "SEO treated as an afterthought",
+    ],
+    faqs: [
+      {
+        q: "What stacks do you use?",
+        a: "Next.js for custom/performance sites; WordPress, Webflow, and Shopify when they fit the business.",
+      },
+    ],
+    related: ["/usa-website-development", "/websites", "/hire-web-developer", "/website-cost-estimator"],
+    intent: "websites",
+  },
+  {
+    path: "/hire-app-developer",
+    title: "Hire an app developer · nationwide",
+    headline: "Hire an app developer with published MVP floors from $8,000",
+    description:
+      "Hire ShelfSEO for nationwide iOS, Android, and cross-platform app development — MVP packages from $8,000, written scopes, store submission support, and website + SEO in the same company.",
+    eyebrow: "Hire app developer · NYC HQ · nationwide",
+    bullets: [
+      "MVP from $8,000–$15,000",
+      "Growth apps $15,000–$40,000",
+      "Booking, field/ops, commerce-lite patterns",
+      "You own repos and store accounts",
+      "Call-back intake for U.S. buyers",
+    ],
+    context:
+      "Hiring an app developer nationwide is risky without floors. We publish packages, scope MVPs tightly, and show adjacent live software proof — not invented App Store rankings.",
+    pricing: "MVP from $8,000 · larger products scoped after discovery.",
+    examples: [
+      "Open-ended hourly builds",
+      "No written acceptance criteria",
+      "Apps without an acquisition website",
+    ],
+    faqs: [
+      {
+        q: "Do you also build the marketing website?",
+        a: "Yes — Growth or Corporate websites plus SEO can ship beside the app.",
+      },
+    ],
+    related: [
+      "/usa-app-development",
+      "/mobile-apps",
+      "/mobile-app-development",
+      "/software-development",
+    ],
+    intent: "apps",
+  },
+  {
+    path: "/nationwide-app-development",
+    title: "Nationwide app development",
+    headline: "Nationwide app development for U.S. products that need a real MVP",
+    description:
+      "ShelfSEO provides nationwide app development — iPhone, Android, and cross-platform MVPs with published pricing, remote U.S. delivery, and optional website/SEO.",
+    eyebrow: "Nationwide app development",
+    bullets: [
+      "Published MVP floors",
+      "Discovery → build → store submission",
+      "Integrations and admin consoles",
+      "Honest software portfolio bridges",
+      "NYC engineering · U.S.-wide clients",
+    ],
+    context:
+      "Nationwide app development searches should land on clear packages. We compete on scope discipline and ownership, not vanity slides.",
+    pricing: "MVP from $8,000–$15,000 · Growth $15,000–$40,000 · Product from $40,000+.",
+    examples: [
+      "Agencies that refuse to quote before a paid discovery month",
+      "No store submission plan",
+      "Client never receives source control",
+    ],
+    faqs: [
+      {
+        q: "Native or cross-platform?",
+        a: "We recommend per project — React Native / Flutter for speed-to-MVP, native when the product requires it.",
+      },
+    ],
+    related: ["/usa-app-development", "/hire-app-developer", "/mobile-apps", "/websites"],
+    intent: "apps",
+  },
+  {
+    path: "/custom-web-app-development",
+    title: "Custom web app development",
+    headline: "Custom web app development for portals, SaaS MVPs, and ops tools",
+    description:
+      "ShelfSEO builds custom web apps for U.S. teams — client portals, internal dashboards, and SaaS MVPs from $5,000 — with maintainable stacks and nationwide delivery.",
+    eyebrow: "Custom web app development · nationwide",
+    bullets: [
+      "Portals, dashboards, and SaaS MVPs",
+      "From $5,000 after discovery",
+      "Auth, roles, and billing when needed",
+      "You own the codebase",
+      "Website + SEO available beside the product",
+    ],
+    context:
+      "Custom web apps fail when scope is fantasy. We ship the core workflow first, then expand — with written milestones.",
+    pricing: "Custom software commonly starts around $5,000–$25,000+ depending on workflow complexity.",
+    examples: [
+      "Spreadsheet chaos that needs a portal",
+      "Internal tools with no permissions model",
+      "SaaS ideas without a billable core loop",
+    ],
+    faqs: [
+      {
+        q: "Is this the same as a marketing website?",
+        a: "No — web apps include auth and workflows. Marketing sites are separate packages from $1,000.",
+      },
+    ],
+    related: ["/software-development", "/hire-app-developer", "/usa-app-development", "/websites"],
+    intent: "apps",
   },
 ];
 

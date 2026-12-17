@@ -5,14 +5,14 @@ const services = [
   {
     n: "01",
     title: "Websites",
-    summary: "Design and development for U.S. businesses.",
+    summary: "Nationwide web development with published packages from $1,000.",
     detail:
-      "SEO-ready foundations, ecommerce, redesigns, and corporate sites — built to convert and get found.",
-    forWhom: "Local businesses, growing brands, and corporate teams",
-    entry: "From $1,000 · Website Starter",
-    project: "Stevdan Prints · ecommerce storefront",
-    href: "/websites",
-    cta: "Explore websites",
+      "SEO-ready sites for U.S. businesses — Starter, Growth, Corporate, ecommerce, and redesigns — shipped with analytics, forms, and crawl foundations.",
+    forWhom: "Local businesses, nationwide brands, ecommerce, and corporate teams",
+    entry: "From $1,000 · Website Starter · USA delivery",
+    project: "Stevdan Prints · Petshiwu · JetAeris · Petalswift",
+    href: "/usa-website-development",
+    cta: "Nationwide websites",
   },
   {
     n: "02",
@@ -41,14 +41,14 @@ const services = [
   {
     n: "04",
     title: "Apps",
-    summary: "Mobile apps and digital products when growth needs more than a site.",
+    summary: "Nationwide app development — MVP floors from $8,000.",
     detail:
-      "iOS, Android, and custom product work that connects to your website and acquisition stack.",
-    forWhom: "Businesses ready for product-led growth",
-    entry: "Scoped after discovery · quote-based",
-    project: "Custom product builds · ask for examples",
-    href: "/mobile-apps",
-    cta: "Explore apps",
+      "iOS, Android, and cross-platform MVPs plus custom web apps and portals — with website + SEO in the same company when growth needs both.",
+    forWhom: "U.S. businesses ready for product-led growth",
+    entry: "MVP from $8,000 · Growth apps from $15,000",
+    project: "Petshiwu admin · Stevdan facility CMS · ask for MVP patterns",
+    href: "/usa-app-development",
+    cta: "Nationwide apps",
   },
 ];
 

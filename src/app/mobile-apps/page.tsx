@@ -20,9 +20,9 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/mobile-apps",
-  title: "Mobile app development — NYC & nationwide",
+  title: "Nationwide mobile app development — MVP from $8,000",
   description:
-    "iPhone, Android, and cross-platform apps from $8,000. Clear packages, process, stack, and ownership — ShelfSEO Jackson Heights HQ serving NYC and nationwide.",
+    "ShelfSEO builds iPhone, Android, and cross-platform apps for U.S. businesses — MVP from $8,000, clear packages, ownership, and website + SEO in the same company. NYC HQ · nationwide delivery.",
 });
 
 export default function Page() {
@@ -49,27 +49,27 @@ export default function Page() {
             <span className="font-mono text-[10px] text-white/35">×</span>
             <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
           </div>
-          <p className="ss-eyebrow">Mobile apps · NYC HQ · nationwide</p>
+          <p className="ss-eyebrow">Nationwide app development · NYC HQ · U.S. delivery</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Apps with published floors — not a mystery quote
+            Nationwide apps with published floors — MVP from $8,000
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            iPhone, Android, and cross-platform products with discovery, design,
-            build, store submission, and optional website + SEO beside the app.
-            Call {companyContact.phone}.
+            iPhone, Android, and cross-platform products for U.S. businesses —
+            discovery, design, build, store submission, and optional website + SEO
+            beside the app. Call {companyContact.phone}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/start-project?type=mobile-mvp"
+              href="/contact?intent=app-development#request-call"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Start an app project
+              Call me about an app
             </Link>
             <Link
-              href="/contact"
+              href="/usa-app-development"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Request a quote
+              USA app development
             </Link>
             <Link
               href="/websites/starter"

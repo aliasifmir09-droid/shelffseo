@@ -95,7 +95,10 @@ export const siteBlueprint: BlueprintPage[] = [
   { path: "/seo/ai-visibility-reporting", title: "AI visibility reporting", group: "ai", purpose: "AI reporting", priority: 0.75, wave: 2 },
 
   // —— Websites (59–79) ——
-  { path: "/website-development", title: "Website development", group: "websites", purpose: "Dev hub", priority: 0.85, wave: 2 },
+  { path: "/website-development", title: "Website development", group: "websites", purpose: "Dev hub", priority: 0.9, wave: 1 },
+  { path: "/usa-website-development", title: "USA website development", group: "websites", purpose: "Nationwide web dev", priority: 0.95, wave: 1 },
+  { path: "/usa-app-development", title: "USA app development", group: "development", purpose: "Nationwide apps", priority: 0.95, wave: 1 },
+  { path: "/mobile-app-development", title: "Mobile app development", group: "development", purpose: "App hub", priority: 0.9, wave: 1 },
   { path: "/websites/website-design", title: "Website design", group: "websites", purpose: "Design offer", priority: 0.75, wave: 2 },
   { path: "/website-redesign", title: "Website redesign", group: "websites", purpose: "Redesign + SEO continuity", priority: 0.8, wave: 2 },
   { path: "/websites", title: "SEO-first website development", group: "websites", purpose: "Website packages hub", priority: 0.9, wave: 1 },

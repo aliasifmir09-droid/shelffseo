@@ -18,9 +18,9 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/websites",
-  title: "SEO-first website development — NYC & nationwide",
+  title: "Nationwide website development — SEO-ready sites from $1,000",
   description:
-    "ShelfSEO builds SEO-ready websites from $1,000 in Jackson Heights, NYC — Starter, Growth, and Corporate packages with clear ownership, process, and SEO foundations nationwide.",
+    "ShelfSEO is a nationwide website development company based in NYC. Starter from $1,000, Growth and Corporate packages, ecommerce and custom builds — SEO foundations, clear ownership, U.S. delivery.",
 });
 
 export default function WebsitesPage() {
@@ -41,15 +41,18 @@ export default function WebsitesPage() {
         }}
       />
       <PageHero
-        eyebrow="SEO-first website development · NYC HQ · nationwide"
-        title="We design the website, fix the SEO, connect the data, and show you what improved"
-        description="ShelfSEO builds SEO-ready websites and digital products that are designed to be discovered, trusted, and improved over time — not just beautiful once. Jackson Heights HQ · (917) 460-5550."
+        eyebrow="Nationwide website development · NYC HQ · U.S. delivery"
+        title="SEO-ready websites for U.S. businesses that need more calls, leads, and sales"
+        description="ShelfSEO designs, builds, and launches websites that convert and get found — Starter from $1,000, Growth and Corporate packages, ecommerce and custom — with analytics, SEO foundations, and live nationwide portfolio proof. Jackson Heights HQ · (917) 460-5550."
         note={company.differentiation}
         showBuildCue
-        primaryCta={{ href: "/websites/starter", label: "Start my $1,000 website" }}
+        primaryCta={{
+          href: "/contact?intent=website-starter#request-call",
+          label: "Call me about a website",
+        }}
         secondaryCta={{
-          href: "/website-cost-estimator",
-          label: "Free cost estimator",
+          href: "/websites/starter",
+          label: "Website from $1,000",
         }}
       />
 

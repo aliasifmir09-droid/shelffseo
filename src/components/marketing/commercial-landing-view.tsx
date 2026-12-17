@@ -68,16 +68,32 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/contact#request-call"
+              href={
+                page.intent === "apps"
+                  ? "/contact?intent=app-development#request-call"
+                  : page.intent === "websites" || page.intent === "ecommerce"
+                    ? "/contact?intent=website-starter#request-call"
+                    : "/contact#request-call"
+              }
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
               We&apos;ll call you
             </Link>
             <Link
-              href="/free-seo-report"
+              href={
+                page.intent === "apps"
+                  ? "/mobile-apps"
+                  : page.intent === "websites"
+                    ? "/websites/starter"
+                    : "/free-seo-report"
+              }
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Free SEO report
+              {page.intent === "apps"
+                ? "View app packages"
+                : page.intent === "websites"
+                  ? "Website from $1,000"
+                  : "Free SEO report"}
             </Link>
           </div>
         </div>

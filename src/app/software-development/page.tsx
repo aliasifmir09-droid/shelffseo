@@ -8,9 +8,9 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/software-development",
-  title: "Custom software development — NYC & nationwide",
+  title: "Nationwide custom software development — from $5,000",
   description:
-    "Custom web apps, SaaS, portals, and internal tools from $5,000. Modern stacks, clear ownership, NYC HQ and nationwide delivery.",
+    "ShelfSEO builds custom web apps, SaaS MVPs, portals, and internal tools for U.S. teams from $5,000 — modern stacks, clear ownership, NYC HQ and nationwide delivery.",
 });
 
 export default function Page() {
@@ -37,27 +37,33 @@ export default function Page() {
             <span className="font-mono text-[10px] text-white/35">×</span>
             <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
           </div>
-          <p className="ss-eyebrow">Software · NYC HQ · nationwide</p>
+          <p className="ss-eyebrow">Nationwide software · NYC HQ · U.S. delivery</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Software Development
+            Custom software for U.S. teams that need portals, SaaS MVPs, and ops tools
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             Custom web apps, SaaS, portals, and internal tools on maintainable
-            stacks — with website and SEO partners in the same company. Call{" "}
-            {companyContact.phone}.
+            stacks — from $5,000 after discovery — with website and SEO in the same
+            company. Call {companyContact.phone}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/start-project?type=software"
+              href="/contact?intent=app-development#request-call"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Start a software project
+              Call me about software
             </Link>
             <Link
-              href="/contact"
+              href="/custom-web-app-development"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Request a quote
+              Custom web apps
+            </Link>
+            <Link
+              href="/mobile-apps"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Mobile app packages
             </Link>
           </div>
         </div>
