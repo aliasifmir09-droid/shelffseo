@@ -18,7 +18,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--ss-border)] bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/85">
+    <header className="ss-site-header relative sticky top-0 z-50 border-b border-[var(--ss-border)] bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/85">
       <div className="ss-container flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
         <BrandLogo size="sm" className="sm:hidden" />
         <BrandLogo size="md" className="hidden sm:inline-flex" />

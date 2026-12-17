@@ -20,10 +20,10 @@ const bootLines = [
 ];
 
 const glassCards = [
-  { tab: "GOOGLE", label: "Organic visibility", value: 72, note: "SAMPLE" },
-  { tab: "AI", label: "Answer mentions", value: 12, note: "SAMPLE" },
-  { tab: "LOCAL", label: "Local intent coverage", value: 64, note: "SAMPLE" },
-  { tab: "HEALTH", label: "Verified fixes", value: 18, note: "SAMPLE" },
+  { tab: "GOOGLE", label: "Organic visibility", value: 72, bar: 78, note: "SAMPLE" },
+  { tab: "AI", label: "Answer mentions", value: 12, bar: 48, note: "SAMPLE" },
+  { tab: "LOCAL", label: "Local intent coverage", value: 64, bar: 70, note: "SAMPLE" },
+  { tab: "HEALTH", label: "Verified fixes", value: 18, bar: 62, note: "SAMPLE" },
 ];
 
 const hudTicker = [
@@ -86,6 +86,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [counts, setCounts] = useState(glassCards.map(() => 0));
   const [tickerIndex, setTickerIndex] = useState(0);
+  const [clock, setClock] = useState("--:--:--");
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -184,6 +185,24 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     return () => window.clearInterval(tick);
   }, [phase, reducedMotion]);
 
+  useEffect(() => {
+    const format = () => {
+      const now = new Date();
+      setClock(
+        now.toLocaleTimeString("en-US", {
+          hour12: false,
+          timeZone: "America/New_York",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+      );
+    };
+    format();
+    const tick = window.setInterval(format, 1000);
+    return () => window.clearInterval(tick);
+  }, []);
+
   return (
     <section
       ref={stageRef}
@@ -192,8 +211,21 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       aria-label="ShelfSEO visibility agent"
     >
       <div className="ss-obs-grid absolute inset-0" aria-hidden />
+      <div className="ss-obs-grid ss-obs-grid-fine absolute inset-0" aria-hidden />
       <div className="ss-obs-glow absolute inset-0" aria-hidden />
       <div className="ss-obs-scan absolute inset-0" aria-hidden />
+      <div className="ss-obs-scanlines absolute inset-0" aria-hidden />
+      <div className="ss-obs-radar absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+      <div className="ss-obs-stream ss-obs-stream-left absolute bottom-16 left-3 hidden font-mono text-[9px] leading-4 text-[#60A5FA]/35 sm:block" aria-hidden>
+        {Array.from({ length: 10 }).map((_, i) => (
+          <p key={i}>{`0x${(0x4f00 + i * 37).toString(16).toUpperCase()} · SIG_${i + 1}`}</p>
+        ))}
+      </div>
+      <div className="ss-obs-stream ss-obs-stream-right absolute bottom-16 right-3 hidden font-mono text-[9px] leading-4 text-[#2DD4BF]/30 sm:block" aria-hidden>
+        {Array.from({ length: 10 }).map((_, i) => (
+          <p key={i}>{`PKT ${1200 + i * 17} · OK`}</p>
+        ))}
+      </div>
       {particles.map((particle, index) => (
         <span
           key={index}
@@ -213,19 +245,27 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         SHELFSEO
       </p>
 
+      {/* Digital HUD frame corners */}
+      <span className="ss-hud-corner ss-hud-tl" aria-hidden />
+      <span className="ss-hud-corner ss-hud-tr" aria-hidden />
+      <span className="ss-hud-corner ss-hud-bl" aria-hidden />
+      <span className="ss-hud-corner ss-hud-br" aria-hidden />
+
       {/* HUD corners */}
-      <div className="pointer-events-none absolute left-4 top-4 z-20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-6 sm:top-5">
-        <p>ShelfSEO · Visibility Agent</p>
-        <p className="mt-1 text-white/30">NYC · USA · V2.0</p>
+      <div className="pointer-events-none absolute left-5 top-5 z-20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-8 sm:top-6">
+        <p className="text-[#93C5FD]/80">ShelfSEO · Visibility Agent</p>
+        <p className="mt-1 text-white/30">NYC · USA · BUILD 2.0.4</p>
+        <p className="mt-1 text-white/25">SYS/{clock} ET</p>
       </div>
-      <div className="pointer-events-none absolute right-4 top-4 z-20 max-w-[220px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-6 sm:top-5">
-        <p className="inline-flex items-center gap-2">
+      <div className="pointer-events-none absolute right-5 top-5 z-20 max-w-[240px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6">
+        <p className="inline-flex items-center justify-end gap-2">
           <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-          Live · ET
+          <span className="text-[#22C55E]/90">Link live</span>
         </p>
         <p className="ss-obs-ticker mt-1 truncate text-white/35">
           {phase === "live" ? hudTicker[tickerIndex] : "Detected → Verified"}
         </p>
+        <p className="mt-1 text-white/25">UPLINK · SECURE</p>
       </div>
 
       <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
@@ -282,9 +322,16 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                   <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">
                     {card.label}
                   </p>
-                  <p className="mt-2 font-mono text-3xl font-semibold tracking-tight text-white">
+                  <p className="ss-obs-card-value mt-2 font-mono text-3xl font-semibold tracking-tight text-white">
                     {counts[index]}
                   </p>
+                  <div className="ss-obs-mini-bar mt-2">
+                    <span
+                      style={{
+                        width: `${Math.round((counts[index] / card.value) * card.bar)}%`,
+                      }}
+                    />
+                  </div>
                   <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#22C55E]/90">
                     {card.note}
                   </p>
