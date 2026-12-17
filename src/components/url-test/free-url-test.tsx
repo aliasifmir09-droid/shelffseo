@@ -16,6 +16,7 @@ import {
   applyLiveEvidenceToFeed,
   type LiveEvidenceReport,
 } from "@/lib/url-test/live-evidence";
+import type { MerchantFeedReport } from "@/lib/url-test/merchant-feed";
 import {
   combinedScanScore,
   mapScanIssues,
@@ -59,6 +60,7 @@ export function FreeUrlTest() {
 
   const [url, setUrl] = useState(initialUrl);
   const [compareUrl, setCompareUrl] = useState(rawCompareParam || "");
+  const [feedUrl, setFeedUrl] = useState(searchParams.get("feed") || "");
   const [result, setResult] = useState<UrlTestResult | null>(null);
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
@@ -72,11 +74,15 @@ export function FreeUrlTest() {
   const [compareLive, setCompareLive] = useState<LiveEvidenceReport | null>(
     null,
   );
+  const [merchantFeed, setMerchantFeed] = useState<MerchantFeedReport | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [agentPending, startAgent] = useTransition();
   const [livePending, startLive] = useTransition();
   const [comparePending, startCompare] = useTransition();
+  const [feedPending, startFeed] = useTransition();
 
   const isSampleScan =
     result?.mode === "demo" ||
@@ -88,6 +94,7 @@ export function FreeUrlTest() {
     setError(null);
     setCompareResult(null);
     setCompareLive(null);
+    setMerchantFeed(null);
     startTransition(async () => {
       try {
         const res = await fetch("/api/free-url-test", {
@@ -147,6 +154,28 @@ export function FreeUrlTest() {
       }
     });
 
+    startFeed(async () => {
+      try {
+        const res = await fetch("/api/ai-feed", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            url: nextUrl,
+            feedUrl: feedUrl.trim() || undefined,
+          }),
+        });
+        if (!res.ok) {
+          const err = (await res.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(err?.error || `AI feed failed (${res.status})`);
+        }
+        setMerchantFeed((await res.json()) as MerchantFeedReport);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "AI feed scan failed");
+      }
+    });
+
     const rival = compareUrl.trim();
     if (rival && rival !== nextUrl) {
       startCompare(async () => {
@@ -184,8 +213,11 @@ export function FreeUrlTest() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const busy = isPending || agentPending || livePending || comparePending;
-  const hasResults = Boolean(result || agentReady || liveEvidence);
+  const busy =
+    isPending || agentPending || livePending || comparePending || feedPending;
+  const hasResults = Boolean(
+    result || agentReady || liveEvidence || merchantFeed,
+  );
   const baseFeed = hasResults
     ? sampleAgenticFeedReport(
         agentReady?.url || result?.url || liveEvidence?.url || url,
@@ -199,6 +231,7 @@ export function FreeUrlTest() {
     agentReady,
     feed: feedReport,
     aiProfile: liveEvidence?.aiProfile ?? null,
+    merchantFeed,
   });
 
   const yourScore = combinedScanScore({
@@ -206,6 +239,7 @@ export function FreeUrlTest() {
     urlTest: result,
     feed: feedReport,
     liveEvidence,
+    merchantFeed,
   });
   const rivalScore =
     compareResult || compareLive
@@ -283,22 +317,41 @@ export function FreeUrlTest() {
             {busy ? "Checking…" : "Get free full report"}
           </Button>
         </div>
-        <div className="mt-3">
-          <label
-            htmlFor="shelfseo-compare-url"
-            className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]"
-          >
-            Optional — compare vs competitor URL
-          </label>
-          <Input
-            id="shelfseo-compare-url"
-            value={compareUrl}
-            onChange={(e) => setCompareUrl(e.target.value)}
-            placeholder="https://competitor.com"
-            autoComplete="off"
-            name="shelfseo-compare-url"
-            className="mt-1.5 h-10 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
-          />
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="shelfseo-feed-url"
+              className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]"
+            >
+              Optional — Merchant / ACP feed URL
+            </label>
+            <Input
+              id="shelfseo-feed-url"
+              value={feedUrl}
+              onChange={(e) => setFeedUrl(e.target.value)}
+              placeholder="https://…/products.tsv or /acp-feed.json"
+              autoComplete="off"
+              name="shelfseo-feed-url"
+              className="mt-1.5 h-10 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="shelfseo-compare-url"
+              className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]"
+            >
+              Optional — compare vs competitor URL
+            </label>
+            <Input
+              id="shelfseo-compare-url"
+              value={compareUrl}
+              onChange={(e) => setCompareUrl(e.target.value)}
+              placeholder="https://competitor.com"
+              autoComplete="off"
+              name="shelfseo-compare-url"
+              className="mt-1.5 h-10 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
+            />
+          </div>
         </div>
         <p className="mt-3 text-xs text-[#6B7C94]">
           Preview a{" "}
@@ -408,12 +461,14 @@ export function FreeUrlTest() {
               urlTest: result,
               feed: feedReport,
               liveEvidence,
+              merchantFeed,
             })}
             passedChecks={mapPassedChecks({
               agentReady,
               urlTest: result,
               feed: feedReport,
               liveEvidence,
+              merchantFeed,
             })}
             aiFeed={aiFeed}
             liveEvidence={liveEvidence}

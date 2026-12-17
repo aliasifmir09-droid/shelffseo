@@ -4,6 +4,7 @@ import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import type { AgenticFeedReport } from "@/lib/agentic/feed-validator";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
+import type { MerchantFeedReport } from "@/lib/url-test/merchant-feed";
 
 const RANKING_IMPACT: Record<string, string> = {
   ucp_manifest:
@@ -123,6 +124,18 @@ const RANKING_IMPACT: Record<string, string> = {
     "Deep-link files improve web→app handoff for agents and OS.",
   ai_product_schema:
     "Commerce pages need Product+Offer for shopping agents.",
+  feed_file_empty: "Unreadable feeds block ChatGPT Shopping / Merchant coverage.",
+  feed_file_missing: "Without a feed URL, Merchant/ACP coverage stays unknown.",
+  feed_file_unreachable: "Agents cannot ingest an unreachable feed.",
+  feed_file_blocked: "Private or invalid feed hosts cannot be audited.",
+  feed_file_gtin: "Missing GTINs weaken product matching.",
+  feed_file_freshness: "Missing updated_at weakens agent trust in stock/price.",
+  feed_page_price_parity:
+    "Price mismatches between feed and PDP cause agents to drop products.",
+  feed_page_stock_parity:
+    "Stock mismatches cause failed agent purchases.",
+  feed_page_schema_missing:
+    "Parity needs Product/Offer JSON-LD on the page plus a feed file.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -186,6 +199,15 @@ const FIX_PREVIEW: Record<string, string> = {
   ai_app_store_links: "Link App Store and Play listings…",
   ai_deep_links: "Publish apple-app-site-association / assetlinks.json…",
   ai_product_schema: "Emit Product + Offer from live catalog…",
+  feed_file_empty: "Ship ACP JSON or Merchant TSV with required columns…",
+  feed_file_missing: "Paste a public HTTPS Merchant/ACP feed URL…",
+  feed_file_unreachable: "Publish the feed on public HTTPS…",
+  feed_file_blocked: "Use a non-private public feed host…",
+  feed_file_gtin: "Import real GTINs into the feed…",
+  feed_file_freshness: "Add updated_at on ACP products…",
+  feed_page_price_parity: "Bind feed and Offer.price to one catalog source…",
+  feed_page_stock_parity: "Lock availability to live inventory everywhere…",
+  feed_page_schema_missing: "Add Product+Offer JSON-LD on the PDP…",
 };
 
 function rankingImpactFor(id: string): string {
@@ -223,8 +245,26 @@ export function mapScanIssues(input: {
   urlTest?: UrlTestResult | null;
   feed?: AgenticFeedReport | null;
   liveEvidence?: LiveEvidenceReport | null;
+  merchantFeed?: MerchantFeedReport | null;
 }): ScanIssueItem[] {
   const issues: ScanIssueItem[] = [];
+
+  if (input.merchantFeed) {
+    for (const issue of input.merchantFeed.issues) {
+      if (issue.status === "pass") continue;
+      if (issues.some((i) => i.id === issue.id)) continue;
+      issues.push({
+        id: issue.id,
+        title: issue.title,
+        rankingImpact: rankingImpactFor(issue.id),
+        freeSummary: issue.detail,
+        aiFixPreview: previewFor(issue.id),
+        unlockedFixText: issue.fix,
+        unlockedDevNote: `Merchant/ACP feed (${input.merchantFeed.mode})`,
+        severity: issue.severity,
+      });
+    }
+  }
 
   if (input.agentReady) {
     for (const check of input.agentReady.checks) {
@@ -345,6 +385,7 @@ export function combinedScanScore(input: {
   urlTest?: UrlTestResult | null;
   feed?: AgenticFeedReport | null;
   liveEvidence?: LiveEvidenceReport | null;
+  merchantFeed?: MerchantFeedReport | null;
 }): number {
   const parts: number[] = [];
   if (input.agentReady) parts.push(input.agentReady.agentReadinessScore);
@@ -353,6 +394,7 @@ export function combinedScanScore(input: {
   if (input.liveEvidence?.performance.performanceScore != null) {
     parts.push(input.liveEvidence.performance.performanceScore);
   }
+  if (input.merchantFeed) parts.push(input.merchantFeed.score);
   if (!parts.length) return 0;
   return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
 }

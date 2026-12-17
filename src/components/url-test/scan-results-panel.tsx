@@ -561,7 +561,7 @@ export function ScanResultsPanel({
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
               {
                 label: "AI readiness",
@@ -578,6 +578,11 @@ export function ScanResultsPanel({
                 value: aiFeed.siteScore,
                 hint:
                   aiFeed.schemaTypes.slice(0, 3).join(", ") || "JSON-LD profile",
+              },
+              {
+                label: "Merchant file",
+                value: aiFeed.merchantScore,
+                hint: `Format: ${aiFeed.merchantFormat}`,
               },
               {
                 label: "Combined AI",
@@ -602,6 +607,14 @@ export function ScanResultsPanel({
               </div>
             ))}
           </div>
+
+          {aiFeed.parityNotes.length ? (
+            <ul className="mt-4 space-y-1 text-xs text-[#4A5B73]">
+              {aiFeed.parityNotes.map((note) => (
+                <li key={note}>• {note}</li>
+              ))}
+            </ul>
+          ) : null}
 
           {aiFeed.programs.length > 0 ? (
             <div className="mt-4">

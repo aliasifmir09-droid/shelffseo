@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   buildAxpProductSummary,
+  buildLlmsJsonl,
   buildLlmsTxt,
 } from "@/lib/agentic/llms-txt";
 import type { ShelfSeoTool } from "@/lib/tools/catalog";
@@ -13,10 +14,11 @@ import { cn } from "@/lib/utils";
 
 export function LlmsTxtTool({ tool }: { tool: ShelfSeoTool }) {
   const llms = buildLlmsTxt();
+  const jsonl = buildLlmsJsonl();
   const axp = buildAxpProductSummary();
-  const [copied, setCopied] = useState<"llms" | "axp" | null>(null);
+  const [copied, setCopied] = useState<"llms" | "jsonl" | "axp" | null>(null);
 
-  async function copy(kind: "llms" | "axp", text: string) {
+  async function copy(kind: "llms" | "jsonl" | "axp", text: string) {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(kind);
@@ -43,10 +45,10 @@ export function LlmsTxtTool({ tool }: { tool: ShelfSeoTool }) {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>
         <Badge variant="outline" className="mt-3 font-mono text-[10px]">
-          sample · props-bound
+          sample · props-bound · never invent GTIN/price/returns
         </Badge>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
           <section className="overflow-hidden rounded-xl border border-[#C5D3E8] bg-white/95">
             <div className="flex items-center justify-between border-b border-[#C5D3E8] px-4 py-2">
               <span className="font-mono text-[11px] text-[#4A5B73]">
@@ -63,6 +65,25 @@ export function LlmsTxtTool({ tool }: { tool: ShelfSeoTool }) {
             </div>
             <pre className="max-h-[420px] overflow-auto p-4 font-mono text-[11px] leading-relaxed text-[#07111F]">
               {llms}
+            </pre>
+          </section>
+
+          <section className="overflow-hidden rounded-xl border border-[#C5D3E8] bg-white/95">
+            <div className="flex items-center justify-between border-b border-[#C5D3E8] px-4 py-2">
+              <span className="font-mono text-[11px] text-[#4A5B73]">
+                public/llms.jsonl
+              </span>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-7 rounded-md text-xs"
+                onClick={() => copy("jsonl", jsonl)}
+              >
+                {copied === "jsonl" ? "Copied" : "Copy"}
+              </Button>
+            </div>
+            <pre className="max-h-[420px] overflow-auto p-4 font-mono text-[11px] leading-relaxed text-[#07111F]">
+              {jsonl}
             </pre>
           </section>
 
@@ -94,13 +115,13 @@ export function LlmsTxtTool({ tool }: { tool: ShelfSeoTool }) {
             Push as GitHub PR
           </Link>
           <Link
-            href="/workspace?tab=studio"
+            href="/free-seo-report"
             className={cn(
               buttonVariants({ size: "sm", variant: "outline" }),
               "rounded-md",
             )}
           >
-            Open studio
+            Free report + feed URL
           </Link>
         </div>
       </div>

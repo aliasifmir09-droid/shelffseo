@@ -928,13 +928,14 @@ export const tools: ShelfSeoTool[] = [
   },
   {
     slug: "llms-txt-generator",
-    name: "/llms.txt & Agent-Ready Page (AXP)",
+    name: "/llms.txt, llms.jsonl & Agent-Ready Page (AXP)",
     suiteEquivalent: "— (ShelfSEO exclusive · AXP)",
     category: "agentic",
     summary:
-      "Auto-generate /llms.txt plus clean machine-readable product summaries so AI crawlers extract accurate specs and pricing without bloated theme HTML.",
+      "Auto-generate /llms.txt, llms.jsonl product lines, and AXP summaries so AI crawlers extract accurate specs and pricing without bloated theme HTML.",
     dataforseo: ["on_page/instant_pages"],
-    codeHook: "Create public/llms.txt + AXP product summaries bound to catalog props.",
+    codeHook:
+      "Create public/llms.txt + llms.jsonl + AXP product summaries bound to catalog props.",
   },
   {
     slug: "hallucination-guard",

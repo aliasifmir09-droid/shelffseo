@@ -71,3 +71,42 @@ export function buildAxpProductSummary(): string {
     2,
   );
 }
+
+/** One JSON object per line for AI crawlers — catalog-bound only. */
+export function buildLlmsJsonl(opts?: {
+  brand?: string;
+  origin?: string;
+}): string {
+  const brand = opts?.brand ?? "Northline Outdoors";
+  const origin = opts?.origin ?? "https://shop.northline.example";
+  const p = meridianTrailShoe;
+  const lines = [
+    {
+      "@type": "Organization",
+      name: brand,
+      url: `${origin}/`,
+    },
+    {
+      "@type": "Product",
+      name: p.name,
+      brand: p.brand,
+      sku: p.sku,
+      url: `${origin}/products/${p.slug}`,
+      category: p.categoryPath.join(" > "),
+      offers: {
+        "@type": "Offer",
+        price: p.price,
+        priceCurrency: p.currency,
+        availability: `https://schema.org/${p.availability}`,
+      },
+      missingDataTodos: ["GTIN from Merchant feed", "Exact return window days"],
+    },
+    {
+      "@type": "WebPage",
+      name: "Refund policy",
+      url: `${origin}/policies/refund-policy`,
+      note: "Link real policy pages — never invent return windows.",
+    },
+  ];
+  return lines.map((row) => JSON.stringify(row)).join("\n") + "\n";
+}

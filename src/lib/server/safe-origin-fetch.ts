@@ -294,6 +294,86 @@ export async function safeSameHostFetch(input: {
   throw new Error("Too many redirects");
 }
 
+/**
+ * SSRF-safe GET of any user-submitted public https URL (e.g. Merchant/ACP feed).
+ * Blocks private DNS, credentials, non-http(s), and caps body size.
+ */
+export async function safePublicHttpsFetch(input: {
+  url: string;
+  maxBytes?: number;
+}): Promise<SafeFetchResult> {
+  let current = new URL(input.url);
+  if (current.protocol !== "https:" && current.protocol !== "http:") {
+    throw new Error("Only http/https allowed");
+  }
+  if (current.username || current.password) throw new Error("Credentials not allowed");
+  if (current.port && current.port !== "80" && current.port !== "443") {
+    throw new Error("Non-standard ports blocked");
+  }
+  await assertPublicHostname(current.hostname);
+
+  const maxBytes = input.maxBytes ?? 512_000;
+
+  for (let i = 0; i <= MAX_REDIRECTS; i += 1) {
+    await assertPublicHostname(current.hostname);
+    if (current.protocol !== "https:" && current.protocol !== "http:") {
+      throw new Error("Only http/https allowed");
+    }
+    if (current.username || current.password) throw new Error("Credentials not allowed");
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(current.toString(), {
+        method: "GET",
+        redirect: "manual",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "ShelfSEO-FeedParse/1.0 (+https://www.shelfseo.com)",
+          Accept: "application/json,text/csv,text/tab-separated-values,text/plain,*/*",
+        },
+      });
+
+      if ([301, 302, 303, 307, 308].includes(res.status)) {
+        const loc = res.headers.get("location");
+        if (!loc) {
+          return {
+            ok: false,
+            status: res.status,
+            finalUrl: current.toString(),
+            contentType: res.headers.get("content-type") || "",
+            bodyText: "",
+            truncated: false,
+            headers: collectResponseHeaders(res),
+          };
+        }
+        current = new URL(loc, current);
+        continue;
+      }
+
+      const contentType = res.headers.get("content-type") || "";
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const truncated = buf.byteLength > maxBytes;
+      const slice = truncated ? buf.slice(0, maxBytes) : buf;
+      const bodyText = new TextDecoder("utf-8", { fatal: false }).decode(slice);
+
+      return {
+        ok: res.ok,
+        status: res.status,
+        finalUrl: current.toString(),
+        contentType,
+        bodyText,
+        truncated,
+        headers: collectResponseHeaders(res),
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  throw new Error("Too many redirects");
+}
+
 export function isFictionalOrDemoHost(hostname: string): boolean {
   const h = hostname.toLowerCase();
   return (

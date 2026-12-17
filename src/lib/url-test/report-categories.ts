@@ -4,6 +4,7 @@ import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import type { AgenticFeedReport } from "@/lib/agentic/feed-validator";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
+import type { MerchantFeedReport } from "@/lib/url-test/merchant-feed";
 
 export type ReportCategoryId =
   | "onpage"
@@ -80,7 +81,9 @@ function categoryForIssueId(id: string): ReportCategoryId {
     key.includes("freshness") ||
     key.includes("llms_jsonl") ||
     key.includes("surface_consistency") ||
-    key.includes("price_minor")
+    key.includes("price_minor") ||
+    key.includes("feed_file") ||
+    key.includes("feed_page")
   ) {
     return "schema_ai";
   }
@@ -164,8 +167,16 @@ export function mapPassedChecks(input: {
   urlTest?: UrlTestResult | null;
   feed?: AgenticFeedReport | null;
   liveEvidence?: LiveEvidenceReport | null;
+  merchantFeed?: MerchantFeedReport | null;
 }): PassedCheck[] {
   const passed: PassedCheck[] = [];
+
+  if (input.merchantFeed) {
+    for (const item of input.merchantFeed.passed) {
+      if (passed.some((p) => p.id === item.id)) continue;
+      passed.push(item);
+    }
+  }
 
   if (input.urlTest) {
     for (const issue of input.urlTest.issues) {

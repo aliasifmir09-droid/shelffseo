@@ -208,16 +208,21 @@ export function downloadFreeReportPdf(input: {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text(
-      `AI readiness ${input.aiFeed.agentScore}/100 · Feed ${input.aiFeed.feedScore}/100 · Site/app ${input.aiFeed.siteScore}/100 · Combined ${input.aiFeed.combinedScore}/100`,
+      `AI readiness ${input.aiFeed.agentScore}/100 · Feed ${input.aiFeed.feedScore}/100 · Site/app ${input.aiFeed.siteScore}/100 · Merchant ${input.aiFeed.merchantScore}/100 · Combined ${input.aiFeed.combinedScore}/100`,
       margin,
       y,
     );
     y += 5;
     doc.text(
-      `Profile: ${input.aiFeed.siteKind} · Schema: ${input.aiFeed.schemaTypes.slice(0, 6).join(", ") || "none"}`,
+      `Profile: ${input.aiFeed.siteKind} · Merchant format: ${input.aiFeed.merchantFormat} · Schema: ${input.aiFeed.schemaTypes.slice(0, 6).join(", ") || "none"}`,
       margin,
       y,
     );
+    for (const note of input.aiFeed.parityNotes.slice(0, 3)) {
+      y = ensureSpace(doc, y, 5);
+      y += 4.5;
+      doc.text(`Parity: ${note}`, margin, y);
+    }
     y += 5;
     doc.text(
       `Agents can buy: ${input.aiFeed.agentCanBuy ? "Ready" : "Blocked"} · Protocols: ${input.aiFeed.protocolTargets.join(", ")} · Gaps: ${input.aiFeed.openFeedGaps}`,
