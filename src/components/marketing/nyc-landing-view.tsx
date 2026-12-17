@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { GeoFaq } from "@/components/marketing/geo-faq";
 import { GeoServiceBand } from "@/components/marketing/geo-service-band";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { PageHero } from "@/components/marketing/page-hero";
 import type { NycLanding } from "@/lib/content/nyc-landings";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { breadcrumbJsonLd } from "@/lib/seo/site";
-import { geoServiceFaqJsonLd, localBusinessJsonLd } from "@/lib/seo/geo";
+import { geoServiceFaqJsonLd } from "@/lib/seo/geo";
 
 export function NycLandingView({ page }: { page: NycLanding }) {
   const jsonLd = [
@@ -14,7 +15,6 @@ export function NycLandingView({ page }: { page: NycLanding }) {
       { name: "Locations", path: "/locations" },
       { name: page.title, path: page.path },
     ]),
-    localBusinessJsonLd(),
     geoServiceFaqJsonLd(),
   ];
 
@@ -130,6 +130,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
           </div>
         </aside>
       </section>
+      <GeoFaq />
     </div>
   );
 }

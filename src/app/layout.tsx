@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shelfseo.com"),
   title: {
-    default: "ShelfSEO — Websites, SEO, and apps for U.S. businesses",
+    default: "ShelfSEO — SEO company for NYC, New York & nationwide",
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO is a U.S. website, SEO, and app development agency. SEO-ready websites, Google and AI search visibility, and mobile apps for growing businesses.",
+    "ShelfSEO is an SEO company based in New York City. Rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   creator: "ShelfSEO",
@@ -47,15 +47,15 @@ export const metadata: Metadata = {
     url: "https://www.shelfseo.com",
     siteName: "ShelfSEO",
     locale: "en_US",
-    title: "ShelfSEO — Websites, SEO, and apps for U.S. businesses",
+    title: "ShelfSEO — SEO company for NYC, New York & nationwide",
     description:
-      "SEO-ready websites, measurable SEO (including AI search visibility), and custom apps for local businesses, growing brands, and corporate teams.",
+      "SEO company in NYC helping businesses rank in New York City, across New York, and nationwide — websites, Google SEO, and AI search visibility.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ShelfSEO — Websites, SEO, and apps for U.S. businesses",
+    title: "ShelfSEO — SEO company for NYC, New York & nationwide",
     description:
-      "SEO-ready websites, measurable SEO (including AI search visibility), and custom apps for local businesses, growing brands, and corporate teams.",
+      "SEO company in NYC helping businesses rank in New York City, across New York, and nationwide — websites, Google SEO, and AI search visibility.",
   },
   icons: {
     icon: [{ url: "/brand/logo.svg", type: "image/svg+xml" }],

@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "Digital experiences built to be found — websites, SEO, AI visibility",
+  title: "SEO company for NYC, New York & nationwide",
   description: company.positioning,
 });
 

@@ -1,21 +1,21 @@
 export const company = {
   name: "ShelfSEO",
-  tagline: "Websites, SEO, and apps for businesses across the United States.",
+  tagline: "SEO company for NYC, New York, and nationwide growth.",
   positioning:
-    "ShelfSEO is a U.S. website, SEO, and app development agency. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps and digital products.",
+    "ShelfSEO is an SEO company and website agency based in New York City. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility.",
   differentiation:
     "We design the website, improve the SEO, and build the app or product when growth needs more than a site — then show what improved.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO designs SEO-ready websites, improves Google and AI search visibility, and builds mobile apps and digital products that help U.S. businesses grow.",
+    "ShelfSEO is a nationwide SEO company based in NYC. We design SEO-ready websites, improve Google and AI search visibility, and build digital products that help U.S. businesses grow.",
   footerMessage:
-    "ShelfSEO is a U.S. website, SEO, and app development agency based in New York. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps for local businesses, growing brands, and corporate teams.",
+    "ShelfSEO is an SEO company headquartered in Jackson Heights, Queens (NYC). We help businesses rank in New York City, across New York, and nationwide — with SEO-ready websites, measurable SEO, and clear reporting.",
   supporting:
     "Start with a website, an SEO audit, or an app conversation — clear packaging, clear pricing ranges, and Detected → Verified reporting for SEO work.",
-  heroHeadline: "Digital experiences built to be found.",
+  heroHeadline: "The SEO company for NYC, New York, and nationwide.",
   heroSubheadline:
-    "ShelfSEO designs websites, improves SEO, and builds AI-visible digital experiences for businesses across the United States.",
+    "ShelfSEO builds SEO-ready websites and ranking programs so customers find you in Google and AI search — from our New York City headquarters.",
   coreMessage:
     "Primary services: websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
   developmentSupportMessage:

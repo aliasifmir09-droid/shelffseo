@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GeoFaq } from "@/components/marketing/geo-faq";
 import { GeoServiceBand } from "@/components/marketing/geo-service-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { PageHero } from "@/components/marketing/page-hero";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
-import { GEO_PILLARS, geoServiceFaqJsonLd, localBusinessJsonLd } from "@/lib/seo/geo";
+import { GEO_PILLARS, geoServiceFaqJsonLd } from "@/lib/seo/geo";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const related = [
+  { href: "/queens-seo", label: "Queens SEO (HQ)" },
   { href: "/manhattan-seo", label: "Manhattan SEO" },
   { href: "/brooklyn-seo", label: "Brooklyn SEO" },
   { href: "/nyc-local-seo", label: "NYC local SEO" },
@@ -29,7 +31,6 @@ export default function LocationsPage() {
       { name: "Home", path: "/" },
       { name: "Locations", path: "/locations" },
     ]),
-    localBusinessJsonLd(),
     geoServiceFaqJsonLd(),
   ];
 
@@ -123,6 +124,7 @@ export default function LocationsPage() {
           </dl>
         </div>
       </section>
+      <GeoFaq />
     </MarketingShell>
   );
 }

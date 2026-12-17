@@ -85,6 +85,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/usa-seo-services", label: "USA SEO services" },
       { href: "/manhattan-seo", label: "Manhattan SEO" },
       { href: "/brooklyn-seo", label: "Brooklyn SEO" },
+      { href: "/queens-seo", label: "Queens SEO" },
     ],
   },
   {

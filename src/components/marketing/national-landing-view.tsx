@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { GeoFaq } from "@/components/marketing/geo-faq";
 import { GeoServiceBand } from "@/components/marketing/geo-service-band";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { PageHero } from "@/components/marketing/page-hero";
 import type { NationalLanding } from "@/lib/content/national-landings";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
-import { geoServiceFaqJsonLd, localBusinessJsonLd } from "@/lib/seo/geo";
+import { geoServiceFaqJsonLd } from "@/lib/seo/geo";
 import { breadcrumbJsonLd } from "@/lib/seo/site";
 
 export function NationalLandingView({
@@ -32,7 +33,7 @@ export function NationalLandingView({
       { name: "Locations", path: "/locations" },
       { name: page.title, path: page.path },
     ]),
-    ...(showGeo ? [localBusinessJsonLd(), geoServiceFaqJsonLd()] : []),
+    ...(showGeo ? [geoServiceFaqJsonLd()] : []),
   ];
 
   return (
@@ -154,6 +155,7 @@ export function NationalLandingView({
           </div>
         </aside>
       </section>
+      {showGeo ? <GeoFaq /> : null}
     </>
   );
 }

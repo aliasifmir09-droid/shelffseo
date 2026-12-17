@@ -109,12 +109,15 @@ export function localBusinessJsonLd() {
         availableLanguage: ["English"],
       },
     ],
-    sameAs: [
-      "https://www.petshiwu.com",
-      "https://www.petalswift.com",
-      "https://www.jetaeris.com",
-      "https://www.stevdanprints.com",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
     ],
+    sameAs: [SITE_HOST],
   };
 }
 

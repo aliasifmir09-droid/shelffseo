@@ -18,11 +18,11 @@ export const nycLandings: NycLanding[] = [
     title: "NYC SEO company & agency",
     headline: "NYC SEO company for businesses that need to rank in New York City",
     description:
-      "ShelfSEO is an SEO company in NYC (Jackson Heights, Queens). We audit your site, fix the highest-impact ranking problems, and prove what improved — for professional services and growing businesses across New York City, New York State, and nationwide.",
+      "ShelfSEO is an SEO company in NYC (Jackson Heights, Queens). We audit your site, fix the highest-impact ranking problems, and prove what improved — for professional services and growing businesses across New York City, New York State, and nationwide. Customers searching for an SEO company in NYC need clear process, local market understanding, and proof — not vague retainers.",
     audience:
       "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that want to compete for page-one visibility in New York City search.",
     behavior:
-      "New York searchers compare quickly on mobile, often with borough and neighborhood modifiers. Dense Maps competition means NAP consistency, service clarity, and fast CTAs matter as much as rankings. ShelfSEO builds for that reality.",
+      "New York searchers compare quickly on mobile, often with borough and neighborhood modifiers. Dense Maps competition means NAP consistency, service clarity, and fast CTAs matter as much as rankings. ShelfSEO builds for that reality: Detected → Verified reporting, borough-aware architecture, and websites designed to convert the click.",
     examples: [
       "Midtown professional firm with thin practice pages and weak intake forms",
       "Brooklyn contractor ranking for brand only with buried click-to-call",
@@ -76,7 +76,33 @@ export const nycLandings: NycLanding[] = [
     behavior: "Brooklyn searches frequently include neighborhood modifiers. Service-area pages and GBP hygiene outperform generic citywide copy.",
     examples: ["Park Slope practice with thin treatment pages", "Contractor covering multiple Brooklyn neighborhoods from one homepage", "Retailer with strong Instagram traffic but weak local SEO"],
     services: ["Neighborhood and service-area pages", "Google Business Profile support", "SEO Starter or redesign", "SEO Fix Sprint", "Monthly local growth"],
-    pricing: "Starter from $1,000 \u00b7 Local SEO $750\u2013$2,000 \u00b7 Fix Sprint $500\u2013$1,500.",
+    pricing: "Starter from $1,000 · Local SEO $750–$2,000 · Fix Sprint $500–$1,500.",
+    cta: "Get a free local SEO review",
+    ctaHref: "/audit",
+  },
+  {
+    path: "/queens-seo",
+    title: "Queens SEO company",
+    headline: "Queens SEO company — Jackson Heights HQ for local ranking",
+    description:
+      "ShelfSEO is an SEO company headquartered in Jackson Heights, Queens. We help Queens and NYC businesses rank with local SEO, SEO-ready websites, Google Business Profile alignment, and AI search visibility.",
+    audience:
+      "Queens clinics, law firms, contractors, restaurants, real estate, and multi-location brands that need neighborhood + borough visibility.",
+    behavior:
+      "Queens searchers use neighborhood and borough modifiers heavily. Consistent NAP at Jackson Heights HQ, clear service pages, and mobile CTAs win over thin citywide copy.",
+    examples: [
+      "Jackson Heights practice with weak Google Business Profile categories",
+      "Astoria contractor ranking for brand only",
+      "Flushing multi-language business with English-only SEO pages",
+    ],
+    services: [
+      "Queens neighborhood and service-area SEO",
+      "Google Business Profile + NAP alignment",
+      "SEO Starter Website from $1,000",
+      "SEO Fix Sprint",
+      "Monthly local growth with Detected → Verified reporting",
+    ],
+    pricing: "Starter from $1,000 · Local SEO $750–$2,000 · Fix Sprint $500–$1,500.",
     cta: "Get a free local SEO review",
     ctaHref: "/audit",
   },

@@ -56,7 +56,9 @@ export function GeoServiceBand({ active, compact = false }: Props) {
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
                   {pillar.label}
                 </p>
-                <h2 className="mt-2 text-base font-semibold tracking-tight">{pillar.title}</h2>
+                <p className="mt-2 text-base font-semibold tracking-tight text-[var(--ss-ink)]">
+                  {pillar.title}
+                </p>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
                   {pillar.summary}
                 </p>

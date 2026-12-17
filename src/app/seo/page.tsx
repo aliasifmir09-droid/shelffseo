@@ -6,10 +6,33 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/seo",
-  title: "SEO services — Google rankings and AI search reach",
+  title: "SEO services — NYC, New York & nationwide SEO company",
   description:
-    "ShelfSEO SEO services: audits, Fix Sprints, local and national SEO, AI search visibility, technical SEO, and SEO-first websites for max reach.",
+    "ShelfSEO is an SEO company in NYC. Audits, Fix Sprints, local and national SEO, AI search visibility, and SEO-first websites for businesses in New York and nationwide.",
 });
+
+const geoPillars = [
+  {
+    href: "/nyc-seo-agency",
+    name: "NYC SEO company",
+    detail: "Rank in New York City — borough, Maps, and professional-service SEO.",
+  },
+  {
+    href: "/seo/new-york",
+    name: "New York SEO company",
+    detail: "SEO for New York businesses metro-wide and statewide.",
+  },
+  {
+    href: "/national-seo",
+    name: "Nationwide SEO company",
+    detail: "National SEO programs for brands competing across the U.S.",
+  },
+  {
+    href: "/locations",
+    name: "All locations",
+    detail: "NYC · New York · Nationwide coverage hub.",
+  },
+];
 
 const primary = [
   {
@@ -54,13 +77,13 @@ export default function Page() {
           <span className="font-mono text-[10px] text-white/35">×</span>
           <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
         </div>
-          <p className="ss-eyebrow">SEO company · max reach</p>
+          <p className="ss-eyebrow">SEO company · NYC · New York · Nationwide</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            SEO services that maximize Google and AI search reach
+            SEO services for businesses that need to rank in NYC, New York, and nationwide
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            ShelfSEO is an SEO agency. We grow rankings, AI answer visibility, and leads — with
-            Detected → Verified reporting so you see what improved.
+            ShelfSEO is an SEO company based in New York City. We grow rankings, AI answer
+            visibility, and leads — with Detected → Verified reporting so you see what improved.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -86,6 +109,26 @@ export default function Page() {
       </section>
 
       <section className="ss-container py-14">
+        <h2 className="text-2xl font-semibold tracking-tight">Where we help you rank</h2>
+        <p className="mt-3 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
+          Start with the market you need to win, then add audits, local programs, or national
+          retainers.
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {geoPillars.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="ss-card block p-5 hover:border-[var(--ss-blue)]"
+            >
+              <h3 className="text-lg font-semibold tracking-tight">{item.name}</h3>
+              <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{item.detail}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="ss-container pb-14">
         <h2 className="text-2xl font-semibold tracking-tight">Core SEO + AI reach offers</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {primary.map((item) => (

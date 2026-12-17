@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ShelfSEO — Websites, SEO, and apps for U.S. businesses";
+export const alt = "ShelfSEO — SEO company for NYC, New York & nationwide";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,10 +54,10 @@ export default function OpenGraphImage() {
               marginBottom: 16,
             }}
           >
-            Websites, SEO, and apps for U.S. businesses.
+            SEO company for NYC, New York & nationwide.
           </div>
           <div style={{ fontSize: 26, color: "rgba(255,255,255,0.72)", maxWidth: 820 }}>
-            SEO-ready websites, measurable SEO, and custom apps — with clear reporting.
+            Rank in Google and AI search with SEO-ready websites and measurable reporting.
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 20, color: "rgba(255,255,255,0.55)" }}>

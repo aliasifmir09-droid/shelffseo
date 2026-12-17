@@ -9,14 +9,41 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
-  title: "Contact ShelfSEO",
+  title: "Contact ShelfSEO — SEO company in NYC",
   description:
-    "Request a website and SEO review, national SEO assessment, or corporate growth assessment. Book a consultation when the calendar is connected.",
+    "Contact ShelfSEO in Jackson Heights, NYC. Call (917) 460-5550 or request a website and SEO review for New York and nationwide programs.",
 });
 
 export default function ContactPage() {
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact ShelfSEO",
+    url: "https://www.shelfseo.com/contact",
+    description:
+      "Contact ShelfSEO — SEO company in NYC for New York and nationwide SEO programs.",
+    mainEntity: {
+      "@type": "Organization",
+      name: "ShelfSEO",
+      telephone: "+19174605550",
+      email: companyContact.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: companyContact.streetAddress,
+        addressLocality: companyContact.addressLocality,
+        addressRegion: companyContact.addressRegion,
+        postalCode: companyContact.postalCode,
+        addressCountry: "US",
+      },
+    },
+  };
+
   return (
     <MarketingShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
       <section className="ss-page-hero">
         <div className="ss-container py-14">
         <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
@@ -24,9 +51,9 @@ export default function ContactPage() {
           <span className="font-mono text-[10px] text-white/35">×</span>
           <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
         </div>
-          <p className="ss-eyebrow">Contact</p>
+          <p className="ss-eyebrow">Contact · SEO company NYC</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Tell us what you need — book or send a project brief
+            Contact ShelfSEO — NYC SEO company for New York and nationwide
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             {company.nationwidePositioning}

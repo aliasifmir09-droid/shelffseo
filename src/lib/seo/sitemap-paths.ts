@@ -54,9 +54,13 @@ export function canonicalSitemapPaths(): {
   // Geo ranking hubs — NYC / New York / Nationwide first.
   add("/locations", 0.95, "weekly");
   add("/nyc-seo-agency", 0.95, "weekly");
+  add("/queens-seo", 0.9, "weekly");
   add("/seo/new-york", 0.95, "weekly");
   add("/national-seo", 0.95, "weekly");
   add("/usa-seo-services", 0.9, "weekly");
+  add("/about", 0.85, "monthly");
+  add("/contact", 0.85, "monthly");
+  add("/seo", 0.9, "weekly");
 
   // Selective city pages already in product — keep a focused set, not every auto city.
   for (const path of [
