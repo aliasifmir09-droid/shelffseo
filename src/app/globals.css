@@ -3076,14 +3076,120 @@
     min-height: 1.2em;
   }
 
-  @media (max-width: 640px) {
-    .ss-digital-dock {
-      right: 10px;
-      bottom: 10px;
-      width: min(240px, calc(100vw - 20px));
-      padding: 8px 10px;
+  /* —— Mobile-friendly homepage actions + clarity —— */
+  .ss-mobile-action-bar {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .ss-mobile-home {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
     }
 
+    .ss-mobile-action-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(7, 11, 20, 0.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .ss-mobile-action-bar-btn {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    .ss-mobile-action-bar-call {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    .ss-mobile-action-bar-report {
+      background: #fff;
+      color: #0b1220;
+    }
+
+    .ss-mobile-action-bar-site {
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      background: rgba(37, 99, 235, 0.2);
+      color: #dbeafe;
+    }
+
+    .ss-digital-dock,
+    .ss-digital-pointer {
+      display: none !important;
+    }
+
+    .ss-observatory {
+      min-height: auto;
+    }
+
+    .ss-obs-cards,
+    .ss-obs-beams,
+    .ss-obs-orbit,
+    .ss-obs-radar,
+    .ss-obs-stream,
+    .ss-obs-wordmark,
+    .ss-obs-burst,
+    .ss-obs-shockwave {
+      display: none !important;
+    }
+
+    .ss-obs-core {
+      width: min(210px, 68vw);
+      height: min(210px, 68vw);
+    }
+
+    .ss-obs-desktops.is-live {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .ss-obs-desktops.is-live .ss-obs-desktop:nth-child(n + 2) {
+      display: none;
+    }
+
+    .ss-work-hud {
+      display: none;
+    }
+
+    .ss-work-stage {
+      min-height: 240px !important;
+    }
+
+    .ss-tech-marquee-item {
+      font-size: 9px;
+      padding: 7px 10px;
+    }
+
+    .ss-proof-digital .ss-container,
+    .ss-buyer-paths .ss-container,
+    .ss-tech-band .ss-container,
+    .ss-method-seq .ss-container {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
     .ss-digital-pointer {
       display: none;
     }

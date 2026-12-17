@@ -46,11 +46,17 @@ export function MethodSequencer() {
               The ShelfSEO method
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Detected work. Verified outcomes.
+              <span className="sm:hidden">Find. Fix. Prove it.</span>
+              <span className="hidden sm:inline">Detected work. Verified outcomes.</span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm text-white/55">
-              A live nationwide operating loop — not a static agency checklist. Each step ships, then
-              the next one unlocks.
+            <p className="mt-3 max-w-xl text-[15px] text-white/65 sm:text-sm sm:text-white/55">
+              <span className="sm:hidden">
+                A clear loop you can follow — each step finishes before the next one starts.
+              </span>
+              <span className="hidden sm:inline">
+                A live nationwide operating loop — not a static agency checklist. Each step ships, then
+                the next one unlocks.
+              </span>
             </p>
           </div>
           <p className="ss-method-seq-status font-mono text-[10px] uppercase tracking-[0.16em] text-[#86EFAC]">

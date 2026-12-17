@@ -304,12 +304,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       <span className="ss-hud-corner ss-hud-br" aria-hidden />
 
       {/* HUD corners */}
-      <div className="pointer-events-none absolute left-5 top-5 z-20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-8 sm:top-6">
+      <div className="ss-obs-hud-desktop pointer-events-none absolute left-5 top-5 z-20 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-8 sm:top-6 md:block">
         <p className="text-[#93C5FD]/80">ShelfSEO · Nationwide SEO + AI Agent</p>
         <p className="mt-1 text-white/30">NYC HQ · U.S. DELIVERY · BUILD 2.1</p>
         <p className="mt-1 text-white/25">SYS/{clock} ET · TOP-TIER STACK</p>
       </div>
-      <div className="pointer-events-none absolute right-5 top-5 z-20 max-w-[280px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6">
+      <div className="ss-obs-hud-desktop pointer-events-none absolute right-5 top-5 z-20 hidden max-w-[280px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6 md:block">
         <p className="inline-flex items-center justify-end gap-2">
           <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
           <span className="text-[#22C55E]/90">Systems live · results mode</span>
@@ -320,38 +320,51 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         <p className="mt-1 text-white/25">GOOGLE + AI · NATIONWIDE</p>
       </div>
 
-      <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
+      <div className="ss-container relative z-10 flex min-h-[min(88vh,820px)] flex-col justify-center py-14 sm:min-h-[min(92vh,820px)] sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <div className="ss-dual-pills mx-auto flex flex-wrap items-center justify-center gap-2">
             <span className="ss-dual-pill ss-dual-pill-seo">Websites</span>
             <span className="font-mono text-[10px] text-white/35">×</span>
             <span className="ss-dual-pill ss-dual-pill-ai">SEO + AI</span>
           </div>
-          <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+          <p className="mt-4 text-sm font-medium text-white/70 sm:hidden">
+            For businesses that need more leads and sales
+          </p>
+          <p className="mt-4 hidden font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:block">
             For U.S. businesses that need more qualified leads and sales
           </p>
-          <h1 className="ss-obs-headline mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-            {headline}
+          <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
+            <span className="sm:hidden">
+              Get more leads and sales from your website and SEO.
+            </span>
+            <span className="hidden sm:inline">{headline}</span>
           </h1>
-          <p className="ss-obs-subhead mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
-            {subheadline}
+          <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
+            <span className="sm:hidden">
+              We find the problem, fix it, and show what improved — Google and AI search, from NYC
+              nationwide.
+            </span>
+            <span className="hidden sm:inline">{subheadline}</span>
           </p>
-          <div className="mx-auto mt-6 grid w-full max-w-2xl gap-2 sm:grid-cols-3">
+          <div className="mx-auto mt-6 grid w-full max-w-2xl gap-3 sm:grid-cols-3 sm:gap-2">
             {[
               { href: "/websites/starter", label: "I need a website" },
-              { href: "/seo", label: "I need organic traffic" },
+              { href: "/seo", label: "I need more traffic" },
               { href: "/ai-search-visibility", label: "I need AI visibility" },
             ].map((path) => (
               <Link
                 key={path.href}
                 href={path.href}
-                className="rounded-md border border-white/20 bg-white/5 px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-3 py-3 text-sm font-semibold text-white hover:bg-white/10"
               >
                 {path.label}
               </Link>
             ))}
           </div>
-          <p className="mx-auto mt-4 max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+          <p className="mx-auto mt-4 max-w-xl text-sm text-white/55 sm:hidden">
+            Simple path: find → fix → verify
+          </p>
+          <p className="mx-auto mt-4 hidden max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 sm:block">
             Nationwide tech · Detect → fix → verify · best-result delivery
           </p>
         </div>
@@ -375,10 +388,10 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         </div>
 
         {/* Core stage */}
-        <div className="relative mx-auto mt-10 w-full max-w-5xl sm:mt-12">
+        <div className="relative mx-auto mt-8 w-full max-w-5xl sm:mt-12">
           <div className="ss-obs-floor absolute inset-x-[10%] bottom-[8%] h-24 rounded-[100%] opacity-60" aria-hidden />
 
-          <div className="relative flex min-h-[320px] items-center justify-center sm:min-h-[380px]">
+          <div className="relative flex min-h-[220px] items-center justify-center sm:min-h-[380px]">
             {/* Energy beams from core to cards */}
             <svg
               className={`ss-obs-beams absolute inset-0 h-full w-full ${phase === "live" ? "is-live" : ""}`}
@@ -548,22 +561,23 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             </p>
           ) : null}
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex w-full max-w-md flex-col gap-3 sm:max-w-xl sm:flex-row sm:flex-wrap sm:justify-center">
             <Link
               href="/contact?intent=seo-opportunity#request-call"
-              className="ss-cta ss-cta-solid inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
+              className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Get a 15-minute SEO opportunity call
+              <span className="sm:hidden">Request a call-back</span>
+              <span className="hidden sm:inline">Get a 15-minute SEO opportunity call</span>
             </Link>
             <Link
               href="/free-seo-report"
-              className="ss-cta inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
             >
               Free SEO report
             </Link>
             <Link
               href="/websites/starter"
-              className="ss-cta inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
             >
               Website from $1,000
             </Link>
@@ -571,7 +585,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-between px-4 font-mono text-[9px] uppercase tracking-[0.14em] text-white/25 sm:px-6">
+      <div className="ss-obs-hud-desktop pointer-events-none absolute inset-x-0 bottom-3 z-20 hidden justify-between px-4 font-mono text-[9px] uppercase tracking-[0.14em] text-white/25 sm:px-6 md:flex">
         <span>SS / VISIBILITY-OBSERVATORY</span>
         <span>SAMPLE DATA LABELED · REAL SITES LIVE</span>
       </div>

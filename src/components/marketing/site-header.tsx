@@ -43,6 +43,12 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Link
+            href="/contact?intent=seo-opportunity#request-call"
+            className="inline-flex h-10 items-center rounded-md border border-white/15 bg-white/5 px-3 text-[13px] font-semibold text-white hover:bg-white/10 sm:hidden"
+          >
+            Call
+          </Link>
+          <Link
             href={headerCtas.primary.href}
             className="hidden h-10 items-center rounded-md bg-white px-3 text-[13px] font-semibold text-[var(--ss-near-black)] hover:bg-white/90 sm:inline-flex lg:hidden"
           >
@@ -89,14 +95,23 @@ export function SiteHeader() {
           open ? "block" : "hidden",
         )}
       >
-        <div className="ss-container space-y-1 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
-          <Link
-            href={headerCtas.primary.href}
-            onClick={() => setOpen(false)}
-            className="mb-3 flex h-12 items-center justify-center rounded-md bg-white text-sm font-semibold text-[var(--ss-near-black)] sm:hidden"
-          >
-            {headerCtas.primary.label}
-          </Link>
+        <div className="ss-container space-y-1 pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] pt-4 sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <div className="mb-3 grid grid-cols-2 gap-2 sm:hidden">
+            <Link
+              href="/contact?intent=seo-opportunity#request-call"
+              onClick={() => setOpen(false)}
+              className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
+            >
+              Request call
+            </Link>
+            <Link
+              href={headerCtas.primary.href}
+              onClick={() => setOpen(false)}
+              className="flex h-12 items-center justify-center rounded-md bg-white text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Free report
+            </Link>
+          </div>
           {primaryNav.map((item) => (
             <Link
               key={item.href}

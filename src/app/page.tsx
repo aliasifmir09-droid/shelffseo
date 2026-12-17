@@ -12,6 +12,7 @@ import { BuyerPaths } from "@/components/marketing/buyer-paths";
 import { NationwideTechBand } from "@/components/marketing/nationwide-tech-band";
 import { DigitalPresence } from "@/components/marketing/digital-presence";
 import { MethodSequencer } from "@/components/marketing/method-sequencer";
+import { MobileActionBar } from "@/components/marketing/mobile-action-bar";
 import { company } from "@/lib/content/company";
 import { caseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { toolCount } from "@/lib/tools/catalog";
@@ -82,7 +83,9 @@ const featuredWork = [
 export default function HomePage() {
   return (
     <MarketingShell>
+      <div className="ss-mobile-home">
       <DigitalPresence />
+      <MobileActionBar />
 
       {/* Opening — immersive Visibility Observatory (agent stage) */}
       <VisibilityObservatory
@@ -119,12 +122,21 @@ export default function HomePage() {
               ShelfSEO · high-tech delivery
             </p>
             <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
-              Nationwide websites, SEO, and apps — built to win more calls, leads, and sales.
+              <span className="sm:hidden">Websites and SEO that bring more leads and sales.</span>
+              <span className="hidden sm:inline">
+                Nationwide websites, SEO, and apps — built to win more calls, leads, and sales.
+              </span>
             </h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
-              ShelfSEO ships SEO-ready websites from $1,000 and mobile MVPs from $8,000 for U.S.
-              businesses, then verifies what improved — Google, AI search, and product delivery from
-              one NYC team.
+            <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[var(--ss-ink-soft)] sm:text-lg">
+              <span className="sm:hidden">
+                Websites from $1,000. SEO that finds and fixes problems. One NYC team serving businesses
+                nationwide.
+              </span>
+              <span className="hidden sm:inline">
+                ShelfSEO ships SEO-ready websites from $1,000 and mobile MVPs from $8,000 for U.S.
+                businesses, then verifies what improved — Google, AI search, and product delivery from
+                one NYC team.
+              </span>
             </p>
             <div className="ss-identity-telemetry mt-8 grid max-w-2xl gap-2 sm:grid-cols-3">
               {[
@@ -425,37 +437,39 @@ export default function HomePage() {
 
       {/* Final CTA */}
       <section className="ss-hero-panel relative overflow-hidden text-white">
-        <div className="ss-container relative flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
+        <div className="ss-container relative flex flex-col gap-8 py-16 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
           <MotionReveal className="max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Check your site — then fix what matters.
             </h2>
-            <p className="mt-4 text-base text-white/60">
-              Paste your URL for a free problem scan, or start a website built to rank.
+            <p className="mt-4 text-[15px] text-white/70 sm:text-base sm:text-white/60">
+              Get a free SEO report, request a call-back, or start a website from $1,000.
             </p>
           </MotionReveal>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap">
             <Link
               href="/contact?intent=seo-opportunity#request-call"
-              className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
+              className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Get a 15-minute SEO opportunity call
+              <span className="sm:hidden">Request a call-back</span>
+              <span className="hidden sm:inline">Get a 15-minute SEO opportunity call</span>
             </Link>
             <Link
               href="/free-seo-report"
-              className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
               Free SEO report
             </Link>
             <Link
               href="/websites/starter"
-              className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
               Website from $1,000
             </Link>
           </div>
         </div>
       </section>
+      </div>
     </MarketingShell>
   );
 }

@@ -26,14 +26,20 @@ export function ProofStrip() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5EEAD4]">
-              Verified delivery evidence
+              Real work
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Live production systems — open them yourself
+              <span className="sm:hidden">Live websites you can open</span>
+              <span className="hidden sm:inline">Live production systems — open them yourself</span>
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-white/60">
-              Detected → Verified means shipped sites and systems you can click. No invented traffic
-              lifts, awards, or fake logos.
+            <p className="mt-2 max-w-2xl text-[15px] text-white/65 sm:text-sm sm:text-white/60">
+              <span className="sm:hidden">
+                Real projects only — no fake rankings, awards, or made-up logos.
+              </span>
+              <span className="hidden sm:inline">
+                Detected → Verified means shipped sites and systems you can click. No invented traffic
+                lifts, awards, or fake logos.
+              </span>
             </p>
           </div>
           <Link href="/case-studies" className="text-sm font-semibold text-[#93C5FD]">

@@ -3,33 +3,41 @@
 import { useEffect, useState } from "react";
 
 const telemetry = [
-  "CRAWL · index coverage mapped",
-  "SCHEMA · entity graph online",
-  "RANK · query→page paths ready",
-  "AI · citation surfaces monitored",
-  "FIX · approved diffs deployable",
-  "VERIFY · re-scan queue armed",
-  "USA · nationwide delivery mode",
-  "RESULT · leads + sales target locked",
+  "Finding what blocks your visibility",
+  "Mapping pages to customer searches",
+  "Checking Google + AI answer surfaces",
+  "Preparing approved fixes to ship",
+  "Verifying what improved after launch",
+  "Nationwide delivery systems online",
+  "Focused on leads, calls, and sales",
 ];
 
 /**
- * Homepage-only digital presence: scroll beam, pointer field, live telemetry dock.
- * Respects prefers-reduced-motion.
+ * Homepage digital presence: scroll beam + desktop telemetry dock.
+ * Dock stays off phones so CTAs stay easy to reach.
  */
 export function DigitalPresence() {
   const [progress, setProgress] = useState(0);
   const [line, setLine] = useState(telemetry[0]);
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
+  const [showDock, setShowDock] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(media.matches);
-    const onChange = () => setReduced(media.matches);
-    media.addEventListener("change", onChange);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktop = window.matchMedia("(min-width: 768px)");
+    setReduced(motion.matches);
+    setShowDock(desktop.matches);
+
+    const onMotion = () => setReduced(motion.matches);
+    const onDesktop = () => setShowDock(desktop.matches);
+    motion.addEventListener("change", onMotion);
+    desktop.addEventListener("change", onDesktop);
     setReady(true);
-    return () => media.removeEventListener("change", onChange);
+    return () => {
+      motion.removeEventListener("change", onMotion);
+      desktop.removeEventListener("change", onDesktop);
+    };
   }, []);
 
   useEffect(() => {
@@ -47,7 +55,7 @@ export function DigitalPresence() {
   }, [ready]);
 
   useEffect(() => {
-    if (!ready || reduced) return;
+    if (!ready || reduced || !showDock) return;
 
     const onMove = (event: PointerEvent) => {
       document.documentElement.style.setProperty("--ss-mx", `${event.clientX}px`);
@@ -56,10 +64,10 @@ export function DigitalPresence() {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [ready, reduced]);
+  }, [ready, reduced, showDock]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !showDock) return;
     if (reduced) {
       setLine(telemetry[0]);
       return;
@@ -70,7 +78,7 @@ export function DigitalPresence() {
       setLine(telemetry[index]);
     }, 2200);
     return () => window.clearInterval(tick);
-  }, [ready, reduced]);
+  }, [ready, reduced, showDock]);
 
   if (!ready) return null;
 
@@ -79,15 +87,17 @@ export function DigitalPresence() {
       <div className="ss-digital-beam" aria-hidden>
         <span style={{ width: `${progress}%` }} />
       </div>
-      {!reduced ? <div className="ss-digital-pointer" aria-hidden /> : null}
-      <aside className="ss-digital-dock" aria-live="polite">
-        <div className="ss-digital-dock-head">
-          <span className="ss-digital-dock-dot" />
-          <span>SS SYSTEMS</span>
-          <span className="ss-digital-dock-pct">{progress}%</span>
-        </div>
-        <p className="ss-digital-dock-line">{line}</p>
-      </aside>
+      {showDock && !reduced ? <div className="ss-digital-pointer" aria-hidden /> : null}
+      {showDock ? (
+        <aside className="ss-digital-dock" aria-live="polite">
+          <div className="ss-digital-dock-head">
+            <span className="ss-digital-dock-dot" />
+            <span>Systems live</span>
+            <span className="ss-digital-dock-pct">{progress}%</span>
+          </div>
+          <p className="ss-digital-dock-line">{line}</p>
+        </aside>
+      ) : null}
     </>
   );
 }
