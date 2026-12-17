@@ -68,7 +68,14 @@ export default function FreeSeoReportPage() {
           <FreeUrlTest />
         </Suspense>
       </section>
-      <FreeReportSeoBody variant="report" />
+      <details className="border-t border-[var(--ss-border)]">
+        <summary className="ss-container cursor-pointer list-none py-6 text-sm font-semibold text-[var(--ss-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
+          <span className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-4">
+            About this free report · FAQ & how it works
+          </span>
+        </summary>
+        <FreeReportSeoBody variant="report" />
+      </details>
     </MarketingShell>
   );
 }

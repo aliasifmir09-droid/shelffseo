@@ -47,8 +47,6 @@ interface ScanResultsPanelProps {
   compareUrl?: string | null;
 }
 
-const SEVERITY_ORDER: ReportSeverity[] = ["error", "warning", "notice"];
-
 const SEVERITY_LABEL: Record<ReportSeverity, string> = {
   error: "Errors",
   warning: "Warnings",
@@ -56,10 +54,12 @@ const SEVERITY_LABEL: Record<ReportSeverity, string> = {
 };
 
 const SEVERITY_TONE: Record<ReportSeverity, string> = {
-  error: "border-red-200 bg-red-50 text-red-800",
-  warning: "border-amber-200 bg-amber-50 text-amber-900",
-  notice: "border-sky-200 bg-sky-50 text-sky-900",
+  error: "border-rose-400/40 bg-rose-500/15 text-rose-100",
+  warning: "border-amber-300/40 bg-amber-400/15 text-amber-100",
+  notice: "border-sky-300/40 bg-sky-400/15 text-sky-100",
 };
+
+const ISSUE_PREVIEW = 8;
 
 function severityOf(issue: ScanIssueItem): ReportSeverity {
   return issue.severity || "warning";
@@ -80,6 +80,9 @@ export function ScanResultsPanel({
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
   const [pdfBusy, setPdfBusy] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
+  const [openIssueId, setOpenIssueId] = useState<string | null>(null);
+  const [showAllIssues, setShowAllIssues] = useState(false);
+  const [showDeepProbes, setShowDeepProbes] = useState(false);
 
   const counts = useMemo(() => {
     const next = { error: 0, warning: 0, notice: 0 };
@@ -95,6 +98,8 @@ export function ScanResultsPanel({
   const visible = issues.filter((issue) =>
     filter === "all" ? true : severityOf(issue) === filter,
   );
+  const listed = showAllIssues ? visible : visible.slice(0, ISSUE_PREVIEW);
+  const hiddenCount = Math.max(0, visible.length - listed.length);
 
   const healthLabel =
     score >= 80 ? "Strong" : score >= 55 ? "Needs work" : "Critical gaps";
@@ -450,180 +455,92 @@ export function ScanResultsPanel({
             ))}
           </div>
 
-          {liveEvidence.pageAssets ? (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  Internal links
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
-                  {liveEvidence.pageAssets.brokenInternal.length} broken ·{" "}
-                  {liveEvidence.pageAssets.linksChecked} checked
-                </p>
-                {liveEvidence.pageAssets.brokenInternal.length ? (
-                  <ul className="mt-2 space-y-1 text-[11px] text-white/55">
-                    {liveEvidence.pageAssets.brokenInternal
-                      .slice(0, 3)
-                      .map((link) => (
-                        <li key={link.url} className="truncate">
-                          {link.status ?? "fail"} · {link.url}
-                        </li>
-                      ))}
-                  </ul>
-                ) : (
-                  <p className="mt-2 text-[11px] text-[#86EFAC]">
-                    No broken same-host links in the sample.
-                  </p>
-                )}
-              </div>
-              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  Images
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
-                  {liveEvidence.pageAssets.missingAltCount} missing alt ·{" "}
-                  {liveEvidence.pageAssets.lazyLcpRiskCount} lazy-LCP risk
-                </p>
-                <p className="mt-2 text-[11px] text-white/55">
-                  {liveEvidence.pageAssets.images.length} images scanned ·{" "}
-                  {liveEvidence.pageAssets.missingDimensionsCount} missing
-                  dimensions · mode {liveEvidence.pageAssets.mode}
-                </p>
-              </div>
+          {(liveEvidence.pageAssets ||
+            liveEvidence.pageSnapshot ||
+            liveEvidence.miniCrawl ||
+            liveEvidence.pageSignals) && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setShowDeepProbes((v) => !v)}
+                className="inline-flex min-h-9 items-center rounded-md border border-white/15 bg-white/5 px-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white/70"
+              >
+                {showDeepProbes ? "Hide deep probes" : "Show deep probes"}
+              </button>
             </div>
-          ) : null}
+          )}
 
-          {liveEvidence.pageSnapshot ? (
-            <div className="mt-4 overflow-hidden rounded-xl border border-white/12 bg-white/[0.04]">
-              <div className="grid gap-0 lg:grid-cols-[220px_1fr]">
-                <div className="flex min-h-[120px] items-center justify-center border-b border-white/10 bg-white/[0.03] text-xs text-white/45 lg:border-b-0 lg:border-r">
-                  {liveEvidence.pageSnapshot.ogImage ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={liveEvidence.pageSnapshot.ogImage}
-                      alt=""
-                      className="h-full max-h-40 w-full object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  ) : (
-                    <span className="px-4 text-center">
-                      No og:image — title/H1 proof only
-                    </span>
-                  )}
+          {showDeepProbes ? (
+            <>
+              {liveEvidence.pageAssets ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                      Internal links
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-white">
+                      {liveEvidence.pageAssets.brokenInternal.length} broken ·{" "}
+                      {liveEvidence.pageAssets.linksChecked} checked
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                      Images
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-white">
+                      {liveEvidence.pageAssets.missingAltCount} missing alt ·{" "}
+                      {liveEvidence.pageAssets.lazyLcpRiskCount} lazy-LCP risk
+                    </p>
+                  </div>
                 </div>
-                <div className="p-4">
+              ) : null}
+
+              {liveEvidence.pageSignals ? (
+                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                      Security
+                    </p>
+                    <p className="mt-1 font-mono text-xl font-bold text-white">
+                      {liveEvidence.pageSignals.securityScore}
+                      <span className="text-sm text-white/45">/100</span>
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                      Indexability
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-white">
+                      {liveEvidence.pageSignals.indexability.noindex
+                        ? "noindex set"
+                        : "Indexable"}
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                      Content
+                    </p>
+                    <p className="mt-1 font-mono text-xl font-bold text-white">
+                      {liveEvidence.pageSignals.content.wordCount}
+                      <span className="text-sm text-white/45"> words</span>
+                    </p>
+                  </div>
+                </div>
+              ) : null}
+
+              {liveEvidence.miniCrawl ? (
+                <div className="mt-4 rounded-xl border border-white/12 bg-white/[0.04] p-3">
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                    Page snapshot
+                    Mini-crawl
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
-                    {liveEvidence.pageSnapshot.title || "(no title)"}
-                  </p>
-                  <p className="mt-1 text-xs text-white/55">
-                    H1: {liveEvidence.pageSnapshot.h1 || "—"}
-                  </p>
-                  <p className="mt-2 line-clamp-2 text-xs text-white/55">
-                    {liveEvidence.pageSnapshot.description || "—"}
-                  </p>
-                  <p className="mt-2 text-[10px] text-white/40">
-                    {liveEvidence.pageSnapshot.note}
+                    {liveEvidence.miniCrawl.pagesBroken} broken ·{" "}
+                    {liveEvidence.miniCrawl.pagesOk} OK ·{" "}
+                    {liveEvidence.miniCrawl.pagesChecked} checked
                   </p>
                 </div>
-              </div>
-            </div>
-          ) : null}
-
-          {liveEvidence.miniCrawl ? (
-            <div className="mt-4 rounded-xl border border-white/12 bg-white/[0.04] p-3">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                Mini-crawl (sitemap · up to 12 URLs)
-              </p>
-              <p className="mt-1 text-sm font-semibold text-white">
-                {liveEvidence.miniCrawl.pagesBroken} broken ·{" "}
-                {liveEvidence.miniCrawl.pagesOk} OK ·{" "}
-                {liveEvidence.miniCrawl.pagesChecked} checked
-              </p>
-              {liveEvidence.miniCrawl.pages.length ? (
-                <ul className="mt-2 max-h-28 space-y-1 overflow-y-auto text-[11px] text-white/55">
-                  {liveEvidence.miniCrawl.pages.slice(0, 8).map((page) => (
-                    <li key={page.url} className="truncate">
-                      <span
-                        className={
-                          page.ok ? "text-[#86EFAC]" : "text-amber-200"
-                        }
-                      >
-                        {page.status ?? "fail"}
-                      </span>{" "}
-                      · {page.url}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-2 text-[11px] text-white/55">
-                  No sitemap URLs available for mini-crawl.
-                </p>
-              )}
-            </div>
-          ) : null}
-
-          {liveEvidence.pageSignals ? (
-            <div className="mt-4 grid gap-3 lg:grid-cols-3">
-              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  Security headers
-                </p>
-                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
-                  {liveEvidence.pageSignals.securityScore}
-                  <span className="text-sm font-semibold text-white/45">
-                    /100
-                  </span>
-                </p>
-                <ul className="mt-2 space-y-1 text-[11px] text-white/55">
-                  {liveEvidence.pageSignals.securityHeaders.map((h) => (
-                    <li key={h.id}>
-                      {h.present ? "✓" : "·"} {h.name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  Indexability
-                </p>
-                <p className="mt-1 text-sm font-semibold text-white">
-                  {liveEvidence.pageSignals.indexability.noindex
-                    ? "noindex set"
-                    : "Indexable (no noindex)"}
-                </p>
-                <p className="mt-2 break-all text-[11px] text-white/55">
-                  Canonical:{" "}
-                  {liveEvidence.pageSignals.indexability.canonical || "missing"}
-                </p>
-                <p className="mt-1 text-[11px] text-white/55">
-                  Hreflang:{" "}
-                  {liveEvidence.pageSignals.indexability.hreflangCount || 0}{" "}
-                  tags
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
-                  Content
-                </p>
-                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
-                  {liveEvidence.pageSignals.content.wordCount}
-                  <span className="text-sm font-semibold text-white/45">
-                    {" "}
-                    words
-                  </span>
-                </p>
-                <p className="mt-2 text-[11px] text-white/55">
-                  Text/HTML ratio{" "}
-                  {liveEvidence.pageSignals.content.textToHtmlRatio}
-                  {liveEvidence.pageSignals.content.thinContent
-                    ? " · thin content flag"
-                    : ""}
-                </p>
-              </div>
-            </div>
+              ) : null}
+            </>
           ) : null}
         </div>
       ) : null}
@@ -653,9 +570,11 @@ export function ScanResultsPanel({
             <button
               key={metric.label}
               type="button"
-              onClick={() =>
-                setFilter(metric.key === filter ? "all" : metric.key)
-              }
+              onClick={() => {
+                setFilter(metric.key === filter ? "all" : metric.key);
+                setShowAllIssues(false);
+                setOpenIssueId(null);
+              }}
               className={`rounded-xl border px-4 py-3 text-left transition-colors print:pointer-events-none ${
                 filter === metric.key
                   ? "border-[#5EEAD4]/45 bg-[#5EEAD4]/10"
@@ -700,140 +619,165 @@ export function ScanResultsPanel({
         </div>
       </div>
 
-      <div className="ss-report-light bg-white text-[#0B1220]">
+      {/* Priority queue + compact problem console */}
+      <div className="ss-report-panel px-5 py-6 sm:px-6">
+        {fixFirst.length > 0 ? (
+          <div className="mb-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FCA5A5]">
+              Priority queue · fix these first
+            </p>
+            <ol className="mt-3 space-y-2">
+              {fixFirst.map((issue, index) => (
+                <li
+                  key={`fix-${issue.id}`}
+                  className="flex items-start gap-3 rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5"
+                >
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/10 font-mono text-[11px] font-bold text-[#93C5FD]">
+                    {index + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-white">
+                        {issue.title}
+                      </span>
+                      <span
+                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${SEVERITY_TONE[severityOf(issue)]}`}
+                      >
+                        {SEVERITY_LABEL[severityOf(issue)]}
+                      </span>
+                    </div>
+                    <p className="mt-1 line-clamp-1 text-xs text-white/55">
+                      {issue.freeSummary}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
 
-      {/* Fix these first */}
-      {fixFirst.length > 0 ? (
-        <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
-            Fix these first
-          </p>
-          <p className="mt-1 text-sm text-[#4A5B73]">
-            Ranked by severity so you know what matters most before you call.
-          </p>
-          <ol className="mt-4 space-y-2">
-            {fixFirst.map((issue, index) => (
-              <li
-                key={`fix-${issue.id}`}
-                className="flex flex-wrap items-start gap-3 rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] px-3 py-3"
-              >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0B1220] text-[11px] font-bold text-white">
-                  {index + 1}
+        {passedChecks.length > 0 ? (
+          <div className="mb-6">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#86EFAC]">
+              Passing signals
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {passedChecks.slice(0, 6).map((item) => (
+                <span
+                  key={item.id}
+                  className="rounded-full border border-[#22C55E]/30 bg-[#22C55E]/10 px-2.5 py-1 text-[11px] text-[#86EFAC]"
+                  title={item.detail}
+                >
+                  {item.title}
                 </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-[#0B1220]">
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
+              Problem console
+            </p>
+            <p className="mt-1 text-xs text-white/50">
+              Tap a row for the fix note. Call ShelfSEO to ship it.
+            </p>
+          </div>
+          <p className="font-mono text-[11px] text-white/40">
+            Showing {listed.length}/{visible.length}
+          </p>
+        </div>
+
+        <div className="mt-3 space-y-2">
+          {listed.map((issue) => {
+            const open = openIssueId === issue.id;
+            const sev = severityOf(issue);
+            return (
+              <article
+                key={issue.id}
+                className="overflow-hidden rounded-xl border border-white/12 bg-white/[0.03]"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenIssueId((id) => (id === issue.id ? null : issue.id))
+                  }
+                  className="flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-white/[0.04]"
+                >
+                  <span
+                    className={`mt-0.5 rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${SEVERITY_TONE[sev]}`}
+                  >
+                    {sev}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-white">
                       {issue.title}
                     </span>
-                    <span
-                      className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${SEVERITY_TONE[severityOf(issue)]}`}
-                    >
-                      {SEVERITY_LABEL[severityOf(issue)]}
-                    </span>
+                    {!open ? (
+                      <span className="mt-0.5 block line-clamp-1 text-xs text-white/50">
+                        {issue.freeSummary}
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-wide text-white/35">
+                    {open ? "Close" : "Open"}
+                  </span>
+                </button>
+                {open ? (
+                  <div className="space-y-2 border-t border-white/10 px-3 py-3">
+                    <p className="text-sm text-white/70">{issue.freeSummary}</p>
+                    <p className="text-xs text-[#93C5FD]">
+                      Why it matters: {issue.rankingImpact}
+                    </p>
+                    <div className="rounded-lg border border-white/12 bg-black/20 p-3">
+                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                        Fix note
+                      </p>
+                      <p className="mt-1.5 text-sm text-white/85">
+                        {issue.unlockedFixText}
+                      </p>
+                      <p className="mt-2 text-xs text-white/50 print:hidden">
+                        Need this done?{" "}
+                        <a
+                          href={companyContact.phoneHref}
+                          className="font-semibold text-[#93C5FD] hover:underline"
+                        >
+                          Call {companyContact.phone}
+                        </a>
+                      </p>
+                    </div>
                   </div>
-                  <p className="mt-1 text-xs text-[#4A5B73]">
-                    {issue.freeSummary}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                ) : null}
+              </article>
+            );
+          })}
+
+          {visible.length === 0 ? (
+            <p className="rounded-xl border border-white/12 bg-white/[0.03] px-4 py-6 text-center text-sm text-white/55">
+              No issues in this filter. Switch filters or re-scan.
+            </p>
+          ) : null}
         </div>
-      ) : null}
 
-      {/* What’s working */}
-      {passedChecks.length > 0 ? (
-        <div className="border-b border-[#E6EDF7] bg-[#F3FBF6] px-5 py-5 sm:px-6">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-800">
-            What you&apos;re already doing well
-          </p>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {passedChecks.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-md border border-emerald-100 bg-white px-3 py-2.5"
-              >
-                <p className="text-sm font-semibold text-[#0B1220]">
-                  {item.title}
-                </p>
-                <p className="mt-0.5 text-xs text-[#4A5B73]">{item.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-
-      <div className="space-y-3 p-4 sm:p-5">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
-          Full problem list
-        </p>
-        {SEVERITY_ORDER.filter(
-          (sev) =>
-            (filter === "all" || filter === sev) &&
-            visible.some((i) => severityOf(i) === sev),
-        ).map((sev) => (
-          <div key={sev} className="space-y-3">
-            <div className="flex items-center gap-2 pt-1">
-              <span
-                className={`rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide ${SEVERITY_TONE[sev]}`}
-              >
-                {SEVERITY_LABEL[sev]}
-              </span>
-              <span className="font-mono text-[11px] text-[#6B7C94]">
-                {counts[sev]}
-              </span>
-            </div>
-            {visible
-              .filter((i) => severityOf(i) === sev)
-              .map((issue) => (
-                <article
-                  key={issue.id}
-                  className="rounded-lg border border-[#D7E0EE] bg-[#FCFDFE] p-4 sm:p-5"
-                >
-                  <h3 className="text-base font-bold tracking-tight text-[#0B1220]">
-                    {issue.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#334155]">
-                    {issue.freeSummary}
-                  </p>
-                  <p className="mt-2 text-xs font-semibold text-[#008CA3]">
-                    Why it matters: {issue.rankingImpact}
-                  </p>
-                  <div className="mt-4 rounded-md border border-[#D7E0EE] bg-white p-4">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-[#008CA3]">
-                      What to fix
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-[#0B1220]">
-                      {issue.unlockedFixText}
-                    </p>
-                    <p className="mt-3 text-xs text-[#4A5B73] print:hidden">
-                      Need this done for you?{" "}
-                      <a
-                        href={companyContact.phoneHref}
-                        className="font-semibold text-[#008CA3] hover:underline"
-                      >
-                        Call {companyContact.phone}
-                      </a>
-                      {" · "}
-                      <Link
-                        href="/contact"
-                        className="font-semibold text-[#008CA3] hover:underline"
-                      >
-                        Contact ShelfSEO
-                      </Link>
-                    </p>
-                  </div>
-                </article>
-              ))}
-          </div>
-        ))}
-
-        {visible.length === 0 ? (
-          <p className="rounded-md border border-[#D7E0EE] bg-[#F8FAFD] px-4 py-6 text-center text-sm text-[#4A5B73]">
-            No issues in this filter. Switch filters or re-scan.
-          </p>
+        {hiddenCount > 0 ? (
+          <button
+            type="button"
+            onClick={() => setShowAllIssues(true)}
+            className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-white/15 bg-white/5 text-sm font-semibold text-white sm:w-auto sm:px-5"
+          >
+            Show {hiddenCount} more problems
+          </button>
         ) : null}
-      </div>
+        {showAllIssues && visible.length > ISSUE_PREVIEW ? (
+          <button
+            type="button"
+            onClick={() => setShowAllIssues(false)}
+            className="mt-3 inline-flex min-h-9 items-center text-xs font-semibold text-white/55 hover:text-white"
+          >
+            Show fewer
+          </button>
+        ) : null}
       </div>
     </div>
   );

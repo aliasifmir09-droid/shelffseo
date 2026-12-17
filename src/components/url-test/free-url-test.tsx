@@ -260,22 +260,24 @@ export function FreeUrlTest() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-3">
-        {HOW_STEPS.map((step) => (
-          <div
-            key={step.n}
-            className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
-          >
-            <p className="font-mono text-[11px] font-bold text-[var(--ss-blue)]">
-              Step {step.n}
-            </p>
-            <p className="mt-1 text-sm font-semibold text-[var(--ss-ink)]">{step.t}</p>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
-              {step.d}
-            </p>
-          </div>
-        ))}
-      </div>
+      {!hasResults ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {HOW_STEPS.map((step) => (
+            <div
+              key={step.n}
+              className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
+            >
+              <p className="font-mono text-[11px] font-bold text-[var(--ss-blue)]">
+                Step {step.n}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[var(--ss-ink)]">{step.t}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
+                {step.d}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       <div className="ss-free-scan-panel relative overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-near-black)] p-5 text-white shadow-[0_20px_50px_rgba(11,18,32,0.18)] sm:p-6">
         <div className="ss-scan-band-grid absolute inset-0 opacity-60" aria-hidden />
@@ -406,22 +408,24 @@ export function FreeUrlTest() {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          ["SEO score", "0–100 health snapshot"],
-          ["Problem list", "Errors, warnings, notices"],
-          ["Page checks", "Titles, links, speed signals"],
-          ["Fix path", "Call ShelfSEO to ship fixes"],
-        ].map(([t, d]) => (
-          <div
-            key={t}
-            className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3"
-          >
-            <p className="text-sm font-semibold text-[var(--ss-ink)]">{t}</p>
-            <p className="mt-1 text-xs text-[var(--ss-ink-soft)]">{d}</p>
-          </div>
-        ))}
-      </div>
+      {!hasResults ? (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["SEO score", "0–100 health snapshot"],
+            ["Problem list", "Errors, warnings, notices"],
+            ["Page checks", "Titles, links, speed signals"],
+            ["Fix path", "Call ShelfSEO to ship fixes"],
+          ].map(([t, d]) => (
+            <div
+              key={t}
+              className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3"
+            >
+              <p className="text-sm font-semibold text-[var(--ss-ink)]">{t}</p>
+              <p className="mt-1 text-xs text-[var(--ss-ink-soft)]">{d}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       {error ? (
         <p className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">
@@ -477,7 +481,7 @@ export function FreeUrlTest() {
       ) : null}
 
       {hasResults ? (
-        <div className="mt-10">
+        <div className="mt-4">
           <ScanResultsPanel
             url={agentReady?.url || result?.url || liveEvidence?.url || url}
             score={yourScore}
