@@ -21,6 +21,36 @@ function formatClock() {
   });
 }
 
+function staggerHeadline(hero: HTMLElement) {
+  const h1 = hero.querySelector<HTMLElement>("h1");
+  if (!h1 || h1.dataset.ssLetters === "1") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const text = h1.textContent ?? "";
+  if (!text.trim()) return;
+
+  h1.dataset.ssLetters = "1";
+  h1.classList.add("ss-story-headline");
+  h1.setAttribute("aria-label", text);
+  h1.textContent = "";
+
+  let delay = 0;
+  for (const char of text) {
+    if (char === " ") {
+      h1.appendChild(document.createTextNode(" "));
+      continue;
+    }
+    const span = document.createElement("span");
+    span.className = "ss-story-letter";
+    span.textContent = char;
+    span.style.setProperty("--ss-letter-delay", `${delay}ms`);
+    h1.appendChild(span);
+    delay += 18;
+  }
+
+  requestAnimationFrame(() => h1.classList.add("is-in"));
+}
+
 function StoryBack({ story }: { story: HeroStory }) {
   return (
     <>
@@ -34,12 +64,39 @@ function StoryBack({ story }: { story: HeroStory }) {
         <span className="ss-story-node ss-story-node-2" />
         <span className="ss-story-node ss-story-node-3" />
         <span className="ss-story-beam" />
+        <div className="ss-story-stage-core">
+          <span>{story.code}</span>
+          <strong>{story.chapter}</strong>
+        </div>
+        {story.mechanic === "blueprint" ? (
+          <div className="ss-story-wire">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+        ) : null}
+        {story.mechanic === "scan" || story.mechanic === "radar" ? (
+          <div className="ss-story-serp">
+            <span />
+            <span />
+            <span />
+          </div>
+        ) : null}
       </div>
     </>
   );
 }
 
-function StoryFront({ story, clock }: { story: HeroStory; clock: string }) {
+function StoryFront({
+  story,
+  clock,
+  cursor,
+}: {
+  story: HeroStory;
+  clock: string;
+  cursor: { x: number; y: number; on: boolean };
+}) {
   return (
     <>
       <div className="ss-story-hud" aria-hidden>
@@ -48,6 +105,7 @@ function StoryFront({ story, clock }: { story: HeroStory; clock: string }) {
           <span>{story.chapter}</span>
           <span>SYS/{clock} ET</span>
         </div>
+        <div className="ss-story-hud-center">{story.index}</div>
         <div className="ss-story-hud-right">
           <span className="ss-story-hud-live">
             <i /> {story.agent}
@@ -61,17 +119,27 @@ function StoryFront({ story, clock }: { story: HeroStory; clock: string }) {
         <strong>{story.chapter}</strong>
         <span className="ss-story-chapter-beat">{story.beat}</span>
       </div>
+      <div
+        className={`ss-story-cursor-label${cursor.on ? " is-on" : ""}`}
+        style={{ transform: `translate(${cursor.x}px, ${cursor.y}px)` }}
+        aria-hidden
+      >
+        {story.ctaHint}
+      </div>
     </>
   );
 }
 
 /**
- * Cinematic per-page story frame for marketing heroes.
+ * Cinematic per-page story frame — closer to reference portfolio craft:
+ * letter headlines, page index, cursor hint, stronger stage.
  */
 export function HeroStoryMount() {
   const pathname = usePathname();
   const [hosts, setHosts] = useState<HostState[]>([]);
   const [clock, setClock] = useState("--:--:--");
+  const [cursor, setCursor] = useState({ x: 0, y: 0, on: false });
+  const [hint, setHint] = useState("OPEN PATH");
 
   useEffect(() => {
     setClock(formatClock());
@@ -97,12 +165,12 @@ export function HeroStoryMount() {
           hero.querySelector(".ss-page-hero-eyebrow, .ss-eyebrow")?.textContent ?? "";
         const headline = hero.querySelector("h1")?.textContent ?? "";
         const story = buildHeroStory(pathname, eyebrow, headline);
+        setHint(story.ctaHint);
 
         hero.dataset.ssStory = story.kind;
         hero.dataset.ssStoryCode = story.code;
         hero.classList.add("ss-story-hero");
 
-        // Cinematic corner brackets when the template didn't include them.
         if (!hero.querySelector(".ss-hud-corner")) {
           for (const side of ["ss-hud-tl", "ss-hud-tr", "ss-hud-bl", "ss-hud-br"]) {
             const corner = document.createElement("span");
@@ -128,6 +196,7 @@ export function HeroStoryMount() {
           hero.appendChild(front);
         }
 
+        staggerHeadline(hero);
         next.push({ back, front, story });
       }
 
@@ -136,13 +205,30 @@ export function HeroStoryMount() {
 
     apply();
     const frame = window.requestAnimationFrame(apply);
-    const retry = window.setTimeout(apply, 140);
+    const retry = window.setTimeout(apply, 160);
 
     return () => {
       cancelled = true;
       window.cancelAnimationFrame(frame);
       window.clearTimeout(retry);
     };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!pathname || pathname === "/") return;
+
+    const onMove = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      const overCta = Boolean(
+        target?.closest?.(
+          ".ss-page-hero a, .ss-page-hero .ss-cta, .ss-page-hero .ss-hero-machine",
+        ),
+      );
+      setCursor({ x: event.clientX + 14, y: event.clientY + 16, on: overCta });
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
   }, [pathname]);
 
   if (!hosts.length) return null;
@@ -153,7 +239,11 @@ export function HeroStoryMount() {
         <span key={`${pathname}-${host.story.code}-${index}`}>
           {createPortal(<StoryBack story={host.story} />, host.back)}
           {createPortal(
-            <StoryFront story={host.story} clock={clock} />,
+            <StoryFront
+              story={{ ...host.story, ctaHint: hint }}
+              clock={clock}
+              cursor={cursor}
+            />,
             host.front,
           )}
         </span>

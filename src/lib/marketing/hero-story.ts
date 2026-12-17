@@ -17,6 +17,8 @@ export type HeroStory = {
   ghost: string;
   beat: string;
   mechanic: string;
+  index: string;
+  ctaHint: string;
 };
 
 export function detectHeroStoryKind(pathname: string): HeroStoryKind {
@@ -94,6 +96,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "SEO + AI AGENT",
     beat: "Crawl → map intent → fix → verify",
     mechanic: "scan",
+    index: "001 / 009",
+    ctaHint: "OPEN SEO PATH",
   },
   websites: {
     kind: "websites",
@@ -102,6 +106,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "WEBSITE BUILD AGENT",
     beat: "Structure → design → launch → rank",
     mechanic: "blueprint",
+    index: "002 / 009",
+    ctaHint: "OPEN BUILD PATH",
   },
   apps: {
     kind: "apps",
@@ -110,6 +116,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "APP BUILD AGENT",
     beat: "Scope → build → ship → own",
     mechanic: "pulse",
+    index: "003 / 009",
+    ctaHint: "OPEN APP PATH",
   },
   local: {
     kind: "local",
@@ -118,6 +126,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "LOCAL SEO AGENT",
     beat: "GBP → pages → reviews → calls",
     mechanic: "radar",
+    index: "004 / 009",
+    ctaHint: "OPEN LOCAL PATH",
   },
   national: {
     kind: "national",
@@ -126,6 +136,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "NATIONAL SEO AGENT",
     beat: "Markets → hubs → spokes → scale",
     mechanic: "grid",
+    index: "005 / 009",
+    ctaHint: "OPEN NATIONAL PATH",
   },
   ai: {
     kind: "ai",
@@ -134,6 +146,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "AI VISIBILITY AGENT",
     beat: "Entity → citations → mentions",
     mechanic: "stream",
+    index: "006 / 009",
+    ctaHint: "OPEN AI PATH",
   },
   contact: {
     kind: "contact",
@@ -142,6 +156,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "INTAKE AGENT",
     beat: "Brief → route → call back",
     mechanic: "signal",
+    index: "007 / 009",
+    ctaHint: "REQUEST CALL",
   },
   proof: {
     kind: "proof",
@@ -150,6 +166,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "PROOF AGENT",
     beat: "Project → outcome → verify",
     mechanic: "frame",
+    index: "008 / 009",
+    ctaHint: "OPEN PROOF",
   },
   default: {
     kind: "default",
@@ -158,6 +176,8 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
     agent: "SEO + AI AGENT",
     beat: "Detect → build → verify",
     mechanic: "scan",
+    index: "000 / 009",
+    ctaHint: "OPEN PATH",
   },
 };
 
