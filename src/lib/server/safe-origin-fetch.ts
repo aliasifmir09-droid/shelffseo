@@ -7,6 +7,9 @@ const ALLOWED_PATHS = new Set([
   "/sitemap_index.xml",
   "/llms.txt",
   "/.well-known/ucp",
+  "/.well-known/apple-app-site-association",
+  "/.well-known/assetlinks.json",
+  "/apple-app-site-association",
 ]);
 
 const MAX_BYTES = 256_000;

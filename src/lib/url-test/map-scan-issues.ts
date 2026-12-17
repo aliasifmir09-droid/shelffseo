@@ -96,6 +96,33 @@ const RANKING_IMPACT: Record<string, string> = {
     "Thin pages struggle to rank and rarely earn AI citations.",
   live_mini_crawl:
     "Broken sitemap URLs waste crawl budget across the site, not just one page.",
+  feed_variants:
+    "Flat feeds force agents to reconstruct variants — nested ACP variants convert better.",
+  feed_price_minor_units:
+    "Wrong price encoding breaks agent checkout quotes.",
+  feed_seller_policies:
+    "Without typed policy links, agents cannot state returns/shipping in chat.",
+  feed_feed_freshness:
+    "Stale inventory causes failed agent purchases and down-ranking.",
+  feed_surface_consistency:
+    "Mismatched price/stock across feed, schema, and page kills agent trust.",
+  feed_llms_jsonl:
+    "Optional product JSONL helps crawlers; not a Merchant feed replacement.",
+  ai_schema_missing:
+    "No JSON-LD means AI systems scrape noisy HTML or skip the page.",
+  ai_org_local:
+    "Missing Organization/LocalBusiness weakens entity citations.",
+  ai_service_schema:
+    "Without Service schema, agents struggle to quote what you sell.",
+  ai_faq_schema: "FAQ schema improves citation chances for buyer questions.",
+  ai_app_schema:
+    "Apps need SoftwareApplication / MobileApplication facts for AI recommendations.",
+  ai_app_store_links:
+    "Store URLs are the install path agents and users need.",
+  ai_deep_links:
+    "Deep-link files improve web→app handoff for agents and OS.",
+  ai_product_schema:
+    "Commerce pages need Product+Offer for shopping agents.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -145,6 +172,20 @@ const FIX_PREVIEW: Record<string, string> = {
   live_canonical_cross_host: "Confirm the canonical host is intentional…",
   live_thin_content: "Add unique, useful copy from real business facts…",
   live_mini_crawl: "Fix or remove broken URLs listed in the sitemap…",
+  feed_variants: "Export nested ACP-style variants from live catalog…",
+  feed_price_minor_units: "Serialize prices as integer minor units…",
+  feed_seller_policies: "Add typed seller.links to real policy URLs…",
+  feed_feed_freshness: "Ship updated_at and faster inventory refresh…",
+  feed_surface_consistency: "One source of truth for price/stock/policies…",
+  feed_llms_jsonl: "Publish llms.jsonl from catalog props after /llms.txt…",
+  ai_schema_missing: "Add JSON-LD matched to site type (web / app / store)…",
+  ai_org_local: "Add Organization / LocalBusiness schema…",
+  ai_service_schema: "Add Service + Offer with real price floors…",
+  ai_faq_schema: "Add FAQPage from real buyer questions…",
+  ai_app_schema: "Add SoftwareApplication / MobileApplication JSON-LD…",
+  ai_app_store_links: "Link App Store and Play listings…",
+  ai_deep_links: "Publish apple-app-site-association / assetlinks.json…",
+  ai_product_schema: "Emit Product + Offer from live catalog…",
 };
 
 function rankingImpactFor(id: string): string {

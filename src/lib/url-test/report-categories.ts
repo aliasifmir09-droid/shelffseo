@@ -73,7 +73,14 @@ function categoryForIssueId(id: string): ReportCategoryId {
     key.includes("axp") ||
     key.includes("robots_ai") ||
     key.includes("material") ||
-    key.includes("measurement")
+    key.includes("measurement") ||
+    key.startsWith("ai_") ||
+    key.includes("variant") ||
+    key.includes("seller_polic") ||
+    key.includes("freshness") ||
+    key.includes("llms_jsonl") ||
+    key.includes("surface_consistency") ||
+    key.includes("price_minor")
   ) {
     return "schema_ai";
   }

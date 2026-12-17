@@ -128,6 +128,61 @@ export function sampleAgenticFeedReport(
         "No machine-readable AXP product summary linked from /llms.txt in sample mode.",
       fix: "Generate AXP summaries bound to name, price, SKU, and policy props only.",
     },
+    {
+      id: "variants",
+      attribute: "nested variants (ACP-style)",
+      program: "ChatGPT Merchant",
+      status: looksCommerce ? "fail" : "todo",
+      evidence: looksCommerce
+        ? "Flat SKUs likely; ACP prefers product → variants[] with per-variant price/availability."
+        : "Variant arrays not applicable until catalog products are mapped.",
+      fix: "Export nested variants (size/color) with per-variant id, price, availability — never invent options.",
+    },
+    {
+      id: "price_minor_units",
+      attribute: "price in minor units",
+      program: "ChatGPT Merchant",
+      status: looksCommerce ? "warn" : "todo",
+      evidence: looksCommerce
+        ? "Decimal price strings common; ACP expects integer minor units + currency."
+        : "Price encoding unchecked for non-catalog pages.",
+      fix: "Serialize prices as { amount: cents, currency } in ACP feeds.",
+    },
+    {
+      id: "seller_policies",
+      attribute: "seller policy links",
+      program: "UCP/ACP",
+      status: "fail",
+      evidence:
+        "refund_policy / shipping_policy / terms / privacy links not confirmed as structured seller.links.",
+      fix: "Publish typed seller policy URLs from real policy pages (never invent).",
+    },
+    {
+      id: "feed_freshness",
+      attribute: "feed freshness / updated_at",
+      program: "Shopify Agentic",
+      status: "warn",
+      evidence:
+        "No updated_at / inventory sync window verified — stale feeds fail agent checkout trust.",
+      fix: "Refresh price/availability within ~15–60 minutes for fast movers; expose updated_at.",
+    },
+    {
+      id: "surface_consistency",
+      attribute: "feed ↔ schema ↔ page consistency",
+      program: "Perplexity Buy",
+      status: looksCommerce ? "warn" : "todo",
+      evidence:
+        "Price/stock/shipping must match across Merchant feed, JSON-LD, and visible PDP.",
+      fix: "Single source of truth for price, availability, shipping, and returns across all surfaces.",
+    },
+    {
+      id: "llms_jsonl",
+      attribute: "/llms.jsonl product lines",
+      program: "UCP/ACP",
+      status: "todo",
+      evidence: "Optional product JSONL map not detected — useful for crawlers, not a feed replacement.",
+      fix: "Publish llms.jsonl lines bound to live catalog props after /llms.txt.",
+    },
   ];
 
   const fails = checks.filter((c) => c.status === "fail").length;

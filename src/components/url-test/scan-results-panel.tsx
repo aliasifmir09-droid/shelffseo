@@ -535,9 +535,9 @@ export function ScanResultsPanel({
                 AI feed readiness
               </p>
               <p className="mt-1 max-w-2xl text-sm text-[#4A5B73]">
-                Inline check for UCP/ACP discovery, /llms.txt, AI crawler access,
-                and product feed attributes — the gaps most free SEO checkers
-                skip.
+                Max AI data for stores, websites, and apps: UCP/ACP feeds,
+                /llms.txt, schema profile, variants, seller policies, and
+                SoftwareApplication / LocalBusiness cues.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -553,12 +553,15 @@ export function ScanResultsPanel({
                   : "Agents can buy path: blocked"}
               </span>
               <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
+                Profile: {aiFeed.siteKind}
+              </span>
+              <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
                 {aiFeed.protocolTargets.join(" · ")}
               </span>
             </div>
           </div>
 
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 label: "AI readiness",
@@ -568,7 +571,13 @@ export function ScanResultsPanel({
               {
                 label: "AI feed score",
                 value: aiFeed.feedScore,
-                hint: `${aiFeed.openFeedGaps} feed gap${aiFeed.openFeedGaps === 1 ? "" : "s"}`,
+                hint: `${aiFeed.openFeedGaps} open gap${aiFeed.openFeedGaps === 1 ? "" : "s"}`,
+              },
+              {
+                label: "Site / app AI",
+                value: aiFeed.siteScore,
+                hint:
+                  aiFeed.schemaTypes.slice(0, 3).join(", ") || "JSON-LD profile",
               },
               {
                 label: "Combined AI",

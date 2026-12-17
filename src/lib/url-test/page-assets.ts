@@ -1,5 +1,6 @@
 import {
   isFictionalOrDemoHost,
+  safeOriginPathFetch,
   safeSameHostFetch,
 } from "@/lib/server/safe-origin-fetch";
 import type { LiveEvidenceIssue } from "@/lib/url-test/live-evidence";
@@ -13,6 +14,11 @@ import {
   samplePageSnapshot,
   type PageSnapshot,
 } from "@/lib/url-test/page-snapshot";
+import {
+  buildAiSiteProfile,
+  sampleAiSiteProfile,
+  type AiSiteProfile,
+} from "@/lib/url-test/ai-site-profile";
 
 export type LinkProbe = {
   url: string;
@@ -42,9 +48,29 @@ export type PageAssetsReport = {
   missingDimensionsCount: number;
   signals: PageSignalsReport;
   snapshot: PageSnapshot;
+  aiProfile: AiSiteProfile;
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
 };
+
+async function probeDeepLinks(pageUrl: string): Promise<string[]> {
+  const found: string[] = [];
+  for (const path of [
+    "/.well-known/apple-app-site-association",
+    "/apple-app-site-association",
+    "/.well-known/assetlinks.json",
+  ]) {
+    try {
+      const res = await safeOriginPathFetch({ pageUrl, path });
+      if (res.ok && res.bodyText.trim().length > 2) {
+        found.push(path);
+      }
+    } catch {
+      /* skip */
+    }
+  }
+  return found;
+}
 
 const MAX_LINKS = 20;
 const MAX_IMAGES = 30;
@@ -194,6 +220,7 @@ export function samplePageAssets(pageUrl: string): PageAssetsReport {
 
   const signals = samplePageSignals(pageUrl);
   const snapshot = samplePageSnapshot(pageUrl);
+  const aiProfile = sampleAiSiteProfile(pageUrl);
   return {
     mode: "demo",
     linksChecked: 12 + (seed % 5),
@@ -204,8 +231,9 @@ export function samplePageAssets(pageUrl: string): PageAssetsReport {
     missingDimensionsCount: 1,
     signals,
     snapshot,
-    issues: [...issues, ...signals.issues],
-    passed: [...signals.passed],
+    aiProfile,
+    issues: [...issues, ...signals.issues, ...aiProfile.issues],
+    passed: [...signals.passed, ...aiProfile.passed],
   };
 }
 
@@ -379,8 +407,15 @@ export async function collectPageAssets(
       pageUrl: parsed.toString(),
       mode: "live",
     });
-    issues.push(...signals.issues);
-    passed.push(...signals.passed);
+    const deepLinkHints = await probeDeepLinks(parsed.toString());
+    const aiProfile = buildAiSiteProfile({
+      html: page.bodyText,
+      pageUrl: parsed.toString(),
+      mode: "live",
+      deepLinkHints,
+    });
+    issues.push(...signals.issues, ...aiProfile.issues);
+    passed.push(...signals.passed, ...aiProfile.passed);
 
     return {
       mode: "live",
@@ -392,6 +427,7 @@ export async function collectPageAssets(
       missingDimensionsCount,
       signals,
       snapshot,
+      aiProfile,
       issues,
       passed,
     };

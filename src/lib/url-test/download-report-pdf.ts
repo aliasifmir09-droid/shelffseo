@@ -208,7 +208,13 @@ export function downloadFreeReportPdf(input: {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text(
-      `AI readiness ${input.aiFeed.agentScore}/100 · Feed ${input.aiFeed.feedScore}/100 · Combined ${input.aiFeed.combinedScore}/100`,
+      `AI readiness ${input.aiFeed.agentScore}/100 · Feed ${input.aiFeed.feedScore}/100 · Site/app ${input.aiFeed.siteScore}/100 · Combined ${input.aiFeed.combinedScore}/100`,
+      margin,
+      y,
+    );
+    y += 5;
+    doc.text(
+      `Profile: ${input.aiFeed.siteKind} · Schema: ${input.aiFeed.schemaTypes.slice(0, 6).join(", ") || "none"}`,
       margin,
       y,
     );

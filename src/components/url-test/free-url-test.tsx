@@ -198,6 +198,7 @@ export function FreeUrlTest() {
   const aiFeed = buildAiFeedSummary({
     agentReady,
     feed: feedReport,
+    aiProfile: liveEvidence?.aiProfile ?? null,
   });
 
   const yourScore = combinedScanScore({

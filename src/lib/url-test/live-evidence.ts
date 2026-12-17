@@ -54,6 +54,7 @@ export type LiveEvidenceReport = {
   /** Convenience alias — same object as pageAssets.signals */
   pageSignals: PageAssetsReport["signals"];
   pageSnapshot: PageAssetsReport["snapshot"];
+  aiProfile: PageAssetsReport["aiProfile"];
   miniCrawl: MiniCrawlReport;
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
@@ -195,6 +196,7 @@ function sampleLiveEvidence(pageUrl: string): LiveEvidenceReport {
     pageAssets,
     pageSignals: pageAssets.signals,
     pageSnapshot: pageAssets.snapshot,
+    aiProfile: pageAssets.aiProfile,
     miniCrawl,
     issues: [...issues, ...pageAssets.issues, ...miniCrawl.issues],
     passed: [...pageAssets.passed, ...miniCrawl.passed],
@@ -507,6 +509,7 @@ export async function collectLiveEvidence(
     pageAssets,
     pageSignals: pageAssets.signals,
     pageSnapshot: pageAssets.snapshot,
+    aiProfile: pageAssets.aiProfile,
     miniCrawl,
     issues,
     passed,
