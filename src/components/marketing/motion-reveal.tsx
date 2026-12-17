@@ -46,7 +46,7 @@ export function MotionReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
 
     observer.observe(node);
@@ -56,7 +56,7 @@ export function MotionReveal({
   return (
     <Tag
       ref={ref}
-      className={cn("ss-reveal", visible && "ss-reveal-visible", className)}
+      className={cn("ss-reveal ss-reveal-pop", visible && "ss-reveal-visible", className)}
       style={{ "--ss-reveal-delay": `${delayMs}ms` } as CSSProperties}
     >
       {children}

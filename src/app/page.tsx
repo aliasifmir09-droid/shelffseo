@@ -156,7 +156,8 @@ export default function HomePage() {
                           {host}
                         </span>
                         {project.screenshot ? (
-                          <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.12em] text-[#22C55E]">
+                          <span className="ss-live-badge ml-auto inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#22C55E]">
+                            <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
                             Live
                           </span>
                         ) : null}

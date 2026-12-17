@@ -20,10 +20,17 @@ const bootLines = [
 ];
 
 const glassCards = [
-  { tab: "GOOGLE", label: "Organic visibility", value: "72", note: "SAMPLE" },
-  { tab: "AI", label: "Answer mentions", value: "12", note: "SAMPLE" },
-  { tab: "LOCAL", label: "Local intent coverage", value: "64", note: "SAMPLE" },
-  { tab: "HEALTH", label: "Verified fixes", value: "18", note: "SAMPLE" },
+  { tab: "GOOGLE", label: "Organic visibility", value: 72, note: "SAMPLE" },
+  { tab: "AI", label: "Answer mentions", value: 12, note: "SAMPLE" },
+  { tab: "LOCAL", label: "Local intent coverage", value: 64, note: "SAMPLE" },
+  { tab: "HEALTH", label: "Verified fixes", value: 18, note: "SAMPLE" },
+];
+
+const hudTicker = [
+  "Scanning live project frames…",
+  "Google + AI surfaces online",
+  "Detected → Verified ready",
+  "Petalswift · Stevdan · Petshiwu",
 ];
 
 const liveSites = [
@@ -77,6 +84,8 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
   const [bootIndex, setBootIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [counts, setCounts] = useState(glassCards.map(() => 0));
+  const [tickerIndex, setTickerIndex] = useState(0);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -144,10 +153,36 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
   // Auto-start so visitors see the wow without hunting for a button
   useEffect(() => {
     if (phase !== "idle") return;
-    const delay = reducedMotion ? 400 : 1600;
+    const delay = reducedMotion ? 300 : 900;
     const timer = window.setTimeout(() => start(), delay);
     return () => window.clearTimeout(timer);
   }, [phase, reducedMotion, start]);
+
+  // Count-up metrics when agent goes live
+  useEffect(() => {
+    if (phase !== "live") return;
+    if (reducedMotion) {
+      setCounts(glassCards.map((card) => card.value));
+      return;
+    }
+    const started = Date.now();
+    const duration = 1400;
+    const tick = window.setInterval(() => {
+      const t = Math.min(1, (Date.now() - started) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setCounts(glassCards.map((card) => Math.round(card.value * eased)));
+      if (t >= 1) window.clearInterval(tick);
+    }, 32);
+    return () => window.clearInterval(tick);
+  }, [phase, reducedMotion]);
+
+  useEffect(() => {
+    if (phase !== "live" || reducedMotion) return;
+    const tick = window.setInterval(() => {
+      setTickerIndex((i) => (i + 1) % hudTicker.length);
+    }, 2600);
+    return () => window.clearInterval(tick);
+  }, [phase, reducedMotion]);
 
   return (
     <section
@@ -183,12 +218,14 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         <p>ShelfSEO · Visibility Agent</p>
         <p className="mt-1 text-white/30">NYC · USA · V2.0</p>
       </div>
-      <div className="pointer-events-none absolute right-4 top-4 z-20 text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-6 sm:top-5">
+      <div className="pointer-events-none absolute right-4 top-4 z-20 max-w-[220px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-6 sm:top-5">
         <p className="inline-flex items-center gap-2">
           <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
           Live · ET
         </p>
-        <p className="mt-1 text-white/30">Detected → Verified</p>
+        <p className="ss-obs-ticker mt-1 truncate text-white/35">
+          {phase === "live" ? hudTicker[tickerIndex] : "Detected → Verified"}
+        </p>
       </div>
 
       <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
@@ -209,6 +246,27 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           <div className="ss-obs-floor absolute inset-x-[10%] bottom-[8%] h-24 rounded-[100%] opacity-60" aria-hidden />
 
           <div className="relative flex min-h-[320px] items-center justify-center sm:min-h-[380px]">
+            {/* Energy beams from core to cards */}
+            <svg
+              className={`ss-obs-beams absolute inset-0 h-full w-full ${phase === "live" ? "is-live" : ""}`}
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden
+            >
+              <path className="ss-obs-beam" d="M50 50 L12 18" />
+              <path className="ss-obs-beam ss-obs-beam-2" d="M50 50 L88 16" />
+              <path className="ss-obs-beam ss-obs-beam-3" d="M50 50 L14 82" />
+              <path className="ss-obs-beam ss-obs-beam-4" d="M50 50 L86 84" />
+            </svg>
+
+            {/* Orbiting signal nodes */}
+            <div className={`ss-obs-orbit ${phase === "live" ? "is-live" : ""}`} aria-hidden>
+              <span className="ss-obs-node ss-obs-node-1" />
+              <span className="ss-obs-node ss-obs-node-2" />
+              <span className="ss-obs-node ss-obs-node-3" />
+              <span className="ss-obs-node ss-obs-node-4" />
+            </div>
+
             {/* Glass metric cards — appear in live phase */}
             <div
               className={`ss-obs-cards absolute inset-0 ${phase === "live" ? "is-live" : ""}`}
@@ -225,7 +283,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                     {card.label}
                   </p>
                   <p className="mt-2 font-mono text-3xl font-semibold tracking-tight text-white">
-                    {card.value}
+                    {counts[index]}
                   </p>
                   <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#22C55E]/90">
                     {card.note}
@@ -247,6 +305,8 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               <span className="ss-obs-core-ring ss-obs-core-ring-3" aria-hidden />
               <span className="ss-obs-core-orb" aria-hidden />
               <span className="ss-obs-core-flare" aria-hidden />
+              <span className="ss-obs-ripple" aria-hidden />
+              <span className="ss-obs-ripple ss-obs-ripple-2" aria-hidden />
               <span className="relative z-10 flex flex-col items-center px-4 text-center">
                 {phase === "idle" ? (
                   <>
@@ -259,6 +319,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                   <>
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#93C5FD]">
                       {bootLines[bootIndex]}
+                      <span className="ss-boot-caret">▌</span>
                     </span>
                     <span className="mt-3 flex gap-1">
                       {Array.from({ length: 12 }).map((_, i) => (
