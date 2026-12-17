@@ -43,8 +43,8 @@ export const companyContact = {
   hours: process.env.NEXT_PUBLIC_BUSINESS_HOURS || "Weekdays · by appointment (ET)",
   responseTime:
     process.env.NEXT_PUBLIC_RESPONSE_TIME ||
-    "We respond to new project inquiries within one business day (ET).",
-  /** Calendly, Cal.com, or HubSpot Meetings URL */
+    "Request a call — we contact you within one business day (ET). No self-serve meeting links.",
+  /** Optional legacy calendar URLs — unused; ShelfSEO calls leads instead. */
   calendarUrl: process.env.NEXT_PUBLIC_CALENDAR_URL || "",
   calendarEmbed: process.env.NEXT_PUBLIC_CALENDAR_EMBED || "",
   locationStatement:
@@ -56,6 +56,7 @@ export function hasLivePhone() {
   return Boolean(companyContact.phone.trim());
 }
 
+/** Always false — product choice: call-back only, no visitor booking calendar. */
 export function hasLiveCalendar() {
-  return Boolean(companyContact.calendarUrl.trim() || companyContact.calendarEmbed.trim());
+  return false;
 }

@@ -38,7 +38,7 @@ export default function ServicesPage() {
               href="/contact?intent=seo-consultation"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Book an SEO consultation
+              Request an SEO call-back
             </Link>
           </div>
         </div>

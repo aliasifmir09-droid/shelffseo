@@ -66,7 +66,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Request an industry consultation</h2>
-          <div className="mt-4"><LeadForm intent={item.slug} submitLabel="Book a consultation" compact /></div>
+          <div className="mt-4"><LeadForm intent={item.slug} submitLabel="Request a call-back" compact /></div>
         </aside>
       </section>
     </MarketingShell>

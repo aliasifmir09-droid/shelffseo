@@ -64,8 +64,8 @@ export const nycLandings: NycLanding[] = [
     examples: ["Midtown law firm with attorney bios disconnected from practice SEO", "Financial services site with generic service pages", "Clinic near major transit hubs with slow mobile booking"],
     services: ["Practice and service page systems", "Technical remediation", "On-page SEO remediation", "Conversion-minded CTAs", "Monthly SEO options"],
     pricing: "Assessments and Fix Sprints first; retainers after priorities are clear.",
-    cta: "Book an NYC consultation",
-    ctaHref: "/contact#book",
+    cta: "Request an NYC call-back",
+    ctaHref: "/contact#request-call",
   },
   {
     path: "/brooklyn-seo",
@@ -142,8 +142,8 @@ export const nycLandings: NycLanding[] = [
     examples: ["Practice pages competing with directory sites", "Attorney bios disconnected from practice SEO", "Contact forms that do not capture matter type"],
     services: ["Practice-area architecture", "Intake form UX", "Technical and on-page SEO", "Growth or Corporate website scopes", "Monthly SEO options"],
     pricing: "Growth/Custom websites are common; SEO retainers scoped after audit.",
-    cta: "Book an NYC consultation",
-    ctaHref: "/contact#book",
+    cta: "Request an NYC call-back",
+    ctaHref: "/contact#request-call",
   },
   {
     path: "/seo-for-nyc-medical-practices",

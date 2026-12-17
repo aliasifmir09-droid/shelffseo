@@ -4,14 +4,14 @@ import { BookingPanel } from "@/components/marketing/booking-panel";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { company } from "@/lib/content/company";
-import { companyContact, hasLiveCalendar, hasLivePhone } from "@/lib/content/company-contact";
+import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact ShelfSEO — SEO company in NYC",
   description:
-    "Contact ShelfSEO in Jackson Heights, NYC. Call (917) 460-5550 or request a website and SEO review for New York and nationwide programs.",
+    "Contact ShelfSEO in Jackson Heights, NYC. Call (917) 460-5550 or request a website and SEO review — we call you back.",
 });
 
 export default function ContactPage() {
@@ -46,11 +46,11 @@ export default function ContactPage() {
       />
       <section className="ss-page-hero">
         <div className="ss-container py-14">
-        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
-          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
-          <span className="font-mono text-[10px] text-white/35">×</span>
-          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
-        </div>
+          <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+            <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+            <span className="font-mono text-[10px] text-white/35">×</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+          </div>
           <p className="ss-eyebrow">Contact · SEO company NYC</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             Contact ShelfSEO — NYC SEO company for New York and nationwide
@@ -59,11 +59,11 @@ export default function ContactPage() {
             {company.nationwidePositioning}
           </p>
           <p className="mt-3 text-sm font-medium text-[var(--ss-ink)]">
-            {companyContact.responseTime}
+            Request a call — we contact you within one business day. No meeting links to book.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <Link href="#book" className="font-semibold text-teal-300">
-              {hasLiveCalendar() ? "Book instantly" : "Book a consultation"}
+            <Link href="#request-call" className="font-semibold text-teal-300">
+              Request a call
             </Link>
             <span className="text-white/35">·</span>
             <Link href="#website-seo-form" className="font-semibold text-sky-300">
@@ -95,18 +95,19 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section id="book" className="scroll-mt-24 border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
+      <section
+        id="request-call"
+        className="scroll-mt-24 border-b border-[var(--ss-border)] bg-[var(--ss-bg)]"
+      >
         <div className="ss-container grid gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <p className="ss-eyebrow">Consultation booking</p>
+            <p className="ss-eyebrow">Call-back</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-              {hasLiveCalendar()
-                ? "Book a time immediately"
-                : "Connect Calendly, Cal.com, or HubSpot Meetings"}
+              Tell us what you need — we call you
             </h2>
             <p className="mt-4 text-[var(--ss-ink-soft)]">
-              Instant booking connects when a calendar link is configured. Until then, request a
-              time through the lead form and we confirm by email.
+              Leave your phone and project details on a form below. ShelfSEO reaches out by phone
+              or email within one business day. You do not book a calendar slot.
             </p>
           </div>
           <BookingPanel />
@@ -122,14 +123,14 @@ export default function ContactPage() {
             Website and SEO form
           </h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            Website URL, company, industry, state, service, budget, timeline, phone, email, and
-            consultation preference.
+            Website URL, company, industry, state, service, budget, timeline, phone, and email —
+            we call you back.
           </p>
           <div className="mt-6">
             <LeadForm
               path="seo"
               intent="website-seo"
-              submitLabel="Get a free website and SEO review"
+              submitLabel="Request a call-back"
             />
           </div>
         </div>
@@ -149,7 +150,7 @@ export default function ContactPage() {
             <LeadForm
               path="corporate"
               intent="corporate-assessment"
-              submitLabel="Request a corporate growth assessment"
+              submitLabel="Request a corporate call-back"
             />
           </div>
         </div>

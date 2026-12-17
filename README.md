@@ -67,12 +67,13 @@ Check: `GET /api/free-url-test` and `GET /api/live-evidence` return `dataforseoC
 
 ## Acquisition setup
 
+Contact is **call-back only** (no visitor calendar booking). Leads submit a form; ShelfSEO calls them.
+
 Set these in Vercel / `.env` when ready (see `.env.example`):
 
-- `NEXT_PUBLIC_CALENDAR_URL` / `NEXT_PUBLIC_CALENDAR_EMBED` — Calendly, Cal.com, or HubSpot Meetings (15 / 30 / 45 min event types)
 - `NEXT_PUBLIC_BUSINESS_PHONE` — real business phone only (no placeholders)
 - `NEXT_PUBLIC_BUSINESS_ADDRESS` — optional HQ / service-area line
-- `NEXT_PUBLIC_RESPONSE_TIME` — defaults to one business day
+- `NEXT_PUBLIC_RESPONSE_TIME` — defaults to call-back within one business day
 - `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `LEADS_NOTIFY_EMAIL` — lead email (see above)
 
 ## Brand logo

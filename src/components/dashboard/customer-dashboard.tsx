@@ -340,7 +340,7 @@ export function CustomerDashboard({
               href="/contact?intent=seo-consultation"
               className="rounded-md border border-[var(--ss-border)] px-3 py-1.5 text-xs font-semibold"
             >
-              Book an SEO consultation
+              Request an SEO call-back
             </Link>
             <Link
               href="/pricing#seo-fix"

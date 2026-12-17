@@ -30,7 +30,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
         description={page.description}
         note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""} · Serving NYC, New York, and nationwide.`}
         primaryCta={{ href: page.ctaHref, label: page.cta }}
-        secondaryCta={{ href: "/contact#book", label: "Book an NYC consultation" }}
+        secondaryCta={{ href: "/contact#request-call", label: "Request an NYC call-back" }}
       >
         {hasLivePhone() ? (
           <p className="mt-4 text-sm text-white/60">

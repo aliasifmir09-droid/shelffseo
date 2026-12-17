@@ -60,10 +60,10 @@ export default function SampleReportPage() {
               Analyze my website
             </Link>
             <Link
-              href="/contact#book"
+              href="/contact#request-call"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Book a consultation
+              Request a call-back
             </Link>
           </div>
         </div>

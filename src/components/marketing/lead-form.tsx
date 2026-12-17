@@ -46,10 +46,9 @@ const timelines = [
 ];
 
 const consultations = [
-  "Phone call",
-  "Video call",
+  "Phone call-back",
+  "Video call (if we schedule one)",
   "Email report first",
-  "Book a calendar consultation",
   "No preference",
 ];
 

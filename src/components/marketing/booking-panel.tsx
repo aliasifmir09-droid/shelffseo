@@ -1,33 +1,32 @@
 import Link from "next/link";
-import { companyContact, hasLiveCalendar, hasLivePhone } from "@/lib/content/company-contact";
+import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 
-const bookingTypes = [
+const callPaths = [
   {
-    title: "15-minute website & SEO review",
-    detail: "Quick diagnosis of visibility blockers and next-step options.",
-    duration: "15 min",
+    title: "Website & SEO review",
+    detail: "Tell us your URL and goals — we call back with a clear next step.",
+    duration: "Callback",
   },
   {
-    title: "30-minute Website Starter consultation",
+    title: "Website Starter consult",
     detail: "Scope the $1,000 package, content needs, and launch timeline.",
-    duration: "30 min",
+    duration: "Callback",
   },
   {
-    title: "45-minute corporate growth assessment",
-    detail: "Enterprise SEO, platforms, and reporting fit.",
-    duration: "45 min",
+    title: "Corporate growth assessment",
+    detail: "Enterprise SEO, platforms, apps, and reporting fit.",
+    duration: "Callback",
   },
 ];
 
+/** Call-back panel — ShelfSEO contacts the lead; no self-serve calendar. */
 export function BookingPanel() {
-  const liveCalendar = hasLiveCalendar();
   const livePhone = hasLivePhone();
-  const calendarSrc = companyContact.calendarEmbed || companyContact.calendarUrl;
 
   return (
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-3">
-        {bookingTypes.map((item) => (
+        {callPaths.map((item) => (
           <div
             key={item.title}
             className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
@@ -41,40 +40,29 @@ export function BookingPanel() {
         ))}
       </div>
 
-      {liveCalendar ? (
-        <div className="overflow-hidden rounded-xl border border-[var(--ss-border)] bg-white">
-          <div className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm text-[var(--ss-ink-soft)]">
-            Instant booking · timezone shown in calendar · confirmation and reminder emails from
-            your scheduling provider · reschedule from the invite.
-          </div>
-          <iframe
-            title="Book a ShelfSEO consultation"
-            src={calendarSrc}
-            className="h-[640px] w-full"
-            loading="lazy"
-          />
-        </div>
-      ) : (
-        <div className="rounded-xl border border-dashed border-[var(--ss-border)] bg-[var(--ss-bg)] p-5 text-sm text-[var(--ss-ink-soft)]">
-          <p className="font-semibold text-[var(--ss-ink)]">Connect instant booking to go live</p>
-          <p className="mt-2">
-            Set <code className="font-mono text-xs">NEXT_PUBLIC_CALENDAR_URL</code> (or{" "}
-            <code className="font-mono text-xs">NEXT_PUBLIC_CALENDAR_EMBED</code>) to your
-            Calendly, Cal.com, or HubSpot Meetings link. Create three event types matching the
-            durations above, with timezone, confirmation, reminder, and reschedule rules.
-          </p>
-          <p className="mt-3">
-            Until the calendar is connected, use the lead form — we confirm a time by email within
-            one business day.
-          </p>
+      <div className="rounded-xl border border-[var(--ss-border)] bg-white p-5 text-sm text-[var(--ss-ink-soft)]">
+        <p className="font-semibold text-[var(--ss-ink)]">We call you</p>
+        <p className="mt-2">
+          Submit a form with your phone number. A ShelfSEO specialist calls within one business
+          day — no need to pick a meeting slot.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="#website-seo-form"
-            className="mt-4 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            className="inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
           >
-            Request a consultation by form
+            Request a call
           </Link>
+          {livePhone ? (
+            <a
+              href={companyContact.phoneHref}
+              className="inline-flex rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold text-[var(--ss-ink)]"
+            >
+              Or call {companyContact.phone}
+            </a>
+          ) : null}
         </div>
-      )}
+      </div>
 
       <ul className="space-y-1 text-sm text-[var(--ss-ink-soft)]">
         <li>
@@ -91,10 +79,6 @@ export function BookingPanel() {
             </a>
           </li>
         ) : null}
-        {companyContact.addressLine ? <li>Address: {companyContact.addressLine}</li> : null}
-        <li>{companyContact.locationStatement}</li>
-        <li>Hours: {companyContact.hours}</li>
-        <li>Response: {companyContact.responseTime}</li>
       </ul>
     </div>
   );
