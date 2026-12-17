@@ -16,6 +16,11 @@ import {
   type PassedCheck,
 } from "@/lib/url-test/report-categories";
 import { SerpSocialPreview } from "@/components/url-test/serp-social-preview";
+import {
+  DigitalKpi,
+  DigitalScoreBar,
+  DigitalScoreRing,
+} from "@/components/url-test/digital-score";
 
 export interface ScanIssueItem {
   id: string;
@@ -144,105 +149,211 @@ export function ScanResultsPanel({
   return (
     <div
       id="shelfseo-full-report"
-      className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white text-[#0B1220] shadow-[0_1px_0_rgba(15,23,42,0.04)] print:shadow-none"
+      className="ss-report-dashboard overflow-hidden rounded-2xl border border-white/10 text-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] print:shadow-none"
     >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6EDF7] bg-[#F8FAFD] px-5 py-4 sm:px-6">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[#00B8D4] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-[#04131A]">
-              Free full report
-            </span>
-            {isSampleMode ? (
-              <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
-                Sample mode
+      <div className="ss-report-hero relative isolate overflow-hidden border-b border-white/10 px-5 py-6 sm:px-6 sm:py-7">
+        <div className="ss-scan-band-grid absolute inset-0 opacity-70" aria-hidden />
+        <div className="ss-scan-band-scan absolute inset-0" aria-hidden />
+        <div className="relative z-10 flex flex-wrap items-start justify-between gap-6">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="ss-scan-live inline-flex items-center gap-2 rounded-full border border-[#22C55E]/35 bg-[#22C55E]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#86EFAC]">
+                <i aria-hidden /> Scan complete
               </span>
-            ) : (
-              <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
-                Live SEO API
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
+                {isSampleMode ? "Sample mode" : "Live SEO API"}
               </span>
-            )}
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
+                {healthLabel}
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Digital scoreboard · your website problems
+            </h2>
+            <p className="mt-1 break-all font-mono text-[11px] text-white/45">{url}</p>
+            <p className="mt-3 max-w-xl text-sm text-white/65">
+              Live system readout — scores, gaps, and what to fix first. Call ShelfSEO when you want
+              the fixes shipped.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2 print:hidden">
+              <button
+                type="button"
+                onClick={() => void downloadPdf()}
+                disabled={pdfBusy}
+                className="inline-flex min-h-10 items-center rounded-md bg-white px-3.5 text-xs font-semibold text-[var(--ss-near-black)] disabled:opacity-60"
+              >
+                {pdfBusy ? "Preparing PDF…" : "Download PDF"}
+              </button>
+              <button
+                type="button"
+                onClick={downloadCsv}
+                className="inline-flex min-h-10 items-center rounded-md border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-white"
+              >
+                CSV
+              </button>
+              <button
+                type="button"
+                onClick={() => void copyShareLink()}
+                className="inline-flex min-h-10 items-center rounded-md border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-white"
+              >
+                {shareNote || "Copy share link"}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex min-h-10 items-center rounded-md border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-white"
+              >
+                Print
+              </button>
+              {onRescanClick ? (
+                <button
+                  type="button"
+                  onClick={onRescanClick}
+                  className="inline-flex min-h-10 items-center rounded-md border border-white/15 bg-white/5 px-3.5 text-xs font-semibold text-white"
+                >
+                  Re-scan
+                </button>
+              ) : null}
+            </div>
           </div>
-          <h2 className="mt-2 text-xl font-bold tracking-tight">
-            Your website problems · {healthLabel}
-          </h2>
-          <p className="mt-1 break-all font-mono text-[11px] text-[#6B7C94]">
-            {url}
-          </p>
-          <p className="mt-2 max-w-xl text-sm text-[#4A5B73]">
-            Full free report below — category scores, what works, and what to
-            fix first. For the solution, call ShelfSEO.
+          <DigitalScoreRing score={score} label="SEO score" size={148} />
+        </div>
+      </div>
+
+      {/* AI feed readiness — digital KPI board */}
+      {aiFeed ? (
+        <div className="ss-report-panel border-b border-white/10 px-5 py-6 sm:px-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
+                AI feed readiness
+              </p>
+              <p className="mt-1 max-w-2xl text-sm text-white/60">
+                System check for AI answers and agent shopping paths — schema, feeds, and discovery
+                signals.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] ${
+                  aiFeed.agentCanBuy
+                    ? "border-[#22C55E]/40 bg-[#22C55E]/15 text-[#86EFAC]"
+                    : "border-amber-300/40 bg-amber-400/15 text-amber-100"
+                }`}
+              >
+                {aiFeed.agentCanBuy
+                  ? "Agents can buy · ready"
+                  : "Agents can buy · blocked"}
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">
+                Profile: {aiFeed.siteKind}
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">
+                {aiFeed.protocolTargets.join(" · ")}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <DigitalKpi label="AI readiness" value={aiFeed.agentScore} hint="UCP / ACP / schema" />
+            <DigitalKpi
+              label="AI feed score"
+              value={aiFeed.feedScore}
+              hint={`${aiFeed.openFeedGaps} open gap${aiFeed.openFeedGaps === 1 ? "" : "s"}`}
+            />
+            <DigitalKpi
+              label="Site / app AI"
+              value={aiFeed.siteScore}
+              hint={aiFeed.schemaTypes.slice(0, 3).join(", ") || "JSON-LD profile"}
+            />
+            <DigitalKpi
+              label="Merchant file"
+              value={aiFeed.merchantScore}
+              hint={`Format: ${aiFeed.merchantFormat}`}
+            />
+            <DigitalKpi
+              label="Combined AI"
+              value={aiFeed.combinedScore}
+              hint={aiFeed.mode === "live" ? "Live signals" : "Sample scan"}
+            />
+          </div>
+
+          {aiFeed.parityNotes.length ? (
+            <ul className="mt-4 space-y-1 text-xs text-white/55">
+              {aiFeed.parityNotes.map((note) => (
+                <li key={note}>• {note}</li>
+              ))}
+            </ul>
+          ) : null}
+
+          {aiFeed.programs.length > 0 ? (
+            <div className="mt-5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                Program feed scores
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {aiFeed.programs.map((program) => (
+                  <DigitalScoreBar
+                    key={program.name}
+                    label={program.name}
+                    score={program.score}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <p className="mt-4 text-xs text-white/55">
+            Feed gaps also appear in the problem list below. Call{" "}
+            <a
+              href={companyContact.phoneHref}
+              className="font-semibold text-[#93C5FD] hover:underline"
+            >
+              {companyContact.phone}
+            </a>{" "}
+            when you want ShelfSEO to fix discovery, schema, and feed markup.
           </p>
         </div>
+      ) : null}
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="min-w-[120px] rounded-lg border border-[#D7E0EE] bg-white px-4 py-2.5 text-right">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
-              SEO score
-            </div>
-            <div className="text-3xl font-bold tabular-nums text-[#008CA3]">
-              {score}
-              <span className="text-sm font-semibold text-[#6B7C94]">/100</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => void downloadPdf()}
-            disabled={pdfBusy}
-            className="rounded-md bg-[#0B1220] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#152036] disabled:opacity-60 print:hidden"
-          >
-            {pdfBusy ? "Preparing PDF…" : "Download PDF report"}
-          </button>
-          <button
-            type="button"
-            onClick={downloadCsv}
-            className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
-          >
-            Download CSV
-          </button>
-          <button
-            type="button"
-            onClick={() => void copyShareLink()}
-            className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
-          >
-            {shareNote || "Copy share link"}
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
-          >
-            Print
-          </button>
-          {onRescanClick ? (
-            <button
-              type="button"
-              onClick={onRescanClick}
-              className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
-            >
-              Re-scan
-            </button>
-          ) : null}
+      {/* Category scores — digital meters */}
+      <div className="ss-report-panel border-b border-white/10 px-5 py-6 sm:px-6">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
+          Category scores
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((cat) => (
+            <DigitalScoreBar
+              key={cat.id}
+              label={cat.label}
+              score={cat.score}
+              hint={
+                cat.issueCount === 0
+                  ? "No open issues in this area"
+                  : `${cat.issueCount} open issue${cat.issueCount === 1 ? "" : "s"}`
+              }
+            />
+          ))}
         </div>
       </div>
 
       {/* Live evidence — CWV + crawl discovery */}
       {liveEvidence ? (
-        <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">
+        <div className="ss-report-panel border-b border-white/10 px-5 py-6 sm:px-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
                 Live evidence · Core Web Vitals
               </p>
-              <p className="mt-1 max-w-2xl text-sm text-[#4A5B73]">
-                Mobile performance plus robots.txt, XML sitemap, and /llms.txt
-                probes — the classic signals modern free checkers show.
+              <p className="mt-1 max-w-2xl text-sm text-white/60">
+                Mobile performance plus robots.txt, XML sitemap, and /llms.txt probes.
               </p>
             </div>
             <span
-              className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
+              className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] ${
                 liveEvidence.mode === "live"
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                  : "border-[#D7E0EE] bg-white text-[#4A5B73]"
+                  ? "border-[#22C55E]/40 bg-[#22C55E]/15 text-[#86EFAC]"
+                  : "border-white/15 bg-white/5 text-white/55"
               }`}
             >
               {liveEvidence.mode === "live"
@@ -286,17 +397,10 @@ export function ScanResultsPanel({
                 hint: liveEvidence.performance.clsRating,
               },
             ].map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3"
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
-                  {metric.label}
-                </p>
-                <p className="mt-1 text-xl font-bold tabular-nums text-[#0B1220]">
-                  {metric.value}
-                </p>
-                <p className="mt-1 text-[11px] capitalize text-[#6B7C94]">
+              <div key={metric.label} className="ss-score-kpi">
+                <p className="ss-score-kpi-label">{metric.label}</p>
+                <p className="ss-score-kpi-value !text-2xl">{metric.value}</p>
+                <p className="ss-score-kpi-hint capitalize">
                   {metric.hint.replace(/-/g, " ")}
                 </p>
               </div>
@@ -329,35 +433,35 @@ export function ScanResultsPanel({
             ].map((item) => (
               <div
                 key={item.label}
-                className={`rounded-md border px-3 py-2.5 ${
+                className={`rounded-xl border px-3 py-2.5 ${
                   item.ok
-                    ? "border-emerald-100 bg-emerald-50/60"
-                    : "border-amber-100 bg-amber-50/50"
+                    ? "border-[#22C55E]/30 bg-[#22C55E]/10"
+                    : "border-amber-300/30 bg-amber-400/10"
                 }`}
               >
-                <p className="text-xs font-semibold text-[#0B1220]">
+                <p className="text-xs font-semibold text-white">
                   {item.label}{" "}
                   <span className="font-bold">
                     {item.ok ? "· found" : "· gap"}
                   </span>
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#4A5B73]">{item.detail}</p>
+                <p className="mt-0.5 text-[11px] text-white/55">{item.detail}</p>
               </div>
             ))}
           </div>
 
           {liveEvidence.pageAssets ? (
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Internal links
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                <p className="mt-1 text-sm font-semibold text-white">
                   {liveEvidence.pageAssets.brokenInternal.length} broken ·{" "}
                   {liveEvidence.pageAssets.linksChecked} checked
                 </p>
                 {liveEvidence.pageAssets.brokenInternal.length ? (
-                  <ul className="mt-2 space-y-1 text-[11px] text-[#4A5B73]">
+                  <ul className="mt-2 space-y-1 text-[11px] text-white/55">
                     {liveEvidence.pageAssets.brokenInternal
                       .slice(0, 3)
                       .map((link) => (
@@ -367,20 +471,20 @@ export function ScanResultsPanel({
                       ))}
                   </ul>
                 ) : (
-                  <p className="mt-2 text-[11px] text-emerald-800">
+                  <p className="mt-2 text-[11px] text-[#86EFAC]">
                     No broken same-host links in the sample.
                   </p>
                 )}
               </div>
-              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Images
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                <p className="mt-1 text-sm font-semibold text-white">
                   {liveEvidence.pageAssets.missingAltCount} missing alt ·{" "}
                   {liveEvidence.pageAssets.lazyLcpRiskCount} lazy-LCP risk
                 </p>
-                <p className="mt-2 text-[11px] text-[#4A5B73]">
+                <p className="mt-2 text-[11px] text-white/55">
                   {liveEvidence.pageAssets.images.length} images scanned ·{" "}
                   {liveEvidence.pageAssets.missingDimensionsCount} missing
                   dimensions · mode {liveEvidence.pageAssets.mode}
@@ -390,9 +494,9 @@ export function ScanResultsPanel({
           ) : null}
 
           {liveEvidence.pageSnapshot ? (
-            <div className="mt-4 overflow-hidden rounded-lg border border-[#E6EDF7] bg-[#FCFDFE]">
+            <div className="mt-4 overflow-hidden rounded-xl border border-white/12 bg-white/[0.04]">
               <div className="grid gap-0 lg:grid-cols-[220px_1fr]">
-                <div className="flex min-h-[120px] items-center justify-center border-b border-[#E6EDF7] bg-[#EEF2F7] text-xs text-[#6B7C94] lg:border-b-0 lg:border-r">
+                <div className="flex min-h-[120px] items-center justify-center border-b border-white/10 bg-white/[0.03] text-xs text-white/45 lg:border-b-0 lg:border-r">
                   {liveEvidence.pageSnapshot.ogImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -408,19 +512,19 @@ export function ScanResultsPanel({
                   )}
                 </div>
                 <div className="p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                     Page snapshot
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                  <p className="mt-1 text-sm font-semibold text-white">
                     {liveEvidence.pageSnapshot.title || "(no title)"}
                   </p>
-                  <p className="mt-1 text-xs text-[#4A5B73]">
+                  <p className="mt-1 text-xs text-white/55">
                     H1: {liveEvidence.pageSnapshot.h1 || "—"}
                   </p>
-                  <p className="mt-2 line-clamp-2 text-xs text-[#4A5B73]">
+                  <p className="mt-2 line-clamp-2 text-xs text-white/55">
                     {liveEvidence.pageSnapshot.description || "—"}
                   </p>
-                  <p className="mt-2 text-[10px] text-[#6B7C94]">
+                  <p className="mt-2 text-[10px] text-white/40">
                     {liveEvidence.pageSnapshot.note}
                   </p>
                 </div>
@@ -429,22 +533,22 @@ export function ScanResultsPanel({
           ) : null}
 
           {liveEvidence.miniCrawl ? (
-            <div className="mt-4 rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+            <div className="mt-4 rounded-xl border border-white/12 bg-white/[0.04] p-3">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                 Mini-crawl (sitemap · up to 12 URLs)
               </p>
-              <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+              <p className="mt-1 text-sm font-semibold text-white">
                 {liveEvidence.miniCrawl.pagesBroken} broken ·{" "}
                 {liveEvidence.miniCrawl.pagesOk} OK ·{" "}
                 {liveEvidence.miniCrawl.pagesChecked} checked
               </p>
               {liveEvidence.miniCrawl.pages.length ? (
-                <ul className="mt-2 max-h-28 space-y-1 overflow-y-auto text-[11px] text-[#4A5B73]">
+                <ul className="mt-2 max-h-28 space-y-1 overflow-y-auto text-[11px] text-white/55">
                   {liveEvidence.miniCrawl.pages.slice(0, 8).map((page) => (
                     <li key={page.url} className="truncate">
                       <span
                         className={
-                          page.ok ? "text-emerald-700" : "text-amber-800"
+                          page.ok ? "text-[#86EFAC]" : "text-amber-200"
                         }
                       >
                         {page.status ?? "fail"}
@@ -454,7 +558,7 @@ export function ScanResultsPanel({
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 text-[11px] text-[#4A5B73]">
+                <p className="mt-2 text-[11px] text-white/55">
                   No sitemap URLs available for mini-crawl.
                 </p>
               )}
@@ -463,17 +567,17 @@ export function ScanResultsPanel({
 
           {liveEvidence.pageSignals ? (
             <div className="mt-4 grid gap-3 lg:grid-cols-3">
-              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Security headers
                 </p>
-                <p className="mt-1 text-xl font-bold tabular-nums text-[#0B1220]">
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
                   {liveEvidence.pageSignals.securityScore}
-                  <span className="text-sm font-semibold text-[#6B7C94]">
+                  <span className="text-sm font-semibold text-white/45">
                     /100
                   </span>
                 </p>
-                <ul className="mt-2 space-y-1 text-[11px] text-[#4A5B73]">
+                <ul className="mt-2 space-y-1 text-[11px] text-white/55">
                   {liveEvidence.pageSignals.securityHeaders.map((h) => (
                     <li key={h.id}>
                       {h.present ? "✓" : "·"} {h.name}
@@ -481,37 +585,37 @@ export function ScanResultsPanel({
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Indexability
                 </p>
-                <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                <p className="mt-1 text-sm font-semibold text-white">
                   {liveEvidence.pageSignals.indexability.noindex
                     ? "noindex set"
                     : "Indexable (no noindex)"}
                 </p>
-                <p className="mt-2 break-all text-[11px] text-[#4A5B73]">
+                <p className="mt-2 break-all text-[11px] text-white/55">
                   Canonical:{" "}
                   {liveEvidence.pageSignals.indexability.canonical || "missing"}
                 </p>
-                <p className="mt-1 text-[11px] text-[#4A5B73]">
+                <p className="mt-1 text-[11px] text-white/55">
                   Hreflang:{" "}
                   {liveEvidence.pageSignals.indexability.hreflangCount || 0}{" "}
                   tags
                 </p>
               </div>
-              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+              <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3">
+                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                   Content
                 </p>
-                <p className="mt-1 text-xl font-bold tabular-nums text-[#0B1220]">
+                <p className="mt-1 font-mono text-xl font-bold tabular-nums text-white">
                   {liveEvidence.pageSignals.content.wordCount}
-                  <span className="text-sm font-semibold text-[#6B7C94]">
+                  <span className="text-sm font-semibold text-white/45">
                     {" "}
                     words
                   </span>
                 </p>
-                <p className="mt-2 text-[11px] text-[#4A5B73]">
+                <p className="mt-2 text-[11px] text-white/55">
                   Text/HTML ratio{" "}
                   {liveEvidence.pageSignals.content.textToHtmlRatio}
                   {liveEvidence.pageSignals.content.thinContent
@@ -526,170 +630,7 @@ export function ScanResultsPanel({
 
       {pagePreview ? <SerpSocialPreview preview={pagePreview} /> : null}
 
-      {/* AI feed readiness — competitor parity for agentic / AI shopping */}
-      {aiFeed ? (
-        <div className="border-b border-[#E6EDF7] bg-[#F4FBFC] px-5 py-5 sm:px-6">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#008CA3]">
-                AI feed readiness
-              </p>
-              <p className="mt-1 max-w-2xl text-sm text-[#4A5B73]">
-                Max AI data for stores, websites, and apps: UCP/ACP feeds,
-                /llms.txt, schema profile, variants, seller policies, and
-                SoftwareApplication / LocalBusiness cues.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`rounded-md border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${
-                  aiFeed.agentCanBuy
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                    : "border-amber-200 bg-amber-50 text-amber-900"
-                }`}
-              >
-                {aiFeed.agentCanBuy
-                  ? "Agents can buy path: ready"
-                  : "Agents can buy path: blocked"}
-              </span>
-              <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
-                Profile: {aiFeed.siteKind}
-              </span>
-              <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
-                {aiFeed.protocolTargets.join(" · ")}
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              {
-                label: "AI readiness",
-                value: aiFeed.agentScore,
-                hint: "UCP / ACP / schema",
-              },
-              {
-                label: "AI feed score",
-                value: aiFeed.feedScore,
-                hint: `${aiFeed.openFeedGaps} open gap${aiFeed.openFeedGaps === 1 ? "" : "s"}`,
-              },
-              {
-                label: "Site / app AI",
-                value: aiFeed.siteScore,
-                hint:
-                  aiFeed.schemaTypes.slice(0, 3).join(", ") || "JSON-LD profile",
-              },
-              {
-                label: "Merchant file",
-                value: aiFeed.merchantScore,
-                hint: `Format: ${aiFeed.merchantFormat}`,
-              },
-              {
-                label: "Combined AI",
-                value: aiFeed.combinedScore,
-                hint: aiFeed.mode === "live" ? "Live signals" : "Sample scan",
-              },
-            ].map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-lg border border-[#D7E0EE] bg-white p-3"
-              >
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
-                  {metric.label}
-                </p>
-                <p className="mt-1 text-2xl font-bold tabular-nums text-[#008CA3]">
-                  {metric.value}
-                  <span className="text-sm font-semibold text-[#6B7C94]">
-                    /100
-                  </span>
-                </p>
-                <p className="mt-1 text-[11px] text-[#6B7C94]">{metric.hint}</p>
-              </div>
-            ))}
-          </div>
-
-          {aiFeed.parityNotes.length ? (
-            <ul className="mt-4 space-y-1 text-xs text-[#4A5B73]">
-              {aiFeed.parityNotes.map((note) => (
-                <li key={note}>• {note}</li>
-              ))}
-            </ul>
-          ) : null}
-
-          {aiFeed.programs.length > 0 ? (
-            <div className="mt-4">
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
-                Program-style feed scores
-              </p>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-                {aiFeed.programs.map((program) => (
-                  <div
-                    key={program.name}
-                    className="rounded-md border border-[#E6EDF7] bg-white px-3 py-2.5"
-                  >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#0B1220]">
-                        {program.name}
-                      </span>
-                      <span className="font-mono text-xs font-bold text-[#008CA3]">
-                        {program.score}
-                      </span>
-                    </div>
-                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E8EEF8]">
-                      <div
-                        className="h-full rounded-full bg-[#00B8D4]"
-                        style={{ width: `${program.score}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          <p className="mt-4 text-xs text-[#4A5B73]">
-            Feed gaps also appear in the full problem list below. Call{" "}
-            <a
-              href={companyContact.phoneHref}
-              className="font-semibold text-[#008CA3] hover:underline"
-            >
-              {companyContact.phone}
-            </a>{" "}
-            when you want ShelfSEO to fix discovery, schema, and feed markup.
-          </p>
-        </div>
-      ) : null}
-
-      {/* Category scores — competitor parity */}
-      <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
-          Category scores
-        </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat) => (
-            <div key={cat.id} className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-sm font-semibold">{cat.label}</span>
-                <span className="font-mono text-sm font-bold text-[#008CA3]">
-                  {cat.score}
-                </span>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#E8EEF8]">
-                <div
-                  className="h-full rounded-full bg-[#00B8D4]"
-                  style={{ width: `${cat.score}%` }}
-                />
-              </div>
-              <p className="mt-1.5 text-[11px] text-[#6B7C94]">
-                {cat.issueCount === 0
-                  ? "No open issues in this area"
-                  : `${cat.issueCount} open issue${cat.issueCount === 1 ? "" : "s"}`}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
+      <div className="ss-report-light bg-white text-[#0B1220]">
       <div className="grid grid-cols-2 gap-px border-b border-[#E6EDF7] bg-[#E6EDF7] sm:grid-cols-4">
         {[
           { key: "all" as const, label: "Problems", value: String(issues.length) },
@@ -889,6 +830,7 @@ export function ScanResultsPanel({
             No issues in this filter. Switch filters or re-scan.
           </p>
         ) : null}
+      </div>
       </div>
     </div>
   );

@@ -11,22 +11,22 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
   const shareDescription = preview.ogDescription || preview.description;
 
   return (
-    <div className="border-b border-[#E6EDF7] bg-white px-5 py-5 sm:px-6">
+    <div className="ss-report-panel border-b border-white/10 px-5 py-6 sm:px-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wide text-[#008CA3]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
             SERP & social preview
           </p>
-          <p className="mt-1 max-w-2xl text-sm text-[#4A5B73]">
+          <p className="mt-1 max-w-2xl text-sm text-white/60">
             How title and description may appear in Google, plus Open Graph /
-            share-card readiness — standard on modern free SEO checkers.
+            share-card readiness.
           </p>
         </div>
         <span
-          className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
+          className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] ${
             preview.source === "live"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-              : "border-[#D7E0EE] bg-[#F8FAFD] text-[#4A5B73]"
+              ? "border-[#22C55E]/40 bg-[#22C55E]/15 text-[#86EFAC]"
+              : "border-white/15 bg-white/5 text-white/55"
           }`}
         >
           {preview.source === "live" ? "Live meta" : "Sample preview"}
@@ -34,11 +34,11 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+        <div className="rounded-xl border border-white/12 bg-white/[0.04] p-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
             Google-style SERP
           </p>
-          <div className="mt-3 font-sans">
+          <div className="mt-3 rounded-lg border border-white/10 bg-white px-3 py-3 font-sans">
             <p className="truncate text-sm text-[#202124]">
               {preview.displayUrl}
             </p>
@@ -49,12 +49,12 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
               {serpDescriptionDisplay(preview)}
             </p>
           </div>
-          <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-[#4A5B73]">
+          <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-white/55">
             <span
               className={`rounded border px-2 py-0.5 ${
                 preview.titleOk
-                  ? "border-emerald-200 bg-emerald-50"
-                  : "border-amber-200 bg-amber-50"
+                  ? "border-[#22C55E]/35 bg-[#22C55E]/10 text-[#86EFAC]"
+                  : "border-amber-300/35 bg-amber-400/10 text-amber-100"
               }`}
             >
               Title {preview.titleChars} chars
@@ -62,8 +62,8 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
             <span
               className={`rounded border px-2 py-0.5 ${
                 preview.descriptionOk
-                  ? "border-emerald-200 bg-emerald-50"
-                  : "border-amber-200 bg-amber-50"
+                  ? "border-[#22C55E]/35 bg-[#22C55E]/10 text-[#86EFAC]"
+                  : "border-amber-300/35 bg-amber-400/10 text-amber-100"
               }`}
             >
               Description {preview.descriptionChars} chars
@@ -71,11 +71,11 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
           </div>
         </div>
 
-        <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-4">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+        <div className="rounded-xl border border-white/12 bg-white/[0.04] p-4">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
             Share card (Open Graph)
           </p>
-          <div className="mt-3 overflow-hidden rounded-md border border-[#D7E0EE] bg-white">
+          <div className="mt-3 overflow-hidden rounded-lg border border-white/12 bg-white">
             <div
               className={`flex h-28 items-center justify-center text-xs ${
                 preview.ogImage
@@ -101,13 +101,13 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
             <span
               className={`rounded border px-2 py-0.5 ${
                 preview.ogComplete
-                  ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                  : "border-amber-200 bg-amber-50 text-amber-950"
+                  ? "border-[#22C55E]/35 bg-[#22C55E]/10 text-[#86EFAC]"
+                  : "border-amber-300/35 bg-amber-400/10 text-amber-100"
               }`}
             >
               OG {preview.ogComplete ? "complete" : "incomplete"}
             </span>
-            <span className="rounded border border-[#D7E0EE] bg-white px-2 py-0.5 text-[#4A5B73]">
+            <span className="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-white/55">
               twitter:card {preview.twitterCard || "missing"}
             </span>
           </div>
@@ -115,7 +115,7 @@ export function SerpSocialPreview({ preview }: { preview: PagePreview }) {
       </div>
 
       {preview.notes.length ? (
-        <ul className="mt-4 space-y-1 text-xs text-[#4A5B73]">
+        <ul className="mt-4 space-y-1 text-xs text-white/55">
           {preview.notes.map((note) => (
             <li key={note}>• {note}</li>
           ))}
