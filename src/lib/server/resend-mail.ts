@@ -33,12 +33,16 @@ function fromAddress(): string {
   return `ShelfSEO <${configured}>`;
 }
 
-function notifyAddress(): string {
-  return (
+/** Inbox(es) that receive new leads — default both Gmail + hello@. */
+function notifyAddresses(): string[] {
+  const configured =
     process.env.LEADS_NOTIFY_EMAIL ||
-    process.env.NEXT_PUBLIC_BUSINESS_EMAIL ||
-    "hello@shelfseo.com"
-  );
+    "shelfseo@gmail.com,hello@shelfseo.com";
+  const list = configured
+    .split(",")
+    .map((e) => e.trim())
+    .filter(Boolean);
+  return list.length > 0 ? list : ["shelfseo@gmail.com", "hello@shelfseo.com"];
 }
 
 function formatLeadHtml(lead: LeadMailPayload): string {
@@ -101,7 +105,7 @@ export async function sendLeadNotification(
     console.info("[lead:email:sample]", {
       intent: lead.intent,
       path: lead.path,
-      hasRecipient: Boolean(notifyAddress()),
+      recipients: notifyAddresses().length,
       fromConfigured: Boolean(fromAddress()),
     });
     return { mode: "sample" };
@@ -122,7 +126,7 @@ export async function sendLeadNotification(
         : undefined;
     const result = await resend.emails.send({
       from: fromAddress(),
-      to: [notifyAddress()],
+      to: notifyAddresses(),
       ...(replyTo ? { replyTo } : {}),
       subject,
       html: formatLeadHtml(lead),

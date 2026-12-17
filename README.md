@@ -49,7 +49,7 @@ Bind these app secrets (Apps → App Secrets). Do not paste keys into chat.
 | --- | --- |
 | `RESEND_API_KEY` | API key from [resend.com/api-keys](https://resend.com/api-keys) |
 | `RESEND_FROM_EMAIL` | Verified sender, e.g. `ShelfSEO <hello@yourdomain.com>` (use `onboarding@resend.dev` only for tests) |
-| `LEADS_NOTIFY_EMAIL` | Inbox that receives new leads (defaults to `hello@shelfseo.com`) |
+| `LEADS_NOTIFY_EMAIL` | Inbox(es) for new leads — default `shelfseo@gmail.com,hello@shelfseo.com` |
 
 Until these are set, forms still work and return `mode: "sample"`.
 
