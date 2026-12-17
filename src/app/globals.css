@@ -125,9 +125,9 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     color: #fff;
     background:
-      radial-gradient(ellipse at 12% -10%, rgba(37, 99, 235, 0.32), transparent 48%),
-      radial-gradient(ellipse at 92% 8%, rgba(15, 118, 110, 0.24), transparent 44%),
-      linear-gradient(165deg, #05080f 0%, #0b1220 52%, #0a1628 100%);
+      radial-gradient(ellipse at 12% -10%, rgba(59, 130, 246, 0.42), transparent 50%),
+      radial-gradient(ellipse at 92% 8%, rgba(20, 184, 166, 0.3), transparent 46%),
+      linear-gradient(165deg, #0a1220 0%, #132033 52%, #10243a 100%);
   }
 
   .ss-page-hero::before {
@@ -187,13 +187,14 @@
     font-weight: 700;
     letter-spacing: -0.05em;
     line-height: 0.92;
-    color: rgba(255, 255, 255, 0.09);
+    color: rgba(186, 230, 253, 0.2);
+    text-shadow: 0 0 40px rgba(96, 165, 250, 0.22);
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: clip;
     user-select: none;
-    filter: blur(0.6px);
+    filter: blur(0.2px);
     animation: ss-story-ghost-drift 16s ease-in-out infinite alternate;
   }
 
@@ -204,10 +205,10 @@
     justify-content: space-between;
     gap: 1rem;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: rgba(226, 232, 240, 0.42);
+    color: rgba(226, 232, 240, 0.78);
   }
 
   .ss-story-hud-left,
@@ -248,23 +249,23 @@
     gap: 0.55rem 0.85rem;
     max-width: min(92vw, 34rem);
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(186, 230, 253, 0.72);
+    color: rgba(186, 230, 253, 0.92);
   }
 
   .ss-story-chapter-kicker {
-    color: rgba(148, 163, 184, 0.55);
+    color: rgba(186, 230, 253, 0.7);
   }
 
   .ss-story-chapter strong {
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.96);
     font-weight: 700;
   }
 
   .ss-story-chapter-beat {
-    color: rgba(148, 163, 184, 0.62);
+    color: rgba(203, 213, 225, 0.82);
   }
 
   .ss-story-stage {
@@ -273,21 +274,21 @@
     top: 28%;
     width: min(42vw, 320px);
     height: min(42vw, 320px);
-    opacity: 0.55;
+    opacity: 0.9;
   }
 
   .ss-story-orbit,
   .ss-story-orbit-2 {
     position: absolute;
     inset: 12%;
-    border: 1px solid rgba(147, 197, 253, 0.18);
+    border: 1px solid rgba(147, 197, 253, 0.42);
     border-radius: 999px;
     animation: ss-ring-spin 18s linear infinite;
   }
 
   .ss-story-orbit-2 {
     inset: 24%;
-    border-color: rgba(45, 212, 191, 0.16);
+    border-color: rgba(45, 212, 191, 0.38);
     animation-duration: 26s;
     animation-direction: reverse;
   }
@@ -356,16 +357,16 @@
   /* Category color stories */
   .ss-page-hero[data-ss-story="seo"] {
     background:
-      radial-gradient(ellipse at 18% -8%, rgba(37, 99, 235, 0.4), transparent 46%),
-      radial-gradient(ellipse at 88% 12%, rgba(14, 165, 233, 0.18), transparent 42%),
-      linear-gradient(165deg, #04070e 0%, #0b1220 55%, #071525 100%);
+      radial-gradient(ellipse at 18% -8%, rgba(59, 130, 246, 0.5), transparent 48%),
+      radial-gradient(ellipse at 88% 12%, rgba(56, 189, 248, 0.28), transparent 44%),
+      linear-gradient(165deg, #0b1524 0%, #15263a 55%, #12304a 100%);
   }
 
   .ss-page-hero[data-ss-story="websites"] {
     background:
-      radial-gradient(ellipse at 12% -10%, rgba(15, 118, 110, 0.36), transparent 48%),
-      radial-gradient(ellipse at 90% 8%, rgba(37, 99, 235, 0.22), transparent 44%),
-      linear-gradient(165deg, #05080f 0%, #07161a 52%, #0a1628 100%);
+      radial-gradient(ellipse at 12% -10%, rgba(20, 184, 166, 0.42), transparent 48%),
+      radial-gradient(ellipse at 90% 8%, rgba(59, 130, 246, 0.28), transparent 44%),
+      linear-gradient(165deg, #0a1618 0%, #123028 52%, #143244 100%);
   }
 
   .ss-page-hero[data-ss-story="apps"] {
@@ -429,7 +430,7 @@
   }
 
   @keyframes ss-story-ghost-drift {
-    from { transform: translate(-52%, -48%) scale(1); opacity: 0.7; }
+    from { transform: translate(-52%, -48%) scale(1); opacity: 0.85; }
     to { transform: translate(-48%, -52%) scale(1.04); opacity: 1; }
   }
 
@@ -491,14 +492,14 @@
   }
 
   .ss-hero-machine {
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(147, 197, 253, 0.28);
     border-radius: 12px;
     background:
-      linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(2, 6, 23, 0.88)),
-      rgba(0, 0, 0, 0.35);
+      linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96)),
+      rgba(15, 23, 42, 0.9);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 12px 40px rgba(0, 0, 0, 0.28);
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 14px 40px rgba(0, 0, 0, 0.32);
     overflow: hidden;
   }
 
@@ -507,12 +508,12 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.55rem 0.85rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(226, 232, 240, 0.7);
+    color: rgba(241, 245, 249, 0.88);
   }
 
   .ss-hero-machine-dot {
@@ -530,17 +531,17 @@
 
   .ss-hero-machine-meta {
     margin-left: auto;
-    color: rgba(148, 163, 184, 0.75);
+    color: rgba(203, 213, 225, 0.9);
   }
 
   .ss-hero-machine-slogan {
     padding: 0.45rem 0.85rem 0;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(125, 211, 252, 0.92);
+    color: #7dd3fc;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -553,9 +554,9 @@
     min-height: 2.4rem;
     padding: 0.7rem 0.85rem 0.35rem;
     font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 12px;
+    font-size: 13px;
     letter-spacing: 0.04em;
-    color: rgba(226, 232, 240, 0.92);
+    color: rgba(248, 250, 252, 0.98);
   }
 
   .ss-hero-machine-prompt {
@@ -582,12 +583,12 @@
   }
 
   .ss-hero-machine-log-item {
-    color: rgba(148, 163, 184, 0.45);
+    color: rgba(148, 163, 184, 0.72);
     transition: color 300ms ease, opacity 300ms ease;
   }
 
   .ss-hero-machine-log-item.is-active {
-    color: rgba(125, 211, 252, 0.9);
+    color: #7dd3fc;
   }
 
   /*
