@@ -10,6 +10,8 @@ import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { ProofStrip } from "@/components/marketing/proof-strip";
 import { BuyerPaths } from "@/components/marketing/buyer-paths";
 import { NationwideTechBand } from "@/components/marketing/nationwide-tech-band";
+import { DigitalPresence } from "@/components/marketing/digital-presence";
+import { MethodSequencer } from "@/components/marketing/method-sequencer";
 import { company } from "@/lib/content/company";
 import { caseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { toolCount } from "@/lib/tools/catalog";
@@ -22,15 +24,6 @@ export const metadata: Metadata = pageMetadata({
   title: "ShelfSEO — websites, SEO & growth for more leads and sales",
   description: company.heroSubheadline,
 });
-
-const methodSteps = [
-  "Detect",
-  "Prioritize",
-  "Design",
-  "Build",
-  "Optimize",
-  "Verify",
-];
 
 const premiumMetrics = [
   { value: "5 pages", label: "Starter website scope" },
@@ -89,6 +82,8 @@ const featuredWork = [
 export default function HomePage() {
   return (
     <MarketingShell>
+      <DigitalPresence />
+
       {/* Opening — immersive Visibility Observatory (agent stage) */}
       <VisibilityObservatory
         headline={company.heroHeadline}
@@ -105,7 +100,7 @@ export default function HomePage() {
       <SiteCheckBand toolCount={toolkitCount} />
 
       {/* Identity */}
-      <section className="ss-dev-rail border-b border-[var(--ss-border)]">
+      <section className="ss-dev-rail ss-identity-digital border-b border-[var(--ss-border)]">
         <div className="ss-container relative z-10 py-20 sm:py-28">
           <MotionReveal>
             <div className="ss-identity-line mb-6" />
@@ -116,9 +111,12 @@ export default function HomePage() {
               <span className="ss-dev-chip">
                 <strong>signal</strong> SEO + AI
               </span>
+              <span className="ss-dev-chip">
+                <strong>stack</strong> nationwide systems
+              </span>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ss-ink-soft)]">
-              ShelfSEO
+              ShelfSEO · high-tech delivery
             </p>
             <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
               Nationwide websites, SEO, and apps — built to win more calls, leads, and sales.
@@ -128,6 +126,20 @@ export default function HomePage() {
               businesses, then verifies what improved — Google, AI search, and product delivery from
               one NYC team.
             </p>
+            <div className="ss-identity-telemetry mt-8 grid max-w-2xl gap-2 sm:grid-cols-3">
+              {[
+                { k: "MODE", v: "Detected → Verified" },
+                { k: "REACH", v: "NYC → Nationwide" },
+                { k: "TARGET", v: "Leads + sales" },
+              ].map((item) => (
+                <div key={item.k} className="ss-identity-tel-card rounded-xl border border-[var(--ss-border)] bg-white/70 px-3 py-3 backdrop-blur">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
+                    {item.k}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold">{item.v}</p>
+                </div>
+              ))}
+            </div>
           </MotionReveal>
         </div>
       </section>
@@ -171,7 +183,12 @@ export default function HomePage() {
                       background: `linear-gradient(155deg, ${project.accent} 0%, #070B14 72%)`,
                     }}
                   >
+                    <div className="ss-work-hud absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.14em] text-white/55 sm:left-6 sm:top-6">
+                      <p>SS / LIVE FRAME</p>
+                      <p className="mt-1 text-[#86EFAC]">Detected → Verified</p>
+                    </div>
                     <div className="absolute inset-5 overflow-hidden rounded-xl border border-white/20 bg-[#070B14] shadow-2xl sm:inset-7">
+                      <div className="ss-work-scan" aria-hidden />
                       <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.04] px-3 py-2.5">
                         <span className="h-2 w-2 rounded-full bg-[#FF5F57]" />
                         <span className="h-2 w-2 rounded-full bg-[#FEBC2E]" />
@@ -283,34 +300,7 @@ export default function HomePage() {
       {/* Services */}
       <HomeServices />
 
-      {/* Method */}
-      <section className="ss-hero-panel relative overflow-hidden border-b border-white/5 text-white">
-        <div className="ss-container relative py-20 sm:py-24">
-          <MotionReveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
-              The ShelfSEO method
-            </p>
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-              Detected work. Verified outcomes.
-            </h2>
-          </MotionReveal>
-          <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {methodSteps.map((step, index) => (
-              <MotionReveal
-                key={step}
-                as="li"
-                delayMs={index * 70}
-                className="ss-method-step rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-6 backdrop-blur-sm"
-              >
-                <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#60A5FA]">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <p className="mt-4 text-lg font-semibold tracking-tight">{step}</p>
-              </MotionReveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <MethodSequencer />
 
       {/* Metrics — large luminous numerals, atmospheric navy field */}
       <section className="ss-metrics-panel relative overflow-hidden border-b border-white/5 text-white">

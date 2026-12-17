@@ -1,14 +1,16 @@
 const intents = [
+  "Nationwide SEO systems",
+  "Detected → Verified",
   "Google rankings",
   "AI answer citations",
-  "technical SEO fixes",
+  "Core Web Vitals",
   "schema + entities",
-  "local pack visibility",
   "query → page mapping",
-  "Detected → Verified",
+  "Fix Sprint deployment",
   "ChatGPT / Perplexity / Gemini",
-  "organic keyword growth",
-  "websites built to be found",
+  "live production proof",
+  "qualified leads + sales",
+  "top-tier tech stack",
 ];
 
 /**
