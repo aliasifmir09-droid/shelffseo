@@ -1,4 +1,9 @@
 import { meridianTrailShoe } from "@/lib/fixtures/storefront-product";
+import {
+  buildPagePreview,
+  samplePagePreview,
+  type PagePreview,
+} from "@/lib/url-test/page-preview";
 
 export type UrlTestIssue = {
   id: string;
@@ -17,6 +22,7 @@ export type UrlTestResult = {
   issues: UrlTestIssue[];
   nextSteps: string[];
   estimatedCostCents: number;
+  pagePreview?: PagePreview;
 };
 
 function isValidHttpUrl(raw: string): URL | null {
@@ -126,6 +132,7 @@ export function analyzeUrlDemo(rawUrl: string): UrlTestResult {
       "Use Auto Agent prompt to generate TypeScript + Python fixes from this URL.",
     ],
     estimatedCostCents: 0,
+    pagePreview: samplePagePreview(parsed.toString()),
   };
 }
 
@@ -233,6 +240,17 @@ export function mapOnPageToUrlTestResult(input: {
       "Approve patches in the workspace before shipping.",
     ],
     estimatedCostCents: Math.round((input.costUsd || 0) * 100),
+    pagePreview: buildPagePreview({
+      url: parsed?.toString() || input.url,
+      title: input.meta?.title,
+      description: input.meta?.description,
+      canonical: input.meta?.canonical,
+      ogTitle: null,
+      ogDescription: null,
+      ogImage: null,
+      twitterCard: null,
+      source: "live",
+    }),
   };
 }
 

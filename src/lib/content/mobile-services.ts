@@ -368,6 +368,11 @@ export const mobilePackages = [
     price: "From $8,000–$15,000",
     delivery: "8–14 weeks after discovery",
     bestFor: "Single-platform or lean cross-platform MVP",
+    screens: "8–15",
+    platforms: "One store or lean dual",
+    revisions: "2 milestone reviews",
+    storeSubmit: "Listing draft + guided submit",
+    support: "15 days launch warranty",
     includes: [
       "Discovery + scope lock",
       "Core screens (typically 8–15)",
@@ -385,6 +390,11 @@ export const mobilePackages = [
     price: "From $15,000–$40,000",
     delivery: "12–22 weeks",
     bestFor: "Dual-store apps with payments or bookings",
+    screens: "15–25",
+    platforms: "iOS + Android",
+    revisions: "3 milestone reviews",
+    storeSubmit: "Full App Store + Play support",
+    support: "30 days launch warranty",
     includes: [
       "iOS + Android (or RN/Flutter)",
       "Payments / subscriptions as scoped",
@@ -402,6 +412,11 @@ export const mobilePackages = [
     price: "From $40,000+",
     delivery: "Phased after discovery",
     bestFor: "Marketplaces, complex ops, or multi-role products",
+    screens: "25+",
+    platforms: "Dual-store + admin web",
+    revisions: "Per phase (written)",
+    storeSubmit: "ASO + submission included",
+    support: "60 days / phase warranty",
     includes: [
       "Product discovery workshops",
       "Architecture + phased roadmap",
@@ -413,6 +428,17 @@ export const mobilePackages = [
     ],
     href: "/start-project?type=mobile-product",
   },
+] as const;
+
+/** Side-by-side matrix — what nationwide app shops use to convert. */
+export const mobilePackageCompareRows = [
+  { label: "Price floor", key: "price" as const },
+  { label: "Delivery", key: "delivery" as const },
+  { label: "Screens (typical)", key: "screens" as const },
+  { label: "Platforms", key: "platforms" as const },
+  { label: "Reviews", key: "revisions" as const },
+  { label: "Store submission", key: "storeSubmit" as const },
+  { label: "Launch warranty", key: "support" as const },
 ] as const;
 
 export const mobileDeliveryStack = [

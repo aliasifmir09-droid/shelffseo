@@ -251,9 +251,9 @@ export function FreeUrlTest() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["SEO score /100", "Overall health snapshot"],
+          ["SERP + social", "Google + Open Graph preview"],
           ["Core Web Vitals", "Mobile LCP · INP · CLS"],
           ["AI feed + crawl", "robots · sitemap · /llms.txt"],
-          ["Download PDF", "Save the full free report"],
         ].map(([t, d]) => (
           <div
             key={t}
@@ -296,6 +296,7 @@ export function FreeUrlTest() {
             })}
             aiFeed={aiFeed}
             liveEvidence={liveEvidence}
+            pagePreview={result?.pagePreview ?? null}
             onRescanClick={() => runFreeScan()}
           />
         </div>

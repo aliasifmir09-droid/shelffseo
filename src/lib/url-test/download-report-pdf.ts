@@ -3,6 +3,7 @@ import type { ScanIssueItem } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
+import type { PagePreview } from "@/lib/url-test/page-preview";
 import {
   buildCategoryScores,
   rankFixFirst,
@@ -35,6 +36,7 @@ export function downloadFreeReportPdf(input: {
   passedChecks?: PassedCheck[];
   aiFeed?: AiFeedSummary | null;
   liveEvidence?: LiveEvidenceReport | null;
+  pagePreview?: PagePreview | null;
 }) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -99,6 +101,41 @@ export function downloadFreeReportPdf(input: {
     y,
   );
   y += 10;
+
+  if (input.pagePreview) {
+    y = ensureSpace(doc, y, 28);
+    const p = input.pagePreview;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("SERP & social preview", margin, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    for (const line of wrapLines(
+      doc,
+      `Title (${p.titleChars} chars): ${p.title}`,
+      maxWidth,
+    )) {
+      y = ensureSpace(doc, y, 5);
+      doc.text(line, margin, y);
+      y += 4.5;
+    }
+    for (const line of wrapLines(
+      doc,
+      `Description (${p.descriptionChars} chars): ${p.description}`,
+      maxWidth,
+    )) {
+      y = ensureSpace(doc, y, 5);
+      doc.text(line, margin, y);
+      y += 4.5;
+    }
+    doc.text(
+      `Open Graph: ${p.ogComplete ? "complete" : "incomplete"} · twitter:card: ${p.twitterCard || "missing"} · source: ${p.source}`,
+      margin,
+      y,
+    );
+    y += 8;
+  }
 
   if (input.liveEvidence) {
     y = ensureSpace(doc, y, 28);

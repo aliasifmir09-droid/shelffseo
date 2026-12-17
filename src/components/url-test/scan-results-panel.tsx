@@ -7,12 +7,14 @@ import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
+import type { PagePreview } from "@/lib/url-test/page-preview";
 import { downloadFreeReportPdf } from "@/lib/url-test/download-report-pdf";
 import {
   buildCategoryScores,
   rankFixFirst,
   type PassedCheck,
 } from "@/lib/url-test/report-categories";
+import { SerpSocialPreview } from "@/components/url-test/serp-social-preview";
 
 export interface ScanIssueItem {
   id: string;
@@ -35,6 +37,7 @@ interface ScanResultsPanelProps {
   passedChecks?: PassedCheck[];
   aiFeed?: AiFeedSummary | null;
   liveEvidence?: LiveEvidenceReport | null;
+  pagePreview?: PagePreview | null;
 }
 
 const SEVERITY_ORDER: ReportSeverity[] = ["error", "warning", "notice"];
@@ -64,6 +67,7 @@ export function ScanResultsPanel({
   passedChecks = [],
   aiFeed = null,
   liveEvidence = null,
+  pagePreview = null,
 }: ScanResultsPanelProps) {
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -97,6 +101,7 @@ export function ScanResultsPanel({
         passedChecks,
         aiFeed,
         liveEvidence,
+        pagePreview,
       });
     } finally {
       window.setTimeout(() => setPdfBusy(false), 400);
@@ -295,6 +300,8 @@ export function ScanResultsPanel({
           </div>
         </div>
       ) : null}
+
+      {pagePreview ? <SerpSocialPreview preview={pagePreview} /> : null}
 
       {/* AI feed readiness — competitor parity for agentic / AI shopping */}
       {aiFeed ? (

@@ -10,6 +10,7 @@ import {
   pricingNote,
   websiteBuyerFaqs,
   websiteDeliveryStack,
+  websiteFixedScopeGuarantees,
   websiteOwnershipPromise,
   websitePackages,
 } from "@/lib/content/website-packages";
@@ -132,6 +133,18 @@ export default function WebsitesPage() {
             </li>
           ))}
         </ul>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {websiteFixedScopeGuarantees.map((item) => (
+            <article key={item.title} className="ss-card p-5">
+              <h3 className="text-sm font-semibold tracking-tight">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+                {item.detail}
+              </p>
+            </article>
+          ))}
+        </div>
         <div className="mt-10 grid gap-4 lg:grid-cols-2">
           <div className="ss-card p-6">
             <h3 className="text-lg font-semibold tracking-tight">You own it</h3>

@@ -8,6 +8,7 @@ import {
   mobileDeliveryStack,
   mobileFeatures,
   mobileOwnershipPromise,
+  mobilePackageCompareRows,
   mobilePackages,
   mobileProcess,
   mobileServices,
@@ -111,6 +112,42 @@ export default function Page() {
             </article>
           ))}
         </div>
+
+        <div className="mt-10 overflow-x-auto rounded-xl border border-[var(--ss-border)] bg-white">
+          <table className="min-w-full text-left text-sm">
+            <thead className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)] text-[11px] uppercase tracking-wide text-[var(--ss-ink-soft)]">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Compare</th>
+                {mobilePackages.map((pkg) => (
+                  <th key={pkg.id} className="px-4 py-3 font-semibold text-[var(--ss-ink)]">
+                    {pkg.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {mobilePackageCompareRows.map((row) => (
+                <tr
+                  key={row.label}
+                  className="border-b border-[var(--ss-border)] last:border-0"
+                >
+                  <th className="px-4 py-3 font-medium text-[var(--ss-ink-soft)]">
+                    {row.label}
+                  </th>
+                  {mobilePackages.map((pkg) => (
+                    <td key={pkg.id} className="px-4 py-3 text-[var(--ss-ink)]">
+                      {pkg[row.key]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs text-[var(--ss-ink-soft)]">
+          Same transparency pattern buyers expect from national app shops —
+          fixed scope in writing before build.
+        </p>
       </section>
 
       <section className="border-y border-[var(--ss-border)] bg-white">
