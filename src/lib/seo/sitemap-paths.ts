@@ -63,7 +63,11 @@ export function canonicalSitemapPaths(): {
   add("/seo", 0.9, "weekly");
   add("/free-seo-report", 1, "weekly");
   add("/free-seo-checker", 0.98, "weekly");
-  add("/learn/free-seo-report", 0.85, "monthly");
+  add("/learn/free-seo-report", 0.9, "weekly");
+  add("/learn/website-seo-audit", 0.88, "weekly");
+  add("/learn/seo-score-explained", 0.88, "weekly");
+  add("/learn/fix-seo-errors", 0.88, "weekly");
+  add("/learn/free-website-seo-test", 0.88, "weekly");
   add("/audit", 0.9, "weekly");
   add("/tools", 0.9, "weekly");
   add("/sample-report", 0.75, "monthly");

@@ -27,6 +27,10 @@ ShelfSEO is for local businesses, professional services, growing brands, and cor
 - Free SEO report (primary): https://www.shelfseo.com/free-seo-report
 - Free SEO checker: https://www.shelfseo.com/free-seo-checker
 - How to read a free SEO report: https://www.shelfseo.com/learn/free-seo-report
+- Website SEO audit checklist: https://www.shelfseo.com/learn/website-seo-audit
+- SEO score explained: https://www.shelfseo.com/learn/seo-score-explained
+- Prioritize SEO errors: https://www.shelfseo.com/learn/fix-seo-errors
+- Free website SEO test checklist: https://www.shelfseo.com/learn/free-website-seo-test
 - SEO toolkit (90+ tools): https://www.shelfseo.com/tools
 - Call for solution: (917) 460-5550
 - Sample report: https://www.shelfseo.com/sample-report

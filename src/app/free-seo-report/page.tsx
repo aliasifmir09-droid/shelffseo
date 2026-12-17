@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo/site";
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-report",
   title: "Free SEO Report — Full Website Problem Report (No Signup)",
-  description: `Free full SEO report for any website. Paste your URL for SEO score, errors, warnings, and notices. See every problem free — call ShelfSEO at ${companyContact.phone} for the solution. NYC & nationwide.`,
+  description: `Free full SEO report for any website. Paste your URL for SEO score, errors, warnings, notices, on-page, technical, schema, and AI readiness. See every problem free — call ShelfSEO at ${companyContact.phone} for the solution. NYC & nationwide.`,
 });
 
 export default function FreeSeoReportPage() {

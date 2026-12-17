@@ -1,6 +1,9 @@
 import { companyContact } from "@/lib/content/company-contact";
+import { expandedFreeReportFaqs } from "@/lib/content/free-report-cluster";
 import { toolCount } from "@/lib/tools/catalog";
 import { absoluteUrl, breadcrumbJsonLd, SITE_HOST } from "@/lib/seo/site";
+
+export const freeReportFaqs = expandedFreeReportFaqs;
 
 /** Structured data for free SEO report / checker landings. */
 export function freeReportJsonLd(input: {
@@ -80,30 +83,3 @@ export function freeReportJsonLd(input: {
     },
   ];
 }
-
-export const freeReportFaqs = [
-  {
-    q: "Is the SEO report really free and full?",
-    a: "Yes. Paste your URL and get a free full report of website problems — SEO score, errors, warnings, and notices. No signup is required to see the problems.",
-  },
-  {
-    q: "How do I get the solution after the free report?",
-    a: `Call ShelfSEO at ${companyContact.phone}, email ${companyContact.email}, or use the contact form. We fix problems with website development and SEO services for NYC, New York, and nationwide businesses.`,
-  },
-  {
-    q: "What does the free website SEO report check?",
-    a: `On-page SEO, technical signals, schema gaps, mobile and performance cues, and AI search readiness — backed by ShelfSEO’s ${toolCount()}-tool toolkit and live SEO API when connected.`,
-  },
-  {
-    q: "Is this a free SEO checker for any website?",
-    a: "Yes. You can paste any public website URL. Ownership verification is not required to run the free full problem report.",
-  },
-  {
-    q: "Who should use ShelfSEO’s free SEO report?",
-    a: "Local businesses, professional services, ecommerce brands, and growing companies that want a clear list of website problems — then a partner to fix them with websites and SEO.",
-  },
-  {
-    q: "Where is ShelfSEO based?",
-    a: `ShelfSEO is based at ${companyContact.addressLine}. Phone: ${companyContact.phone}. We serve New York City, New York State, and nationwide.`,
-  },
-];

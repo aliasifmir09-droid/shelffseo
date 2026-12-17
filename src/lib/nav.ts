@@ -60,6 +60,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/seo", label: "SEO services" },
       { href: "/free-seo-report", label: "Free SEO report" },
       { href: "/free-seo-checker", label: "Free SEO checker" },
+      { href: "/learn/free-seo-report", label: "How to read the report" },
+      { href: "/learn/website-seo-audit", label: "Website SEO audit guide" },
       { href: "/tools", label: "SEO toolkit" },
       { href: "/seo/local-seo", label: "Local SEO" },
       { href: "/national-seo", label: "National SEO" },
