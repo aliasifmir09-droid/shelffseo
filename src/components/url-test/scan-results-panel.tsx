@@ -144,7 +144,7 @@ export function ScanResultsPanel({
         </div>
       </div>
 
-      {/* Semrush-style severity strip */}
+      {/* Severity strip: Errors / Warnings / Notices */}
       <div className="grid grid-cols-2 gap-px border-b border-[#E6EDF7] bg-[#E6EDF7] sm:grid-cols-5">
         {[
           { key: "all" as const, label: "Issues open", value: String(openCount) },

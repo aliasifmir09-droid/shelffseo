@@ -1,6 +1,6 @@
 export const technologyStack = {
   positioning:
-    "ShelfSEO is built as an implementation and verification platform — not a claim of Semrush/Ahrefs-scale proprietary indexes.",
+    "ShelfSEO is built as an implementation and verification platform — not a claim of global proprietary search-index scale.",
   workflow: [
     "Website crawler",
     "Page analysis system",
@@ -79,7 +79,7 @@ export const technologyStack = {
     },
   ],
   honesty:
-    "We do not claim proprietary data scale comparable to Semrush, Ahrefs, or Similarweb. Our advantage is turning findings into approved, deployed, and verified work.",
+    "We do not claim proprietary web-index scale. Our advantage is turning findings into approved, deployed, and verified work.",
   phases: [
     {
       name: "Phase 1 · Real agency delivery",

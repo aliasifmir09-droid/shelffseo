@@ -1,21 +1,21 @@
 /**
  * Market-facing slogans — free report → website + SEO conversion.
- * Competitors sell dashboards; ShelfSEO sells outcomes.
+ * No competitor brand names — we sell outcomes, not comparisons.
  */
 export const freeReportSlogans = {
   /** Primary H1-style line */
   hero: "Paste your URL. Get a free SEO report. Get it fixed.",
   /** Short supporting line */
   support:
-    "Same idea as Semrush-style free checkers — except we don’t stop at a score. ShelfSEO builds websites and runs SEO so the problems get fixed.",
+    "Enter your website, get a clear SEO score and prioritized issues — then ShelfSEO builds and optimizes so the problems actually get fixed.",
   /** Compact band / chip */
   chip: "Free report · we fix it",
   /** Dual-path CTAs after scan */
   ctaSeo: "Get SEO that fixes this",
   ctaWebsite: "Rebuild with a Starter website",
-  /** Vs software tools */
+  /** Vs software tools (no brand names) */
   vsSoftware:
-    "Semrush and Ahrefs sell subscriptions. We sell rankings, websites, and results.",
+    "Most free checkers push a software subscription. We sell rankings, websites, and results.",
   /** Market control */
   market:
     "Win the free-test search. Convert the report into website and SEO customers.",

@@ -4,16 +4,16 @@ import { toolCount } from "@/lib/tools/catalog";
 
 const faqs = [
   {
-    q: "Is this free SEO report like Semrush’s free SEO checker?",
-    a: "Yes in the workflow: paste a URL, get a score, see prioritized errors, warnings, and notices. The difference is what happens next — Semrush pushes a software subscription; ShelfSEO offers website development and SEO services to fix what the report finds.",
+    q: "Is this a free website SEO checker?",
+    a: "Yes. Paste a URL, get a score, and see prioritized errors, warnings, and notices. What happens next is different from most free tools: ShelfSEO offers website development and SEO services to fix what the report finds — not another software subscription.",
   },
   {
     q: "Do I need to sign up to see my free website SEO audit?",
     a: "No. You can run the free SEO report and read issues without creating an account. Optional DIY unlock steps are available; hiring ShelfSEO for websites or SEO does not require a SaaS login.",
   },
   {
-    q: "Why do Semrush and Ahrefs often rank #1 for “free SEO checker”?",
-    a: "Domain authority, exact-match titles, huge free-tools hubs, and years of backlinks. We compete with sharper intent pages (free SEO report / free SEO checker), clear FAQ schema, and a conversion path those tools cannot offer: we build and rank your site.",
+    q: "Why do big SEO platforms often rank for “free SEO checker”?",
+    a: "Domain authority, exact-match titles, large free-tools hubs, and years of backlinks. We compete with focused intent pages (free SEO report / free SEO checker), clear FAQ content, and a path those tools don’t offer: we build and rank your site.",
   },
   {
     q: "What does ShelfSEO check in the free report?",
@@ -31,12 +31,12 @@ export function FreeReportSeoBody() {
   return (
     <div className="ss-container space-y-14 py-14">
       <section className="max-w-3xl">
-        <p className="ss-eyebrow">Why they rank — and how we win customers</p>
+        <p className="ss-eyebrow">Why free checks win customers</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Control the free-test market without becoming another Semrush
+          Own the free-test moment — then convert to websites and SEO
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
-          {freeReportSlogans.vsSoftware} Big platforms win “free SEO checker”
+          {freeReportSlogans.vsSoftware} Large platforms win “free SEO checker”
           searches with authority and tool hubs. ShelfSEO wins the{" "}
           <strong className="font-semibold text-[var(--ss-ink)]">
             next step
@@ -50,15 +50,15 @@ export function FreeReportSeoBody() {
         {[
           {
             t: "Exact keywords on-page",
-            d: "Titles and H1s target free SEO report, free SEO checker, and free website SEO audit — the same queries Semrush owns with brand power.",
+            d: "Titles and H1s target free SEO report, free SEO checker, and free website SEO audit — the queries people type when they want a quick site check.",
           },
           {
             t: "Score people recognize",
-            d: "SEO score out of 100 plus Errors / Warnings / Notices — the Semrush-style pattern visitors already trust.",
+            d: "SEO score out of 100 plus Errors / Warnings / Notices — the format visitors already expect from free website audits.",
           },
           {
             t: "Convert to services",
-            d: "Dual CTAs after every report: SEO that fixes issues, or a Starter website rebuild — not a $139/mo dashboard.",
+            d: "Dual CTAs after every report: SEO that fixes issues, or a Starter website rebuild — not a monthly dashboard seat.",
           },
         ].map((item) => (
           <article key={item.t} className="ss-card p-5">
@@ -72,14 +72,14 @@ export function FreeReportSeoBody() {
 
       <section className="max-w-3xl space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">
-          Free SEO checker vs ShelfSEO free SEO report
+          Free SEO checker software vs ShelfSEO free SEO report
         </h2>
         <div className="overflow-x-auto rounded-xl border border-[var(--ss-border)]">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="bg-[var(--ss-near-black)] text-white">
               <tr>
                 <th className="px-4 py-3 font-semibold">Factor</th>
-                <th className="px-4 py-3 font-semibold">Semrush / Ahrefs style</th>
+                <th className="px-4 py-3 font-semibold">Typical free SEO tools</th>
                 <th className="px-4 py-3 font-semibold">ShelfSEO</th>
               </tr>
             </thead>
@@ -92,7 +92,7 @@ export function FreeReportSeoBody() {
                 ],
                 [
                   "What you see",
-                  "Score + issues → upgrade SaaS",
+                  "Score + issues → upgrade software",
                   "Score + Errors/Warnings/Notices → hire us",
                 ],
                 [
@@ -102,7 +102,7 @@ export function FreeReportSeoBody() {
                 ],
                 [
                   "Toolkit",
-                  "Hundreds of product modules",
+                  "Product modules in a dashboard",
                   `${count} SEO tools + live SEO API report`,
                 ],
               ].map((row) => (

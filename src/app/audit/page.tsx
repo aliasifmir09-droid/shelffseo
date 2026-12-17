@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/audit",
   title: "Free website SEO check & audit",
   description:
-    "Paste your website URL for a free SEO problem scan — like Semrush-style site checks — then unlock a specialist review. Paid audits start at $99–$249.",
+    "Paste your website URL for a free SEO problem scan — score, issues, and clear next steps — then unlock a specialist review. Paid audits start at $99–$249.",
 });
 
 const steps = [

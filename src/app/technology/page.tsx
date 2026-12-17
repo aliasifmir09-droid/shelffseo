@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/technology",
   title: "Technology and security",
   description:
-    "How ShelfSEO crawls, diagnoses, prioritizes, approves, deploys, re-scans, and reports — without claiming Semrush/Ahrefs-scale proprietary indexes.",
+    "How ShelfSEO crawls, diagnoses, prioritizes, approves, deploys, re-scans, and reports — focused on shipping fixes, not claiming global index scale.",
 });
 
 export default function TechnologyPage() {

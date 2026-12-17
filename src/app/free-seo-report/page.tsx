@@ -13,7 +13,7 @@ const count = toolCount();
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-report",
   title: "Free SEO Report — Check Your Website Instantly",
-  description: `Get a free SEO report for your website. Instant SEO score, errors, warnings, and notices — then hire ShelfSEO for websites and SEO. Better than stopping at a Semrush-style software upsell.`,
+  description: `Get a free SEO report for your website. Instant SEO score, errors, warnings, and notices — then hire ShelfSEO for websites and SEO. Better than stopping at another software upsell.`,
 });
 
 export default function FreeSeoReportPage() {
@@ -22,7 +22,7 @@ export default function FreeSeoReportPage() {
       <PageHero
         eyebrow={`Free SEO report · ${count}-tool toolkit`}
         title="Free SEO report for your website"
-        description={`${freeReportSlogans.support} Run the same free test customers expect from Semrush — then convert problems into a ShelfSEO project.`}
+        description={`${freeReportSlogans.support} Run the free website test customers already look for — then convert problems into a ShelfSEO project.`}
         primaryCta={{ href: "#site-checker", label: "Get free SEO report" }}
         secondaryCta={{ href: "/seo", label: freeReportSlogans.ctaSeo }}
       />
