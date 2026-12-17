@@ -98,7 +98,7 @@ export default function HomePage() {
       <ProofStrip />
       <BuyerPaths />
 
-      <div id="how-it-works" className="scroll-mt-20">
+      <div id="how-it-works" className="ss-home-desktop-only scroll-mt-20">
         <NationwideTechBand />
       </div>
 
@@ -160,8 +160,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Selected work — large editorial cards */}
-      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
+      {/* Selected work — large editorial cards (desktop; proof strip covers mobile) */}
+      <section className="ss-home-desktop-only border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
         <div className="ss-container py-20 sm:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>

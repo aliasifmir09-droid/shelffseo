@@ -356,13 +356,13 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               Get my free SEO report
             </Link>
             <a
-              href="#how-it-works"
+              href="#live-proof"
               className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-white/80 underline-offset-4 hover:underline"
             >
-              See how it works
+              See live proof
             </a>
             <p className="text-xs text-white/50">
-              Live projects below · Call-back available anytime
+              Free report next · then live project proof
             </p>
           </div>
 

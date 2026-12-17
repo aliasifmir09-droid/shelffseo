@@ -20,7 +20,10 @@ const proofItems = caseStudies.map((study) => ({
  */
 export function ProofStrip() {
   return (
-    <section className="ss-proof-digital relative isolate overflow-hidden border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white">
+    <section
+      id="live-proof"
+      className="ss-proof-digital relative isolate overflow-hidden border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white"
+    >
       <div className="ss-proof-scan absolute inset-0" aria-hidden />
       <div className="ss-container relative z-10 py-10 sm:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -51,7 +54,9 @@ export function ProofStrip() {
           {proofItems.map((item, index) => (
             <article
               key={item.href}
-              className="ss-proof-card flex h-full flex-col rounded-xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur"
+              className={`ss-proof-card flex h-full flex-col rounded-xl border border-white/12 bg-white/[0.04] p-4 backdrop-blur ${
+                index > 1 ? "ss-home-desktop-only" : ""
+              }`}
               style={{ ["--ss-proof-i" as string]: index }}
             >
               <div className="flex items-center justify-between gap-2">

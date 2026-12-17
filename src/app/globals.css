@@ -3178,6 +3178,10 @@
       padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
     }
 
+    .ss-site-footer-digital {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
     .ss-proof-digital .ss-container,
     .ss-buyer-paths .ss-container,
     .ss-tech-band .ss-container,
