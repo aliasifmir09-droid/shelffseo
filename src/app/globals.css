@@ -373,6 +373,245 @@
     animation-duration: 22s;
   }
 
+  /* —— Visibility Observatory (immersive agent stage) —— */
+  .ss-observatory {
+    --ss-ox: 50%;
+    --ss-oy: 40%;
+    min-height: min(92vh, 900px);
+    background:
+      radial-gradient(circle at var(--ss-ox) var(--ss-oy), rgba(37, 99, 235, 0.28), transparent 34%),
+      radial-gradient(ellipse at 50% 100%, rgba(15, 118, 110, 0.18), transparent 45%),
+      linear-gradient(180deg, #04070e 0%, #0b1220 48%, #070b14 100%);
+  }
+
+  .ss-obs-grid {
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+    animation: ss-aurora-shift 16s ease-in-out infinite alternate;
+  }
+
+  .ss-obs-glow {
+    background:
+      radial-gradient(circle at var(--ss-ox) var(--ss-oy), rgba(96, 165, 250, 0.22), transparent 28%),
+      radial-gradient(circle at 70% 30%, rgba(45, 212, 191, 0.1), transparent 30%);
+    mix-blend-mode: screen;
+    transition: background-position 120ms linear;
+  }
+
+  .ss-obs-wordmark {
+    font-size: clamp(4rem, 18vw, 12rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+    opacity: 0.55;
+    user-select: none;
+  }
+
+  .ss-obs-live-dot {
+    animation: ss-soft-pulse 2.4s ease-in-out infinite;
+  }
+
+  .ss-obs-floor {
+    background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.35), transparent 70%);
+    filter: blur(18px);
+  }
+
+  .ss-obs-core {
+    width: min(220px, 54vw);
+    height: min(220px, 54vw);
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(7, 11, 20, 0.55);
+    backdrop-filter: blur(16px);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 400ms ease,
+      box-shadow 400ms ease;
+  }
+
+  .ss-obs-core:not(:disabled):hover {
+    transform: scale(1.04);
+    border-color: rgba(96, 165, 250, 0.5);
+  }
+
+  .ss-obs-core.is-active {
+    cursor: default;
+    border-color: rgba(96, 165, 250, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(37, 99, 235, 0.25),
+      0 0 80px rgba(37, 99, 235, 0.35),
+      0 0 120px rgba(15, 118, 110, 0.2);
+  }
+
+  .ss-obs-core-orb {
+    position: absolute;
+    inset: 18%;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 28%),
+      radial-gradient(circle at 50% 50%, #2563eb 0%, #0f766e 55%, #070b14 100%);
+    opacity: 0.55;
+    animation: ss-core-breathe 4.5s ease-in-out infinite;
+  }
+
+  .ss-obs-core.is-active .ss-obs-core-orb {
+    opacity: 0.95;
+  }
+
+  .ss-obs-core-ring {
+    position: absolute;
+    inset: -10%;
+    border-radius: 9999px;
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    animation: ss-ring-spin 18s linear infinite;
+  }
+
+  .ss-obs-core-ring-2 {
+    inset: -22%;
+    border-color: rgba(15, 118, 110, 0.2);
+    animation-duration: 28s;
+    animation-direction: reverse;
+    opacity: 0.7;
+  }
+
+  .ss-obs-cards {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  .ss-obs-cards.is-live {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ss-obs-card {
+    position: absolute;
+    width: min(160px, 38vw);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(11, 18, 32, 0.72);
+    backdrop-filter: blur(18px);
+    padding: 14px 14px 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    transform: translateY(18px) scale(0.96);
+    opacity: 0;
+  }
+
+  .ss-obs-cards.is-live .ss-obs-card {
+    animation: ss-card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ss-obs-card-tab {
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: rgba(11, 18, 32, 0.9);
+    padding: 2px 8px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    color: rgba(147, 197, 253, 0.9);
+  }
+
+  .ss-obs-card-1 {
+    left: 2%;
+    top: 8%;
+  }
+
+  .ss-obs-card-2 {
+    right: 2%;
+    top: 6%;
+  }
+
+  .ss-obs-card-3 {
+    left: 6%;
+    bottom: 12%;
+  }
+
+  .ss-obs-card-4 {
+    right: 6%;
+    bottom: 10%;
+  }
+
+  .ss-obs-desktops {
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  .ss-obs-desktops.is-hidden {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+    margin-top: 0;
+  }
+
+  .ss-obs-desktops.is-live {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ss-obs-desktop {
+    transition:
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 400ms ease,
+      opacity 500ms ease;
+  }
+
+  .ss-obs-desktops.is-live .ss-obs-desktop {
+    animation: ss-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .ss-obs-desktop:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(37, 99, 235, 0.25);
+  }
+
+  .ss-obs-start {
+    animation: ss-soft-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes ss-core-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: brightness(1);
+    }
+    50% {
+      transform: scale(1.05);
+      filter: brightness(1.15);
+    }
+  }
+
+  @keyframes ss-ring-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ss-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   @keyframes ss-logo-in {
     from {
       opacity: 0;
@@ -600,6 +839,25 @@
 
     .ss-live-desktop-3 {
       transform: rotate(4deg) !important;
+    }
+
+    .ss-obs-grid,
+    .ss-obs-glow,
+    .ss-obs-core-orb,
+    .ss-obs-core-ring,
+    .ss-obs-core-ring-2,
+    .ss-obs-live-dot,
+    .ss-obs-start,
+    .ss-obs-card,
+    .ss-obs-desktop {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .ss-obs-cards.is-live .ss-obs-card,
+    .ss-obs-desktops.is-live .ss-obs-desktop {
+      opacity: 1;
+      transform: none;
     }
 
     .ss-reveal,

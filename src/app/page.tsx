@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { LiveDesktops } from "@/components/marketing/live-desktops";
+import { VisibilityObservatory } from "@/components/marketing/visibility-observatory";
 import { HomeServices } from "@/components/marketing/home-services";
 import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { company } from "@/lib/content/company";
@@ -81,39 +81,11 @@ const featuredWork = [
 export default function HomePage() {
   return (
     <MarketingShell>
-      {/* Opening — immersive identity + visibility field */}
-      <section className="ss-hero-panel relative overflow-hidden text-white">
-        <div className="ss-container relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:py-28">
-          <div className="ss-fade-up relative z-10">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
-              NYC · USA · Website · SEO · AI visibility
-            </p>
-            <h1 className="mt-6 max-w-xl text-[2.35rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]">
-              {company.heroHeadline}
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65 sm:text-lg">
-              {company.heroSubheadline}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                href="/websites/starter"
-                className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
-              >
-                Start a website
-              </Link>
-              <Link
-                href="/portfolio"
-                className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
-              >
-                Explore our work
-              </Link>
-            </div>
-          </div>
-          <div className="ss-fade-up-delay relative z-10 pt-6 lg:pt-2">
-            <LiveDesktops />
-          </div>
-        </div>
-      </section>
+      {/* Opening — immersive Visibility Observatory (agent stage) */}
+      <VisibilityObservatory
+        headline={company.heroHeadline}
+        subheadline={company.heroSubheadline}
+      />
 
       {/* Identity */}
       <section className="border-b border-[var(--ss-border)] bg-white">

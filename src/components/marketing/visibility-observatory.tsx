@@ -1,0 +1,332 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
+
+type Phase = "idle" | "booting" | "live";
+
+const bootLines = [
+  "MAPPING SEARCH SIGNALS…",
+  "INDEXING GOOGLE + AI SURFACES…",
+  "SYNCING LIVE PROJECT FRAMES…",
+  "VISIBILITY AGENT READY",
+];
+
+const glassCards = [
+  { tab: "GOOGLE", label: "Organic visibility", value: "72", note: "SAMPLE" },
+  { tab: "AI", label: "Answer mentions", value: "12", note: "SAMPLE" },
+  { tab: "LOCAL", label: "Local intent coverage", value: "64", note: "SAMPLE" },
+  { tab: "HEALTH", label: "Verified fixes", value: "18", note: "SAMPLE" },
+];
+
+const liveSites = [
+  {
+    name: "Petalswift",
+    host: "petalswift.com",
+    href: "https://www.petalswift.com/",
+    image: "/portfolio/petalswift-desktop.jpg",
+  },
+  {
+    name: "Stevdan Prints",
+    host: "stevdanprints.com",
+    href: "https://www.stevdanprints.com/",
+    image: "/portfolio/stevdan-desktop.jpg",
+  },
+  {
+    name: "Petshiwu",
+    host: "petshiwu.com",
+    href: "https://www.petshiwu.com/",
+    image: "/portfolio/petshiwu-desktop.jpg",
+  },
+];
+
+type Props = {
+  headline: string;
+  subheadline: string;
+};
+
+/**
+ * Immersive Visibility Observatory — ShelfSEO's market-facing agent stage.
+ * Continuance-level presence without copying their device, palette, or story.
+ */
+export function VisibilityObservatory({ headline, subheadline }: Props) {
+  const stageRef = useRef<HTMLElement | null>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [bootIndex, setBootIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(media.matches);
+    const onChange = () => setReducedMotion(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (phase !== "booting") return;
+
+    if (reducedMotion) {
+      setProgress(100);
+      setBootIndex(bootLines.length - 1);
+      const t = window.setTimeout(() => setPhase("live"), 200);
+      return () => window.clearTimeout(t);
+    }
+
+    setProgress(0);
+    setBootIndex(0);
+    const started = Date.now();
+    const duration = 2400;
+    const tick = window.setInterval(() => {
+      const elapsed = Date.now() - started;
+      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      setProgress(pct);
+      setBootIndex(Math.min(bootLines.length - 1, Math.floor((pct / 100) * bootLines.length)));
+      if (pct >= 100) {
+        window.clearInterval(tick);
+        window.setTimeout(() => setPhase("live"), 280);
+      }
+    }, 40);
+
+    return () => window.clearInterval(tick);
+  }, [phase, reducedMotion]);
+
+  const onPointerMove = useCallback(
+    (event: ReactPointerEvent<HTMLElement>) => {
+      if (reducedMotion || !stageRef.current) return;
+      const rect = stageRef.current.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      stageRef.current.style.setProperty("--ss-ox", `${x}%`);
+      stageRef.current.style.setProperty("--ss-oy", `${y}%`);
+    },
+    [reducedMotion],
+  );
+
+  const start = useCallback(() => {
+    setPhase((current) => (current === "idle" ? "booting" : current));
+  }, []);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Enter" && phase === "idle") {
+        event.preventDefault();
+        start();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phase, start]);
+
+  return (
+    <section
+      ref={stageRef}
+      onPointerMove={onPointerMove}
+      className={`ss-observatory relative isolate overflow-hidden text-white ${phase}`}
+      aria-label="ShelfSEO visibility agent"
+    >
+      <div className="ss-obs-grid absolute inset-0" aria-hidden />
+      <div className="ss-obs-glow absolute inset-0" aria-hidden />
+      <p className="ss-obs-wordmark pointer-events-none absolute inset-x-0 top-[18%] text-center" aria-hidden>
+        SHELFSEO
+      </p>
+
+      {/* HUD corners */}
+      <div className="pointer-events-none absolute left-4 top-4 z-20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-6 sm:top-5">
+        <p>ShelfSEO · Visibility Agent</p>
+        <p className="mt-1 text-white/30">NYC · USA · V2.0</p>
+      </div>
+      <div className="pointer-events-none absolute right-4 top-4 z-20 text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-6 sm:top-5">
+        <p className="inline-flex items-center gap-2">
+          <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+          Live · ET
+        </p>
+        <p className="mt-1 text-white/30">Detected → Verified</p>
+      </div>
+
+      <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+            NYC · USA · Website · SEO · AI visibility
+          </p>
+          <h1 className="mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+            {headline}
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+            {subheadline}
+          </p>
+        </div>
+
+        {/* Core stage */}
+        <div className="relative mx-auto mt-10 w-full max-w-5xl sm:mt-12">
+          <div className="ss-obs-floor absolute inset-x-[10%] bottom-[8%] h-24 rounded-[100%] opacity-60" aria-hidden />
+
+          <div className="relative flex min-h-[320px] items-center justify-center sm:min-h-[380px]">
+            {/* Glass metric cards — appear in live phase */}
+            <div
+              className={`ss-obs-cards absolute inset-0 ${phase === "live" ? "is-live" : ""}`}
+              aria-hidden={phase !== "live"}
+            >
+              {glassCards.map((card, index) => (
+                <article
+                  key={card.tab}
+                  className={`ss-obs-card ss-obs-card-${index + 1}`}
+                  style={{ animationDelay: `${index * 90}ms` }}
+                >
+                  <div className="ss-obs-card-tab">{card.tab}</div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">
+                    {card.label}
+                  </p>
+                  <p className="mt-2 font-mono text-3xl font-semibold tracking-tight text-white">
+                    {card.value}
+                  </p>
+                  <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#22C55E]/90">
+                    {card.note}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            {/* Luminous core */}
+            <button
+              type="button"
+              onClick={start}
+              className={`ss-obs-core group relative z-10 ${phase !== "idle" ? "is-active" : ""}`}
+              aria-label={phase === "idle" ? "Start visibility agent" : "Visibility agent active"}
+              disabled={phase !== "idle"}
+            >
+              <span className="ss-obs-core-ring" aria-hidden />
+              <span className="ss-obs-core-ring ss-obs-core-ring-2" aria-hidden />
+              <span className="ss-obs-core-orb" aria-hidden />
+              <span className="relative z-10 flex flex-col items-center px-4 text-center">
+                {phase === "idle" ? (
+                  <>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
+                      Press to start
+                    </span>
+                    <span className="mt-2 text-sm font-semibold tracking-tight">Start agent</span>
+                  </>
+                ) : phase === "booting" ? (
+                  <>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#93C5FD]">
+                      {bootLines[bootIndex]}
+                    </span>
+                    <span className="mt-3 flex gap-1">
+                      {Array.from({ length: 12 }).map((_, i) => (
+                        <span
+                          key={i}
+                          className={`h-1.5 w-2 rounded-sm ${
+                            i < Math.round((progress / 100) * 12)
+                              ? "bg-[#60A5FA]"
+                              : "bg-white/15"
+                          }`}
+                        />
+                      ))}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#22C55E]">
+                      Agent online
+                    </span>
+                    <span className="mt-1 text-sm font-semibold">Visibility core</span>
+                  </>
+                )}
+              </span>
+            </button>
+          </div>
+
+          {/* Live project desktops — reveal after start */}
+          <div
+            className={`ss-obs-desktops mt-4 grid gap-3 sm:grid-cols-3 ${
+              phase === "live" ? "is-live" : "is-hidden"
+            }`}
+          >
+            {liveSites.map((site, index) => (
+              <a
+                key={site.name}
+                href={site.href}
+                target="_blank"
+                rel="noreferrer"
+                className="ss-obs-desktop group overflow-hidden rounded-xl border border-white/12 bg-[#070B14]/90 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur"
+                style={{ transitionDelay: `${120 + index * 100}ms` }}
+              >
+                <div className="flex items-center gap-1.5 border-b border-white/10 px-2.5 py-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF5F57]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FEBC2E]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#28C840]" />
+                  <span className="ml-1.5 truncate font-mono text-[9px] text-white/40">
+                    {site.host}
+                  </span>
+                  <span className="ml-auto font-mono text-[8px] uppercase tracking-[0.12em] text-[#22C55E]">
+                    Live
+                  </span>
+                </div>
+                <div className="relative h-[110px] overflow-hidden sm:h-[130px]">
+                  <div className="ss-live-scroll">
+                    <Image
+                      src={site.image}
+                      alt={`Live desktop preview of ${site.name}`}
+                      width={1440}
+                      height={900}
+                      className="h-auto w-full object-cover object-top"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      priority={index === 0}
+                    />
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 text-center">
+          {phase === "idle" ? (
+            <button
+              type="button"
+              onClick={start}
+              className="ss-obs-start ss-cta inline-flex h-12 items-center gap-3 rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              <span className="rounded border border-white/25 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-white/70">
+                ↵
+              </span>
+              Start visibility agent
+            </button>
+          ) : phase === "live" ? (
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
+              Fictional sample metrics · Live project frames · Click a desktop to open the real site
+            </p>
+          ) : null}
+
+          <div className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/websites/starter"
+              className="ss-cta ss-cta-solid inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Start a website
+            </Link>
+            <Link
+              href="/audit"
+              className="ss-cta inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Get an SEO audit
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-between px-4 font-mono text-[9px] uppercase tracking-[0.14em] text-white/25 sm:px-6">
+        <span>SS / VISIBILITY-OBSERVATORY</span>
+        <span>SAMPLE DATA LABELED · REAL SITES LIVE</span>
+      </div>
+    </section>
+  );
+}
