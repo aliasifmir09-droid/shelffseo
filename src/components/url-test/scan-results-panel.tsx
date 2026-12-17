@@ -298,6 +298,49 @@ export function ScanResultsPanel({
               </div>
             ))}
           </div>
+
+          {liveEvidence.pageAssets ? (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  Internal links
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                  {liveEvidence.pageAssets.brokenInternal.length} broken ·{" "}
+                  {liveEvidence.pageAssets.linksChecked} checked
+                </p>
+                {liveEvidence.pageAssets.brokenInternal.length ? (
+                  <ul className="mt-2 space-y-1 text-[11px] text-[#4A5B73]">
+                    {liveEvidence.pageAssets.brokenInternal
+                      .slice(0, 3)
+                      .map((link) => (
+                        <li key={link.url} className="truncate">
+                          {link.status ?? "fail"} · {link.url}
+                        </li>
+                      ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-[11px] text-emerald-800">
+                    No broken same-host links in the sample.
+                  </p>
+                )}
+              </div>
+              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  Images
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                  {liveEvidence.pageAssets.missingAltCount} missing alt ·{" "}
+                  {liveEvidence.pageAssets.lazyLcpRiskCount} lazy-LCP risk
+                </p>
+                <p className="mt-2 text-[11px] text-[#4A5B73]">
+                  {liveEvidence.pageAssets.images.length} images scanned ·{" "}
+                  {liveEvidence.pageAssets.missingDimensionsCount} missing
+                  dimensions · mode {liveEvidence.pageAssets.mode}
+                </p>
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : null}
 

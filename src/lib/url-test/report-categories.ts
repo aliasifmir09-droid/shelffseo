@@ -84,7 +84,11 @@ function categoryForIssueId(id: string): ReportCategoryId {
   ) {
     return "technical";
   }
+  if (key.includes("broken_link") || key.includes("live_broken")) {
+    return "technical";
+  }
   if (
+    key.includes("image_alt") ||
     key.includes("link") ||
     key.includes("content") ||
     key.includes("thin") ||

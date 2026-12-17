@@ -8,6 +8,11 @@ import {
   samplePerformanceEvidence,
   type PerformanceEvidence,
 } from "@/lib/url-test/pagespeed";
+import {
+  collectPageAssets,
+  samplePageAssets,
+  type PageAssetsReport,
+} from "@/lib/url-test/page-assets";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 
 export type LiveEvidenceIssue = {
@@ -40,6 +45,7 @@ export type LiveEvidenceReport = {
     bytes: number;
   };
   performance: PerformanceEvidence;
+  pageAssets: PageAssetsReport;
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
 };
@@ -167,6 +173,7 @@ function sampleLiveEvidence(pageUrl: string): LiveEvidenceReport {
     });
   }
 
+  const pageAssets = samplePageAssets(pageUrl);
   return {
     url: pageUrl,
     hostname,
@@ -175,8 +182,9 @@ function sampleLiveEvidence(pageUrl: string): LiveEvidenceReport {
     sitemap: { found: false, status: null, urlHint: null },
     llmsTxt: { found: false, status: null, bytes: 0 },
     performance,
-    issues,
-    passed: [],
+    pageAssets,
+    issues: [...issues, ...pageAssets.issues],
+    passed: [...pageAssets.passed],
   };
 }
 
@@ -449,8 +457,16 @@ export async function collectLiveEvidence(
     });
   }
 
+  const pageAssets = await collectPageAssets(parsed.toString());
+  issues.push(...pageAssets.issues);
+  passed.push(...pageAssets.passed);
+
   const anyLiveProbe =
-    robotsFound || sitemapFound || llmsFound || performance.mode === "live";
+    robotsFound ||
+    sitemapFound ||
+    llmsFound ||
+    performance.mode === "live" ||
+    pageAssets.mode === "live";
 
   return {
     url: parsed.toString(),
@@ -464,6 +480,7 @@ export async function collectLiveEvidence(
     },
     llmsTxt: { found: llmsFound, status: llmsStatus, bytes: llmsBytes },
     performance,
+    pageAssets,
     issues,
     passed,
   };

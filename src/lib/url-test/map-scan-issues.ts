@@ -77,6 +77,14 @@ const RANKING_IMPACT: Record<string, string> = {
     "Layout shift frustrates users and weakens experience metrics.",
   live_cwv_inp:
     "Slow interaction latency hurts mobile usability and conversions.",
+  live_broken_links:
+    "Broken internal links waste crawl budget and frustrate visitors.",
+  live_image_alt:
+    "Missing alt text hurts accessibility and image understanding in search.",
+  live_image_lazy_lcp:
+    "Lazy-loading the LCP candidate delays paint and hurts experience signals.",
+  live_image_dimensions:
+    "Images without dimensions often cause CLS when they load.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -116,6 +124,10 @@ const FIX_PREVIEW: Record<string, string> = {
   live_cwv_lcp: "Fix LCP image and blocking resources…",
   live_cwv_cls: "Reserve space to stop layout shift…",
   live_cwv_inp: "Reduce long tasks on the main thread…",
+  live_broken_links: "Fix or remove 404 internal links…",
+  live_image_alt: "Add descriptive alt text on content images…",
+  live_image_lazy_lcp: "Remove loading=lazy from the hero/LCP image…",
+  live_image_dimensions: "Set width/height (or aspect-ratio) on images…",
 };
 
 function rankingImpactFor(id: string): string {

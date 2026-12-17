@@ -173,6 +173,110 @@ export async function safeOriginPathFetch(input: {
   throw new Error("Too many redirects");
 }
 
+function assertSameHostUrl(raw: string, expectedHost: string): URL {
+  const url = new URL(raw);
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error("Only http/https allowed");
+  }
+  if (url.username || url.password) throw new Error("Credentials not allowed");
+  if (url.port && url.port !== "80" && url.port !== "443") {
+    throw new Error("Non-standard ports blocked");
+  }
+  if (url.hostname.toLowerCase() !== expectedHost.toLowerCase()) {
+    throw new Error("Cross-host blocked");
+  }
+  return url;
+}
+
+/**
+ * SSRF-safe GET of a same-host URL (any path). Used for page HTML parse.
+ * Blocks private DNS, cross-host redirects, credentials, and caps body size.
+ */
+export async function safeSameHostFetch(input: {
+  pageUrl: string;
+  targetUrl?: string;
+  method?: "GET" | "HEAD";
+  maxBytes?: number;
+}): Promise<SafeFetchResult> {
+  const page = new URL(input.pageUrl);
+  if (page.protocol !== "http:" && page.protocol !== "https:") {
+    throw new Error("Invalid page URL");
+  }
+  const expectedHost = page.hostname;
+  await assertPublicHostname(expectedHost);
+
+  let current = new URL(input.targetUrl || page.toString());
+  assertSameHostUrl(current.toString(), expectedHost);
+
+  const method = input.method || "GET";
+  const maxBytes = input.maxBytes ?? MAX_BYTES;
+
+  for (let i = 0; i <= MAX_REDIRECTS; i += 1) {
+    await assertPublicHostname(current.hostname);
+    assertSameHostUrl(current.toString(), expectedHost);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(current.toString(), {
+        method,
+        redirect: "manual",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "ShelfSEO-PageAssets/1.0 (+https://www.shelfseo.com)",
+          Accept: "text/html,application/xhtml+xml,text/*,*/*",
+        },
+      });
+
+      if ([301, 302, 303, 307, 308].includes(res.status)) {
+        const loc = res.headers.get("location");
+        if (!loc) {
+          return {
+            ok: false,
+            status: res.status,
+            finalUrl: current.toString(),
+            contentType: res.headers.get("content-type") || "",
+            bodyText: "",
+            truncated: false,
+          };
+        }
+        current = new URL(loc, current);
+        continue;
+      }
+
+      if (method === "HEAD") {
+        return {
+          ok: res.ok || res.status === 405,
+          status: res.status,
+          finalUrl: current.toString(),
+          contentType: res.headers.get("content-type") || "",
+          bodyText: "",
+          truncated: false,
+        };
+      }
+
+      const contentType = res.headers.get("content-type") || "";
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const truncated = buf.byteLength > maxBytes;
+      const slice = truncated ? buf.slice(0, maxBytes) : buf;
+      const bodyText = new TextDecoder("utf-8", { fatal: false }).decode(slice);
+
+      return {
+        ok: res.ok,
+        status: res.status,
+        finalUrl: current.toString(),
+        contentType,
+        bodyText,
+        truncated,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  throw new Error("Too many redirects");
+}
+
 export function isFictionalOrDemoHost(hostname: string): boolean {
   const h = hostname.toLowerCase();
   return (

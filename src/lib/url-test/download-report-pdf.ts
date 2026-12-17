@@ -157,7 +157,17 @@ export function downloadFreeReportPdf(input: {
       margin,
       y,
     );
-    y += 8;
+    y += 5;
+    if (input.liveEvidence.pageAssets) {
+      const assets = input.liveEvidence.pageAssets;
+      doc.text(
+        `Links: ${assets.brokenInternal.length} broken / ${assets.linksChecked} checked · Images: ${assets.missingAltCount} missing alt · ${assets.lazyLcpRiskCount} lazy-LCP risk`,
+        margin,
+        y,
+      );
+      y += 5;
+    }
+    y += 3;
   }
 
   if (input.aiFeed) {

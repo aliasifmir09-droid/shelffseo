@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   }
 
   const normalizedUrl = parsedUrl.toString();
-  const cacheKey = `live-evidence-v1:${normalizedUrl}`;
+  const cacheKey = `live-evidence-v2:${normalizedUrl}`;
   const cached = getCachedAudit<LiveEvidenceReport>(cacheKey);
   if (cached) {
     return NextResponse.json({ ...cached, cached: true });
@@ -64,6 +64,6 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     version: "1.0",
-    hint: "POST { url } → robots.txt, sitemap, /llms.txt, AI-bot rules, and PageSpeed/CWV (demo fallback).",
+    hint: "POST { url } → robots/sitemap/llms, CWV, broken internal links, image alt/LCP checks (demo fallback).",
   });
 }

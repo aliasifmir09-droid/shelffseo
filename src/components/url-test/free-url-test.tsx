@@ -57,6 +57,7 @@ export function FreeUrlTest() {
     blockedHost;
 
   const [url, setUrl] = useState(initialUrl);
+  const [compareUrl, setCompareUrl] = useState("");
   const [result, setResult] = useState<UrlTestResult | null>(null);
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
@@ -64,10 +65,17 @@ export function FreeUrlTest() {
   const [liveEvidence, setLiveEvidence] = useState<LiveEvidenceReport | null>(
     null,
   );
+  const [compareResult, setCompareResult] = useState<UrlTestResult | null>(
+    null,
+  );
+  const [compareLive, setCompareLive] = useState<LiveEvidenceReport | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [agentPending, startAgent] = useTransition();
   const [livePending, startLive] = useTransition();
+  const [comparePending, startCompare] = useTransition();
 
   const isSampleScan =
     result?.mode === "demo" ||
@@ -77,6 +85,8 @@ export function FreeUrlTest() {
 
   function runFreeScan(nextUrl = url) {
     setError(null);
+    setCompareResult(null);
+    setCompareLive(null);
     startTransition(async () => {
       try {
         const res = await fetch("/api/free-url-test", {
@@ -135,6 +145,34 @@ export function FreeUrlTest() {
         );
       }
     });
+
+    const rival = compareUrl.trim();
+    if (rival && rival !== nextUrl) {
+      startCompare(async () => {
+        try {
+          const [seoRes, liveRes] = await Promise.all([
+            fetch("/api/free-url-test", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ url: rival }),
+            }),
+            fetch("/api/live-evidence", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ url: rival }),
+            }),
+          ]);
+          if (seoRes.ok) {
+            setCompareResult((await seoRes.json()) as UrlTestResult);
+          }
+          if (liveRes.ok) {
+            setCompareLive((await liveRes.json()) as LiveEvidenceReport);
+          }
+        } catch {
+          /* compare is optional — keep primary report */
+        }
+      });
+    }
   }
 
   useEffect(() => {
@@ -145,7 +183,7 @@ export function FreeUrlTest() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const busy = isPending || agentPending || livePending;
+  const busy = isPending || agentPending || livePending || comparePending;
   const hasResults = Boolean(result || agentReady || liveEvidence);
   const baseFeed = hasResults
     ? sampleAgenticFeedReport(
@@ -160,6 +198,28 @@ export function FreeUrlTest() {
     agentReady,
     feed: feedReport,
   });
+
+  const yourScore = combinedScanScore({
+    agentReady,
+    urlTest: result,
+    feed: feedReport,
+    liveEvidence,
+  });
+  const rivalScore =
+    compareResult || compareLive
+      ? combinedScanScore({
+          urlTest: compareResult,
+          liveEvidence: compareLive,
+        })
+      : null;
+
+  function hostOf(raw: string) {
+    try {
+      return new URL(raw).hostname;
+    } catch {
+      return raw || "—";
+    }
+  }
 
   return (
     <div className="space-y-5">
@@ -195,8 +255,8 @@ export function FreeUrlTest() {
         {/* Trust strip */}
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]">
           <li>No signup for full report</li>
-          <li>Score + CWV + AI feed</li>
-          <li>robots · sitemap · /llms.txt</li>
+          <li>Score + CWV + links + images</li>
+          <li>Optional competitor compare</li>
           <li>Call {companyContact.phone} to fix</li>
           <li>NYC HQ · nationwide</li>
         </ul>
@@ -220,6 +280,23 @@ export function FreeUrlTest() {
           >
             {busy ? "Checking…" : "Get free full report"}
           </Button>
+        </div>
+        <div className="mt-3">
+          <label
+            htmlFor="shelfseo-compare-url"
+            className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]"
+          >
+            Optional — compare vs competitor URL
+          </label>
+          <Input
+            id="shelfseo-compare-url"
+            value={compareUrl}
+            onChange={(e) => setCompareUrl(e.target.value)}
+            placeholder="https://competitor.com"
+            autoComplete="off"
+            name="shelfseo-compare-url"
+            className="mt-1.5 h-10 rounded-xl border-[#D7E0EE] bg-[#F8FAFD]"
+          />
         </div>
         <p className="mt-3 text-xs text-[#6B7C94]">
           Preview a{" "}
@@ -251,9 +328,9 @@ export function FreeUrlTest() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["SEO score /100", "Overall health snapshot"],
-          ["SERP + social", "Google + Open Graph preview"],
+          ["Links + images", "Broken links · alt · lazy-LCP"],
           ["Core Web Vitals", "Mobile LCP · INP · CLS"],
-          ["AI feed + crawl", "robots · sitemap · /llms.txt"],
+          ["Compare mode", "Your URL vs a competitor"],
         ].map(([t, d]) => (
           <div
             key={t}
@@ -271,16 +348,58 @@ export function FreeUrlTest() {
         </p>
       ) : null}
 
+      {rivalScore != null && hasResults ? (
+        <div className="rounded-xl border border-[#D7E0EE] bg-white p-5">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#008CA3]">
+            Side-by-side compare
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-[#E6EDF7] bg-[#F8FAFD] p-4">
+              <p className="text-xs text-[#6B7C94]">Your site</p>
+              <p className="mt-1 truncate text-sm font-semibold">
+                {hostOf(url)}
+              </p>
+              <p className="mt-2 font-mono text-3xl font-bold text-[#0B1220]">
+                {yourScore}
+              </p>
+              <p className="mt-1 text-[11px] text-[#4A5B73]">
+                Perf{" "}
+                {liveEvidence?.performance.performanceScore ?? "—"} · Broken
+                links{" "}
+                {liveEvidence?.pageAssets?.brokenInternal.length ?? "—"}
+              </p>
+            </div>
+            <div className="rounded-lg border border-[#E6EDF7] bg-[#F8FAFD] p-4">
+              <p className="text-xs text-[#6B7C94]">Competitor</p>
+              <p className="mt-1 truncate text-sm font-semibold">
+                {hostOf(compareUrl)}
+              </p>
+              <p className="mt-2 font-mono text-3xl font-bold text-[#0B1220]">
+                {rivalScore}
+              </p>
+              <p className="mt-1 text-[11px] text-[#4A5B73]">
+                Perf{" "}
+                {compareLive?.performance.performanceScore ?? "—"} · Broken
+                links{" "}
+                {compareLive?.pageAssets?.brokenInternal.length ?? "—"}
+              </p>
+            </div>
+          </div>
+          <p className="mt-3 text-xs text-[#4A5B73]">
+            {yourScore >= rivalScore
+              ? "You’re ahead on this snapshot — keep fixing gaps in the full report below."
+              : "Competitor leads on this snapshot — use the fix-first list below, then call ShelfSEO."}{" "}
+            Full detail stays on your URL (competitor gets score + live
+            evidence only).
+          </p>
+        </div>
+      ) : null}
+
       {hasResults ? (
         <div className="mt-10">
           <ScanResultsPanel
             url={agentReady?.url || result?.url || liveEvidence?.url || url}
-            score={combinedScanScore({
-              agentReady,
-              urlTest: result,
-              feed: feedReport,
-              liveEvidence,
-            })}
+            score={yourScore}
             isSampleMode={Boolean(isSampleScan)}
             issues={mapScanIssues({
               agentReady,
