@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
+import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import { downloadFreeReportPdf } from "@/lib/url-test/download-report-pdf";
 import {
   buildCategoryScores,
@@ -31,6 +32,7 @@ interface ScanResultsPanelProps {
   onRescanClick?: () => void;
   issues: ScanIssueItem[];
   passedChecks?: PassedCheck[];
+  aiFeed?: AiFeedSummary | null;
 }
 
 const SEVERITY_ORDER: ReportSeverity[] = ["error", "warning", "notice"];
@@ -58,6 +60,7 @@ export function ScanResultsPanel({
   onRescanClick,
   issues,
   passedChecks = [],
+  aiFeed = null,
 }: ScanResultsPanelProps) {
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -89,6 +92,7 @@ export function ScanResultsPanel({
         isSampleMode,
         issues,
         passedChecks,
+        aiFeed,
       });
     } finally {
       window.setTimeout(() => setPdfBusy(false), 400);
@@ -164,6 +168,118 @@ export function ScanResultsPanel({
           ) : null}
         </div>
       </div>
+
+      {/* AI feed readiness — competitor parity for agentic / AI shopping */}
+      {aiFeed ? (
+        <div className="border-b border-[#E6EDF7] bg-[#F4FBFC] px-5 py-5 sm:px-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-[#008CA3]">
+                AI feed readiness
+              </p>
+              <p className="mt-1 max-w-2xl text-sm text-[#4A5B73]">
+                Inline check for UCP/ACP discovery, /llms.txt, AI crawler access,
+                and product feed attributes — the gaps most free SEO checkers
+                skip.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`rounded-md border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${
+                  aiFeed.agentCanBuy
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-amber-200 bg-amber-50 text-amber-900"
+                }`}
+              >
+                {aiFeed.agentCanBuy
+                  ? "Agents can buy path: ready"
+                  : "Agents can buy path: blocked"}
+              </span>
+              <span className="rounded-md border border-[#D7E0EE] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#4A5B73]">
+                {aiFeed.protocolTargets.join(" · ")}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {[
+              {
+                label: "AI readiness",
+                value: aiFeed.agentScore,
+                hint: "UCP / ACP / schema",
+              },
+              {
+                label: "AI feed score",
+                value: aiFeed.feedScore,
+                hint: `${aiFeed.openFeedGaps} feed gap${aiFeed.openFeedGaps === 1 ? "" : "s"}`,
+              },
+              {
+                label: "Combined AI",
+                value: aiFeed.combinedScore,
+                hint: aiFeed.mode === "live" ? "Live signals" : "Sample scan",
+              },
+            ].map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-lg border border-[#D7E0EE] bg-white p-3"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  {metric.label}
+                </p>
+                <p className="mt-1 text-2xl font-bold tabular-nums text-[#008CA3]">
+                  {metric.value}
+                  <span className="text-sm font-semibold text-[#6B7C94]">
+                    /100
+                  </span>
+                </p>
+                <p className="mt-1 text-[11px] text-[#6B7C94]">{metric.hint}</p>
+              </div>
+            ))}
+          </div>
+
+          {aiFeed.programs.length > 0 ? (
+            <div className="mt-4">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
+                Program-style feed scores
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {aiFeed.programs.map((program) => (
+                  <div
+                    key={program.name}
+                    className="rounded-md border border-[#E6EDF7] bg-white px-3 py-2.5"
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#0B1220]">
+                        {program.name}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-[#008CA3]">
+                        {program.score}
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#E8EEF8]">
+                      <div
+                        className="h-full rounded-full bg-[#00B8D4]"
+                        style={{ width: `${program.score}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          <p className="mt-4 text-xs text-[#4A5B73]">
+            Feed gaps also appear in the full problem list below. Call{" "}
+            <a
+              href={companyContact.phoneHref}
+              className="font-semibold text-[#008CA3] hover:underline"
+            >
+              {companyContact.phone}
+            </a>{" "}
+            when you want ShelfSEO to fix discovery, schema, and feed markup.
+          </p>
+        </div>
+      ) : null}
 
       {/* Category scores — competitor parity */}
       <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">

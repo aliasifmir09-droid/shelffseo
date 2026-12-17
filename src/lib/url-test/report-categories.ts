@@ -1,6 +1,7 @@
 import type { ScanIssueItem } from "@/components/url-test/scan-results-panel";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
+import type { AgenticFeedReport } from "@/lib/agentic/feed-validator";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 
 export type ReportCategoryId =
@@ -29,7 +30,7 @@ const CATEGORY_LABEL: Record<ReportCategoryId, string> = {
   technical: "Technical",
   content: "Content",
   performance: "Performance",
-  schema_ai: "Schema & AI",
+  schema_ai: "Schema & AI feed",
   trust: "Trust & local",
 };
 
@@ -62,7 +63,13 @@ function categoryForIssueId(id: string): ReportCategoryId {
     key.includes("acp") ||
     key.includes("agent") ||
     key.includes("llms") ||
-    key.includes("micromarkup")
+    key.includes("micromarkup") ||
+    key.includes("feed_") ||
+    key.includes("gtin") ||
+    key.includes("axp") ||
+    key.includes("robots_ai") ||
+    key.includes("material") ||
+    key.includes("measurement")
   ) {
     return "schema_ai";
   }
@@ -122,6 +129,7 @@ export function buildCategoryScores(issues: ScanIssueItem[]): CategoryScore[] {
 export function mapPassedChecks(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
+  feed?: AgenticFeedReport | null;
 }): PassedCheck[] {
   const passed: PassedCheck[] = [];
 
@@ -144,6 +152,19 @@ export function mapPassedChecks(input: {
         id: check.id,
         title: check.summary,
         detail: check.evidence,
+      });
+    }
+  }
+
+  if (input.feed) {
+    for (const check of input.feed.checks) {
+      if (check.status !== "pass") continue;
+      const id = `feed_${check.id}`;
+      if (passed.some((p) => p.id === id)) continue;
+      passed.push({
+        id,
+        title: `AI feed · ${check.attribute}`,
+        detail: `${check.evidence} (${check.program})`,
       });
     }
   }

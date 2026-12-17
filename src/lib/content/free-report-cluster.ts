@@ -47,6 +47,10 @@ export const freeReportCluster = {
       d: "Clarity, facts, and structure that help AI answers cite your business instead of a competitor.",
     },
     {
+      t: "AI feed readiness",
+      d: "UCP/ACP discovery, /llms.txt, AI crawler access, and product feed attributes so shopping agents can find and quote you.",
+    },
+    {
       t: "Local visibility cues",
       d: "NAP consistency and local relevance signals that matter for NYC, New York, and multi-city businesses.",
     },
@@ -126,6 +130,10 @@ export const freeReportCluster = {
     {
       t: "AI search readiness",
       d: "How clearly your site can be understood and cited when people get answers from AI search experiences.",
+    },
+    {
+      t: "AI feed readiness",
+      d: "Whether agents can discover your store (UCP/ACP), read /llms.txt, crawl key paths, and trust product feed attributes like GTIN, shipping, and returns.",
     },
   ],
 

@@ -9,6 +9,8 @@ import { ScanResultsPanel } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
+import { sampleAgenticFeedReport } from "@/lib/agentic/feed-validator";
+import { buildAiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 import {
   combinedScanScore,
@@ -25,7 +27,7 @@ const HOW_STEPS = [
   {
     n: "2",
     t: "Get the free full report",
-    d: "Score, category bars, errors, warnings, notices, and what already works.",
+    d: "SEO score, AI feed readiness, category bars, and what already works.",
   },
   {
     n: "3",
@@ -116,6 +118,13 @@ export function FreeUrlTest() {
 
   const busy = isPending || agentPending;
   const hasResults = Boolean(result || agentReady);
+  const feedReport = hasResults
+    ? sampleAgenticFeedReport(agentReady?.url || result?.url || url)
+    : null;
+  const aiFeed = buildAiFeedSummary({
+    agentReady,
+    feed: feedReport,
+  });
 
   return (
     <div className="space-y-5">
@@ -151,7 +160,7 @@ export function FreeUrlTest() {
         {/* Trust strip */}
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]">
           <li>No signup for full report</li>
-          <li>Score + 6 category bars</li>
+          <li>Score + AI feed readiness</li>
           <li>Errors · warnings · notices</li>
           <li>Call {companyContact.phone} to fix</li>
           <li>NYC HQ · nationwide</li>
@@ -207,7 +216,7 @@ export function FreeUrlTest() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["SEO score /100", "Overall health snapshot"],
-          ["6 category scores", "On-page, technical, content, more"],
+          ["AI feed readiness", "UCP/ACP, /llms.txt, feed attrs"],
           ["Fix these first", "Top problems ranked by severity"],
           ["Download PDF", "Save the full free report"],
         ].map(([t, d]) => (
@@ -234,16 +243,20 @@ export function FreeUrlTest() {
             score={combinedScanScore({
               agentReady,
               urlTest: result,
+              feed: feedReport,
             })}
             isSampleMode={Boolean(isSampleScan)}
             issues={mapScanIssues({
               agentReady,
               urlTest: result,
+              feed: feedReport,
             })}
             passedChecks={mapPassedChecks({
               agentReady,
               urlTest: result,
+              feed: feedReport,
             })}
+            aiFeed={aiFeed}
             onRescanClick={() => runFreeScan()}
           />
         </div>

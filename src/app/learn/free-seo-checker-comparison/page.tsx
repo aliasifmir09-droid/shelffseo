@@ -40,6 +40,11 @@ export default function FreeSeoCheckerComparisonPage() {
                 ["Fix-these-first queue", "Often", "Yes"],
                 ["Full problem text free", "Often gated", "Yes — no signup"],
                 ["Download PDF report", "Often PDF", "Yes — free PDF download"],
+                [
+                  "AI feed readiness (UCP/ACP, /llms.txt, feed attrs)",
+                  "Rare / paid add-on",
+                  "Yes — inline in free report",
+                ],
                 ["Next step", "Software subscribe", "Call for solution"],
                 ["Website rebuild path", "Rare", "Starter website offer"],
                 ["NYC / nationwide agency", "Rare", "Yes — real phone"],

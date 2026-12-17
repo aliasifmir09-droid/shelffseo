@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import type { ScanIssueItem } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
+import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import {
   buildCategoryScores,
   rankFixFirst,
@@ -31,6 +32,7 @@ export function downloadFreeReportPdf(input: {
   isSampleMode?: boolean;
   issues: ScanIssueItem[];
   passedChecks?: PassedCheck[];
+  aiFeed?: AiFeedSummary | null;
 }) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -95,6 +97,34 @@ export function downloadFreeReportPdf(input: {
     y,
   );
   y += 10;
+
+  if (input.aiFeed) {
+    y = ensureSpace(doc, y, 28);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("AI feed readiness", margin, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text(
+      `AI readiness ${input.aiFeed.agentScore}/100 · Feed ${input.aiFeed.feedScore}/100 · Combined ${input.aiFeed.combinedScore}/100`,
+      margin,
+      y,
+    );
+    y += 5;
+    doc.text(
+      `Agents can buy: ${input.aiFeed.agentCanBuy ? "Ready" : "Blocked"} · Protocols: ${input.aiFeed.protocolTargets.join(", ")} · Gaps: ${input.aiFeed.openFeedGaps}`,
+      margin,
+      y,
+    );
+    y += 5;
+    for (const program of input.aiFeed.programs) {
+      y = ensureSpace(doc, y, 5);
+      doc.text(`${program.name}: ${program.score}/100`, margin, y);
+      y += 4.5;
+    }
+    y += 4;
+  }
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);

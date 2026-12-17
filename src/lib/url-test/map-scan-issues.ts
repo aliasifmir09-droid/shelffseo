@@ -1,6 +1,7 @@
 import type { ScanIssueItem } from "@/components/url-test/scan-results-panel";
 import { merchantCopyFor } from "@/lib/agent-ready/merchant-copy";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
+import type { AgenticFeedReport } from "@/lib/agentic/feed-validator";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 
 const RANKING_IMPACT: Record<string, string> = {
@@ -37,6 +38,26 @@ const RANKING_IMPACT: Record<string, string> = {
   geo: "Thin specs and schema make it harder for AI Overviews to cite your brand.",
   "no-schema":
     "No JSON-LD means search engines and agents guess—or skip—your product facts.",
+  feed_material:
+    "Without material attributes, AI shopping filters cannot match shopper constraints.",
+  feed_measurements:
+    "Missing size/dimensions blocks agentic constraint matching and size recommendations.",
+  feed_shipping:
+    "Incomplete OfferShippingDetails stops agents from quoting delivery with confidence.",
+  feed_returns:
+    "No MerchantReturnPolicy means AI buyers cannot trust return windows.",
+  feed_gtin:
+    "Missing GTIN/MPN weakens Merchant Center and ChatGPT Merchant product matching.",
+  feed_availability:
+    "Ungrounded availability risks selling out-of-stock items through AI channels.",
+  feed_ucp:
+    "Without /.well-known/ucp, agentic storefront discovery fails before browse.",
+  feed_llms_txt:
+    "No /llms.txt means AI crawlers lack a clean site map of facts to cite.",
+  feed_robots_ai_bots:
+    "Blocked AI crawlers never index your catalog for answer engines or shopping agents.",
+  feed_axp_summary:
+    "Without AXP product summaries, agents scrape noisy HTML and miss price/SKU truth.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -57,6 +78,16 @@ const FIX_PREVIEW: Record<string, string> = {
   title: "Rewrite title with keyword + real product name…",
   geo: "Add citation-ready specs bound to real attributes…",
   "no-schema": "Add Product structured data from catalog props…",
+  feed_material: "Bind material metafields into Product schema…",
+  feed_measurements: "Add size/dimension metafields for agents…",
+  feed_shipping: "Complete OfferShippingDetails from real policy…",
+  feed_returns: "Publish MerchantReturnPolicy with verified days…",
+  feed_gtin: "Import real GTIN/MPN — never invent barcodes…",
+  feed_availability: "Lock Offer.availability to live inventory…",
+  feed_ucp: "Publish /.well-known/ucp discovery profile…",
+  feed_llms_txt: "Generate /llms.txt from accurate site props…",
+  feed_robots_ai_bots: "Allowlist verified AI crawlers in robots.txt…",
+  feed_axp_summary: "Add AXP summaries linked from /llms.txt…",
 };
 
 function rankingImpactFor(id: string): string {
@@ -76,16 +107,23 @@ function toReportSeverity(
   severity: "critical" | "high" | "medium" | "low" | string,
   status?: string,
 ): ReportSeverity {
-  if (status === "warn") return "warning";
+  if (status === "warn" || status === "todo") return "warning";
   if (severity === "critical" || severity === "high") return "error";
   if (severity === "medium") return "warning";
   return "notice";
 }
 
-/** Build free-vs-subscribe scan issues from agent readiness (+ optional SEO). */
+function feedStatusToSeverity(status: string): ReportSeverity {
+  if (status === "fail") return "error";
+  if (status === "warn" || status === "todo") return "warning";
+  return "notice";
+}
+
+/** Build free-vs-subscribe scan issues from agent readiness + feed + SEO. */
 export function mapScanIssues(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
+  feed?: AgenticFeedReport | null;
 }): ScanIssueItem[] {
   const issues: ScanIssueItem[] = [];
 
@@ -106,6 +144,39 @@ export function mapScanIssues(input: {
     }
   }
 
+  if (input.feed) {
+    for (const check of input.feed.checks) {
+      if (check.status === "pass") continue;
+      const id = `feed_${check.id}`;
+      // Avoid double-counting UCP when agent readiness already covers discovery.
+      if (
+        check.id === "ucp" &&
+        issues.some((i) => i.id === "ucp_manifest" || i.id.startsWith("ucp_"))
+      ) {
+        continue;
+      }
+      if (
+        (check.id === "shipping" || check.id === "returns") &&
+        issues.some(
+          (i) => i.id === "shipping_terms" || i.id === "return_policy",
+        )
+      ) {
+        continue;
+      }
+      if (issues.some((i) => i.id === id)) continue;
+      issues.push({
+        id,
+        title: `AI feed · ${check.attribute}`,
+        rankingImpact: rankingImpactFor(id),
+        freeSummary: `${check.evidence} (${check.program})`,
+        aiFixPreview: previewFor(id),
+        unlockedFixText: check.fix,
+        unlockedDevNote: `Feed attribute ${check.id} · program ${check.program} · status ${check.status}`,
+        severity: feedStatusToSeverity(check.status),
+      });
+    }
+  }
+
   if (input.urlTest) {
     for (const issue of input.urlTest.issues) {
       if (issue.severity === "pass") continue;
@@ -116,7 +187,11 @@ export function mapScanIssues(input: {
         issue.id === "no-schema" ||
         issue.id === "geo"
       ) {
-        if (issues.some((i) => i.id.startsWith("product_json") || i.id === "ucp_manifest")) {
+        if (
+          issues.some(
+            (i) => i.id.startsWith("product_json") || i.id === "ucp_manifest",
+          )
+        ) {
           continue;
         }
       }
@@ -139,15 +214,12 @@ export function mapScanIssues(input: {
 export function combinedScanScore(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
+  feed?: AgenticFeedReport | null;
 }): number {
-  if (input.agentReady && input.urlTest) {
-    return Math.round(
-      (input.agentReady.agentReadinessScore + input.urlTest.score) / 2,
-    );
-  }
-  return (
-    input.agentReady?.agentReadinessScore ??
-    input.urlTest?.score ??
-    0
-  );
+  const parts: number[] = [];
+  if (input.agentReady) parts.push(input.agentReady.agentReadinessScore);
+  if (input.urlTest) parts.push(input.urlTest.score);
+  if (input.feed) parts.push(input.feed.readinessScore);
+  if (!parts.length) return 0;
+  return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
 }
