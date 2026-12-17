@@ -102,6 +102,16 @@ export function HeroStoryMount() {
         hero.dataset.ssStoryCode = story.code;
         hero.classList.add("ss-story-hero");
 
+        // Cinematic corner brackets when the template didn't include them.
+        if (!hero.querySelector(".ss-hud-corner")) {
+          for (const side of ["ss-hud-tl", "ss-hud-tr", "ss-hud-bl", "ss-hud-br"]) {
+            const corner = document.createElement("span");
+            corner.className = `ss-hud-corner ${side}`;
+            corner.setAttribute("aria-hidden", "true");
+            hero.appendChild(corner);
+          }
+        }
+
         let back = hero.querySelector<HTMLElement>("[data-ss-story-back]");
         if (!back) {
           back = document.createElement("div");

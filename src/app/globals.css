@@ -179,20 +179,21 @@
   .ss-story-ghost {
     position: absolute;
     left: 50%;
-    top: 42%;
-    width: 140%;
+    top: 38%;
+    width: 120%;
     transform: translate(-50%, -50%);
     text-align: center;
-    font-size: clamp(3.5rem, 12vw, 9rem);
+    font-size: clamp(2.8rem, 9vw, 7rem);
     font-weight: 700;
-    letter-spacing: -0.06em;
-    line-height: 0.9;
-    color: rgba(255, 255, 255, 0.045);
+    letter-spacing: -0.05em;
+    line-height: 0.92;
+    color: rgba(255, 255, 255, 0.09);
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: clip;
     user-select: none;
-    filter: blur(1px);
+    filter: blur(0.6px);
     animation: ss-story-ghost-drift 16s ease-in-out infinite alternate;
   }
 
@@ -316,13 +317,40 @@
   }
 
   .ss-page-hero.ss-story-hero {
-    min-height: min(78vh, 720px);
+    min-height: min(72vh, 680px);
   }
 
   .ss-page-hero.ss-story-hero > .ss-container {
     z-index: 2;
-    padding-top: 4.5rem;
-    padding-bottom: 4.5rem;
+    padding-top: 4.25rem;
+    padding-bottom: 3.75rem;
+  }
+
+  /* Ensure cinematic corners even on raw heroes without PageHero */
+  .ss-page-hero.ss-story-hero:not(:has(.ss-hud-corner))::before {
+    /* keep grid */
+  }
+
+  .ss-story-front .ss-story-hud::before,
+  .ss-story-front .ss-story-hud::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(147, 197, 253, 0.45);
+    border-style: solid;
+  }
+
+  .ss-story-front .ss-story-hud::before {
+    left: -2px;
+    top: -2px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .ss-story-front .ss-story-hud::after {
+    right: -2px;
+    top: -2px;
+    border-width: 1px 1px 0 0;
   }
 
   /* Category color stories */
