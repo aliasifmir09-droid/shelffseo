@@ -27,17 +27,21 @@ const glassCards = [
 ];
 
 const hudTicker = [
-  "Google crawl · index coverage",
+  "Nationwide crawl · index coverage",
   "AI citations · ChatGPT / Perplexity",
   "Schema · entity clarity online",
   "Detected → Verified SEO path",
+  "Core Web Vitals · ship + re-scan",
+  "U.S. market hubs · NYC systems",
 ];
 
 const seoAiChips = [
-  { label: "More leads", side: "left", top: "26%" },
-  { label: "Google visibility", side: "right", top: "30%" },
-  { label: "AI search reach", side: "left", top: "58%" },
-  { label: "Verified fixes", side: "right", top: "62%" },
+  { label: "Nationwide systems", side: "left", top: "22%" },
+  { label: "More qualified leads", side: "right", top: "28%" },
+  { label: "Google + AI search", side: "left", top: "52%" },
+  { label: "Verified live fixes", side: "right", top: "58%" },
+  { label: "Top-tier tech stack", side: "left", top: "72%" },
+  { label: "Measurable results", side: "right", top: "76%" },
 ];
 
 const liveSites = [
@@ -301,19 +305,19 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
       {/* HUD corners */}
       <div className="pointer-events-none absolute left-5 top-5 z-20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-8 sm:top-6">
-        <p className="text-[#93C5FD]/80">ShelfSEO · SEO + AI Agent</p>
-        <p className="mt-1 text-white/30">NYC · USA · BUILD 2.0.4</p>
-        <p className="mt-1 text-white/25">SYS/{clock} ET</p>
+        <p className="text-[#93C5FD]/80">ShelfSEO · Nationwide SEO + AI Agent</p>
+        <p className="mt-1 text-white/30">NYC HQ · U.S. DELIVERY · BUILD 2.1</p>
+        <p className="mt-1 text-white/25">SYS/{clock} ET · TOP-TIER STACK</p>
       </div>
-      <div className="pointer-events-none absolute right-5 top-5 z-20 max-w-[260px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6">
+      <div className="pointer-events-none absolute right-5 top-5 z-20 max-w-[280px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6">
         <p className="inline-flex items-center justify-end gap-2">
           <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-          <span className="text-[#22C55E]/90">SEO · AI live</span>
+          <span className="text-[#22C55E]/90">Systems live · results mode</span>
         </p>
         <p className="ss-obs-ticker mt-1 truncate text-white/35">
           {phase === "live" ? hudTicker[tickerIndex] : "Detected → Verified"}
         </p>
-        <p className="mt-1 text-white/25">GOOGLE + AI SURFACES</p>
+        <p className="mt-1 text-white/25">GOOGLE + AI · NATIONWIDE</p>
       </div>
 
       <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
@@ -348,7 +352,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             ))}
           </div>
           <p className="mx-auto mt-4 max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
-            Detect → fix → verify · Google + AI search
+            Nationwide tech · Detect → fix → verify · best-result delivery
           </p>
         </div>
 
