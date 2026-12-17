@@ -64,6 +64,13 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     version: "1.0",
+    pagespeedConfigured: Boolean(
+      process.env.PAGESPEED_API_KEY?.trim() ||
+        process.env.GOOGLE_PSI_API_KEY?.trim(),
+    ),
+    dataforseoConfigured: Boolean(
+      process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD,
+    ),
     hint: "POST { url } → robots/sitemap/llms, CWV, broken internal links, image alt/LCP checks (demo fallback).",
   });
 }

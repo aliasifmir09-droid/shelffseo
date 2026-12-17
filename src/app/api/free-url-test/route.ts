@@ -135,6 +135,13 @@ export async function POST(request: Request) {
 export async function GET() {
   return NextResponse.json({
     ok: true,
+    dataforseoConfigured: Boolean(
+      process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD,
+    ),
+    pagespeedConfigured: Boolean(
+      process.env.PAGESPEED_API_KEY?.trim() ||
+        process.env.GOOGLE_PSI_API_KEY?.trim(),
+    ),
     hint: "POST { url } — live DataForSEO On-Page when secrets are set; sample fallback otherwise.",
   });
 }

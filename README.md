@@ -53,6 +53,18 @@ Bind these app secrets (Apps → App Secrets). Do not paste keys into chat.
 
 Until these are set, forms still work and return `mode: "sample"`.
 
+## Live free reports (Vercel)
+
+Add these on [Vercel → shelffseo → Environment Variables](https://vercel.com/jetaeris/shelffseo/settings/environment-variables) (Production), then **Redeploy**:
+
+| Name | Where to get it |
+| --- | --- |
+| `DATAFORSEO_LOGIN` | [DataForSEO → API Access](https://app.dataforseo.com/api-access) login |
+| `DATAFORSEO_PASSWORD` | Same page → API password |
+| `PAGESPEED_API_KEY` | [Google Cloud → PageSpeed Insights API](https://developers.google.com/speed/docs/insights/v5/get-started) key |
+
+Check: `GET /api/free-url-test` and `GET /api/live-evidence` return `dataforseoConfigured` / `pagespeedConfigured`.
+
 ## Acquisition setup
 
 Set these in Vercel / `.env` when ready (see `.env.example`):

@@ -105,9 +105,8 @@ export default function ContactPage() {
                 : "Connect Calendly, Cal.com, or HubSpot Meetings"}
             </h2>
             <p className="mt-4 text-[var(--ss-ink-soft)]">
-              Instant booking is the acquisition standard. Set{" "}
-              <code className="font-mono text-xs">NEXT_PUBLIC_CALENDAR_URL</code> (or embed URL)
-              for a live calendar. Until connected, request a time through the lead form.
+              Instant booking connects when a calendar link is configured. Until then, request a
+              time through the lead form and we confirm by email.
             </p>
           </div>
           <BookingPanel />
