@@ -37,6 +37,7 @@ export const siteBlueprint: BlueprintPage[] = [
   { path: "/contact", title: "Contact ShelfSEO", group: "core", purpose: "Lead capture and booking", priority: 0.95, wave: 1 },
   { path: "/pricing", title: "Pricing overview", group: "core", purpose: "Ranges and packaging", priority: 0.85, wave: 2 },
   { path: "/faq", title: "Frequently asked questions", group: "core", purpose: "Buyer objections", priority: 0.8, wave: 2 },
+  { path: "/compare/website-app-agency", title: "Website & app agency checklist", group: "core", purpose: "Buyer comparison without naming competitors", priority: 0.85, wave: 1 },
 
   // —— SEO services (13–41) ——
   { path: "/seo", title: "SEO services", group: "seo", purpose: "SEO hub", priority: 0.95, wave: 1 },

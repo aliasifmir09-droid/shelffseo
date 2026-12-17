@@ -29,6 +29,7 @@ export default function NationalLandingPage() {
           <p className="mt-3 text-sm font-medium text-[var(--ss-ink-soft)]">NYC-based team serving businesses nationwide.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={page.ctaHref} className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white">{page.ctaLabel}</Link>
+            <Link href="/mobile-apps" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">View app packages from $8,000</Link>
             <Link href="/contact#website-seo-form" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Contact form</Link>
           </div>
         </div>

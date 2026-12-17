@@ -19,7 +19,7 @@ export const servicesOverview: OverviewService[] = [
     whoFor: "Startups, service businesses, and established brands",
     deliverables: ["Discovery & sitemap", "Design & development", "SEO + analytics launch"],
     timeline: "3\u20138 weeks",
-    startingPrice: "Starting at $1,500",
+    startingPrice: "Starting at $1,000",
     href: "/websites",
     accent: "navy",
   },

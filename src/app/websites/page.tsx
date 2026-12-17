@@ -6,23 +6,43 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { WebsiteProcess } from "@/components/marketing/website-process";
 import { company } from "@/lib/content/company";
 import { portfolioProjects } from "@/lib/content/portfolio";
-import { pricingNote, websitePackages } from "@/lib/content/website-packages";
-import { pageMetadata } from "@/lib/seo/site";
+import {
+  pricingNote,
+  websiteBuyerFaqs,
+  websiteDeliveryStack,
+  websiteOwnershipPromise,
+  websitePackages,
+} from "@/lib/content/website-packages";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/websites",
-  title: "SEO-first website development",
+  title: "SEO-first website development — NYC & nationwide",
   description:
-    "ShelfSEO builds SEO-ready websites and digital products designed to be discovered, trusted, and improved over time.",
+    "ShelfSEO builds SEO-ready websites from $1,000 in Jackson Heights, NYC — Starter, Growth, and Corporate packages with clear ownership, process, and SEO foundations nationwide.",
 });
 
 export default function WebsitesPage() {
   return (
     <MarketingShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            serviceJsonLd({
+              name: "SEO-first website development",
+              description:
+                "Website packages from $1,000 with SEO foundations, serving NYC, New York, and nationwide.",
+              path: "/websites",
+              price: 1000,
+            }),
+          ),
+        }}
+      />
       <PageHero
-        eyebrow="SEO-first website development"
+        eyebrow="SEO-first website development · NYC HQ · nationwide"
         title="We design the website, fix the SEO, connect the data, and show you what improved"
-        description="ShelfSEO builds SEO-ready websites and digital products that are designed to be discovered, trusted, and improved over time — not just beautiful once."
+        description="ShelfSEO builds SEO-ready websites and digital products that are designed to be discovered, trusted, and improved over time — not just beautiful once. Jackson Heights HQ · (917) 460-5550."
         note={company.differentiation}
         showBuildCue
         primaryCta={{ href: "/websites/starter", label: "Start my $1,000 website" }}
@@ -32,13 +52,13 @@ export default function WebsitesPage() {
       <section className="ss-dev-rail">
         <div className="ss-container relative z-10 flex flex-wrap gap-3 py-5">
           <span className="ss-dev-chip">
-            <strong>stack</strong> Next.js · SEO schema · analytics
+            <strong>stack</strong> Next.js · WordPress · Webflow · Shopify
           </span>
           <span className="ss-dev-chip">
             <strong>ship</strong> crawl-ready pages
           </span>
           <span className="ss-dev-chip">
-            <strong>loop</strong> detect → build → verify
+            <strong>own</strong> your domain · CMS · repo
           </span>
         </div>
       </section>
@@ -87,6 +107,73 @@ export default function WebsitesPage() {
       </section>
 
       <WebsiteProcess />
+
+      <section className="ss-container py-14">
+        <div className="max-w-2xl">
+          <p className="ss-eyebrow">Delivery stack</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            What we actually build with
+          </h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
+            Stack follows the job — not a one-tool sales pitch. You see the
+            shortlist before deposit.
+          </p>
+        </div>
+        <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {websiteDeliveryStack.map((item) => (
+            <li
+              key={item}
+              className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+          <div className="ss-card p-6">
+            <h3 className="text-lg font-semibold tracking-tight">You own it</h3>
+            <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+              {websiteOwnershipPromise.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="ss-card p-6">
+            <h3 className="text-lg font-semibold tracking-tight">
+              Why buyers pick ShelfSEO over a typical web shop
+            </h3>
+            <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+              <li>• Published packages from $1,000 — not “call for pricing” only</li>
+              <li>• SEO foundations in the build, plus a free full SEO report</li>
+              <li>• Apps and software when the website is not enough</li>
+              <li>• NYC HQ with nationwide delivery</li>
+            </ul>
+            <Link
+              href="/compare/website-app-agency"
+              className="mt-5 inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+            >
+              See the agency checklist →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-14">
+          <p className="ss-eyebrow">FAQ</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            Website buyers ask us
+          </h2>
+          <div className="mt-8 grid gap-4 lg:grid-cols-2">
+            {websiteBuyerFaqs.map((faq) => (
+              <article key={faq.q} className="ss-card p-5">
+                <h3 className="font-semibold tracking-tight">{faq.q}</h3>
+                <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{faq.a}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="ss-container py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">

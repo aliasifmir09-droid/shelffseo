@@ -56,6 +56,16 @@ export default function ComparePage() {
       description="Same options buyers compare — then execution those suites leave broken: agentic feeds, grounded diffs, and Autopilot with Auto-approve OFF."
       primaryCta={{ href: "/competitive-audit", label: "Open full market audit" }}
     >
+      <p className="text-sm text-[#4A5B73]">
+        Hiring for a website or app instead? Use the{" "}
+        <Link
+          href="/compare/website-app-agency"
+          className="font-semibold text-[#008CA3] hover:underline"
+        >
+          website &amp; app agency checklist
+        </Link>
+        .
+      </p>
       <div className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="bg-[#F4F7FB] text-[11px] uppercase tracking-wide text-[#4A5B73]">

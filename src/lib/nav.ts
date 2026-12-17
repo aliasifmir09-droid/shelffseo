@@ -67,6 +67,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/national-seo", label: "National SEO" },
       { href: "/ai-search-visibility", label: "AI search visibility" },
       { href: "/mobile-app-development", label: "Apps" },
+      { href: "/mobile-apps", label: "App packages" },
+      { href: "/compare/website-app-agency", label: "Agency checklist" },
     ],
   },
   {

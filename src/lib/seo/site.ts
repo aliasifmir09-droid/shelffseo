@@ -102,12 +102,17 @@ export function serviceJsonLd({
   name,
   description,
   path,
+  price,
+  priceCurrency = "USD",
 }: {
   name: string;
   description: string;
   path: string;
+  /** Optional low price for Offer schema (e.g. 1000 for Starter). */
+  price?: number;
+  priceCurrency?: string;
 }) {
-  return {
+  const base: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Service",
     name,
@@ -117,6 +122,15 @@ export function serviceJsonLd({
       "@type": "Organization",
       name: "ShelfSEO",
       url: SITE_HOST,
+      telephone: "+19174605550",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "37-68 74th St",
+        addressLocality: "Jackson Heights",
+        addressRegion: "NY",
+        postalCode: "11372",
+        addressCountry: "US",
+      },
     },
     areaServed: [
       "New York City",
@@ -125,4 +139,14 @@ export function serviceJsonLd({
       "Nationwide",
     ],
   };
+  if (typeof price === "number") {
+    base.offers = {
+      "@type": "Offer",
+      price,
+      priceCurrency,
+      availability: "https://schema.org/InStock",
+      url: absoluteUrl(path),
+    };
+  }
+  return base;
 }

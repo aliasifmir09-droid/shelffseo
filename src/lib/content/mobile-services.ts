@@ -328,13 +328,134 @@ export const mobileServices: ServiceItem[] = [
 ];
 
 export const mobileProcess = [
-  "App idea and requirements","User research","User flows","Wireframes","UI design","Prototype",
-  "Backend and API development","Mobile development","Quality assurance",
-  "App Store and Google Play submission","Analytics","Maintenance and future releases",
-] as const;
-export const mobileFeatures = [
-  "User authentication","User profiles","Payments","Subscriptions","Push notifications","Maps","Chat",
-  "Booking","Search","Reviews","File uploads","Admin dashboards","Analytics","API integrations","AI assistants",
+  "App idea and requirements",
+  "User research",
+  "User flows",
+  "Wireframes",
+  "UI design",
+  "Prototype",
+  "Backend and API development",
+  "Mobile development",
+  "Quality assurance",
+  "App Store and Google Play submission",
+  "Analytics",
+  "Maintenance and future releases",
 ] as const;
 
-export function getMobileBySlug(slug: string) { return mobileServices.find((s) => s.slug === slug); }
+export const mobileFeatures = [
+  "User authentication",
+  "User profiles",
+  "Payments",
+  "Subscriptions",
+  "Push notifications",
+  "Maps",
+  "Chat",
+  "Booking",
+  "Search",
+  "Reviews",
+  "File uploads",
+  "Admin dashboards",
+  "Analytics",
+  "API integrations",
+  "AI assistants",
+] as const;
+
+/** Published floors — competitors win when app pricing is visible before the call. */
+export const mobilePackages = [
+  {
+    id: "mvp",
+    name: "Mobile MVP",
+    price: "From $8,000–$15,000",
+    delivery: "8–14 weeks after discovery",
+    bestFor: "Single-platform or lean cross-platform MVP",
+    includes: [
+      "Discovery + scope lock",
+      "Core screens (typically 8–15)",
+      "Auth + one primary workflow",
+      "API wiring or BaaS",
+      "TestFlight / internal testing",
+      "Store listing draft support",
+      "Two milestone reviews",
+    ],
+    href: "/start-project?type=mobile-mvp",
+  },
+  {
+    id: "growth-app",
+    name: "Growth app",
+    price: "From $15,000–$40,000",
+    delivery: "12–22 weeks",
+    bestFor: "Dual-store apps with payments or bookings",
+    includes: [
+      "iOS + Android (or RN/Flutter)",
+      "Payments / subscriptions as scoped",
+      "Push notifications",
+      "Admin basics",
+      "Analytics events",
+      "Store submission support",
+      "QA on target devices",
+    ],
+    href: "/start-project?type=mobile-growth",
+  },
+  {
+    id: "product",
+    name: "Product build",
+    price: "From $40,000+",
+    delivery: "Phased after discovery",
+    bestFor: "Marketplaces, complex ops, or multi-role products",
+    includes: [
+      "Product discovery workshops",
+      "Architecture + phased roadmap",
+      "Design system",
+      "Backend depth as scoped",
+      "Role-based access",
+      "Release pipeline",
+      "Post-launch care options",
+    ],
+    href: "/start-project?type=mobile-product",
+  },
+] as const;
+
+export const mobileDeliveryStack = [
+  "React Native / Flutter / native iOS·Android as scoped",
+  "TypeScript / Node / Python APIs",
+  "PostgreSQL / Supabase / Firebase",
+  "Stripe for payments when needed",
+  "TestFlight + Play Console workflows",
+  "GitHub + CI for releases",
+  "Analytics (GA4 / product events)",
+] as const;
+
+export const mobileOwnershipPromise = [
+  "You own the app accounts (Apple / Google) when we submit",
+  "Source code delivered to your GitHub (or agreed repo)",
+  "Third-party keys stay in your projects",
+  "No invented download or revenue metrics in our portfolio",
+  "Maintenance is optional after warranty window",
+] as const;
+
+export const mobileBuyerFaqs = [
+  {
+    q: "How much does a mobile app cost with ShelfSEO?",
+    a: "Published floors start at $8,000 for a lean MVP. Growth apps with dual stores and payments usually land $15,000–$40,000. Complex products are phased after discovery — we never invent a fake flat price for undefined scope.",
+  },
+  {
+    q: "Do you only work with NYC clients?",
+    a: "No. We are based in Jackson Heights, NYC, and build for teams nationwide. Kickoffs are remote-friendly; on-site is available in the NYC metro when useful.",
+  },
+  {
+    q: "Who pays Apple and Google fees?",
+    a: "You do, on your developer accounts. We guide setup and submission; we do not invent store credentials.",
+  },
+  {
+    q: "Native or cross-platform?",
+    a: "We recommend based on budget, features, and team skills — React Native, Flutter, or native. The choice is written into scope before build.",
+  },
+  {
+    q: "Can you also build the marketing website and SEO?",
+    a: "Yes. That is a ShelfSEO advantage versus app-only studios: website packages from $1,000 and SEO retainers sit beside the product build.",
+  },
+] as const;
+
+export function getMobileBySlug(slug: string) {
+  return mobileServices.find((s) => s.slug === slug);
+}

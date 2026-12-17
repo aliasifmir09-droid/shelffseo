@@ -1,44 +1,223 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { mobileServices, mobileProcess, mobileFeatures } from "@/lib/content/mobile-services";
-import { pageMetadata } from "@/lib/seo/site";
+import { companyContact } from "@/lib/content/company-contact";
+import {
+  mobileBuyerFaqs,
+  mobileDeliveryStack,
+  mobileFeatures,
+  mobileOwnershipPromise,
+  mobilePackages,
+  mobileProcess,
+  mobileServices,
+} from "@/lib/content/mobile-services";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/mobile-apps",
-  title: "Mobile Apps services",
-  description: 'iPhone, Android, and cross-platform apps with a clear path from discovery to store submission.',
+  title: "Mobile app development — NYC & nationwide",
+  description:
+    "iPhone, Android, and cross-platform apps from $8,000. Clear packages, process, stack, and ownership — ShelfSEO Jackson Heights HQ serving NYC and nationwide.",
 });
 
 export default function Page() {
   return (
     <MarketingShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            serviceJsonLd({
+              name: "Mobile app development",
+              description:
+                "Mobile MVP and product builds from $8,000 for NYC and nationwide clients.",
+              path: "/mobile-apps",
+              price: 8000,
+            }),
+          ),
+        }}
+      />
       <section className="ss-page-hero">
         <div className="ss-container py-14">
-        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
-          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
-          <span className="font-mono text-[10px] text-white/35">×</span>
-          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
-        </div>
-          <p className="ss-eyebrow">Services</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">Mobile Apps</h1>
-          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">iPhone, Android, and cross-platform apps with a clear path from discovery to store submission.</p>
+          <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+            <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+            <span className="font-mono text-[10px] text-white/35">×</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+          </div>
+          <p className="ss-eyebrow">Mobile apps · NYC HQ · nationwide</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Apps with published floors — not a mystery quote
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
+            iPhone, Android, and cross-platform products with discovery, design,
+            build, store submission, and optional website + SEO beside the app.
+            Call {companyContact.phone}.
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/audit" className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white">Get a free audit</Link>
-            <Link href="/contact" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Request a quote</Link>
+            <Link
+              href="/start-project?type=mobile-mvp"
+              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Start an app project
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Request a quote
+            </Link>
+            <Link
+              href="/websites/starter"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Need a website first?
+            </Link>
           </div>
         </div>
       </section>
+
       <section className="ss-container py-14">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {mobileServices.map((item) => (
-            <Link key={item.slug} href={`/mobile-apps/${item.slug}`} className="ss-card block p-5 hover:border-[var(--ss-blue)]">
-              <h2 className="text-lg font-semibold tracking-tight">{item.name}</h2>
-              <p className="mt-2 text-sm text-[var(--ss-ink-soft)] line-clamp-3">{item.description}</p>
-              <p className="mt-4 text-sm font-medium text-[var(--ss-blue)]">{item.startingPrice}</p>
-            </Link>
+        <div className="max-w-2xl">
+          <p className="ss-eyebrow">Packages</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            Clear app offers buyers can compare
+          </h2>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          {mobilePackages.map((pkg) => (
+            <article key={pkg.id} className="ss-card flex h-full flex-col p-6">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
+                {pkg.bestFor}
+              </p>
+              <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                {pkg.name}
+              </h3>
+              <p className="mt-2 font-mono text-lg font-semibold text-[var(--ss-blue)]">
+                {pkg.price}
+              </p>
+              <p className="mt-2 text-xs text-[var(--ss-ink-soft)]">{pkg.delivery}</p>
+              <ul className="mt-5 flex-1 space-y-1.5 text-sm text-[var(--ss-ink-soft)]">
+                {pkg.includes.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
+              <Link
+                href={pkg.href}
+                className="mt-5 inline-flex rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                Start this package
+              </Link>
+            </article>
           ))}
         </div>
+      </section>
+
+      <section className="border-y border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-14">
+          <p className="ss-eyebrow">Process</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            From idea to store submission
+          </h2>
+          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {mobileProcess.map((step, index) => (
+              <li key={step} className="ss-card p-4">
+                <p className="font-mono text-[11px] font-bold text-[var(--ss-teal)]">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-2 text-sm font-semibold">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="ss-container py-14">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <p className="ss-eyebrow">Delivery stack</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight">
+              Stack follows the product
+            </h2>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {mobileDeliveryStack.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="ss-eyebrow">Ownership</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight">
+              You keep the accounts and code
+            </h2>
+            <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+              {mobileOwnershipPromise.map((item) => (
+                <li key={item}>• {item}</li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-[var(--ss-ink-soft)]">
+              Common features we scope in: {mobileFeatures.slice(0, 8).join(", ")}
+              , and more as needed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container py-14">
+          <p className="ss-eyebrow">App types</p>
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+            What we build
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {mobileServices.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/mobile-apps/${item.slug}`}
+                className="ss-card block p-5 hover:border-[var(--ss-blue)]"
+              >
+                <h3 className="text-lg font-semibold tracking-tight">
+                  {item.name}
+                </h3>
+                <p className="mt-2 text-sm text-[var(--ss-ink-soft)] line-clamp-3">
+                  {item.description}
+                </p>
+                <p className="mt-4 text-sm font-medium text-[var(--ss-blue)]">
+                  {item.startingPrice}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="ss-container py-14">
+        <p className="ss-eyebrow">FAQ</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight">
+          App buyers ask us
+        </h2>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
+          {mobileBuyerFaqs.map((faq) => (
+            <article key={faq.q} className="ss-card p-5">
+              <h3 className="font-semibold tracking-tight">{faq.q}</h3>
+              <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{faq.a}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-8 text-sm text-[var(--ss-ink-soft)]">
+          Compare how we stack up for websites and apps:{" "}
+          <Link
+            href="/compare/website-app-agency"
+            className="font-semibold text-[var(--ss-blue)]"
+          >
+            agency checklist
+          </Link>
+          .
+        </p>
       </section>
     </MarketingShell>
   );
