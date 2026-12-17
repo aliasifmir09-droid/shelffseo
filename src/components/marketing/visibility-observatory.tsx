@@ -116,7 +116,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     setProgress(0);
     setBootIndex(0);
     const started = Date.now();
-    const duration = 1800;
+    const duration = 1100;
     const tick = window.setInterval(() => {
       const elapsed = Date.now() - started;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
@@ -124,7 +124,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       setBootIndex(Math.min(bootLines.length - 1, Math.floor((pct / 100) * bootLines.length)));
       if (pct >= 100) {
         window.clearInterval(tick);
-        window.setTimeout(() => setPhase("live"), 280);
+        window.setTimeout(() => setPhase("live"), 120);
       }
     }, 40);
 
@@ -137,8 +137,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       const rect = stageRef.current.getBoundingClientRect();
       const x = ((event.clientX - rect.left) / rect.width) * 100;
       const y = ((event.clientY - rect.top) / rect.height) * 100;
+      const tx = (x - 50) / 50;
+      const ty = (y - 50) / 50;
       stageRef.current.style.setProperty("--ss-ox", `${x}%`);
       stageRef.current.style.setProperty("--ss-oy", `${y}%`);
+      stageRef.current.style.setProperty("--ss-tx", tx.toFixed(3));
+      stageRef.current.style.setProperty("--ss-ty", ty.toFixed(3));
     },
     [reducedMotion],
   );
@@ -161,7 +165,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
   // Auto-start so visitors see the wow without hunting for a button
   useEffect(() => {
     if (phase !== "idle") return;
-    const delay = reducedMotion ? 300 : 900;
+    const delay = reducedMotion ? 200 : 500;
     const timer = window.setTimeout(() => start(), delay);
     return () => window.clearTimeout(timer);
   }, [phase, reducedMotion, start]);
@@ -174,13 +178,13 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       return;
     }
     const started = Date.now();
-    const duration = 1400;
+    const duration = 1100;
     const tick = window.setInterval(() => {
       const t = Math.min(1, (Date.now() - started) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
       setCounts(glassCards.map((card) => Math.round(card.value * eased)));
       if (t >= 1) window.clearInterval(tick);
-    }, 32);
+    }, 24);
     return () => window.clearInterval(tick);
   }, [phase, reducedMotion]);
 
@@ -222,7 +226,22 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       <div className="ss-obs-glow absolute inset-0" aria-hidden />
       <div className="ss-obs-scan absolute inset-0" aria-hidden />
       <div className="ss-obs-scanlines absolute inset-0" aria-hidden />
+      <div className={`ss-obs-flash ${phase === "live" ? "is-live" : ""}`} aria-hidden />
+      <div className={`ss-obs-shockwave ${phase === "live" ? "is-live" : ""}`} aria-hidden />
       <div className="ss-obs-radar absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
+      {phase === "live"
+        ? Array.from({ length: 18 }).map((_, index) => (
+            <span
+              key={`burst-${index}`}
+              className="ss-obs-burst"
+              style={{
+                ["--ss-burst-angle" as string]: `${index * 20}deg`,
+                animationDelay: `${index * 28}ms`,
+              }}
+              aria-hidden
+            />
+          ))
+        : null}
       <div className="ss-obs-stream ss-obs-stream-left absolute bottom-16 left-3 hidden font-mono text-[9px] leading-4 text-[#60A5FA]/40 sm:block" aria-hidden>
         {[
           "SEO · title / H1 aligned",
