@@ -56,13 +56,13 @@ export function SiteCheckBand({
           <span className="font-mono text-[10px] text-white/35">×</span>
           <span className="ss-dual-pill ss-dual-pill-ai">{toolCount} tools</span>
         </div>
-        <p className="ss-page-hero-eyebrow">Free SEO report · SEO API integrated</p>
+        <p className="ss-page-hero-eyebrow">Free SEO report · live SEO API</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
           Get a free SEO report for your website
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65">
           Paste your URL. ShelfSEO runs a site check powered by our {toolCount}-tool SEO toolkit
-          and live SEO API (when connected) — so customers see problems the same way they would in
+          and the live SEO API we integrated — so customers see problems the same way they would in
           Semrush-style tools, then we help fix them.
         </p>
 

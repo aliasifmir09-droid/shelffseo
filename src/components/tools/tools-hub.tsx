@@ -17,9 +17,8 @@ function ToolsHubBody() {
     <>
       <p className="max-w-2xl text-sm text-[var(--ss-ink-soft)]">
         {count} customer tools spanning {SUITE_TOOLKIT_SCOPE}. Track visibility, fix gaps, and grow
-        across Google and AI search — then ship reviewable fixes. Live SEO API scans power the free
-        report when DataForSEO secrets are connected; otherwise findings stay clearly labeled as
-        sample/demo.
+        across Google and AI search — then ship reviewable fixes. Free reports run through our live
+        SEO API (DataForSEO On-Page). Sample/demo labels appear only if API credentials are missing.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link

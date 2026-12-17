@@ -20,7 +20,7 @@ export default function FreeUrlTestPage() {
       <PageHero
         eyebrow={`Free SEO report · ${count} tools`}
         title="Paste your URL. Get a free SEO report."
-        description={`Like Semrush-style site checks: enter your website, get clear findings from ShelfSEO’s ${count}-tool toolkit and SEO API, then talk to us about fixes. Demo scans are labeled when live API keys are not connected.`}
+        description={`Like Semrush-style site checks: enter your website, get clear findings from ShelfSEO’s ${count}-tool toolkit and live SEO API, then talk to us about fixes.`}
         primaryCta={{ href: "#site-checker", label: "Run free report" }}
         secondaryCta={{ href: "/tools", label: `Browse ${count} tools` }}
       />
