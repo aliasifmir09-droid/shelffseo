@@ -3,6 +3,11 @@ import {
   safeSameHostFetch,
 } from "@/lib/server/safe-origin-fetch";
 import type { LiveEvidenceIssue } from "@/lib/url-test/live-evidence";
+import {
+  buildPageSignalsFromHtml,
+  samplePageSignals,
+  type PageSignalsReport,
+} from "@/lib/url-test/page-signals";
 
 export type LinkProbe = {
   url: string;
@@ -30,6 +35,7 @@ export type PageAssetsReport = {
   missingAltCount: number;
   lazyLcpRiskCount: number;
   missingDimensionsCount: number;
+  signals: PageSignalsReport;
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
 };
@@ -180,6 +186,7 @@ export function samplePageAssets(pageUrl: string): PageAssetsReport {
     },
   ];
 
+  const signals = samplePageSignals(pageUrl);
   return {
     mode: "demo",
     linksChecked: 12 + (seed % 5),
@@ -188,8 +195,9 @@ export function samplePageAssets(pageUrl: string): PageAssetsReport {
     missingAltCount: missingAlt,
     lazyLcpRiskCount: 1,
     missingDimensionsCount: 1,
-    issues,
-    passed: [],
+    signals,
+    issues: [...issues, ...signals.issues],
+    passed: [...signals.passed],
   };
 }
 
@@ -352,6 +360,15 @@ export async function collectPageAssets(
       });
     }
 
+    const signals = buildPageSignalsFromHtml({
+      html: page.bodyText,
+      pageUrl: parsed.toString(),
+      headers: page.headers || {},
+      mode: "live",
+    });
+    issues.push(...signals.issues);
+    passed.push(...signals.passed);
+
     return {
       mode: "live",
       linksChecked: probes.length,
@@ -360,6 +377,7 @@ export async function collectPageAssets(
       missingAltCount,
       lazyLcpRiskCount,
       missingDimensionsCount,
+      signals,
       issues,
       passed,
     };

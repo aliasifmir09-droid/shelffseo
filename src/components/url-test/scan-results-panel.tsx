@@ -8,6 +8,7 @@ import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import type { PagePreview } from "@/lib/url-test/page-preview";
+import { downloadFreeReportCsv } from "@/lib/url-test/download-report-csv";
 import { downloadFreeReportPdf } from "@/lib/url-test/download-report-pdf";
 import {
   buildCategoryScores,
@@ -38,6 +39,7 @@ interface ScanResultsPanelProps {
   aiFeed?: AiFeedSummary | null;
   liveEvidence?: LiveEvidenceReport | null;
   pagePreview?: PagePreview | null;
+  compareUrl?: string | null;
 }
 
 const SEVERITY_ORDER: ReportSeverity[] = ["error", "warning", "notice"];
@@ -68,9 +70,11 @@ export function ScanResultsPanel({
   aiFeed = null,
   liveEvidence = null,
   pagePreview = null,
+  compareUrl = null,
 }: ScanResultsPanelProps) {
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [shareNote, setShareNote] = useState<string | null>(null);
 
   const counts = useMemo(() => {
     const next = { error: 0, warning: 0, notice: 0 };
@@ -105,6 +109,35 @@ export function ScanResultsPanel({
       });
     } finally {
       window.setTimeout(() => setPdfBusy(false), 400);
+    }
+  }
+
+  function downloadCsv() {
+    downloadFreeReportCsv({
+      url,
+      score,
+      isSampleMode,
+      issues,
+      aiFeed,
+      liveEvidence,
+      pagePreview,
+    });
+  }
+
+  async function copyShareLink() {
+    try {
+      const share = new URL("/free-seo-report", window.location.origin);
+      share.searchParams.set("url", url);
+      share.searchParams.set("scan", "1");
+      if (compareUrl?.trim()) {
+        share.searchParams.set("compare", compareUrl.trim());
+      }
+      await navigator.clipboard.writeText(share.toString());
+      setShareNote("Share link copied");
+      window.setTimeout(() => setShareNote(null), 2000);
+    } catch {
+      setShareNote("Could not copy — copy the address bar URL");
+      window.setTimeout(() => setShareNote(null), 2500);
     }
   }
 
@@ -158,6 +191,20 @@ export function ScanResultsPanel({
             className="rounded-md bg-[#0B1220] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#152036] disabled:opacity-60 print:hidden"
           >
             {pdfBusy ? "Preparing PDF…" : "Download PDF report"}
+          </button>
+          <button
+            type="button"
+            onClick={downloadCsv}
+            className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
+          >
+            Download CSV
+          </button>
+          <button
+            type="button"
+            onClick={() => void copyShareLink()}
+            className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
+          >
+            {shareNote || "Copy share link"}
           </button>
           <button
             type="button"
@@ -337,6 +384,67 @@ export function ScanResultsPanel({
                   {liveEvidence.pageAssets.images.length} images scanned ·{" "}
                   {liveEvidence.pageAssets.missingDimensionsCount} missing
                   dimensions · mode {liveEvidence.pageAssets.mode}
+                </p>
+              </div>
+            </div>
+          ) : null}
+
+          {liveEvidence.pageSignals ? (
+            <div className="mt-4 grid gap-3 lg:grid-cols-3">
+              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  Security headers
+                </p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#0B1220]">
+                  {liveEvidence.pageSignals.securityScore}
+                  <span className="text-sm font-semibold text-[#6B7C94]">
+                    /100
+                  </span>
+                </p>
+                <ul className="mt-2 space-y-1 text-[11px] text-[#4A5B73]">
+                  {liveEvidence.pageSignals.securityHeaders.map((h) => (
+                    <li key={h.id}>
+                      {h.present ? "✓" : "·"} {h.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  Indexability
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                  {liveEvidence.pageSignals.indexability.noindex
+                    ? "noindex set"
+                    : "Indexable (no noindex)"}
+                </p>
+                <p className="mt-2 break-all text-[11px] text-[#4A5B73]">
+                  Canonical:{" "}
+                  {liveEvidence.pageSignals.indexability.canonical || "missing"}
+                </p>
+                <p className="mt-1 text-[11px] text-[#4A5B73]">
+                  Hreflang:{" "}
+                  {liveEvidence.pageSignals.indexability.hreflangCount || 0}{" "}
+                  tags
+                </p>
+              </div>
+              <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  Content
+                </p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#0B1220]">
+                  {liveEvidence.pageSignals.content.wordCount}
+                  <span className="text-sm font-semibold text-[#6B7C94]">
+                    {" "}
+                    words
+                  </span>
+                </p>
+                <p className="mt-2 text-[11px] text-[#4A5B73]">
+                  Text/HTML ratio{" "}
+                  {liveEvidence.pageSignals.content.textToHtmlRatio}
+                  {liveEvidence.pageSignals.content.thinContent
+                    ? " · thin content flag"
+                    : ""}
                 </p>
               </div>
             </div>

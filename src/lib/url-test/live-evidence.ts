@@ -46,6 +46,8 @@ export type LiveEvidenceReport = {
   };
   performance: PerformanceEvidence;
   pageAssets: PageAssetsReport;
+  /** Convenience alias — same object as pageAssets.signals */
+  pageSignals: PageAssetsReport["signals"];
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
 };
@@ -183,6 +185,7 @@ function sampleLiveEvidence(pageUrl: string): LiveEvidenceReport {
     llmsTxt: { found: false, status: null, bytes: 0 },
     performance,
     pageAssets,
+    pageSignals: pageAssets.signals,
     issues: [...issues, ...pageAssets.issues],
     passed: [...pageAssets.passed],
   };
@@ -481,6 +484,7 @@ export async function collectLiveEvidence(
     llmsTxt: { found: llmsFound, status: llmsStatus, bytes: llmsBytes },
     performance,
     pageAssets,
+    pageSignals: pageAssets.signals,
     issues,
     passed,
   };

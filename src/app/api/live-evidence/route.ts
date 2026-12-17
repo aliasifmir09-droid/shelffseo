@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   }
 
   const normalizedUrl = parsedUrl.toString();
-  const cacheKey = `live-evidence-v2:${normalizedUrl}`;
+  const cacheKey = `live-evidence-v3:${normalizedUrl}`;
   const cached = getCachedAudit<LiveEvidenceReport>(cacheKey);
   if (cached) {
     return NextResponse.json({ ...cached, cached: true });

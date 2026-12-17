@@ -97,7 +97,16 @@ export type SafeFetchResult = {
   contentType: string;
   bodyText: string;
   truncated: boolean;
+  headers: Record<string, string>;
 };
+
+function collectResponseHeaders(res: Response): Record<string, string> {
+  const out: Record<string, string> = {};
+  res.headers.forEach((value, key) => {
+    out[key.toLowerCase()] = value;
+  });
+  return out;
+}
 
 /**
  * SSRF-safe GET for a small allowlist of discovery paths on the submitted host only.
@@ -144,6 +153,7 @@ export async function safeOriginPathFetch(input: {
             contentType: res.headers.get("content-type") || "",
             bodyText: "",
             truncated: false,
+            headers: collectResponseHeaders(res),
           };
         }
         const next = new URL(loc, current);
@@ -164,6 +174,7 @@ export async function safeOriginPathFetch(input: {
         contentType,
         bodyText,
         truncated,
+        headers: collectResponseHeaders(res),
       };
     } finally {
       clearTimeout(timer);
@@ -238,6 +249,7 @@ export async function safeSameHostFetch(input: {
             contentType: res.headers.get("content-type") || "",
             bodyText: "",
             truncated: false,
+            headers: collectResponseHeaders(res),
           };
         }
         current = new URL(loc, current);
@@ -252,6 +264,7 @@ export async function safeSameHostFetch(input: {
           contentType: res.headers.get("content-type") || "",
           bodyText: "",
           truncated: false,
+          headers: collectResponseHeaders(res),
         };
       }
 
@@ -268,6 +281,7 @@ export async function safeSameHostFetch(input: {
         contentType,
         bodyText,
         truncated,
+        headers: collectResponseHeaders(res),
       };
     } finally {
       clearTimeout(timer);

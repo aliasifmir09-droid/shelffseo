@@ -45,6 +45,7 @@ export function FreeUrlTest() {
   const DEMO_URL =
     "https://app.lumina-digital.example/products/aurora-analytics-suite";
   const rawParamUrl = searchParams.get("url");
+  const rawCompareParam = searchParams.get("compare");
   const blockedHost =
     Boolean(rawParamUrl) && /stevdanprints/i.test(rawParamUrl || "");
   const initialUrl = blockedHost ? DEMO_URL : rawParamUrl || DEMO_URL;
@@ -57,7 +58,7 @@ export function FreeUrlTest() {
     blockedHost;
 
   const [url, setUrl] = useState(initialUrl);
-  const [compareUrl, setCompareUrl] = useState("");
+  const [compareUrl, setCompareUrl] = useState(rawCompareParam || "");
   const [result, setResult] = useState<UrlTestResult | null>(null);
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
@@ -416,6 +417,7 @@ export function FreeUrlTest() {
             aiFeed={aiFeed}
             liveEvidence={liveEvidence}
             pagePreview={result?.pagePreview ?? null}
+            compareUrl={compareUrl || null}
             onRescanClick={() => runFreeScan()}
           />
         </div>

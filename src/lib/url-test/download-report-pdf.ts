@@ -167,6 +167,15 @@ export function downloadFreeReportPdf(input: {
       );
       y += 5;
     }
+    if (input.liveEvidence.pageSignals) {
+      const s = input.liveEvidence.pageSignals;
+      doc.text(
+        `Security headers ${s.securityScore}/100 · Words ${s.content.wordCount} · Canonical: ${s.indexability.canonical ? "yes" : "missing"} · noindex: ${s.indexability.noindex ? "yes" : "no"}`,
+        margin,
+        y,
+      );
+      y += 5;
+    }
     y += 3;
   }
 

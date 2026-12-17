@@ -84,8 +84,18 @@ function categoryForIssueId(id: string): ReportCategoryId {
   ) {
     return "technical";
   }
-  if (key.includes("broken_link") || key.includes("live_broken")) {
+  if (
+    key.includes("broken_link") ||
+    key.includes("live_broken") ||
+    key.includes("security_header") ||
+    key.includes("canonical") ||
+    key.includes("noindex") ||
+    key.includes("hreflang")
+  ) {
     return "technical";
+  }
+  if (key.includes("thin_content") || key.includes("word")) {
+    return "content";
   }
   if (
     key.includes("image_alt") ||

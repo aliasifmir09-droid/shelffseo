@@ -85,6 +85,15 @@ const RANKING_IMPACT: Record<string, string> = {
     "Lazy-loading the LCP candidate delays paint and hurts experience signals.",
   live_image_dimensions:
     "Images without dimensions often cause CLS when they load.",
+  live_security_headers:
+    "Weak security headers show up in technical trust audits buyers expect.",
+  live_noindex: "noindex blocks search engines from ranking this URL.",
+  live_canonical_missing:
+    "Missing canonicals can dilute ranking across URL variants.",
+  live_canonical_cross_host:
+    "Cross-host canonicals may consolidate rankings away from this URL.",
+  live_thin_content:
+    "Thin pages struggle to rank and rarely earn AI citations.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -128,6 +137,11 @@ const FIX_PREVIEW: Record<string, string> = {
   live_image_alt: "Add descriptive alt text on content images…",
   live_image_lazy_lcp: "Remove loading=lazy from the hero/LCP image…",
   live_image_dimensions: "Set width/height (or aspect-ratio) on images…",
+  live_security_headers: "Add HSTS, CSP, and related security headers…",
+  live_noindex: "Remove noindex on pages you want ranked…",
+  live_canonical_missing: "Add a self-referencing rel=canonical…",
+  live_canonical_cross_host: "Confirm the canonical host is intentional…",
+  live_thin_content: "Add unique, useful copy from real business facts…",
 };
 
 function rankingImpactFor(id: string): string {
