@@ -217,38 +217,39 @@
   }
 
   .ss-page-hero .ss-container > .ss-dual-pills {
-    animation-delay: 120ms;
+    animation-delay: 80ms;
   }
 
   .ss-page-hero .ss-container > .ss-eyebrow,
   .ss-page-hero .ss-container > .ss-page-hero-eyebrow {
-    animation-delay: 220ms;
+    animation-delay: 180ms;
   }
 
   .ss-page-hero .ss-container > h1 {
-    animation-delay: 340ms;
+    animation-delay: 300ms;
   }
 
-  .ss-page-hero .ss-container > p:nth-of-type(1) {
-    animation-delay: 480ms;
+  /* Description / note paragraphs only — not the eyebrow */
+  .ss-page-hero .ss-container > p:not(.ss-eyebrow):not(.ss-page-hero-eyebrow) {
+    animation-delay: 460ms;
   }
 
-  .ss-page-hero .ss-container > p:nth-of-type(2),
-  .ss-page-hero .ss-container > p.font-medium {
-    animation-delay: 580ms;
+  .ss-page-hero .ss-container > p:not(.ss-eyebrow):not(.ss-page-hero-eyebrow) + p {
+    animation-delay: 560ms;
   }
 
+  /* CTA row — exclude SEO/AI pills which also use flex-wrap */
   .ss-page-hero .ss-container > .mt-8,
-  .ss-page-hero .ss-container > .flex.flex-wrap {
-    animation-delay: 700ms;
+  .ss-page-hero .ss-container > .flex.flex-wrap:not(.ss-dual-pills) {
+    animation-delay: 680ms;
   }
 
   .ss-page-hero .ss-container > .ss-dev-terminal {
-    animation-delay: 820ms;
+    animation-delay: 800ms;
   }
 
   .ss-page-hero .ss-container > dl {
-    animation-delay: 900ms;
+    animation-delay: 880ms;
   }
 
   .ss-page-hero p.font-medium,
