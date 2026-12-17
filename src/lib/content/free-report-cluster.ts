@@ -177,6 +177,11 @@ export const freeReportCluster = {
       label: "Free website SEO test checklist",
       blurb: "Quick checklist before and after you run the free report.",
     },
+    {
+      href: "/learn/free-seo-checker-comparison",
+      label: "Free SEO checker comparison",
+      blurb: "What a better free report includes — and our call-for-fix path.",
+    },
   ],
 
   reportIntro: `ShelfSEO’s free full SEO report shows website problems in plain English — powered by our ${count}-tool toolkit and live SEO API when connected. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,

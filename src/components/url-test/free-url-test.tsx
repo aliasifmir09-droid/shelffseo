@@ -14,6 +14,25 @@ import {
   combinedScanScore,
   mapScanIssues,
 } from "@/lib/url-test/map-scan-issues";
+import { mapPassedChecks } from "@/lib/url-test/report-categories";
+
+const HOW_STEPS = [
+  {
+    n: "1",
+    t: "Paste your URL",
+    d: "Any public website — no signup, no verification.",
+  },
+  {
+    n: "2",
+    t: "Get the free full report",
+    d: "Score, category bars, errors, warnings, notices, and what already works.",
+  },
+  {
+    n: "3",
+    t: "Call us for the solution",
+    d: `Talk to ShelfSEO at ${companyContact.phone} — websites and SEO fixes.`,
+  },
+];
 
 export function FreeUrlTest() {
   const searchParams = useSearchParams();
@@ -100,6 +119,24 @@ export function FreeUrlTest() {
 
   return (
     <div className="space-y-5">
+      {/* How it works — competitor landing parity */}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {HOW_STEPS.map((step) => (
+          <div
+            key={step.n}
+            className="rounded-xl border border-[#E8EAF2] bg-white p-4"
+          >
+            <p className="font-mono text-[11px] font-bold text-[#008CA3]">
+              Step {step.n}
+            </p>
+            <p className="mt-1 text-sm font-semibold text-[#0B1220]">{step.t}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#4A5B73]">
+              {step.d}
+            </p>
+          </div>
+        ))}
+      </div>
+
       <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
           {freeReportSlogans.chip}
@@ -110,6 +147,15 @@ export function FreeUrlTest() {
         <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
           {freeReportSlogans.support}
         </p>
+
+        {/* Trust strip */}
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+          <li>No signup for full report</li>
+          <li>Score + 6 category bars</li>
+          <li>Errors · warnings · notices</li>
+          <li>Call {companyContact.phone} to fix</li>
+          <li>NYC HQ · nationwide</li>
+        </ul>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Input
@@ -132,6 +178,14 @@ export function FreeUrlTest() {
           </Button>
         </div>
         <p className="mt-3 text-xs text-[#6B7C94]">
+          Preview a{" "}
+          <Link
+            href="/sample-report"
+            className="font-semibold text-[#008CA3] hover:underline"
+          >
+            sample report
+          </Link>
+          {" · "}
           Ready for a fix?{" "}
           <a
             href={companyContact.phoneHref}
@@ -147,6 +201,24 @@ export function FreeUrlTest() {
             Contact
           </Link>
         </p>
+      </div>
+
+      {/* What you will see */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ["SEO score /100", "Overall health snapshot"],
+          ["6 category scores", "On-page, technical, content, more"],
+          ["Fix these first", "Top problems ranked by severity"],
+          ["What’s working", "Passed checks, not only failures"],
+        ].map(([t, d]) => (
+          <div
+            key={t}
+            className="rounded-xl border border-dashed border-[#D7E0EE] bg-[#F8FAFD] px-4 py-3"
+          >
+            <p className="text-sm font-semibold text-[#0B1220]">{t}</p>
+            <p className="mt-1 text-xs text-[#4A5B73]">{d}</p>
+          </div>
+        ))}
       </div>
 
       {error ? (
@@ -165,6 +237,10 @@ export function FreeUrlTest() {
             })}
             isSampleMode={Boolean(isSampleScan)}
             issues={mapScanIssues({
+              agentReady,
+              urlTest: result,
+            })}
+            passedChecks={mapPassedChecks({
               agentReady,
               urlTest: result,
             })}

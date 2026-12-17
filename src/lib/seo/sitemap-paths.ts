@@ -68,6 +68,7 @@ export function canonicalSitemapPaths(): {
   add("/learn/seo-score-explained", 0.88, "weekly");
   add("/learn/fix-seo-errors", 0.88, "weekly");
   add("/learn/free-website-seo-test", 0.88, "weekly");
+  add("/learn/free-seo-checker-comparison", 0.88, "weekly");
   add("/audit", 0.9, "weekly");
   add("/tools", 0.9, "weekly");
   add("/sample-report", 0.75, "monthly");

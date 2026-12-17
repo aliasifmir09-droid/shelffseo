@@ -5,6 +5,11 @@ import { useMemo, useState } from "react";
 import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
+import {
+  buildCategoryScores,
+  rankFixFirst,
+  type PassedCheck,
+} from "@/lib/url-test/report-categories";
 
 export interface ScanIssueItem {
   id: string;
@@ -24,6 +29,7 @@ interface ScanResultsPanelProps {
   isSampleMode?: boolean;
   onRescanClick?: () => void;
   issues: ScanIssueItem[];
+  passedChecks?: PassedCheck[];
 }
 
 const SEVERITY_ORDER: ReportSeverity[] = ["error", "warning", "notice"];
@@ -50,6 +56,7 @@ export function ScanResultsPanel({
   isSampleMode = true,
   onRescanClick,
   issues,
+  passedChecks = [],
 }: ScanResultsPanelProps) {
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
 
@@ -61,6 +68,9 @@ export function ScanResultsPanel({
     return next;
   }, [issues]);
 
+  const categories = useMemo(() => buildCategoryScores(issues), [issues]);
+  const fixFirst = useMemo(() => rankFixFirst(issues).slice(0, 5), [issues]);
+
   const visible = issues.filter((issue) =>
     filter === "all" ? true : severityOf(issue) === filter,
   );
@@ -68,8 +78,15 @@ export function ScanResultsPanel({
   const healthLabel =
     score >= 80 ? "Strong" : score >= 55 ? "Needs work" : "Critical gaps";
 
+  function printReport() {
+    window.print();
+  }
+
   return (
-    <div className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white text-[#0B1220] shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+    <div
+      id="shelfseo-full-report"
+      className="overflow-hidden rounded-xl border border-[#D7E0EE] bg-white text-[#0B1220] shadow-[0_1px_0_rgba(15,23,42,0.04)] print:shadow-none"
+    >
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E6EDF7] bg-[#F8FAFD] px-5 py-4 sm:px-6">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -93,11 +110,12 @@ export function ScanResultsPanel({
             {url}
           </p>
           <p className="mt-2 max-w-xl text-sm text-[#4A5B73]">
-            Full free report below. For the solution, call ShelfSEO.
+            Full free report below — category scores, what works, and what to
+            fix first. For the solution, call ShelfSEO.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-[120px] rounded-lg border border-[#D7E0EE] bg-white px-4 py-2.5 text-right">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
               SEO score
@@ -107,15 +125,52 @@ export function ScanResultsPanel({
               <span className="text-sm font-semibold text-[#6B7C94]">/100</span>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={printReport}
+            className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
+          >
+            Print / save report
+          </button>
           {onRescanClick ? (
             <button
               type="button"
               onClick={onRescanClick}
-              className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4]"
+              className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
             >
               Re-scan
             </button>
           ) : null}
+        </div>
+      </div>
+
+      {/* Category scores — competitor parity */}
+      <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
+          Category scores
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((cat) => (
+            <div key={cat.id} className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-sm font-semibold">{cat.label}</span>
+                <span className="font-mono text-sm font-bold text-[#008CA3]">
+                  {cat.score}
+                </span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#E8EEF8]">
+                <div
+                  className="h-full rounded-full bg-[#00B8D4]"
+                  style={{ width: `${cat.score}%` }}
+                />
+              </div>
+              <p className="mt-1.5 text-[11px] text-[#6B7C94]">
+                {cat.issueCount === 0
+                  ? "No open issues in this area"
+                  : `${cat.issueCount} open issue${cat.issueCount === 1 ? "" : "s"}`}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -144,7 +199,7 @@ export function ScanResultsPanel({
             onClick={() =>
               setFilter(metric.key === filter ? "all" : metric.key)
             }
-            className={`bg-white px-4 py-3 text-left transition-colors hover:bg-[#F8FAFD] ${
+            className={`bg-white px-4 py-3 text-left transition-colors hover:bg-[#F8FAFD] print:pointer-events-none ${
               filter === metric.key ? "ring-2 ring-inset ring-[#00B8D4]" : ""
             }`}
           >
@@ -158,14 +213,14 @@ export function ScanResultsPanel({
         ))}
       </div>
 
-      <div className="border-b border-[#E6EDF7] bg-[#0B1220] px-5 py-5 sm:px-6">
-        <p className="text-sm font-bold text-white">
+      <div className="border-b border-[#E6EDF7] bg-[#0B1220] px-5 py-5 sm:px-6 print:bg-white print:text-[#0B1220]">
+        <p className="text-sm font-bold text-white print:text-[#0B1220]">
           {issues.length} problems found — call us for the solution
         </p>
-        <p className="mt-1 text-xs text-white/60">
+        <p className="mt-1 text-xs text-white/60 print:text-[#4A5B73]">
           {freeReportSlogans.vsSoftware}
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-wrap gap-3 print:hidden">
           <a
             href={companyContact.phoneHref}
             className="inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[#0B1220]"
@@ -187,7 +242,71 @@ export function ScanResultsPanel({
         </div>
       </div>
 
+      {/* Fix these first */}
+      {fixFirst.length > 0 ? (
+        <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
+            Fix these first
+          </p>
+          <p className="mt-1 text-sm text-[#4A5B73]">
+            Ranked by severity so you know what matters most before you call.
+          </p>
+          <ol className="mt-4 space-y-2">
+            {fixFirst.map((issue, index) => (
+              <li
+                key={`fix-${issue.id}`}
+                className="flex flex-wrap items-start gap-3 rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] px-3 py-3"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0B1220] text-[11px] font-bold text-white">
+                  {index + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[#0B1220]">
+                      {issue.title}
+                    </span>
+                    <span
+                      className={`rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${SEVERITY_TONE[severityOf(issue)]}`}
+                    >
+                      {SEVERITY_LABEL[severityOf(issue)]}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-[#4A5B73]">
+                    {issue.freeSummary}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : null}
+
+      {/* What’s working */}
+      {passedChecks.length > 0 ? (
+        <div className="border-b border-[#E6EDF7] bg-[#F3FBF6] px-5 py-5 sm:px-6">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-emerald-800">
+            What you&apos;re already doing well
+          </p>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {passedChecks.map((item) => (
+              <li
+                key={item.id}
+                className="rounded-md border border-emerald-100 bg-white px-3 py-2.5"
+              >
+                <p className="text-sm font-semibold text-[#0B1220]">
+                  {item.title}
+                </p>
+                <p className="mt-0.5 text-xs text-[#4A5B73]">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
       <div className="space-y-3 p-4 sm:p-5">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
+          Full problem list
+        </p>
         {SEVERITY_ORDER.filter(
           (sev) =>
             (filter === "all" || filter === sev) &&
@@ -227,7 +346,7 @@ export function ScanResultsPanel({
                     <p className="mt-2 text-sm leading-relaxed text-[#0B1220]">
                       {issue.unlockedFixText}
                     </p>
-                    <p className="mt-3 text-xs text-[#4A5B73]">
+                    <p className="mt-3 text-xs text-[#4A5B73] print:hidden">
                       Need this done for you?{" "}
                       <a
                         href={companyContact.phoneHref}

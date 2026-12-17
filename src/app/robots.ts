@@ -15,6 +15,7 @@ export default function robots(): MetadataRoute.Robots {
         "/learn/seo-score-explained",
         "/learn/fix-seo-errors",
         "/learn/free-website-seo-test",
+        "/learn/free-seo-checker-comparison",
         "/tools",
         "/websites/starter",
         "/contact",
