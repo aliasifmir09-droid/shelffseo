@@ -350,19 +350,30 @@
     animation: ss-logo-seo-glow 3.2s ease-in-out infinite;
   }
 
+  a.group:hover .ss-logo-mark,
   .group:hover .ss-logo-mark,
   .ss-brand-logo:hover .ss-logo-mark {
-    animation: ss-logo-hover-tilt 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform: scale(1.06) rotate(-2deg);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 0 12px rgba(37, 99, 235, 0.35));
   }
 
+  a.group:hover .ss-logo-rise-group,
   .group:hover .ss-logo-rise-group,
   .ss-brand-logo:hover .ss-logo-rise-group {
-    animation: ss-logo-rise-boost 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: ss-logo-rise-boost 900ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
   }
 
+  a.group:hover .ss-logo-gap,
   .group:hover .ss-logo-gap,
   .ss-brand-logo:hover .ss-logo-gap {
-    animation: ss-logo-gap-flash 700ms ease-out both;
+    animation: ss-logo-gap-flash 700ms ease-out both !important;
+  }
+
+  a.group:hover .ss-logo-seo,
+  .group:hover .ss-logo-seo {
+    filter: brightness(1.2);
+    text-shadow: 0 0 16px rgba(94, 234, 212, 0.45);
   }
 
   /* Digital developer chrome */
