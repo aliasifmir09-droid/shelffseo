@@ -155,7 +155,12 @@ export const commercialLandings: CommercialLanding[] = [
         a: "We can advise on reinstatement paths. Outcomes depend on Google’s review of your documentation.",
       },
     ],
-    related: ["/seo/local-seo", "/local-seo-nyc", "/hire-seo-agency"],
+    related: [
+      "/google-business-profile-checklist",
+      "/seo/local-seo",
+      "/local-seo-nyc",
+      "/hire-seo-agency",
+    ],
     intent: "local",
   },
   {
@@ -610,10 +615,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-web-developer",
-    title: "Hire a web developer · nationwide · ShelfSEO",
+    title: "Hire a web developer USA · SEO-ready sites from $1,000",
     headline: "Hire a web developer who ships SEO-ready sites nationwide",
     description:
-      "Hire ShelfSEO for nationwide web development with SEO baked in: marketing sites, WordPress, Shopify, and custom Next.js builds — published packages from $1,000, call-back intake, and clear scopes.",
+      "Hire a USA web developer for marketing sites, WordPress, Shopify, and custom Next.js — SEO baked in, packages from $1,000, clear scopes, and weekday call-backs from NYC.",
     eyebrow: "Hire web developer · NYC HQ · nationwide",
     bullets: [
       "Fixed-scope website packages from $1,000",
@@ -1116,10 +1121,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/nationwide-website-development",
-    title: "Nationwide website development",
+    title: "Nationwide website development · packages from $1,000",
     headline: "Nationwide website development with published packages and live proof",
     description:
-      "ShelfSEO delivers nationwide website development from NYC — Starter from $1,000, Growth and Corporate builds, SEO at launch, and live U.S. portfolio properties.",
+      "Nationwide website development company for U.S. businesses: Starter from $1,000, Growth and Corporate builds, SEO at launch, live portfolio proof, and weekday call-backs from NYC HQ.",
     eyebrow: "Nationwide website development · NYC HQ",
     bullets: [
       "U.S.-wide delivery",
@@ -1152,10 +1157,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/usa-web-development",
-    title: "USA web development company",
+    title: "USA web development company · Next.js, WordPress & Shopify",
     headline: "USA web development company for sites that convert and get found",
     description:
-      "ShelfSEO is a USA web development company building Next.js, WordPress, Webflow, and Shopify sites with SEO foundations — nationwide from Jackson Heights, NY.",
+      "USA web development company for Next.js, WordPress, Webflow, and Shopify — SEO-ready builds, published packages from $1,000, and nationwide delivery from Jackson Heights, NY.",
     eyebrow: "USA web development · NYC HQ",
     bullets: [
       "Modern stacks chosen per project",
@@ -1183,10 +1188,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-app-developer",
-    title: "Hire an app developer · nationwide",
+    title: "Hire an app developer USA · MVP from $8,000",
     headline: "Hire an app developer with published MVP floors from $8,000",
     description:
-      "Hire ShelfSEO for nationwide iOS, Android, and cross-platform app development — MVP packages from $8,000, written scopes, store submission support, and website + SEO in the same company.",
+      "Hire a USA app developer for iOS, Android, and cross-platform MVPs — packages from $8,000, written scopes, store submission support, and website + SEO in the same company.",
     eyebrow: "Hire app developer · NYC HQ · nationwide",
     bullets: [
       "MVP from $8,000–$15,000",
@@ -1219,10 +1224,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/nationwide-app-development",
-    title: "Nationwide app development",
+    title: "Nationwide app development · iPhone, Android & cross-platform MVP",
     headline: "Nationwide app development for U.S. products that need a real MVP",
     description:
-      "ShelfSEO provides nationwide app development — iPhone, Android, and cross-platform MVPs with published pricing, remote U.S. delivery, and optional website/SEO.",
+      "Nationwide app development for U.S. products: iPhone, Android, and cross-platform MVPs with published pricing from $8,000, remote delivery, store support, and optional website/SEO.",
     eyebrow: "Nationwide app development",
     bullets: [
       "Published MVP floors",
@@ -1250,10 +1255,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/custom-web-app-development",
-    title: "Custom web app development",
+    title: "Custom web app development USA · portals & SaaS MVP from $5,000",
     headline: "Custom web app development for portals, SaaS MVPs, and ops tools",
     description:
-      "ShelfSEO builds custom web apps for U.S. teams — client portals, internal dashboards, and SaaS MVPs from $5,000 — with maintainable stacks and nationwide delivery.",
+      "Custom web app development for U.S. teams: client portals, dashboards, and SaaS MVPs from $5,000 — maintainable stacks, ownership of the codebase, and nationwide delivery from NYC.",
     eyebrow: "Custom web app development · nationwide",
     bullets: [
       "Portals, dashboards, and SaaS MVPs",

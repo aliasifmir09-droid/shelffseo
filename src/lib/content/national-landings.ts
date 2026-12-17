@@ -224,10 +224,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/usa-website-development",
-    title: "USA website development company",
+    title: "USA website development company for small business & ecommerce",
     headline: "USA website development from a NYC team that ships and ranks",
     description:
-      "ShelfSEO provides USA website development for small businesses, ecommerce brands, and corporate teams — clear packages, SEO at launch, and nationwide delivery from Jackson Heights, NY.",
+      "Hire ShelfSEO for USA website development: small-business, ecommerce, and corporate sites with SEO at launch, packages from $1,000, and nationwide delivery from Jackson Heights, NY.",
     bullets: [
       "U.S.-wide delivery with NYC engineering standards",
       "Starter, Growth, and Corporate website packages",
@@ -256,10 +256,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/usa-app-development",
-    title: "USA app development company",
+    title: "USA app development company · iOS, Android & MVP from $8,000",
     headline: "USA app development with clear MVP floors and ownership",
     description:
-      "ShelfSEO is a USA app development partner for iOS, Android, and cross-platform products — published MVP pricing from $8,000, nationwide remote delivery, and website/SEO when you need acquisition beside the app.",
+      "Hire a USA app development company for iOS, Android, and cross-platform MVPs — published pricing from $8,000, nationwide remote delivery from NYC, and website + SEO when you need acquisition beside the app.",
     bullets: [
       "Published MVP and growth app packages",
       "Booking, field/ops, and commerce-lite patterns",

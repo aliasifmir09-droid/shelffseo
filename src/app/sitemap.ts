@@ -14,6 +14,8 @@ const MATERIAL_LASTMOD: Record<string, string> = {
   "/contact": "2026-12-17",
   "/faq": "2026-12-17",
   "/national-seo": "2026-12-17",
+  "/how-we-rank-nationwide": "2026-12-17",
+  "/google-business-profile-checklist": "2026-12-17",
   "/case-studies": "2026-12-17",
   "/case-studies/stevdan-prints": "2026-12-17",
   "/case-studies/petshiwu-ecommerce": "2026-12-17",

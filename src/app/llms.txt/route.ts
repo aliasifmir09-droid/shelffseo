@@ -30,9 +30,11 @@ ShelfSEO is for local businesses, professional services, growing brands, and cor
 - NYC SEO company: https://www.shelfseo.com/nyc-seo-agency
 - New York SEO company: https://www.shelfseo.com/seo/new-york
 - Nationwide SEO: https://www.shelfseo.com/national-seo
+- How we rank nationwide: https://www.shelfseo.com/how-we-rank-nationwide
 - USA SEO services: https://www.shelfseo.com/usa-seo-services
 - SEO services hub: https://www.shelfseo.com/seo
 - Local SEO: https://www.shelfseo.com/seo/local-seo
+- Google Business Profile checklist: https://www.shelfseo.com/google-business-profile-checklist
 - AI search visibility: https://www.shelfseo.com/ai-search-visibility
 - Free SEO report (primary): https://www.shelfseo.com/free-seo-report
 - Free SEO checker: https://www.shelfseo.com/free-seo-checker
@@ -45,8 +47,12 @@ ShelfSEO is for local businesses, professional services, growing brands, and cor
 
 - Websites: https://www.shelfseo.com/websites
 - USA website development: https://www.shelfseo.com/usa-website-development
+- Nationwide website development: https://www.shelfseo.com/nationwide-website-development
+- USA web development: https://www.shelfseo.com/usa-web-development
 - Starter from $1,000: https://www.shelfseo.com/websites/starter
 - USA app development: https://www.shelfseo.com/usa-app-development
+- Nationwide app development: https://www.shelfseo.com/nationwide-app-development
+- Custom web app development: https://www.shelfseo.com/custom-web-app-development
 - Mobile apps (MVP from $8,000): https://www.shelfseo.com/mobile-apps
 - Hire web developer: https://www.shelfseo.com/hire-web-developer
 - Hire app developer: https://www.shelfseo.com/hire-app-developer

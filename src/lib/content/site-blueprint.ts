@@ -54,6 +54,8 @@ export const siteBlueprint: BlueprintPage[] = [
   { path: "/seo/on-page-seo", title: "On-page SEO", group: "seo", purpose: "Page relevance and structure", priority: 0.8, wave: 2 },
   { path: "/seo/local-seo", title: "Local SEO", group: "seo", purpose: "Maps and local demand", priority: 0.9, wave: 1 },
   { path: "/national-seo", title: "National SEO", group: "seo", purpose: "U.S. organic growth", priority: 0.9, wave: 1 },
+  { path: "/how-we-rank-nationwide", title: "How we rank nationwide", group: "seo", purpose: "National SEO method and 90-day plan", priority: 0.9, wave: 1 },
+  { path: "/google-business-profile-checklist", title: "Google Business Profile checklist", group: "seo", purpose: "GBP setup checklist for ShelfSEO and clients", priority: 0.85, wave: 1 },
   { path: "/enterprise-seo", title: "Enterprise SEO", group: "seo", purpose: "Corporate SEO programs", priority: 0.85, wave: 2 },
   { path: "/ecommerce-seo", title: "Ecommerce SEO", group: "seo", purpose: "Catalog and template SEO", priority: 0.85, wave: 2 },
   { path: "/seo/shopify-seo", title: "Shopify SEO", group: "seo", purpose: "Shopify-specific SEO", priority: 0.8, wave: 2 },
