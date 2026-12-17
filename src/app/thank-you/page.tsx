@@ -18,8 +18,8 @@ export default function ThankYouPage() {
       <PageHero
         eyebrow="Request received"
         title="Thank you"
-        description={`We received your details. A ShelfSEO specialist will call or email within one business day (ET). Check your inbox for a confirmation from ${companyContact.email}.`}
-        primaryCta={{ href: "/contact#request-call", label: "Request another call-back" }}
+        description={`Got it — a ShelfSEO specialist will call you shortly (usually within minutes on weekdays, ET). If you left an email, watch for a note from ${companyContact.email}.`}
+        primaryCta={{ href: "/contact#request-call", label: "Request another call" }}
         secondaryCta={{ href: "/websites/starter", label: "Review Website Starter" }}
       >
         <div className="mt-8 flex flex-wrap gap-3">

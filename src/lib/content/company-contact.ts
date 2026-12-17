@@ -43,7 +43,7 @@ export const companyContact = {
   hours: process.env.NEXT_PUBLIC_BUSINESS_HOURS || "Weekdays · by appointment (ET)",
   responseTime:
     process.env.NEXT_PUBLIC_RESPONSE_TIME ||
-    "Request a call — we contact you within one business day (ET). No self-serve meeting links.",
+    "We’ll call you shortly — usually within minutes on weekdays (ET).",
   /** Optional legacy calendar URLs — unused; ShelfSEO calls leads instead. */
   calendarUrl: process.env.NEXT_PUBLIC_CALENDAR_URL || "",
   calendarEmbed: process.env.NEXT_PUBLIC_CALENDAR_EMBED || "",

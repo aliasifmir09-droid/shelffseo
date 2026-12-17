@@ -110,11 +110,20 @@ export async function sendLeadNotification(
   try {
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const subject = `New lead · ${lead.company || lead.name} · ${lead.intent}`;
+    const isCall = lead.path === "callback" || lead.intent.includes("call");
+    const subject = isCall
+      ? `Call request · ${lead.name} · ${lead.phone}`
+      : `New lead · ${lead.company || lead.name} · ${lead.intent}`;
+    const replyTo =
+      lead.email &&
+      lead.email !== "noreply@shelfseo.com" &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)
+        ? lead.email
+        : undefined;
     const result = await resend.emails.send({
       from: fromAddress(),
       to: [notifyAddress()],
-      replyTo: lead.email,
+      ...(replyTo ? { replyTo } : {}),
       subject,
       html: formatLeadHtml(lead),
       text: formatLeadText(lead),

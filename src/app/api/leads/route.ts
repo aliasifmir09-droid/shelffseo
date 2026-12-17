@@ -31,6 +31,11 @@ function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function isValidPhone(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 10;
+}
+
 export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
@@ -59,10 +64,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Consent required" }, { status: 400 });
   }
 
+  const path = body.path ?? "general";
+  const isCallback = path === "callback";
+  const isAuditGate = path === "audit-gate";
   const location = body.cityState || body.location;
-  const isAuditGate = body.path === "audit-gate";
 
-  if (isAuditGate) {
+  if (isCallback) {
+    if (!body.name || String(body.name).trim().length < 1) {
+      return NextResponse.json({ error: "Missing name" }, { status: 400 });
+    }
+    if (!body.phone || !isValidPhone(String(body.phone))) {
+      return NextResponse.json({ error: "Valid phone required" }, { status: 400 });
+    }
+    if (body.email && String(body.email).trim() && !isValidEmail(String(body.email))) {
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    }
+  } else if (isAuditGate) {
     const auditRequired = [
       "name",
       "company",
@@ -78,6 +95,9 @@ export async function POST(request: Request) {
     }
     if (!location || String(location).trim().length < 1) {
       return NextResponse.json({ error: "Missing city/state" }, { status: 400 });
+    }
+    if (!body.email || !isValidEmail(String(body.email))) {
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
     }
   } else {
     const required = [
@@ -98,31 +118,29 @@ export async function POST(request: Request) {
     if (!location || String(location).trim().length < 1) {
       return NextResponse.json({ error: "Missing city/state" }, { status: 400 });
     }
-  }
-
-  if (!body.email || !isValidEmail(String(body.email))) {
-    return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    if (!body.email || !isValidEmail(String(body.email))) {
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    }
   }
 
   const lead = {
-    intent: body.intent ?? "general",
-    path: body.path ?? "general",
+    intent: body.intent ?? (isCallback ? "call-request" : "general"),
+    path,
     buyerIntent: body.buyerIntent ?? "",
     name: String(body.name),
-    company: String(body.company),
-    email: String(body.email),
+    company: String(body.company || body.name || ""),
+    email: String(body.email || "").trim(),
     phone: String(body.phone),
     website: body.website ?? "",
-    cityState: String(location),
-    service: body.service ?? "",
+    cityState: String(location || ""),
+    service: body.service ?? (isCallback ? "Call request" : ""),
     businessType: body.businessType ?? "",
     budget: body.budget ?? "",
-    timeline: body.timeline ?? "",
-    consultation: body.consultation ?? "",
+    timeline: body.timeline ?? (isCallback ? "ASAP" : ""),
+    consultation: body.consultation ?? (isCallback ? "Phone call-back" : ""),
     message: body.message ?? "",
   };
 
-  // Redacted operational log — no raw PII in server logs.
   console.info("[lead]", {
     intent: lead.intent,
     path: lead.path,
@@ -139,20 +157,28 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   });
 
-  const mailed = await sendLeadNotification(lead);
-  if (mailed.mode === "live") {
-    void sendLeadConfirmation(lead);
+  // Resend requires a to/from; confirmation only when the lead gave an email.
+  const mailed = await sendLeadNotification({
+    ...lead,
+    email: lead.email || "noreply@shelfseo.com",
+  });
+  if (mailed.mode === "live" && lead.email && isValidEmail(lead.email)) {
+    void sendLeadConfirmation({
+      ...lead,
+      email: lead.email,
+    });
   }
 
   return NextResponse.json({
     ok: true,
     mode: mailed.mode,
-    message:
-      mailed.mode === "live"
+    message: isCallback
+      ? mailed.mode === "live"
+        ? "Call request emailed to ShelfSEO. We’ll call you shortly."
+        : "Call request received. We’ll call you shortly."
+      : mailed.mode === "live"
         ? "Lead emailed to ShelfSEO. A specialist will follow up within one business day."
-        : mailed.error
-          ? `Lead saved, but email send failed (${mailed.error}). Check Resend domain/from address on Vercel.`
-          : "Lead received (email sample mode — RESEND_API_KEY missing on this host). A specialist will follow up within one business day.",
+        : "Lead received. A specialist will follow up within one business day.",
     thankYouPath: "/thank-you",
     emailId: mailed.id,
     emailConfigured: Boolean(process.env.RESEND_API_KEY),
@@ -169,6 +195,6 @@ export async function GET() {
     notifyConfigured: Boolean(
       process.env.LEADS_NOTIFY_EMAIL || process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
     ),
-    hint: "POST lead JSON → emails via Resend when RESEND_API_KEY is set on this host (Vercel Production).",
+    hint: "POST short callback { name, phone, consent } or full lead JSON → Resend when configured.",
   });
 }
