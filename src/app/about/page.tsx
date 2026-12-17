@@ -64,9 +64,9 @@ export default function AboutPage() {
               Start a project
             </Link>
           </div>
-          <p className="mt-6 text-sm text-[var(--ss-ink-soft)]">
+          <p className="mt-6 text-sm text-white/55">
             Contact:{" "}
-            <a className="font-medium text-[var(--ss-ink)]" href={`mailto:${company.email}`}>
+            <a className="font-medium text-sky-300 hover:text-sky-200" href={`mailto:${company.email}`}>
               {company.email}
             </a>{" "}
             · {company.location}

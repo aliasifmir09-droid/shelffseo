@@ -205,6 +205,23 @@
     color: rgba(255, 255, 255, 0.5);
   }
 
+  .ss-page-hero [class*="text-[var(--ss-ink-soft)]"] {
+    color: rgba(255, 255, 255, 0.62) !important;
+  }
+
+  .ss-page-hero [class*="text-[var(--ss-ink)]"],
+  .ss-page-hero [class*="text-[var(--ss-navy)]"] {
+    color: rgba(255, 255, 255, 0.88) !important;
+  }
+
+  .ss-page-hero a:not([class*="bg-"]):not([class*="border-"]) {
+    color: #93c5fd;
+  }
+
+  .ss-page-hero a:not([class*="bg-"]):not([class*="border-"]):hover {
+    color: #bfdbfe;
+  }
+
   .ss-page-hero a[class*="bg-[var(--ss-blue)]"] {
     background: #fff !important;
     color: var(--ss-near-black) !important;
