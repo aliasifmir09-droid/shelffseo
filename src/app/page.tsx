@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { VisibilityObservatory } from "@/components/marketing/visibility-observatory";
 import { IntentMarquee } from "@/components/marketing/intent-marquee";
+import { SiteCheckBand } from "@/components/marketing/site-check-band";
 import { HomeServices } from "@/components/marketing/home-services";
 import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { company } from "@/lib/content/company";
@@ -89,6 +90,9 @@ export default function HomePage() {
       />
 
       <IntentMarquee />
+
+      {/* Semrush-style free site checker — paste URL → problems */}
+      <SiteCheckBand />
 
       {/* Geo ranking markets — NYC · New York · Nationwide */}
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)]">
@@ -457,24 +461,24 @@ export default function HomePage() {
         <div className="ss-container relative flex flex-col gap-8 py-20 sm:py-24 lg:flex-row lg:items-end lg:justify-between">
           <MotionReveal className="max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-              Have a website to build or improve?
+              Check your site — then fix what matters.
             </h2>
             <p className="mt-4 text-base text-white/60">
-              Beautiful, discoverable, and measurable — start a website or request an SEO audit.
+              Paste your URL for a free problem scan, or start a website built to rank.
             </p>
           </MotionReveal>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/websites/starter"
+              href="/free-url-test"
               className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Start a website
+              Free site check
             </Link>
             <Link
-              href="/audit"
+              href="/websites/starter"
               className="ss-cta inline-flex h-12 items-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Get an SEO audit
+              Start a website
             </Link>
           </div>
         </div>

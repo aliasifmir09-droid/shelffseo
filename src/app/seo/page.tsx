@@ -87,10 +87,16 @@ export default function Page() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/audit"
+              href="/free-url-test"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Get a free SEO audit
+              Free site check
+            </Link>
+            <Link
+              href="/audit"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              SEO audit
             </Link>
             <Link
               href="/ai-search-visibility"

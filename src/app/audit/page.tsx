@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { AuditIntake } from "@/components/dashboard/audit-intake";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { SiteCheckBand } from "@/components/marketing/site-check-band";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/audit",
-  title: "Free website and SEO review",
+  title: "Free website SEO check & audit",
   description:
-    "Enter your website URL for free initial SEO findings in under a minute, then unlock a complete report with contact details. Paid audits start at $99–$249.",
+    "Paste your website URL for a free SEO problem scan — like Semrush-style site checks — then unlock a specialist review. Paid audits start at $99–$249.",
 });
 
 const steps = [
@@ -38,6 +39,7 @@ const checked = [
 export default function AuditPage() {
   return (
     <MarketingShell>
+      <SiteCheckBand id="instant-site-check" />
       <section className="ss-page-hero">
         <div className="ss-container py-14">
         <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">

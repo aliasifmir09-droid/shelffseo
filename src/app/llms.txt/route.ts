@@ -24,6 +24,7 @@ ShelfSEO is for local businesses, professional services, growing brands, and cor
 - SEO services hub: https://www.shelfseo.com/seo
 - Local SEO: https://www.shelfseo.com/seo/local-seo
 - AI search visibility: https://www.shelfseo.com/ai-search-visibility
+- Free website SEO check: https://www.shelfseo.com/free-url-test
 - SEO audit: https://www.shelfseo.com/audit
 
 ## Websites

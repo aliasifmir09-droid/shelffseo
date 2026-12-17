@@ -528,16 +528,16 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="/websites/starter"
+              href="/free-url-test"
               className="ss-cta ss-cta-solid inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Start a website
+              Check my website
             </Link>
             <Link
-              href="/audit"
+              href="/websites/starter"
               className="ss-cta inline-flex h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Get an SEO audit
+              Start a website
             </Link>
           </div>
         </div>

@@ -61,6 +61,8 @@ export function canonicalSitemapPaths(): {
   add("/about", 0.85, "monthly");
   add("/contact", 0.85, "monthly");
   add("/seo", 0.9, "weekly");
+  add("/free-url-test", 0.95, "weekly");
+  add("/audit", 0.9, "weekly");
 
   // Selective city pages already in product — keep a focused set, not every auto city.
   for (const path of [

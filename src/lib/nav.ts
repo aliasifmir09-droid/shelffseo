@@ -19,9 +19,9 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const headerCtas = {
-  primary: { href: "/audit", label: "Get an SEO audit" },
+  primary: { href: "/free-url-test", label: "Free site check" },
   secondary: { href: "/websites/starter", label: "Start a website" },
-  tertiary: { href: "/mobile-app-development", label: "Build an app" },
+  tertiary: { href: "/audit", label: "SEO audit" },
 } as const;
 
 /** Product / customer dashboard navigation. */
@@ -58,6 +58,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/websites", label: "Websites" },
       { href: "/websites/starter", label: "Starter from $1,000" },
       { href: "/seo", label: "SEO services" },
+      { href: "/free-url-test", label: "Free site check" },
       { href: "/seo/local-seo", label: "Local SEO" },
       { href: "/national-seo", label: "National SEO" },
       { href: "/ai-search-visibility", label: "AI search visibility" },

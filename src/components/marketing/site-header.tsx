@@ -46,7 +46,7 @@ export function SiteHeader() {
             href={headerCtas.primary.href}
             className="hidden h-10 items-center rounded-md bg-white px-3 text-[13px] font-semibold text-[var(--ss-near-black)] hover:bg-white/90 sm:inline-flex lg:hidden"
           >
-            Analyze
+            Check
           </Link>
           <div className="hidden items-center gap-2 lg:flex">
             <Link
