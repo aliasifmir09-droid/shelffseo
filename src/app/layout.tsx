@@ -58,8 +58,17 @@ export const metadata: Metadata = {
       "SEO company in NYC helping businesses rank in New York City, across New York, and nationwide — websites, Google SEO, and AI search visibility.",
   },
   icons: {
-    icon: [{ url: "/brand/logo.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/apple-icon" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/logo.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: "/apple-icon" },
+    ],
   },
   manifest: "/site.webmanifest",
   other: {

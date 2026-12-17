@@ -49,8 +49,13 @@ export function organizationJsonLd() {
     legalName: "ShelfSEO",
     alternateName: ["Shelf SEO", "ShelfSEO NYC", "ShelfSEO New York"],
     url: SITE_HOST,
-    logo: absoluteUrl("/brand/logo.svg"),
-    image: absoluteUrl("/brand/logo.svg"),
+    logo: absoluteUrl("/brand/icon-512.png"),
+    image: absoluteUrl("/brand/icon-512.png"),
+    brand: {
+      "@type": "Brand",
+      name: "ShelfSEO",
+      logo: absoluteUrl("/brand/icon-512.png"),
+    },
     email: "hello@shelfseo.com",
     telephone: "+19174605550",
     address: {
