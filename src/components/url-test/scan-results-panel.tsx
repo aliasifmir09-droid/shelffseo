@@ -630,51 +630,52 @@ export function ScanResultsPanel({
 
       {pagePreview ? <SerpSocialPreview preview={pagePreview} /> : null}
 
-      <div className="ss-report-light bg-white text-[#0B1220]">
-      <div className="grid grid-cols-2 gap-px border-b border-[#E6EDF7] bg-[#E6EDF7] sm:grid-cols-4">
-        {[
-          { key: "all" as const, label: "Problems", value: String(issues.length) },
-          {
-            key: "error" as const,
-            label: "Errors",
-            value: String(counts.error),
-          },
-          {
-            key: "warning" as const,
-            label: "Warnings",
-            value: String(counts.warning),
-          },
-          {
-            key: "notice" as const,
-            label: "Notices",
-            value: String(counts.notice),
-          },
-        ].map((metric) => (
-          <button
-            key={metric.label}
-            type="button"
-            onClick={() =>
-              setFilter(metric.key === filter ? "all" : metric.key)
-            }
-            className={`bg-white px-4 py-3 text-left transition-colors hover:bg-[#F8FAFD] print:pointer-events-none ${
-              filter === metric.key ? "ring-2 ring-inset ring-[#00B8D4]" : ""
-            }`}
-          >
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
-              {metric.label}
-            </p>
-            <p className="mt-0.5 text-lg font-bold tabular-nums tracking-tight">
-              {metric.value}
-            </p>
-          </button>
-        ))}
-      </div>
+      <div className="ss-report-panel border-b border-white/10 px-5 py-5 sm:px-6">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            { key: "all" as const, label: "Problems", value: String(issues.length) },
+            {
+              key: "error" as const,
+              label: "Errors",
+              value: String(counts.error),
+            },
+            {
+              key: "warning" as const,
+              label: "Warnings",
+              value: String(counts.warning),
+            },
+            {
+              key: "notice" as const,
+              label: "Notices",
+              value: String(counts.notice),
+            },
+          ].map((metric) => (
+            <button
+              key={metric.label}
+              type="button"
+              onClick={() =>
+                setFilter(metric.key === filter ? "all" : metric.key)
+              }
+              className={`rounded-xl border px-4 py-3 text-left transition-colors print:pointer-events-none ${
+                filter === metric.key
+                  ? "border-[#5EEAD4]/45 bg-[#5EEAD4]/10"
+                  : "border-white/12 bg-white/[0.04] hover:bg-white/[0.07]"
+              }`}
+            >
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                {metric.label}
+              </p>
+              <p className="mt-0.5 font-mono text-lg font-bold tabular-nums tracking-tight text-white">
+                {metric.value}
+              </p>
+            </button>
+          ))}
+        </div>
 
-      <div className="border-b border-[#E6EDF7] bg-[#0B1220] px-5 py-5 sm:px-6 print:bg-white print:text-[#0B1220]">
-        <p className="text-sm font-bold text-white print:text-[#0B1220]">
+        <p className="mt-5 text-sm font-bold text-white">
           {issues.length} problems found — call us for the solution
         </p>
-        <p className="mt-1 text-xs text-white/60 print:text-[#4A5B73]">
+        <p className="mt-1 text-xs text-white/60">
           {freeReportSlogans.vsSoftware}
         </p>
         <div className="mt-4 flex flex-wrap gap-3 print:hidden">
@@ -698,6 +699,8 @@ export function ScanResultsPanel({
           </a>
         </div>
       </div>
+
+      <div className="ss-report-light bg-white text-[#0B1220]">
 
       {/* Fix these first */}
       {fixFirst.length > 0 ? (

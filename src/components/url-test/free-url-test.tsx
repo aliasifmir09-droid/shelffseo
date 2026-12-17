@@ -12,10 +12,8 @@ import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import { sampleAgenticFeedReport } from "@/lib/agentic/feed-validator";
 import { buildAiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
-import {
-  applyLiveEvidenceToFeed,
-  type LiveEvidenceReport,
-} from "@/lib/url-test/live-evidence";
+import { applyLiveEvidenceToFeed } from "@/lib/url-test/live-evidence-shared";
+import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import type { MerchantFeedReport } from "@/lib/url-test/merchant-feed";
 import {
   combinedScanScore,
