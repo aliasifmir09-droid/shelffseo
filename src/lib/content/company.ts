@@ -14,9 +14,9 @@ export const company = {
   supporting:
     "Start with a nationwide website, an SEO audit, or an app conversation — published packages, clear pricing ranges, and Detected → Verified reporting for SEO work.",
   heroHeadline:
-    "SEO websites and growth programs for U.S. businesses that need more qualified calls, leads, and sales.",
+    "SEO websites and growth programs for businesses that need more qualified leads and sales.",
   heroSubheadline:
-    "We find the issue, implement the fix, and verify the change — nationwide website development, Google rankings, AI search visibility, and apps from our New York City headquarters.",
+    "ShelfSEO finds the issue, implements the fix, and verifies what improved across Google and AI search — from our New York City headquarters.",
   coreMessage:
     "Primary services: nationwide websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
   developmentSupportMessage:

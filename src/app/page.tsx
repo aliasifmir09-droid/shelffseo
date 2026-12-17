@@ -7,6 +7,8 @@ import { IntentMarquee } from "@/components/marketing/intent-marquee";
 import { SiteCheckBand } from "@/components/marketing/site-check-band";
 import { HomeServices } from "@/components/marketing/home-services";
 import { MotionReveal } from "@/components/marketing/motion-reveal";
+import { ProofStrip } from "@/components/marketing/proof-strip";
+import { BuyerPaths } from "@/components/marketing/buyer-paths";
 import { company } from "@/lib/content/company";
 import { caseStudies, getCaseStudy } from "@/lib/content/case-studies";
 import { toolCount } from "@/lib/tools/catalog";
@@ -16,8 +18,8 @@ const toolkitCount = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "ShelfSEO — U.S. website, SEO & app agency",
-  description: company.positioning,
+  title: "ShelfSEO — websites, SEO & growth for more leads and sales",
+  description: company.heroSubheadline,
 });
 
 const methodSteps = [
@@ -91,6 +93,9 @@ export default function HomePage() {
         headline={company.heroHeadline}
         subheadline={company.heroSubheadline}
       />
+
+      <ProofStrip />
+      <BuyerPaths />
 
       <IntentMarquee />
 
@@ -167,7 +172,7 @@ export default function HomePage() {
             <div>
               <p className="ss-eyebrow">Selected work</p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Projects with a clear idea.
+                Real projects with a clear before and after.
               </h2>
             </div>
             <Link href="/portfolio" className="text-sm font-semibold text-[var(--ss-blue)]">

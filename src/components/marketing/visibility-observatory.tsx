@@ -34,10 +34,10 @@ const hudTicker = [
 ];
 
 const seoAiChips = [
-  { label: "SEO rank signal", side: "left", top: "26%" },
-  { label: "AI citation", side: "right", top: "30%" },
-  { label: "Schema / entity", side: "left", top: "58%" },
-  { label: "Query → page map", side: "right", top: "62%" },
+  { label: "More leads", side: "left", top: "26%" },
+  { label: "Google visibility", side: "right", top: "30%" },
+  { label: "AI search reach", side: "left", top: "58%" },
+  { label: "Verified fixes", side: "right", top: "62%" },
 ];
 
 const liveSites = [
@@ -319,12 +319,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <div className="ss-dual-pills mx-auto flex flex-wrap items-center justify-center gap-2">
-            <span className="ss-dual-pill ss-dual-pill-seo">SEO engine</span>
+            <span className="ss-dual-pill ss-dual-pill-seo">Websites</span>
             <span className="font-mono text-[10px] text-white/35">×</span>
-            <span className="ss-dual-pill ss-dual-pill-ai">AI visibility</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">SEO + AI</span>
           </div>
           <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
-            Ideal clients · U.S. businesses that need qualified calls, leads, and sales
+            For U.S. businesses that need more qualified leads and sales
           </p>
           <h1 className="ss-obs-headline mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             {headline}
@@ -332,8 +332,23 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           <p className="ss-obs-subhead mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {subheadline}
           </p>
+          <div className="mx-auto mt-6 grid w-full max-w-2xl gap-2 sm:grid-cols-3">
+            {[
+              { href: "/websites/starter", label: "I need a website" },
+              { href: "/seo", label: "I need organic traffic" },
+              { href: "/ai-search-visibility", label: "I need AI visibility" },
+            ].map((path) => (
+              <Link
+                key={path.href}
+                href={path.href}
+                className="rounded-md border border-white/20 bg-white/5 px-3 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                {path.label}
+              </Link>
+            ))}
+          </div>
           <p className="mx-auto mt-4 max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
-            Detect → prioritize → design/build → optimize → verify
+            Detect → fix → verify · Google + AI search
           </p>
         </div>
 
