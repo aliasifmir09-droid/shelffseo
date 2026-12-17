@@ -156,6 +156,7 @@ export function allMarketingPaths(): string[] {
     if (!paths.includes(landing.path)) paths.push(landing.path);
   }
   for (const landing of [
+    "/locations",
     "/nyc-seo-agency",
     "/nyc-website-development",
     "/manhattan-seo",

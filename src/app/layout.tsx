@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SiteChrome } from "@/components/site/site-chrome";
+import { localBusinessJsonLd } from "@/lib/seo/geo";
 import { organizationJsonLd } from "@/lib/seo/site";
 import "./globals.css";
 
@@ -28,13 +29,18 @@ export const metadata: Metadata = {
   publisher: "ShelfSEO",
   category: "business",
   keywords: [
+    "SEO company NYC",
+    "SEO agency New York",
+    "New York SEO company",
+    "nationwide SEO company",
+    "USA SEO services",
     "website development",
     "SEO agency",
-    "mobile app development",
     "local SEO",
     "national SEO",
     "SEO audit",
-    "New York",
+    "Jackson Heights SEO",
+    "Queens SEO agency",
   ],
   openGraph: {
     type: "website",
@@ -81,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd()),
+            __html: JSON.stringify([organizationJsonLd(), localBusinessJsonLd()]),
           }}
         />
         <SiteChrome />

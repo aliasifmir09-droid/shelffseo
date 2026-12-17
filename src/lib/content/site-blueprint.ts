@@ -132,7 +132,8 @@ export const siteBlueprint: BlueprintPage[] = [
   { path: "/seo-for-ecommerce-brands", title: "SEO for ecommerce brands", group: "industries", purpose: "Ecommerce brand SEO", priority: 0.85, wave: 2 },
 
   // —— Selective locations (first wave only) ——
-  { path: "/nyc-seo-agency", title: "NYC SEO agency", group: "locations", purpose: "NYC flagship location", priority: 0.9, wave: 1 },
+  { path: "/locations", title: "SEO locations NYC NY Nationwide", group: "locations", purpose: "Geo ranking hub", priority: 0.95, wave: 1 },
+  { path: "/nyc-seo-agency", title: "NYC SEO company", group: "locations", purpose: "NYC flagship location", priority: 0.95, wave: 1 },
   { path: "/manhattan-seo", title: "Manhattan SEO", group: "locations", purpose: "Manhattan", priority: 0.75, wave: 3 },
   { path: "/brooklyn-seo", title: "Brooklyn SEO", group: "locations", purpose: "Brooklyn", priority: 0.75, wave: 3 },
   { path: "/nyc-website-development", title: "NYC website development", group: "locations", purpose: "NYC websites", priority: 0.8, wave: 2 },

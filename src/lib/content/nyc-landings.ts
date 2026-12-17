@@ -15,14 +15,29 @@ export type NycLanding = {
 export const nycLandings: NycLanding[] = [
   {
     path: "/nyc-seo-agency",
-    title: "NYC SEO agency",
-    headline: "SEO-first websites and ranking programs for New York businesses",
-    description: "ShelfSEO is an NYC-based SEO agency that audits your website, fixes the highest-impact problems, and proves what improved \u2014 for professional services and growing businesses across New York City.",
-    audience: "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies.",
-    behavior: "New York searchers compare quickly on mobile, often with borough and neighborhood modifiers. Dense Maps competition means NAP consistency, service clarity, and fast CTAs matter as much as rankings.",
-    examples: ["Midtown professional firm with thin practice pages and weak intake forms", "Brooklyn contractor ranking for brand only with buried click-to-call", "Multi-location clinic with duplicated borough templates"],
-    services: ["NYC local and borough SEO", "SEO Fix Sprint for existing sites", "Local and borough ranking programs", "SEO Starter Website from $1,000", "Dashboard reporting: Detected \u2192 Verified"],
-    pricing: "Free website/SEO review \u00b7 Starter from $1,000 \u00b7 Fix Sprint $500\u2013$1,500 \u00b7 Local SEO $750\u2013$2,000 \u00b7 Monthly retainers scoped after audit.",
+    title: "NYC SEO company & agency",
+    headline: "NYC SEO company for businesses that need to rank in New York City",
+    description:
+      "ShelfSEO is an SEO company in NYC (Jackson Heights, Queens). We audit your site, fix the highest-impact ranking problems, and prove what improved — for professional services and growing businesses across New York City, New York State, and nationwide.",
+    audience:
+      "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that want to compete for page-one visibility in New York City search.",
+    behavior:
+      "New York searchers compare quickly on mobile, often with borough and neighborhood modifiers. Dense Maps competition means NAP consistency, service clarity, and fast CTAs matter as much as rankings. ShelfSEO builds for that reality.",
+    examples: [
+      "Midtown professional firm with thin practice pages and weak intake forms",
+      "Brooklyn contractor ranking for brand only with buried click-to-call",
+      "Multi-location clinic with duplicated borough templates",
+    ],
+    services: [
+      "NYC local and borough SEO",
+      "SEO Fix Sprint for existing sites",
+      "Local and borough ranking programs",
+      "SEO Starter Website from $1,000",
+      "Dashboard reporting: Detected → Verified",
+      "AI search visibility alongside classic Google SEO",
+    ],
+    pricing:
+      "Free website/SEO review · Starter from $1,000 · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly retainers scoped after audit.",
     cta: "Analyze my website",
     ctaHref: "/audit",
   },

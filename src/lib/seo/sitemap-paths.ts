@@ -51,6 +51,13 @@ export function canonicalSitemapPaths(): {
     add(landing.path, 0.75);
   }
 
+  // Geo ranking hubs — NYC / New York / Nationwide first.
+  add("/locations", 0.95, "weekly");
+  add("/nyc-seo-agency", 0.95, "weekly");
+  add("/seo/new-york", 0.95, "weekly");
+  add("/national-seo", 0.95, "weekly");
+  add("/usa-seo-services", 0.9, "weekly");
+
   // Selective city pages already in product — keep a focused set, not every auto city.
   for (const path of [
     "/seo/new-york",
@@ -65,7 +72,7 @@ export function canonicalSitemapPaths(): {
     "/seo/washington-dc",
     "/seo/san-francisco",
   ]) {
-    add(path, 0.7);
+    add(path, path === "/seo/new-york" ? 0.95 : 0.7);
   }
 
   for (const path of [

@@ -16,17 +16,35 @@ export type NationalLanding = {
 export const nationalLandings: NationalLanding[] = [
   {
     path: "/national-seo",
-    title: "National SEO services",
-    headline: "National SEO for brands competing across the United States",
-    description: "ShelfSEO helps companies improve organic visibility across U.S. markets with technical SEO, content systems, AI search reach, and clear reporting \u2014 from our NYC headquarters.",
-    bullets: ["National keyword and topic architecture", "Technical SEO at scale", "Content and internal linking systems", "AI search visibility for max reach", "Executive and marketing reporting"],
-    localContext: "Nationwide programs still need prioritization by market, intent, and capacity. We start with the highest-ROI categories and pages, then expand.",
+    title: "Nationwide SEO company · national SEO services",
+    headline: "Nationwide SEO company for brands competing across the United States",
+    description:
+      "ShelfSEO is a nationwide SEO company based in New York City. We improve organic visibility across U.S. markets with technical SEO, content systems, AI search reach, and clear reporting — from our Jackson Heights, NY headquarters.",
+    bullets: [
+      "National keyword and topic architecture",
+      "Technical SEO at scale",
+      "Content and internal linking systems",
+      "AI search visibility for max reach",
+      "Executive and marketing reporting",
+    ],
+    localContext:
+      "Nationwide SEO still needs prioritization by market, intent, and capacity. We start with the highest-ROI categories and pages, then expand. NYC HQ · New York delivery · United States coverage.",
     pricing: "Assessments and fix sprints first, then monthly retainers based on scope.",
     ctaHref: "/contact#website-seo-form",
     ctaLabel: "Request a national SEO assessment",
     formPath: "seo",
-    examples: ["Multi-state service brands expanding beyond their home metro", "Ecommerce brands with national shipping and weak category SEO", "SaaS companies competing for commercial and comparison intent"],
-    serviceDetails: ["National keyword and topic architecture", "Technical SEO at scale", "Content and internal linking systems", "AI search visibility for max reach", "Executive and marketing reporting"],
+    examples: [
+      "Multi-state service brands expanding beyond their home metro",
+      "Ecommerce brands with national shipping and weak category SEO",
+      "SaaS companies competing for commercial and comparison intent",
+    ],
+    serviceDetails: [
+      "National keyword and topic architecture",
+      "Technical SEO at scale",
+      "Content and internal linking systems",
+      "AI search visibility for max reach",
+      "Executive and marketing reporting",
+    ],
   },
   {
     path: "/ecommerce-seo",
@@ -72,17 +90,31 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/usa-seo-services",
-    title: "USA SEO services",
-    headline: "SEO services for businesses across the United States",
-    description: "ShelfSEO delivers national SEO, local SEO, AI search visibility, audits, and implementation for U.S. companies from our NYC headquarters.",
-    bullets: ["National SEO programs", "Local SEO for priority metros", "AI search visibility", "SEO audits and Fix Sprints", "Monthly growth retainers"],
-    localContext: "Use this hub when you need U.S.-wide organic growth without a Manhattan-only agency pitch.",
+    title: "USA SEO services · nationwide SEO company",
+    headline: "USA SEO services from a nationwide SEO company based in NYC",
+    description:
+      "ShelfSEO delivers national SEO, local SEO, AI search visibility, audits, and implementation for U.S. companies from our New York City headquarters — built to help brands rank across the United States.",
+    bullets: [
+      "National SEO programs",
+      "Local SEO for priority metros",
+      "AI search visibility",
+      "SEO audits and Fix Sprints",
+      "Monthly growth retainers",
+    ],
+    localContext:
+      "Use this hub when you need U.S.-wide organic growth. We are an SEO company in NYC that also runs nationwide programs — not a Manhattan-only pitch.",
     pricing: "Assessments and sprints first; monthly retainers after priorities are clear.",
     ctaHref: "/contact#website-seo-form",
     ctaLabel: "Request a national SEO assessment",
     formPath: "seo",
     examples: [],
-    serviceDetails: ["National SEO programs", "Local SEO for priority metros", "AI search visibility", "SEO audits and Fix Sprints", "Monthly growth retainers"],
+    serviceDetails: [
+      "National SEO programs",
+      "Local SEO for priority metros",
+      "AI search visibility",
+      "SEO audits and Fix Sprints",
+      "Monthly growth retainers",
+    ],
   },
   {
     path: "/ai-search-visibility",
@@ -268,17 +300,36 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/new-york",
-    title: "New York SEO agency",
-    headline: "SEO services for businesses in New York",
-    description: "ShelfSEO provides SEO and AI search reach for New York businesses from our NYC headquarters, with nationwide delivery and local market understanding for New York, NY.",
-    bullets: ["Local and category SEO for New York", "Technical and on-page remediation", "AI search visibility review", "Website Starter or redesign when needed", "Monthly SEO with dashboard tracking"],
-    localContext: "Local search behavior in New York: Dense borough and neighborhood competition; mobile compare-and-call behavior is extreme. Typical fit: Healthcare, Law, Finance, Real estate, Home services.",
-    pricing: "Free website/SEO check \u00b7 Website Starter from $1,000 \u00b7 SEO Fix Sprint $500\u2013$1,500 \u00b7 Local SEO $750\u2013$2,000 \u00b7 Monthly SEO $750\u2013$2,500+",
+    title: "New York SEO company & agency",
+    headline: "New York SEO company for businesses that need to rank in NY",
+    description:
+      "ShelfSEO is a New York SEO company based in NYC. We provide SEO and AI search reach for New York businesses — local, category, and statewide — with nationwide delivery when you expand beyond NY.",
+    bullets: [
+      "Local and category SEO for New York",
+      "Technical and on-page remediation",
+      "AI search visibility review",
+      "Website Starter or redesign when needed",
+      "Monthly SEO with dashboard tracking",
+    ],
+    localContext:
+      "Local search behavior in New York: dense borough and neighborhood competition; mobile compare-and-call behavior is extreme. Typical fit: Healthcare, Law, Finance, Real estate, Home services. HQ: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550.",
+    pricing:
+      "Free website/SEO check · Website Starter from $1,000 · SEO Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+",
     ctaHref: "/audit",
     ctaLabel: "Analyze my website",
     formPath: "seo",
-    examples: ["Midtown professional firm with thin practice pages", "Brooklyn contractor with GBP/NAP mismatch", "Multi-location clinic with duplicated borough templates"],
-    serviceDetails: ["Local and category SEO for New York", "Technical and on-page remediation", "AI search visibility review", "Website Starter or redesign when needed", "Monthly SEO with dashboard tracking"],
+    examples: [
+      "Midtown professional firm with thin practice pages",
+      "Brooklyn contractor with GBP/NAP mismatch",
+      "Multi-location clinic with duplicated borough templates",
+    ],
+    serviceDetails: [
+      "Local and category SEO for New York",
+      "Technical and on-page remediation",
+      "AI search visibility review",
+      "Website Starter or redesign when needed",
+      "Monthly SEO with dashboard tracking",
+    ],
   },
   {
     path: "/seo/los-angeles",

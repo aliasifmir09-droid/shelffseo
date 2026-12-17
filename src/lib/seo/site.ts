@@ -44,8 +44,10 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_HOST}/#organization`,
     name: "ShelfSEO",
     legalName: "ShelfSEO",
+    alternateName: ["Shelf SEO", "ShelfSEO NYC", "ShelfSEO New York"],
     url: SITE_HOST,
     logo: absoluteUrl("/brand/logo.svg"),
     image: absoluteUrl("/brand/logo.svg"),
@@ -59,12 +61,22 @@ export function organizationJsonLd() {
       postalCode: "11372",
       addressCountry: "US",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "United States",
-    },
+    areaServed: [
+      { "@type": "City", name: "New York City" },
+      { "@type": "State", name: "New York" },
+      { "@type": "Country", name: "United States" },
+    ],
+    knowsAbout: [
+      "SEO company NYC",
+      "SEO agency New York",
+      "nationwide SEO company",
+      "local SEO",
+      "national SEO",
+      "AI search visibility",
+      "website development",
+    ],
     description:
-      "U.S. website, SEO, and app development agency. SEO-ready websites, Google and AI search visibility, and mobile apps for businesses nationwide. Headquarters: 37-68 74th St, Jackson Heights, NY 11372.",
+      "ShelfSEO is an SEO company and website agency based in New York City. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550.",
     sameAs: [
       "https://www.petshiwu.com",
       "https://www.petalswift.com",
@@ -107,6 +119,11 @@ export function serviceJsonLd({
       name: "ShelfSEO",
       url: SITE_HOST,
     },
-    areaServed: ["New York City", "United States", "Worldwide"],
+    areaServed: [
+      "New York City",
+      "New York",
+      "United States",
+      "Nationwide",
+    ],
   };
 }

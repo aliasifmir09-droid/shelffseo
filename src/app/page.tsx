@@ -90,6 +90,41 @@ export default function HomePage() {
 
       <IntentMarquee />
 
+      {/* Geo ranking markets — NYC · New York · Nationwide */}
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)]">
+        <div className="ss-container flex flex-wrap items-center justify-between gap-4 py-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+            SEO company coverage
+          </p>
+          <div className="flex flex-wrap gap-2 text-sm">
+            <Link
+              href="/nyc-seo-agency"
+              className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-white hover:bg-white/10"
+            >
+              NYC
+            </Link>
+            <Link
+              href="/seo/new-york"
+              className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-white hover:bg-white/10"
+            >
+              New York
+            </Link>
+            <Link
+              href="/national-seo"
+              className="rounded-md border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-white hover:bg-white/10"
+            >
+              Nationwide
+            </Link>
+            <Link
+              href="/locations"
+              className="rounded-md bg-white px-3 py-1.5 font-semibold text-[var(--ss-near-black)]"
+            >
+              All locations
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Identity */}
       <section className="ss-dev-rail border-b border-[var(--ss-border)]">
         <div className="ss-container relative z-10 py-20 sm:py-28">

@@ -1,0 +1,135 @@
+import Link from "next/link";
+import { GeoServiceBand } from "@/components/marketing/geo-service-band";
+import { LeadForm } from "@/components/marketing/lead-form";
+import { PageHero } from "@/components/marketing/page-hero";
+import type { NycLanding } from "@/lib/content/nyc-landings";
+import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
+import { breadcrumbJsonLd } from "@/lib/seo/site";
+import { geoServiceFaqJsonLd, localBusinessJsonLd } from "@/lib/seo/geo";
+
+export function NycLandingView({ page }: { page: NycLanding }) {
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Locations", path: "/locations" },
+      { name: page.title, path: page.path },
+    ]),
+    localBusinessJsonLd(),
+    geoServiceFaqJsonLd(),
+  ];
+
+  return (
+    <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PageHero
+        eyebrow="NYC SEO company · New York headquarters"
+        title={page.headline}
+        description={page.description}
+        note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""} · Serving NYC, New York, and nationwide.`}
+        primaryCta={{ href: page.ctaHref, label: page.cta }}
+        secondaryCta={{ href: "/contact#book", label: "Book an NYC consultation" }}
+      >
+        {hasLivePhone() ? (
+          <p className="mt-4 text-sm text-white/60">
+            Call{" "}
+            <a className="font-semibold text-sky-300 hover:text-sky-200" href={companyContact.phoneHref}>
+              {companyContact.phone}
+            </a>{" "}
+            · SEO company in New York City
+          </p>
+        ) : null}
+      </PageHero>
+
+      <GeoServiceBand active="nyc" compact />
+
+      <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Who this is for</h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.audience}</p>
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">NYC search behavior</h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.behavior}</p>
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">Local examples</h2>
+          <ul className="mt-5 space-y-2">
+            {page.examples.map((b) => (
+              <li
+                key={b}
+                className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm text-[var(--ss-ink-soft)]"
+              >
+                {b}
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">What we deliver</h2>
+          <ul className="mt-5 space-y-2">
+            {page.services.map((b) => (
+              <li
+                key={b}
+                className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm"
+              >
+                {b}
+              </li>
+            ))}
+          </ul>
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing approach</h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">NYC · New York · Nationwide</h2>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm">
+            <li>
+              <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
+                NYC SEO company
+              </Link>
+            </li>
+            <li>
+              <Link href="/seo/new-york" className="font-medium text-[var(--ss-blue)]">
+                New York SEO
+              </Link>
+            </li>
+            <li>
+              <Link href="/national-seo" className="font-medium text-[var(--ss-blue)]">
+                Nationwide SEO
+              </Link>
+            </li>
+            <li>
+              <Link href="/usa-seo-services" className="font-medium text-[var(--ss-blue)]">
+                USA SEO services
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations" className="font-medium text-[var(--ss-blue)]">
+                All locations
+              </Link>
+            </li>
+          </ul>
+        </div>
+        <aside className="ss-card h-fit p-6">
+          <h2 className="text-lg font-semibold">Start here</h2>
+          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+            Full lead form for NYC and U.S. prospects.
+            {hasLivePhone() ? (
+              <>
+                {" "}
+                Or call{" "}
+                <a className="font-semibold text-[var(--ss-blue)]" href={companyContact.phoneHref}>
+                  {companyContact.phone}
+                </a>
+                .
+              </>
+            ) : null}
+          </p>
+          <div className="mt-5">
+            <LeadForm
+              path="seo"
+              intent={page.path}
+              submitLabel={page.cta}
+              defaultLocation="New York"
+              defaultState="NY"
+            />
+          </div>
+        </aside>
+      </section>
+    </div>
+  );
+}

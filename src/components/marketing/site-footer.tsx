@@ -19,14 +19,14 @@ const legalLinks = [
 export function SiteFooter() {
   return (
     <footer className="ss-site-footer-digital mt-auto">
-      <div className="ss-container grid gap-8 py-10 sm:gap-10 sm:py-14 md:grid-cols-[1.25fr_repeat(3,1fr)]">
+      <div className="ss-container grid gap-8 py-10 sm:gap-10 sm:py-14 md:grid-cols-[1.25fr_repeat(4,1fr)]">
         <div>
           <BrandLogo size="md" tone="dark" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
             {company.footerMessage}
           </p>
           <p className="mt-3 text-sm font-medium text-white/85">
-            Websites + SEO + Apps · Serving businesses nationwide.
+            SEO company · NYC · New York · Nationwide
           </p>
           <div className="mt-5 space-y-1 text-sm text-white/55">
             <p>
