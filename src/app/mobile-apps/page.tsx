@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { companyContact } from "@/lib/content/company-contact";
-import { appDeliveryPatterns } from "@/lib/content/app-delivery-patterns";
+import {
+  appAdjacentPortfolioProof,
+  appDeliveryPatterns,
+} from "@/lib/content/app-delivery-patterns";
 import {
   mobileBuyerFaqs,
   mobileDeliveryStack,
@@ -241,6 +244,38 @@ export default function Page() {
                 className="mt-4 text-sm font-semibold text-[var(--ss-blue)]"
               >
                 Explore this type →
+              </Link>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 max-w-3xl">
+          <h3 className="text-xl font-semibold tracking-tight">
+            Real related proof (no invented App Store case studies)
+          </h3>
+          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+            Until named consumer apps ship with public screenshots, we show
+            live ShelfSEO portfolio that already includes admin/ops software —
+            the same engineering class as internal and growth apps.
+          </p>
+        </div>
+        <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {appAdjacentPortfolioProof.map((item) => (
+            <article key={item.href} className="ss-card p-5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--ss-teal)]">
+                {item.kind}
+              </p>
+              <h4 className="mt-2 text-lg font-semibold tracking-tight">
+                {item.title}
+              </h4>
+              <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+                {item.detail}
+              </p>
+              <Link
+                href={item.href}
+                className="mt-4 inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+              >
+                View portfolio →
               </Link>
             </article>
           ))}

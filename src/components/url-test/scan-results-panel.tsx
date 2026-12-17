@@ -389,6 +389,78 @@ export function ScanResultsPanel({
             </div>
           ) : null}
 
+          {liveEvidence.pageSnapshot ? (
+            <div className="mt-4 overflow-hidden rounded-lg border border-[#E6EDF7] bg-[#FCFDFE]">
+              <div className="grid gap-0 lg:grid-cols-[220px_1fr]">
+                <div className="flex min-h-[120px] items-center justify-center border-b border-[#E6EDF7] bg-[#EEF2F7] text-xs text-[#6B7C94] lg:border-b-0 lg:border-r">
+                  {liveEvidence.pageSnapshot.ogImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={liveEvidence.pageSnapshot.ogImage}
+                      alt=""
+                      className="h-full max-h-40 w-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <span className="px-4 text-center">
+                      No og:image — title/H1 proof only
+                    </span>
+                  )}
+                </div>
+                <div className="p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                    Page snapshot
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                    {liveEvidence.pageSnapshot.title || "(no title)"}
+                  </p>
+                  <p className="mt-1 text-xs text-[#4A5B73]">
+                    H1: {liveEvidence.pageSnapshot.h1 || "—"}
+                  </p>
+                  <p className="mt-2 line-clamp-2 text-xs text-[#4A5B73]">
+                    {liveEvidence.pageSnapshot.description || "—"}
+                  </p>
+                  <p className="mt-2 text-[10px] text-[#6B7C94]">
+                    {liveEvidence.pageSnapshot.note}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {liveEvidence.miniCrawl ? (
+            <div className="mt-4 rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">
+              <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                Mini-crawl (sitemap · up to 12 URLs)
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[#0B1220]">
+                {liveEvidence.miniCrawl.pagesBroken} broken ·{" "}
+                {liveEvidence.miniCrawl.pagesOk} OK ·{" "}
+                {liveEvidence.miniCrawl.pagesChecked} checked
+              </p>
+              {liveEvidence.miniCrawl.pages.length ? (
+                <ul className="mt-2 max-h-28 space-y-1 overflow-y-auto text-[11px] text-[#4A5B73]">
+                  {liveEvidence.miniCrawl.pages.slice(0, 8).map((page) => (
+                    <li key={page.url} className="truncate">
+                      <span
+                        className={
+                          page.ok ? "text-emerald-700" : "text-amber-800"
+                        }
+                      >
+                        {page.status ?? "fail"}
+                      </span>{" "}
+                      · {page.url}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-[11px] text-[#4A5B73]">
+                  No sitemap URLs available for mini-crawl.
+                </p>
+              )}
+            </div>
+          ) : null}
+
           {liveEvidence.pageSignals ? (
             <div className="mt-4 grid gap-3 lg:grid-cols-3">
               <div className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3">

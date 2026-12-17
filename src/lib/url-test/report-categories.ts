@@ -90,7 +90,8 @@ function categoryForIssueId(id: string): ReportCategoryId {
     key.includes("security_header") ||
     key.includes("canonical") ||
     key.includes("noindex") ||
-    key.includes("hreflang")
+    key.includes("hreflang") ||
+    key.includes("mini_crawl")
   ) {
     return "technical";
   }

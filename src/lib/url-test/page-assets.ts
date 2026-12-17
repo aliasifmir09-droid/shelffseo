@@ -8,6 +8,11 @@ import {
   samplePageSignals,
   type PageSignalsReport,
 } from "@/lib/url-test/page-signals";
+import {
+  buildPageSnapshot,
+  samplePageSnapshot,
+  type PageSnapshot,
+} from "@/lib/url-test/page-snapshot";
 
 export type LinkProbe = {
   url: string;
@@ -36,6 +41,7 @@ export type PageAssetsReport = {
   lazyLcpRiskCount: number;
   missingDimensionsCount: number;
   signals: PageSignalsReport;
+  snapshot: PageSnapshot;
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
 };
@@ -187,6 +193,7 @@ export function samplePageAssets(pageUrl: string): PageAssetsReport {
   ];
 
   const signals = samplePageSignals(pageUrl);
+  const snapshot = samplePageSnapshot(pageUrl);
   return {
     mode: "demo",
     linksChecked: 12 + (seed % 5),
@@ -196,6 +203,7 @@ export function samplePageAssets(pageUrl: string): PageAssetsReport {
     lazyLcpRiskCount: 1,
     missingDimensionsCount: 1,
     signals,
+    snapshot,
     issues: [...issues, ...signals.issues],
     passed: [...signals.passed],
   };
@@ -366,6 +374,11 @@ export async function collectPageAssets(
       headers: page.headers || {},
       mode: "live",
     });
+    const snapshot = buildPageSnapshot({
+      html: page.bodyText,
+      pageUrl: parsed.toString(),
+      mode: "live",
+    });
     issues.push(...signals.issues);
     passed.push(...signals.passed);
 
@@ -378,6 +391,7 @@ export async function collectPageAssets(
       lazyLcpRiskCount,
       missingDimensionsCount,
       signals,
+      snapshot,
       issues,
       passed,
     };

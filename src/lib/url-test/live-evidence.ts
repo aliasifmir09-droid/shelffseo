@@ -13,6 +13,11 @@ import {
   samplePageAssets,
   type PageAssetsReport,
 } from "@/lib/url-test/page-assets";
+import {
+  collectMiniCrawl,
+  sampleMiniCrawl,
+  type MiniCrawlReport,
+} from "@/lib/url-test/mini-crawl";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 
 export type LiveEvidenceIssue = {
@@ -48,6 +53,8 @@ export type LiveEvidenceReport = {
   pageAssets: PageAssetsReport;
   /** Convenience alias — same object as pageAssets.signals */
   pageSignals: PageAssetsReport["signals"];
+  pageSnapshot: PageAssetsReport["snapshot"];
+  miniCrawl: MiniCrawlReport;
   issues: LiveEvidenceIssue[];
   passed: { id: string; title: string; detail: string }[];
 };
@@ -176,6 +183,7 @@ function sampleLiveEvidence(pageUrl: string): LiveEvidenceReport {
   }
 
   const pageAssets = samplePageAssets(pageUrl);
+  const miniCrawl = sampleMiniCrawl(pageUrl);
   return {
     url: pageUrl,
     hostname,
@@ -186,8 +194,10 @@ function sampleLiveEvidence(pageUrl: string): LiveEvidenceReport {
     performance,
     pageAssets,
     pageSignals: pageAssets.signals,
-    issues: [...issues, ...pageAssets.issues],
-    passed: [...pageAssets.passed],
+    pageSnapshot: pageAssets.snapshot,
+    miniCrawl,
+    issues: [...issues, ...pageAssets.issues, ...miniCrawl.issues],
+    passed: [...pageAssets.passed, ...miniCrawl.passed],
   };
 }
 
@@ -212,6 +222,7 @@ export async function collectLiveEvidence(
   let aiBotNotes: string[] = [];
   let sitemapFound = false;
   let sitemapStatus: number | null = null;
+  let sitemapXml: string | null = null;
   let llmsFound = false;
   let llmsStatus: number | null = null;
   let llmsBytes = 0;
@@ -309,6 +320,7 @@ export async function collectLiveEvidence(
         sitemap.bodyText.includes("<sitemapindex") ||
         sitemap.bodyText.includes("<url>"));
     if (sitemapFound) {
+      sitemapXml = sitemap.bodyText;
       passed.push({
         id: "live_sitemap_pass",
         title: "XML sitemap reachable",
@@ -327,6 +339,7 @@ export async function collectLiveEvidence(
           (index.bodyText.includes("<sitemapindex") ||
             index.bodyText.includes("<urlset"));
         if (sitemapFound) {
+          sitemapXml = index.bodyText;
           passed.push({
             id: "live_sitemap_pass",
             title: "XML sitemap index reachable",
@@ -464,12 +477,20 @@ export async function collectLiveEvidence(
   issues.push(...pageAssets.issues);
   passed.push(...pageAssets.passed);
 
+  const miniCrawl = await collectMiniCrawl({
+    pageUrl: parsed.toString(),
+    sitemapXml,
+  });
+  issues.push(...miniCrawl.issues);
+  passed.push(...miniCrawl.passed);
+
   const anyLiveProbe =
     robotsFound ||
     sitemapFound ||
     llmsFound ||
     performance.mode === "live" ||
-    pageAssets.mode === "live";
+    pageAssets.mode === "live" ||
+    miniCrawl.mode === "live";
 
   return {
     url: parsed.toString(),
@@ -485,6 +506,8 @@ export async function collectLiveEvidence(
     performance,
     pageAssets,
     pageSignals: pageAssets.signals,
+    pageSnapshot: pageAssets.snapshot,
+    miniCrawl,
     issues,
     passed,
   };

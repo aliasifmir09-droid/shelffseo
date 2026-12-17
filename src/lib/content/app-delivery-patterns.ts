@@ -51,6 +51,27 @@ export const appDeliveryPatterns = [
   },
 ] as const;
 
+/**
+ * Honest proof bridges — real ShelfSEO portfolio that includes admin /
+ * ops software surfaces (not invented App Store case studies).
+ */
+export const appAdjacentPortfolioProof = [
+  {
+    title: "Petshiwu admin + commerce stack",
+    kind: "Software / ops dashboard",
+    href: "/portfolio/petshiwu",
+    detail:
+      "Live pet ecommerce with customer storefront plus admin for catalog, orders, and inventory — the same class of work as internal business apps.",
+  },
+  {
+    title: "Stevdan Prints facility admin CMS",
+    kind: "Custom admin / CMS",
+    href: "/portfolio/stevdan-prints",
+    detail:
+      "Production admin for products, prices, homepage, and order proofs — owned software for a live ecommerce facility.",
+  },
+] as const;
+
 export const softwareDeliveryPatterns = [
   {
     id: "client-portal",

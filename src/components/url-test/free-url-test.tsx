@@ -329,8 +329,8 @@ export function FreeUrlTest() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["SEO score /100", "Overall health snapshot"],
-          ["Links + images", "Broken links · alt · lazy-LCP"],
-          ["Core Web Vitals", "Mobile LCP · INP · CLS"],
+          ["Mini-crawl", "Up to 12 sitemap URLs"],
+          ["Page snapshot", "Title · H1 · og:image proof"],
           ["Compare mode", "Your URL vs a competitor"],
         ].map(([t, d]) => (
           <div

@@ -57,6 +57,16 @@ export function downloadFreeReportCsv(input: {
         "noindex",
         String(e.pageSignals?.indexability.noindex ?? ""),
       ],
+      [
+        "mini_crawl_broken",
+        String(e.miniCrawl?.pagesBroken ?? ""),
+      ],
+      [
+        "mini_crawl_checked",
+        String(e.miniCrawl?.pagesChecked ?? ""),
+      ],
+      ["snapshot_title", e.pageSnapshot?.title || ""],
+      ["snapshot_og_image", e.pageSnapshot?.ogImage || ""],
     );
   }
 

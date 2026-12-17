@@ -94,6 +94,8 @@ const RANKING_IMPACT: Record<string, string> = {
     "Cross-host canonicals may consolidate rankings away from this URL.",
   live_thin_content:
     "Thin pages struggle to rank and rarely earn AI citations.",
+  live_mini_crawl:
+    "Broken sitemap URLs waste crawl budget across the site, not just one page.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -142,6 +144,7 @@ const FIX_PREVIEW: Record<string, string> = {
   live_canonical_missing: "Add a self-referencing rel=canonical…",
   live_canonical_cross_host: "Confirm the canonical host is intentional…",
   live_thin_content: "Add unique, useful copy from real business facts…",
+  live_mini_crawl: "Fix or remove broken URLs listed in the sitemap…",
 };
 
 function rankingImpactFor(id: string): string {

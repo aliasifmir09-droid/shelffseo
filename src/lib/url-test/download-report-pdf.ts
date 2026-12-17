@@ -176,6 +176,26 @@ export function downloadFreeReportPdf(input: {
       );
       y += 5;
     }
+    if (input.liveEvidence.miniCrawl) {
+      const c = input.liveEvidence.miniCrawl;
+      doc.text(
+        `Mini-crawl: ${c.pagesBroken} broken / ${c.pagesOk} OK / ${c.pagesChecked} checked (${c.source})`,
+        margin,
+        y,
+      );
+      y += 5;
+    }
+    if (input.liveEvidence.pageSnapshot?.title) {
+      for (const line of wrapLines(
+        doc,
+        `Snapshot title: ${input.liveEvidence.pageSnapshot.title}`,
+        maxWidth,
+      )) {
+        y = ensureSpace(doc, y, 5);
+        doc.text(line, margin, y);
+        y += 4.5;
+      }
+    }
     y += 3;
   }
 
