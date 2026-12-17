@@ -11,6 +11,8 @@ const HERO_BITS =
  */
 export function HeroWordMotion() {
   useEffect(() => {
+    // Other marketing pages only — homepage uses the Observatory, not this.
+    if (window.location.pathname === "/") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const nodes = Array.from(document.querySelectorAll<HTMLElement>(HERO_BITS));
