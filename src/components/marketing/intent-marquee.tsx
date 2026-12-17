@@ -1,11 +1,13 @@
 const intents = [
-  "same-day flower delivery",
-  "private jet charter",
-  "business card printing",
-  "pet supplies online",
-  "local SEO NYC",
-  "AI answer visibility",
+  "Google rankings",
+  "AI answer citations",
+  "technical SEO fixes",
+  "schema + entities",
+  "local pack visibility",
+  "query → page mapping",
   "Detected → Verified",
+  "ChatGPT / Perplexity / Gemini",
+  "organic keyword growth",
   "websites built to be found",
 ];
 

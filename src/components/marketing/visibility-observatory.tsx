@@ -13,24 +13,31 @@ import {
 type Phase = "idle" | "booting" | "live";
 
 const bootLines = [
-  "MAPPING SEARCH SIGNALS…",
-  "INDEXING GOOGLE + AI SURFACES…",
-  "SYNCING LIVE PROJECT FRAMES…",
-  "VISIBILITY AGENT READY",
+  "CRAWLING SEO SIGNALS…",
+  "READING AI ANSWER SURFACES…",
+  "MAPPING KEYWORDS → PAGES…",
+  "SEO + AI AGENT READY",
 ];
 
 const glassCards = [
-  { tab: "GOOGLE", label: "Organic visibility", value: 72, bar: 78, note: "SAMPLE" },
+  { tab: "SEO", label: "Organic visibility", value: 72, bar: 78, note: "SAMPLE" },
   { tab: "AI", label: "Answer mentions", value: 12, bar: 48, note: "SAMPLE" },
-  { tab: "LOCAL", label: "Local intent coverage", value: 64, bar: 70, note: "SAMPLE" },
-  { tab: "HEALTH", label: "Verified fixes", value: 18, bar: 62, note: "SAMPLE" },
+  { tab: "LOCAL", label: "Local pack coverage", value: 64, bar: 70, note: "SAMPLE" },
+  { tab: "FIX", label: "Verified SEO fixes", value: 18, bar: 62, note: "SAMPLE" },
 ];
 
 const hudTicker = [
-  "Scanning live project frames…",
-  "Google + AI surfaces online",
-  "Detected → Verified ready",
-  "Petalswift · Stevdan · Petshiwu",
+  "Google crawl · index coverage",
+  "AI citations · ChatGPT / Perplexity",
+  "Schema · entity clarity online",
+  "Detected → Verified SEO path",
+];
+
+const seoAiChips = [
+  { label: "SEO rank signal", side: "left", top: "26%" },
+  { label: "AI citation", side: "right", top: "30%" },
+  { label: "Schema / entity", side: "left", top: "58%" },
+  { label: "Query → page map", side: "right", top: "62%" },
 ];
 
 const liveSites = [
@@ -216,14 +223,36 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       <div className="ss-obs-scan absolute inset-0" aria-hidden />
       <div className="ss-obs-scanlines absolute inset-0" aria-hidden />
       <div className="ss-obs-radar absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2" aria-hidden />
-      <div className="ss-obs-stream ss-obs-stream-left absolute bottom-16 left-3 hidden font-mono text-[9px] leading-4 text-[#60A5FA]/35 sm:block" aria-hidden>
-        {Array.from({ length: 10 }).map((_, i) => (
-          <p key={i}>{`0x${(0x4f00 + i * 37).toString(16).toUpperCase()} · SIG_${i + 1}`}</p>
+      <div className="ss-obs-stream ss-obs-stream-left absolute bottom-16 left-3 hidden font-mono text-[9px] leading-4 text-[#60A5FA]/40 sm:block" aria-hidden>
+        {[
+          "SEO · title / H1 aligned",
+          "SEO · crawl budget OK",
+          "SEO · indexable: true",
+          "SEO · internal links +12",
+          "SEO · Core Web Vitals",
+          "SEO · sitemap synced",
+          "SEO · redirects verified",
+          "SEO · canonical clean",
+          "SEO · local NAP match",
+          "SEO · Fix Sprint queued",
+        ].map((line) => (
+          <p key={line}>{line}</p>
         ))}
       </div>
-      <div className="ss-obs-stream ss-obs-stream-right absolute bottom-16 right-3 hidden font-mono text-[9px] leading-4 text-[#2DD4BF]/30 sm:block" aria-hidden>
-        {Array.from({ length: 10 }).map((_, i) => (
-          <p key={i}>{`PKT ${1200 + i * 17} · OK`}</p>
+      <div className="ss-obs-stream ss-obs-stream-right absolute bottom-16 right-3 hidden font-mono text-[9px] leading-4 text-[#2DD4BF]/35 sm:block" aria-hidden>
+        {[
+          "AI · brand entity clear",
+          "AI · service facts structured",
+          "AI · citation candidates",
+          "AI · answer readiness 64",
+          "AI · FAQ / schema ready",
+          "AI · Perplexity surface",
+          "AI · ChatGPT surface",
+          "AI · Gemini surface",
+          "AI · mention monitor on",
+          "AI · no placement promises",
+        ].map((line) => (
+          <p key={line}>{line}</p>
         ))}
       </div>
       {particles.map((particle, index) => (
@@ -253,25 +282,30 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
       {/* HUD corners */}
       <div className="pointer-events-none absolute left-5 top-5 z-20 font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-8 sm:top-6">
-        <p className="text-[#93C5FD]/80">ShelfSEO · Visibility Agent</p>
+        <p className="text-[#93C5FD]/80">ShelfSEO · SEO + AI Agent</p>
         <p className="mt-1 text-white/30">NYC · USA · BUILD 2.0.4</p>
         <p className="mt-1 text-white/25">SYS/{clock} ET</p>
       </div>
-      <div className="pointer-events-none absolute right-5 top-5 z-20 max-w-[240px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6">
+      <div className="pointer-events-none absolute right-5 top-5 z-20 max-w-[260px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6">
         <p className="inline-flex items-center justify-end gap-2">
           <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-          <span className="text-[#22C55E]/90">Link live</span>
+          <span className="text-[#22C55E]/90">SEO · AI live</span>
         </p>
         <p className="ss-obs-ticker mt-1 truncate text-white/35">
           {phase === "live" ? hudTicker[tickerIndex] : "Detected → Verified"}
         </p>
-        <p className="mt-1 text-white/25">UPLINK · SECURE</p>
+        <p className="mt-1 text-white/25">GOOGLE + AI SURFACES</p>
       </div>
 
       <div className="ss-container relative z-10 flex min-h-[min(92vh,820px)] flex-col justify-center py-20 sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
-            NYC · USA · Website · SEO · AI visibility
+          <div className="ss-dual-pills mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span className="ss-dual-pill ss-dual-pill-seo">SEO engine</span>
+            <span className="font-mono text-[10px] text-white/35">×</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">AI visibility</span>
+          </div>
+          <p className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
+            NYC · USA · Website · SEO · AI search
           </p>
           <h1 className="ss-obs-headline mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             {headline}
@@ -279,6 +313,24 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           <p className="ss-obs-subhead mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {subheadline}
           </p>
+        </div>
+
+        {/* Floating SEO / AI chips */}
+        <div
+          className={`ss-seoai-chips pointer-events-none absolute inset-x-0 top-[34%] z-[5] hidden sm:block ${
+            phase === "live" ? "is-live" : ""
+          }`}
+          aria-hidden
+        >
+          {seoAiChips.map((chip) => (
+            <span
+              key={chip.label}
+              className={`ss-seoai-chip absolute ${chip.side === "left" ? "left-[2%]" : "right-[2%]"}`}
+              style={{ top: chip.top }}
+            >
+              {chip.label}
+            </span>
+          ))}
         </div>
 
         {/* Core stage */}
@@ -384,7 +436,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                 ) : (
                   <>
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#22C55E]">
-                      Agent online
+                      SEO + AI online
                     </span>
                     <span className="mt-1 text-sm font-semibold">Visibility core</span>
                   </>
