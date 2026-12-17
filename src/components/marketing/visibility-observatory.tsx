@@ -489,10 +489,10 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                   </>
                 ) : (
                   <>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#22C55E]">
+                    <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#22C55E] sm:inline">
                       Systems online
                     </span>
-                    <span className="mt-1 text-sm font-semibold sm:hidden">Ready</span>
+                    <span className="text-sm font-semibold sm:hidden">We can help</span>
                     <span className="mt-1 hidden text-sm font-semibold sm:inline">Visibility core</span>
                   </>
                 )}
