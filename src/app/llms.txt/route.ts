@@ -24,10 +24,11 @@ ShelfSEO is for local businesses, professional services, growing brands, and cor
 - SEO services hub: https://www.shelfseo.com/seo
 - Local SEO: https://www.shelfseo.com/seo/local-seo
 - AI search visibility: https://www.shelfseo.com/ai-search-visibility
-- Free SEO report: https://www.shelfseo.com/free-seo-report
+- Free SEO report (primary): https://www.shelfseo.com/free-seo-report
 - Free SEO checker: https://www.shelfseo.com/free-seo-checker
-- Free URL test: https://www.shelfseo.com/free-url-test
+- How to read a free SEO report: https://www.shelfseo.com/learn/free-seo-report
 - SEO toolkit (90+ tools): https://www.shelfseo.com/tools
+- Call for solution: (917) 460-5550
 - Sample report: https://www.shelfseo.com/sample-report
 - SEO audit: https://www.shelfseo.com/audit
 

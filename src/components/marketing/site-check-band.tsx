@@ -85,36 +85,23 @@ export function SiteCheckBand({
             onClick={runCheck}
             className="ss-cta ss-cta-solid inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-white px-6 text-sm font-semibold text-[var(--ss-near-black)]"
           >
-            Get free SEO report
+            Get free full report
           </button>
         </div>
 
         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
+          <li>Full problem report</li>
           <li>SEO score /100</li>
           <li>Errors · Warnings · Notices</li>
-          <li>On-page + technical</li>
-          <li>AI search readiness</li>
-          <li>{toolCount} toolkit</li>
+          <li>Call us for the solution</li>
         </ul>
 
         <p className="mt-5 text-sm text-white/45">
-          Also:{" "}
-          <Link href="/free-seo-checker" className="font-semibold text-sky-300 hover:text-sky-200">
-            free SEO checker
-          </Link>
-          ,{" "}
-          <Link href="/tools" className="font-semibold text-sky-300 hover:text-sky-200">
-            SEO toolkit
-          </Link>
-          ,{" "}
-          <Link href="/websites/starter" className="font-semibold text-sky-300 hover:text-sky-200">
-            Starter website
-          </Link>
-          , or{" "}
-          <Link href="/seo" className="font-semibold text-sky-300 hover:text-sky-200">
-            SEO services
-          </Link>
-          .
+          Free report of the problems. For the fix,{" "}
+          <Link href="/contact" className="font-semibold text-sky-300 hover:text-sky-200">
+            contact ShelfSEO
+          </Link>{" "}
+          or call us.
         </p>
       </div>
     </section>

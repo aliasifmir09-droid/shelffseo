@@ -4,27 +4,41 @@ import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { PageHero } from "@/components/marketing/page-hero";
 import { FreeReportSeoBody } from "@/components/url-test/free-report-seo-body";
 import { FreeUrlTest } from "@/components/url-test/free-url-test";
+import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
-import { toolCount } from "@/lib/tools/catalog";
+import { freeReportFaqs, freeReportJsonLd } from "@/lib/seo/free-report";
 import { pageMetadata } from "@/lib/seo/site";
-
-const count = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-report",
-  title: "Free SEO Report — Check Your Website Instantly",
-  description: `Get a free SEO report for your website. Instant SEO score, errors, warnings, and notices — then hire ShelfSEO for websites and SEO. Better than stopping at another software upsell.`,
+  title: "Free SEO Report — Full Website Problem Report (No Signup)",
+  description: `Free full SEO report for any website. Paste your URL for SEO score, errors, warnings, and notices. See every problem free — call ShelfSEO at ${companyContact.phone} for the solution. NYC & nationwide.`,
 });
 
 export default function FreeSeoReportPage() {
+  const jsonLd = freeReportJsonLd({
+    path: "/free-seo-report",
+    name: "Free SEO Report — ShelfSEO",
+    description:
+      "Free full SEO report of website problems. Call ShelfSEO for the solution.",
+    faqs: freeReportFaqs,
+  });
+
   return (
     <MarketingShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageHero
-        eyebrow={`Free SEO report · ${count}-tool toolkit`}
-        title="Free SEO report for your website"
-        description={`${freeReportSlogans.support} Run the free website test customers already look for — then convert problems into a ShelfSEO project.`}
-        primaryCta={{ href: "#site-checker", label: "Get free SEO report" }}
-        secondaryCta={{ href: "/seo", label: freeReportSlogans.ctaSeo }}
+        eyebrow="Free full SEO report · call us for the solution"
+        title={freeReportSlogans.hero}
+        description={freeReportSlogans.support}
+        primaryCta={{ href: "#site-checker", label: "Get free full report" }}
+        secondaryCta={{
+          href: companyContact.phoneHref,
+          label: `Call ${companyContact.phone}`,
+        }}
       />
       <section id="site-checker" className="ss-container scroll-mt-24 py-10 sm:py-14">
         <Suspense
@@ -37,7 +51,7 @@ export default function FreeSeoReportPage() {
           <FreeUrlTest />
         </Suspense>
       </section>
-      <FreeReportSeoBody />
+      <FreeReportSeoBody variant="report" />
     </MarketingShell>
   );
 }

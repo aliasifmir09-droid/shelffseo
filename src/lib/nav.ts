@@ -19,9 +19,9 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const headerCtas = {
-  primary: { href: "/free-seo-report", label: "Free SEO report" },
+  primary: { href: "/free-seo-report", label: "Free full report" },
   secondary: { href: "/websites/starter", label: "Start a website" },
-  tertiary: { href: "/tools", label: "SEO tools" },
+  tertiary: { href: "/contact", label: "Call for solution" },
 } as const;
 
 /** Product / customer dashboard navigation. */

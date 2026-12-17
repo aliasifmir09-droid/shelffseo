@@ -1,24 +1,17 @@
 /**
- * Market-facing slogans — free report → website + SEO conversion.
- * No competitor brand names — we sell outcomes, not comparisons.
+ * Free report → call us for the solution.
  */
 export const freeReportSlogans = {
-  /** Primary H1-style line */
-  hero: "Paste your URL. Get a free SEO report. Get it fixed.",
-  /** Short supporting line */
+  hero: "Get a free full SEO report of your website problems",
   support:
-    "Enter your website, get a clear SEO score and prioritized issues — then ShelfSEO builds and optimizes so the problems actually get fixed.",
-  /** Compact band / chip */
-  chip: "Free report · we fix it",
-  /** Dual-path CTAs after scan */
-  ctaSeo: "Get SEO that fixes this",
-  ctaWebsite: "Rebuild with a Starter website",
-  /** Vs software tools (no brand names) */
+    "Paste your URL. See what’s wrong — score, errors, warnings, and notices. For the solution, call ShelfSEO.",
+  chip: "Free full report · call us to fix it",
+  ctaCall: "Call us for the solution",
+  ctaContact: "Request a fix",
   vsSoftware:
-    "Most free checkers push a software subscription. We sell rankings, websites, and results.",
-  /** Market control */
+    "Free full problem report. When you’re ready to fix it, call us.",
   market:
-    "Win the free-test search. Convert the report into website and SEO customers.",
+    "Customers see every problem for free. Solutions come from ShelfSEO — websites and SEO.",
 } as const;
 
 export const freeReportKeywords = [

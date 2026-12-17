@@ -1,120 +1,169 @@
 import Link from "next/link";
+import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
+import { freeReportFaqs } from "@/lib/seo/free-report";
 import { toolCount } from "@/lib/tools/catalog";
 
-const faqs = [
+const checks = [
   {
-    q: "Is this a free website SEO checker?",
-    a: "Yes. Paste a URL, get a score, and see prioritized errors, warnings, and notices. What happens next is different from most free tools: ShelfSEO offers website development and SEO services to fix what the report finds — not another software subscription.",
+    t: "On-page SEO",
+    d: "Titles, meta descriptions, headings, thin content signals, and page clarity that affect clicks and rankings.",
   },
   {
-    q: "Do I need to sign up to see my free website SEO audit?",
-    a: "No. You can run the free SEO report and read issues without creating an account. Optional DIY unlock steps are available; hiring ShelfSEO for websites or SEO does not require a SaaS login.",
+    t: "Technical SEO",
+    d: "Crawl and index barriers, status codes, canonical cues, and structure issues that block search visibility.",
   },
   {
-    q: "Why do big SEO platforms often rank for “free SEO checker”?",
-    a: "Domain authority, exact-match titles, large free-tools hubs, and years of backlinks. We compete with focused intent pages (free SEO report / free SEO checker), clear FAQ content, and a path those tools don’t offer: we build and rank your site.",
+    t: "Schema & rich results",
+    d: "Missing or weak structured data that limits how Google and AI systems understand your pages.",
   },
   {
-    q: "What does ShelfSEO check in the free report?",
-    a: `On-page SEO, technical signals, schema gaps, and AI search readiness — backed by our ${toolCount()}-tool toolkit and live SEO API when connected.`,
+    t: "AI search readiness",
+    d: "Signals that help AI answers and shopping assistants find, trust, and cite your site.",
   },
   {
-    q: "How do I go from a free report to a website or SEO project?",
-    a: "After your score, use Get SEO that fixes this or Rebuild with a Starter website. Or contact ShelfSEO in NYC — we serve local and nationwide clients.",
+    t: "Mobile & performance cues",
+    d: "Experience issues that hurt engagement and can hold back rankings on real devices.",
+  },
+  {
+    t: "Prioritized problem list",
+    d: "Errors, warnings, and notices so you know what matters first — then call us to fix it.",
   },
 ];
 
-export function FreeReportSeoBody() {
+export function FreeReportSeoBody({
+  variant = "report",
+}: {
+  variant?: "report" | "checker";
+}) {
   const count = toolCount();
+  const heading =
+    variant === "checker"
+      ? "Free SEO checker: full problem report, then call for the fix"
+      : "Free full SEO report: every problem listed, solution by phone";
 
   return (
     <div className="ss-container space-y-14 py-14">
       <section className="max-w-3xl">
-        <p className="ss-eyebrow">Why free checks win customers</p>
+        <p className="ss-eyebrow">Free full report · call for solution</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Own the free-test moment — then convert to websites and SEO
+          {heading}
         </h2>
         <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
-          {freeReportSlogans.vsSoftware} Large platforms win “free SEO checker”
-          searches with authority and tool hubs. ShelfSEO wins the{" "}
-          <strong className="font-semibold text-[var(--ss-ink)]">
-            next step
-          </strong>
-          : people who already know their site has problems and need a website
-          or SEO partner.
+          {freeReportSlogans.support} ShelfSEO is an SEO company and website
+          agency in New York City serving local and nationwide businesses. The
+          free report shows problems. Calling us starts the solution — websites,
+          SEO, and measurable growth.
         </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={companyContact.phoneHref}
+            className="inline-flex h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
+          >
+            Call {companyContact.phone}
+          </a>
+          <Link
+            href="/contact"
+            className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+          >
+            {freeReportSlogans.ctaContact}
+          </Link>
+          <Link
+            href="/seo"
+            className="inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-[var(--ss-blue)]"
+          >
+            SEO services
+          </Link>
+          <Link
+            href="/websites/starter"
+            className="inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-[var(--ss-blue)]"
+          >
+            Starter website
+          </Link>
+        </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {[
-          {
-            t: "Exact keywords on-page",
-            d: "Titles and H1s target free SEO report, free SEO checker, and free website SEO audit — the queries people type when they want a quick site check.",
-          },
-          {
-            t: "Score people recognize",
-            d: "SEO score out of 100 plus Errors / Warnings / Notices — the format visitors already expect from free website audits.",
-          },
-          {
-            t: "Convert to services",
-            d: "Dual CTAs after every report: SEO that fixes issues, or a Starter website rebuild — not a monthly dashboard seat.",
-          },
-        ].map((item) => (
-          <article key={item.t} className="ss-card p-5">
-            <h3 className="text-base font-semibold tracking-tight">{item.t}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-              {item.d}
-            </p>
-          </article>
-        ))}
+      <section>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          What the free website SEO report covers
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
+          Powered by ShelfSEO’s {count}-tool SEO toolkit and live SEO API when
+          connected. You get a free full report — not a teaser that hides the
+          problems.
+        </p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {checks.map((item) => (
+            <article key={item.t} className="ss-card p-5">
+              <h3 className="text-base font-semibold tracking-tight">{item.t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                {item.d}
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="max-w-3xl space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">
-          Free SEO checker software vs ShelfSEO free SEO report
+          How to use your free SEO report
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-[var(--ss-border)]">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="bg-[var(--ss-near-black)] text-white">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Factor</th>
-                <th className="px-4 py-3 font-semibold">Typical free SEO tools</th>
-                <th className="px-4 py-3 font-semibold">ShelfSEO</th>
-              </tr>
-            </thead>
-            <tbody className="text-[var(--ss-ink)]">
-              {[
-                [
-                  "Free start",
-                  "Paste URL / verify site",
-                  "Paste URL — no verification",
-                ],
-                [
-                  "What you see",
-                  "Score + issues → upgrade software",
-                  "Score + Errors/Warnings/Notices → hire us",
-                ],
-                [
-                  "End goal",
-                  "Monthly software seat",
-                  "Website build + SEO growth",
-                ],
-                [
-                  "Toolkit",
-                  "Product modules in a dashboard",
-                  `${count} SEO tools + live SEO API report`,
-                ],
-              ].map((row) => (
-                <tr key={row[0]} className="border-t border-[var(--ss-border)]">
-                  <td className="px-4 py-3 font-medium">{row[0]}</td>
-                  <td className="px-4 py-3 text-[var(--ss-ink-soft)]">{row[1]}</td>
-                  <td className="px-4 py-3 text-[var(--ss-ink-soft)]">{row[2]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ol className="list-decimal space-y-3 pl-5 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              Paste your URL
+            </strong>{" "}
+            into the free SEO report form above — no account required.
+          </li>
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              Read the full problem list
+            </strong>{" "}
+            — SEO score, errors, warnings, and notices in plain English.
+          </li>
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              Call ShelfSEO for the solution
+            </strong>{" "}
+            at {companyContact.phone}. We implement website and SEO fixes so
+            rankings and leads can improve.
+          </li>
+        </ol>
+      </section>
+
+      <section className="max-w-3xl space-y-4">
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Why businesses choose ShelfSEO after a free report
+        </h2>
+        <ul className="space-y-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              Free full problem report
+            </strong>{" "}
+            — see what is hurting search visibility before you spend.
+          </li>
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              Solution by phone
+            </strong>{" "}
+            — talk to the team that builds websites and runs SEO, not a
+            software upsell wall.
+          </li>
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              NYC HQ · nationwide reach
+            </strong>{" "}
+            — {companyContact.addressLine}. Local SEO and national growth
+            from one partner.
+          </li>
+          <li>
+            <strong className="font-semibold text-[var(--ss-ink)]">
+              Websites + SEO together
+            </strong>{" "}
+            — Starter sites from $1,000 and SEO programs that fix the issues
+            the report finds.
+          </li>
+        </ul>
       </section>
 
       <section className="max-w-3xl">
@@ -122,7 +171,7 @@ export function FreeReportSeoBody() {
           Free SEO report FAQ
         </h2>
         <dl className="mt-6 space-y-5">
-          {faqs.map((faq) => (
+          {freeReportFaqs.map((faq) => (
             <div key={faq.q}>
               <dt className="font-semibold tracking-tight text-[var(--ss-ink)]">
                 {faq.q}
@@ -143,44 +192,53 @@ export function FreeReportSeoBody() {
           {freeReportSlogans.hero}
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-white/65">
-          {freeReportSlogans.market}
+          {freeReportSlogans.support}
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="#site-checker"
             className="inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
           >
-            Run free SEO report
+            Get free full report
           </a>
-          <Link
-            href="/websites/starter"
+          <a
+            href={companyContact.phoneHref}
             className="inline-flex h-11 items-center rounded-md border border-white/20 px-4 text-sm font-semibold text-white"
           >
-            {freeReportSlogans.ctaWebsite}
-          </Link>
-          <Link
-            href="/seo"
-            className="inline-flex h-11 items-center rounded-md px-3 text-sm font-medium text-sky-300"
-          >
-            {freeReportSlogans.ctaSeo}
-          </Link>
+            Call {companyContact.phone}
+          </a>
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.q,
-              acceptedAnswer: { "@type": "Answer", text: faq.a },
-            })),
-          }),
-        }}
-      />
+      <nav
+        aria-label="Related ShelfSEO pages"
+        className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--ss-ink-soft)]"
+      >
+        <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+          Free SEO report
+        </Link>
+        <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
+          Free SEO checker
+        </Link>
+        <Link href="/seo" className="hover:underline">
+          SEO services
+        </Link>
+        <Link href="/nyc-seo-agency" className="hover:underline">
+          NYC SEO company
+        </Link>
+        <Link href="/national-seo" className="hover:underline">
+          Nationwide SEO
+        </Link>
+        <Link href="/websites/starter" className="hover:underline">
+          Website from $1,000
+        </Link>
+        <Link href="/tools" className="hover:underline">
+          SEO toolkit
+        </Link>
+        <Link href="/contact" className="hover:underline">
+          Contact
+        </Link>
+      </nav>
     </div>
   );
 }

@@ -74,6 +74,10 @@ export function organizationJsonLd() {
       "national SEO",
       "AI search visibility",
       "website development",
+      "free SEO report",
+      "free SEO checker",
+      "free website SEO audit",
+      "website SEO test",
     ],
     description:
       "ShelfSEO is an SEO company and website agency based in New York City. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550.",

@@ -21,8 +21,8 @@ export default function ToolsPage() {
         eyebrow={`SEO toolkit · ${count} tools`}
         title="Free SEO report powered by our SEO toolkit"
         description={`Customers paste a website URL and get a free report — on-page issues, technical signals, schema gaps, and AI search readiness — backed by ShelfSEO’s ${count}-tool suite and the live SEO API.`}
-        primaryCta={{ href: "/free-seo-report", label: "Get free SEO report" }}
-        secondaryCta={{ href: "#toolkit", label: "Browse all tools" }}
+        primaryCta={{ href: "/free-seo-report", label: "Get free full report" }}
+        secondaryCta={{ href: "/contact", label: "Call for solution" }}
         showBuildCue
       />
       <SiteCheckBand id="tools-free-report" compact toolCount={count} />
