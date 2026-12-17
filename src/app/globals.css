@@ -231,6 +231,11 @@
     align-items: flex-end;
   }
 
+  .ss-story-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
   .ss-story-headline .ss-story-letter {
     display: inline-block;
     opacity: 0;

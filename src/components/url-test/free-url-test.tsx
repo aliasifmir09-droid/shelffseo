@@ -326,12 +326,17 @@ export function FreeUrlTest() {
               }}
             />
             <Button
-              className="ss-scan-cta min-h-12 rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
+              className="ss-scan-cta min-h-12 rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => runFreeScan()}
               disabled={busy || !url.trim()}
             >
               {busy ? "Scanning your site…" : freeReportSlogans.ctaPrimary}
             </Button>
+            {!url.trim() && !busy ? (
+              <p className="text-xs text-white/50">
+                Type your website above, then tap Run free report.
+              </p>
+            ) : null}
           </div>
 
           <button

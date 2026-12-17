@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { PageHero } from "@/components/marketing/page-hero";
 import { FreeReportSeoBody } from "@/components/url-test/free-report-seo-body";
 import { FreeUrlTest } from "@/components/url-test/free-url-test";
 import { companyContact } from "@/lib/content/company-contact";
@@ -30,17 +30,34 @@ export default function FreeSeoReportPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageHero
-        eyebrow="Free full SEO report · call us for the solution"
-        title={freeReportSlogans.hero}
-        description={freeReportSlogans.support}
-        primaryCta={{ href: "#site-checker", label: "Get free full report" }}
-        secondaryCta={{
-          href: companyContact.phoneHref,
-          label: `Call ${companyContact.phone}`,
-        }}
-      />
-      <section id="site-checker" className="ss-container scroll-mt-24 py-10 sm:py-14">
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white">
+        <div className="ss-container py-8 sm:py-10">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
+            Free SEO report · no signup
+          </p>
+          <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
+            {freeReportSlogans.hero}
+          </h1>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:text-base">
+            {freeReportSlogans.support}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href="#site-checker"
+              className="inline-flex min-h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Paste your URL below
+            </a>
+            <Link
+              href={companyContact.phoneHref}
+              className="inline-flex min-h-11 items-center rounded-md border border-white/20 px-4 text-sm font-semibold text-white"
+            >
+              Call {companyContact.phone}
+            </Link>
+          </div>
+        </div>
+      </section>
+      <section id="site-checker" className="ss-container scroll-mt-24 py-8 sm:py-12">
         <Suspense
           fallback={
             <div className="ss-card p-8 text-sm text-[var(--ss-ink-soft)]">

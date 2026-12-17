@@ -35,17 +35,24 @@ function staggerHeadline(hero: HTMLElement) {
   h1.textContent = "";
 
   let delay = 0;
-  for (const char of text) {
-    if (char === " ") {
-      h1.appendChild(document.createTextNode(" "));
+  for (const token of text.split(/(\s+)/)) {
+    if (!token) continue;
+    if (/^\s+$/.test(token)) {
+      h1.appendChild(document.createTextNode(token));
       continue;
     }
-    const span = document.createElement("span");
-    span.className = "ss-story-letter";
-    span.textContent = char;
-    span.style.setProperty("--ss-letter-delay", `${delay}ms`);
-    h1.appendChild(span);
-    delay += 18;
+    // Keep each word intact so mobile wrapping never splits mid-word.
+    const word = document.createElement("span");
+    word.className = "ss-story-word";
+    for (const char of token) {
+      const span = document.createElement("span");
+      span.className = "ss-story-letter";
+      span.textContent = char;
+      span.style.setProperty("--ss-letter-delay", `${delay}ms`);
+      word.appendChild(span);
+      delay += 18;
+    }
+    h1.appendChild(word);
   }
 
   requestAnimationFrame(() => h1.classList.add("is-in"));
