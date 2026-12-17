@@ -5,6 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  CompareUnlockPanel,
+  readCompareUnlocked,
+} from "@/components/url-test/compare-unlock-panel";
 import { ScanResultsPanel } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
@@ -60,8 +64,9 @@ export function FreeUrlTest() {
   const [compareUrl, setCompareUrl] = useState(rawCompareParam || "");
   const [feedUrl, setFeedUrl] = useState(searchParams.get("feed") || "");
   const [showAdvanced, setShowAdvanced] = useState(
-    Boolean(rawCompareParam || searchParams.get("feed")),
+    Boolean(searchParams.get("feed")),
   );
+  const [compareUnlocked, setCompareUnlocked] = useState(false);
   const [result, setResult] = useState<UrlTestResult | null>(null);
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
@@ -177,36 +182,67 @@ export function FreeUrlTest() {
       }
     });
 
-    const rival = compareUrl.trim();
-    if (rival && rival !== nextUrl) {
-      startCompare(async () => {
-        try {
-          const [seoRes, liveRes] = await Promise.all([
-            fetch("/api/free-url-test", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ url: rival }),
-            }),
-            fetch("/api/live-evidence", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ url: rival }),
-            }),
-          ]);
-          if (seoRes.ok) {
-            setCompareResult((await seoRes.json()) as UrlTestResult);
-          }
-          if (liveRes.ok) {
-            setCompareLive((await liveRes.json()) as LiveEvidenceReport);
-          }
-        } catch {
-          /* compare is optional — keep primary report */
-        }
-      });
+    /* Competitor compare stays email-gated — see runCompetitorCompare */
+  }
+
+  function withProtocol(raw: string) {
+    const trimmed = raw.trim();
+    if (!trimmed) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return `https://${trimmed}`;
+  }
+
+  function runCompetitorCompare(rivalRaw = compareUrl) {
+    const rival = withProtocol(rivalRaw);
+    const yours = withProtocol(url);
+    if (!rival || !yours || rival === yours) {
+      setError("Enter a different competitor website to compare.");
+      return;
     }
+    if (!compareUnlocked && !readCompareUnlocked()) {
+      setError("Enter your email to unlock competitor compare.");
+      return;
+    }
+    setError(null);
+    setCompareUrl(rival);
+    startCompare(async () => {
+      try {
+        const [seoRes, liveRes] = await Promise.all([
+          fetch("/api/free-url-test", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: rival }),
+          }),
+          fetch("/api/live-evidence", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: rival }),
+          }),
+        ]);
+        if (!seoRes.ok && !liveRes.ok) {
+          const err = (await seoRes.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(err?.error || "Competitor compare failed");
+        }
+        if (seoRes.ok) {
+          setCompareResult((await seoRes.json()) as UrlTestResult);
+        }
+        if (liveRes.ok) {
+          setCompareLive((await liveRes.json()) as LiveEvidenceReport);
+        }
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Competitor compare failed — try again or call ShelfSEO.",
+        );
+      }
+    });
   }
 
   useEffect(() => {
+    setCompareUnlocked(readCompareUnlocked());
     const handle = window.setTimeout(() => {
       if (autoScan) runFreeScan(initialUrl);
     }, 0);
@@ -349,41 +385,25 @@ export function FreeUrlTest() {
           </button>
 
           {showAdvanced ? (
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="shelfseo-compare-url"
-                  className="text-xs font-semibold text-white/60"
-                >
-                  Compare vs competitor website
-                </label>
-                <Input
-                  id="shelfseo-compare-url"
-                  value={compareUrl}
-                  onChange={(e) => setCompareUrl(e.target.value)}
-                  placeholder="competitor.com"
-                  autoComplete="off"
-                  name="shelfseo-compare-url"
-                  className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="shelfseo-feed-url"
-                  className="text-xs font-semibold text-white/60"
-                >
-                  Product / feed URL (advanced)
-                </label>
-                <Input
-                  id="shelfseo-feed-url"
-                  value={feedUrl}
-                  onChange={(e) => setFeedUrl(e.target.value)}
-                  placeholder="Optional product feed link"
-                  autoComplete="off"
-                  name="shelfseo-feed-url"
-                  className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
-                />
-              </div>
+            <div className="mt-3">
+              <label
+                htmlFor="shelfseo-feed-url"
+                className="text-xs font-semibold text-white/60"
+              >
+                Product / feed URL (advanced)
+              </label>
+              <Input
+                id="shelfseo-feed-url"
+                value={feedUrl}
+                onChange={(e) => setFeedUrl(e.target.value)}
+                placeholder="Optional product feed link"
+                autoComplete="off"
+                name="shelfseo-feed-url"
+                className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
+              />
+              <p className="mt-2 text-xs text-white/45">
+                Competitor compare unlocks with email after your free report.
+              </p>
             </div>
           ) : null}
 
@@ -433,55 +453,31 @@ export function FreeUrlTest() {
         </p>
       ) : null}
 
-      {rivalScore != null && hasResults ? (
-        <div className="rounded-xl border border-[#D7E0EE] bg-white p-5">
-          <p className="text-[11px] font-bold uppercase tracking-wide text-[#008CA3]">
-            Side-by-side compare
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-[#E6EDF7] bg-[#F8FAFD] p-4">
-              <p className="text-xs text-[#6B7C94]">Your site</p>
-              <p className="mt-1 truncate text-sm font-semibold">
-                {hostOf(url)}
-              </p>
-              <p className="mt-2 font-mono text-3xl font-bold text-[#0B1220]">
-                {yourScore}
-              </p>
-              <p className="mt-1 text-[11px] text-[#4A5B73]">
-                Perf{" "}
-                {liveEvidence?.performance.performanceScore ?? "—"} · Broken
-                links{" "}
-                {liveEvidence?.pageAssets?.brokenInternal.length ?? "—"}
-              </p>
-            </div>
-            <div className="rounded-lg border border-[#E6EDF7] bg-[#F8FAFD] p-4">
-              <p className="text-xs text-[#6B7C94]">Competitor</p>
-              <p className="mt-1 truncate text-sm font-semibold">
-                {hostOf(compareUrl)}
-              </p>
-              <p className="mt-2 font-mono text-3xl font-bold text-[#0B1220]">
-                {rivalScore}
-              </p>
-              <p className="mt-1 text-[11px] text-[#4A5B73]">
-                Perf{" "}
-                {compareLive?.performance.performanceScore ?? "—"} · Broken
-                links{" "}
-                {compareLive?.pageAssets?.brokenInternal.length ?? "—"}
-              </p>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-[#4A5B73]">
-            {yourScore >= rivalScore
-              ? "You’re ahead on this snapshot — keep fixing gaps in the full report below."
-              : "Competitor leads on this snapshot — use the fix-first list below, then call ShelfSEO."}{" "}
-            Full detail stays on your URL (competitor gets score + live
-            evidence only).
-          </p>
-        </div>
-      ) : null}
-
       {hasResults ? (
-        <div className="mt-4">
+        <div className="mt-4 space-y-4">
+          <CompareUnlockPanel
+            yourUrl={agentReady?.url || result?.url || liveEvidence?.url || url}
+            yourScore={yourScore}
+            compareUrl={compareUrl}
+            onCompareUrlChange={setCompareUrl}
+            unlocked={compareUnlocked}
+            onUnlocked={(rival) => {
+              setCompareUnlocked(true);
+              runCompetitorCompare(rival);
+            }}
+            rivalScore={rivalScore}
+            rivalHost={hostOf(compareUrl)}
+            yourPerf={liveEvidence?.performance.performanceScore ?? "—"}
+            rivalPerf={compareLive?.performance.performanceScore ?? "—"}
+            yourBroken={
+              liveEvidence?.pageAssets?.brokenInternal.length ?? "—"
+            }
+            rivalBroken={
+              compareLive?.pageAssets?.brokenInternal.length ?? "—"
+            }
+            comparePending={comparePending}
+          />
+
           <ScanResultsPanel
             url={agentReady?.url || result?.url || liveEvidence?.url || url}
             score={yourScore}
@@ -503,7 +499,7 @@ export function FreeUrlTest() {
             aiFeed={aiFeed}
             liveEvidence={liveEvidence}
             pagePreview={result?.pagePreview ?? null}
-            compareUrl={compareUrl || null}
+            compareUrl={compareUnlocked ? compareUrl || null : null}
             onRescanClick={() => runFreeScan()}
           />
         </div>

@@ -67,9 +67,23 @@ export async function POST(request: Request) {
   const path = body.path ?? "general";
   const isCallback = path === "callback";
   const isAuditGate = path === "audit-gate";
+  const isCompareUnlock = path === "compare-unlock";
   const location = body.cityState || body.location;
 
-  if (isCallback) {
+  if (isCompareUnlock) {
+    if (!body.email || !isValidEmail(String(body.email).trim())) {
+      return NextResponse.json({ error: "Valid email required" }, { status: 400 });
+    }
+    if (!body.website || String(body.website).trim().length < 1) {
+      return NextResponse.json({ error: "Missing website" }, { status: 400 });
+    }
+    if (!body.message || String(body.message).trim().length < 1) {
+      return NextResponse.json(
+        { error: "Missing competitor website" },
+        { status: 400 },
+      );
+    }
+  } else if (isCallback) {
     if (!body.name || String(body.name).trim().length < 1) {
       return NextResponse.json({ error: "Missing name" }, { status: 400 });
     }
@@ -123,21 +137,44 @@ export async function POST(request: Request) {
     }
   }
 
+  const email = String(body.email || "").trim();
   const lead = {
-    intent: body.intent ?? (isCallback ? "call-request" : "general"),
+    intent:
+      body.intent ??
+      (isCompareUnlock
+        ? "competitor-compare"
+        : isCallback
+          ? "call-request"
+          : "general"),
     path,
     buyerIntent: body.buyerIntent ?? "",
-    name: String(body.name),
+    name: String(
+      body.name ||
+        (isCompareUnlock && email ? email.split("@")[0] : "") ||
+        "",
+    ),
     company: String(body.company || body.name || ""),
-    email: String(body.email || "").trim(),
-    phone: String(body.phone),
+    email,
+    phone: String(body.phone || ""),
     website: body.website ?? "",
     cityState: String(location || ""),
-    service: body.service ?? (isCallback ? "Call request" : ""),
+    service:
+      body.service ??
+      (isCompareUnlock
+        ? "Competitor compare unlock"
+        : isCallback
+          ? "Call request"
+          : ""),
     businessType: body.businessType ?? "",
-    budget: body.budget ?? "",
-    timeline: body.timeline ?? (isCallback ? "ASAP" : ""),
-    consultation: body.consultation ?? (isCallback ? "Phone call-back" : ""),
+    budget: body.budget ?? (isCompareUnlock ? "Compare unlock" : ""),
+    timeline: body.timeline ?? (isCallback || isCompareUnlock ? "ASAP" : ""),
+    consultation:
+      body.consultation ??
+      (isCompareUnlock
+        ? "Email compare unlock"
+        : isCallback
+          ? "Phone call-back"
+          : ""),
     message: body.message ?? "",
   };
 
@@ -172,13 +209,17 @@ export async function POST(request: Request) {
   return NextResponse.json({
     ok: true,
     mode: mailed.mode,
-    message: isCallback
+    message: isCompareUnlock
       ? mailed.mode === "live"
-        ? "Call request emailed to ShelfSEO. We’ll call you shortly."
-        : "Call request received. We’ll call you shortly."
-      : mailed.mode === "live"
-        ? "Lead emailed to ShelfSEO. A specialist will follow up within one business day."
-        : "Lead received. A specialist will follow up within one business day.",
+        ? "Competitor compare unlocked. We emailed ShelfSEO your request."
+        : "Competitor compare unlocked for this session."
+      : isCallback
+        ? mailed.mode === "live"
+          ? "Call request emailed to ShelfSEO. We’ll call you shortly."
+          : "Call request received. We’ll call you shortly."
+        : mailed.mode === "live"
+          ? "Lead emailed to ShelfSEO. A specialist will follow up within one business day."
+          : "Lead received. A specialist will follow up within one business day.",
     thankYouPath: "/thank-you",
     emailId: mailed.id,
     emailConfigured: Boolean(process.env.RESEND_API_KEY),
@@ -195,6 +236,6 @@ export async function GET() {
     notifyConfigured: Boolean(
       process.env.LEADS_NOTIFY_EMAIL || process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
     ),
-    hint: "POST short callback { name, phone, consent } or full lead JSON → Resend when configured.",
+    hint: "POST callback { name, phone, consent }, compare-unlock { email, website, message, consent }, audit-gate, or full lead JSON → Resend when configured.",
   });
 }
