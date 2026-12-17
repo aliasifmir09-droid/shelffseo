@@ -249,6 +249,19 @@
     color: rgba(148, 163, 184, 0.75);
   }
 
+  .ss-hero-machine-slogan {
+    padding: 0.45rem 0.85rem 0;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(125, 211, 252, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .ss-hero-machine-line {
     display: flex;
     align-items: center;

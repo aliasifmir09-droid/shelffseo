@@ -1,24 +1,41 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { HeroMachineStatus } from "@/components/marketing/hero-machine-status";
+import {
+  heroMachineConfig,
+  type HeroMachineConfig,
+} from "@/lib/marketing/hero-machine-lines";
+
+type HostState = {
+  el: HTMLElement;
+  config: HeroMachineConfig;
+};
 
 /**
- * Injects the typing machine panel into every marketing page hero
- * (skips homepage Observatory).
+ * Injects a per-page typing machine into every marketing hero.
+ * Slogan + status lines change with the page.
  */
 export function HeroMachineMount() {
-  const [hosts, setHosts] = useState<HTMLElement[]>([]);
+  const pathname = usePathname();
+  const [hosts, setHosts] = useState<HostState[]>([]);
 
   useEffect(() => {
-    if (window.location.pathname === "/") return;
+    if (!pathname || pathname === "/") {
+      setHosts([]);
+      return;
+    }
+
+    let cancelled = false;
 
     const ensureHosts = () => {
+      if (cancelled) return;
       const containers = Array.from(
         document.querySelectorAll<HTMLElement>(".ss-page-hero .ss-container"),
       );
-      const next: HTMLElement[] = [];
+      const next: HostState[] = [];
 
       for (const container of containers) {
         let slot = container.querySelector<HTMLElement>("[data-ss-hero-machine-slot]");
@@ -26,12 +43,16 @@ export function HeroMachineMount() {
           slot = document.createElement("div");
           slot.setAttribute("data-ss-hero-machine-slot", "true");
           slot.className = "ss-hero-machine-slot";
-          // Top of hero — above pills — so typing machine is visible first.
           container.insertBefore(slot, container.firstChild);
         } else if (slot !== container.firstElementChild) {
           container.insertBefore(slot, container.firstChild);
         }
-        next.push(slot);
+
+        const eyebrow =
+          container.querySelector(".ss-page-hero-eyebrow, .ss-eyebrow")?.textContent ?? "";
+        const headline = container.querySelector("h1")?.textContent ?? "";
+        const config = heroMachineConfig(pathname, eyebrow, headline);
+        next.push({ el: slot, config });
       }
 
       setHosts(next);
@@ -39,15 +60,30 @@ export function HeroMachineMount() {
 
     ensureHosts();
     const frame = window.requestAnimationFrame(ensureHosts);
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
+    // Hero content can stream in slightly later on soft nav.
+    const retry = window.setTimeout(ensureHosts, 120);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(retry);
+    };
+  }, [pathname]);
 
   if (!hosts.length) return null;
 
   return (
     <>
       {hosts.map((host, index) =>
-        createPortal(<HeroMachineStatus key={`machine-${index}`} />, host),
+        createPortal(
+          <HeroMachineStatus
+            key={`${pathname}-${host.config.slogan}-${index}`}
+            label={host.config.label}
+            lines={host.config.lines}
+            slogan={host.config.slogan}
+          />,
+          host.el,
+        ),
       )}
     </>
   );
