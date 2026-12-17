@@ -20,6 +20,7 @@ type PageHeroProps = {
 
 /**
  * Shared digital SEO/AI page hero used across marketing templates.
+ * Word motion comes from global `.ss-page-hero` CSS (subtle, sitewide).
  */
 export function PageHero({
   eyebrow,

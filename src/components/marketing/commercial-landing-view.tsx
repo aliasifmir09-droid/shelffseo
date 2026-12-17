@@ -75,7 +75,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                     ? "/contact?intent=website-starter#request-call"
                     : "/contact#request-call"
               }
-              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+              className="ss-cta ss-cta-solid rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
               We&apos;ll call you
             </Link>
@@ -87,7 +87,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                     ? "/websites/starter"
                     : "/free-seo-report"
               }
-              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+              className="ss-cta rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               {page.intent === "apps"
                 ? "View app packages"
