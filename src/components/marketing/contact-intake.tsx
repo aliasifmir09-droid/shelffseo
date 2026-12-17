@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 import { CallRequestForm } from "@/components/marketing/call-request-form";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 
@@ -53,54 +54,49 @@ function matchIntent(raw: string | null) {
 
 export function ContactIntake() {
   const searchParams = useSearchParams();
-  const initial = useMemo(
+  const selected = useMemo(
     () => matchIntent(searchParams.get("intent") || searchParams.get("service")),
     [searchParams],
   );
-  const [selected, setSelected] = useState<(typeof intents)[number]>(initial);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-[var(--ss-ink)]">What do you need?</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {intents.map((item) => {
-            const active = item.id === selected.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelected(item)}
-                className={`rounded-md border px-3 py-2 text-sm font-medium transition ${
-                  active
-                    ? "border-[var(--ss-blue)] bg-[var(--ss-blue)] text-white"
-                    : "border-[var(--ss-border)] bg-white text-[var(--ss-ink)] hover:border-[var(--ss-blue)]/40"
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{selected.next}</p>
-        <p className="mt-2 text-xs text-[var(--ss-ink-soft)]">
-          No calendar to book — ShelfSEO calls you. Expect ~15 minutes on the first call.
-          {hasLivePhone() ? (
-            <>
-              {" "}
-              Prefer to dial?{" "}
-              <a className="font-semibold text-[var(--ss-blue)]" href={companyContact.phoneHref}>
-                {companyContact.phone}
-              </a>
-            </>
-          ) : null}
-        </p>
+    <div className="space-y-4">
+      <p className="text-sm font-medium text-[var(--ss-ink)]">What do you need?</p>
+      <div className="flex flex-wrap gap-2">
+        {intents.map((item) => {
+          const active = item.id === selected.id;
+          return (
+            <Link
+              key={item.id}
+              href={`/contact?intent=${item.intent}#request-call`}
+              className={`rounded-md border px-3 py-2 text-sm font-medium transition ${
+                active
+                  ? "border-[var(--ss-blue)] bg-[var(--ss-blue)] text-white"
+                  : "border-[var(--ss-border)] bg-white text-[var(--ss-ink)] hover:border-[var(--ss-blue)]/40"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </div>
+      <p className="text-sm text-[var(--ss-ink-soft)]">{selected.next}</p>
+      <p className="text-xs text-[var(--ss-ink-soft)]">
+        No calendar to book — ShelfSEO calls you. Expect ~15 minutes on the first call.
+        {hasLivePhone() ? (
+          <>
+            {" "}
+            Prefer to dial?{" "}
+            <a className="font-semibold text-[var(--ss-blue)]" href={companyContact.phoneHref}>
+              {companyContact.phone}
+            </a>
+          </>
+        ) : null}
+      </p>
       <CallRequestForm
         key={selected.intent}
         intent={selected.intent}
         submitLabel="Call me about this"
-        compact={false}
       />
     </div>
   );

@@ -121,7 +121,16 @@ export default function ContactPage() {
           </div>
           <div className="ss-card p-6 sm:p-8">
             <Suspense
-              fallback={<CallRequestForm intent="contact-call" submitLabel="Call me about this" />}
+              fallback={
+                <div className="space-y-4">
+                  <p className="text-sm font-medium text-[var(--ss-ink)]">What do you need?</p>
+                  <p className="text-sm text-[var(--ss-ink-soft)]">
+                    Choose website, SEO, AI visibility, ecommerce, or corporate — then leave your
+                    number. We’ll call you.
+                  </p>
+                  <CallRequestForm intent="seo-opportunity" submitLabel="Call me about this" />
+                </div>
+              }
             >
               <ContactIntake />
             </Suspense>
