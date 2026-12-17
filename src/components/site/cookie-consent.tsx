@@ -62,13 +62,13 @@ export function CookieConsent() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-[80] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6"
+      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-3 pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:p-6 sm:pb-6"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-modal="false"
     >
-      <div className="mx-auto max-h-[min(85svh,640px)] max-w-3xl overflow-y-auto rounded-2xl border border-[var(--ss-border)] bg-white shadow-[0_20px_60px_rgba(11,18,32,0.18)]">
-        <div className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] px-4 py-3.5 text-white sm:px-6 sm:py-4">
+      <div className="mx-auto max-h-[min(62svh,520px)] max-w-3xl overflow-y-auto rounded-2xl border border-[var(--ss-border)] bg-white shadow-[0_20px_60px_rgba(11,18,32,0.18)] sm:max-h-[min(85svh,640px)]">
+        <div className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] px-4 py-3 text-white sm:px-6 sm:py-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
             Privacy choices
           </p>
@@ -77,16 +77,16 @@ export function CookieConsent() {
           </h2>
         </div>
 
-        <div className="space-y-4 px-4 py-4 sm:px-6 sm:py-5">
+        <div className="space-y-3 px-4 py-3 sm:space-y-4 sm:px-6 sm:py-5">
           <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-            Essential cookies keep the site secure and working. Analytics and marketing cookies are
-            optional and stay off until you allow them. Read the{" "}
+            Essential cookies keep the site working. Optional analytics and marketing stay off until
+            you allow them.{" "}
             <Link href="/cookies" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
-              cookie policy
-            </Link>{" "}
-            and{" "}
+              Cookie policy
+            </Link>
+            {" · "}
             <Link href="/privacy" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
-              privacy policy
+              Privacy
             </Link>
             .
           </p>

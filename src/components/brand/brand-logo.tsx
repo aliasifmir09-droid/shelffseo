@@ -198,7 +198,7 @@ export function BrandWordmark({
   return (
     <span
       className={cn(
-        "ss-logo-word truncate font-semibold tracking-[-0.04em]",
+        "ss-logo-word shrink-0 whitespace-nowrap font-semibold tracking-[-0.04em]",
         s.word,
         shelf,
         className,
