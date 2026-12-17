@@ -3,6 +3,7 @@ import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import type { AgenticFeedReport } from "@/lib/agentic/feed-validator";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
+import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 
 export type ReportCategoryId =
   | "onpage"
@@ -48,6 +49,9 @@ function categoryForIssueId(id: string): ReportCategoryId {
   if (
     key.includes("cwv") ||
     key.includes("lcp") ||
+    key.includes("cls") ||
+    key.includes("inp") ||
+    key.includes("psi") ||
     key.includes("image") ||
     key.includes("speed") ||
     key.includes("mobile") ||
@@ -72,6 +76,13 @@ function categoryForIssueId(id: string): ReportCategoryId {
     key.includes("measurement")
   ) {
     return "schema_ai";
+  }
+  if (
+    key.includes("live_robots") ||
+    key.includes("live_sitemap") ||
+    key === "live_robots_sitemap_ref"
+  ) {
+    return "technical";
   }
   if (
     key.includes("link") ||
@@ -130,6 +141,7 @@ export function mapPassedChecks(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
   feed?: AgenticFeedReport | null;
+  liveEvidence?: LiveEvidenceReport | null;
 }): PassedCheck[] {
   const passed: PassedCheck[] = [];
 
@@ -166,6 +178,13 @@ export function mapPassedChecks(input: {
         title: `AI feed · ${check.attribute}`,
         detail: `${check.evidence} (${check.program})`,
       });
+    }
+  }
+
+  if (input.liveEvidence) {
+    for (const item of input.liveEvidence.passed) {
+      if (passed.some((p) => p.id === item.id)) continue;
+      passed.push(item);
     }
   }
 

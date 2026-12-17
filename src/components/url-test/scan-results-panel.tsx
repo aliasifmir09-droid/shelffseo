@@ -6,6 +6,7 @@ import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
+import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import { downloadFreeReportPdf } from "@/lib/url-test/download-report-pdf";
 import {
   buildCategoryScores,
@@ -33,6 +34,7 @@ interface ScanResultsPanelProps {
   issues: ScanIssueItem[];
   passedChecks?: PassedCheck[];
   aiFeed?: AiFeedSummary | null;
+  liveEvidence?: LiveEvidenceReport | null;
 }
 
 const SEVERITY_ORDER: ReportSeverity[] = ["error", "warning", "notice"];
@@ -61,6 +63,7 @@ export function ScanResultsPanel({
   issues,
   passedChecks = [],
   aiFeed = null,
+  liveEvidence = null,
 }: ScanResultsPanelProps) {
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
   const [pdfBusy, setPdfBusy] = useState(false);
@@ -93,6 +96,7 @@ export function ScanResultsPanel({
         issues,
         passedChecks,
         aiFeed,
+        liveEvidence,
       });
     } finally {
       window.setTimeout(() => setPdfBusy(false), 400);
@@ -168,6 +172,129 @@ export function ScanResultsPanel({
           ) : null}
         </div>
       </div>
+
+      {/* Live evidence — CWV + crawl discovery */}
+      {liveEvidence ? (
+        <div className="border-b border-[#E6EDF7] px-5 py-5 sm:px-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7C94]">
+                Live evidence · Core Web Vitals
+              </p>
+              <p className="mt-1 max-w-2xl text-sm text-[#4A5B73]">
+                Mobile performance plus robots.txt, XML sitemap, and /llms.txt
+                probes — the classic signals modern free checkers show.
+              </p>
+            </div>
+            <span
+              className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
+                liveEvidence.mode === "live"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : "border-[#D7E0EE] bg-white text-[#4A5B73]"
+              }`}
+            >
+              {liveEvidence.mode === "live"
+                ? "Live probes"
+                : "Sample / demo probes"}
+            </span>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                label: "Perf score",
+                value:
+                  liveEvidence.performance.performanceScore != null
+                    ? `${liveEvidence.performance.performanceScore}`
+                    : "—",
+                hint: "Mobile PageSpeed",
+              },
+              {
+                label: "LCP",
+                value:
+                  liveEvidence.performance.lcpMs != null
+                    ? `${liveEvidence.performance.lcpMs}ms`
+                    : "—",
+                hint: liveEvidence.performance.lcpRating,
+              },
+              {
+                label: "INP",
+                value:
+                  liveEvidence.performance.inpMs != null
+                    ? `${liveEvidence.performance.inpMs}ms`
+                    : "—",
+                hint: liveEvidence.performance.inpRating,
+              },
+              {
+                label: "CLS",
+                value:
+                  liveEvidence.performance.cls != null
+                    ? String(liveEvidence.performance.cls)
+                    : "—",
+                hint: liveEvidence.performance.clsRating,
+              },
+            ].map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-lg border border-[#E6EDF7] bg-[#FCFDFE] p-3"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[#6B7C94]">
+                  {metric.label}
+                </p>
+                <p className="mt-1 text-xl font-bold tabular-nums text-[#0B1220]">
+                  {metric.value}
+                </p>
+                <p className="mt-1 text-[11px] capitalize text-[#6B7C94]">
+                  {metric.hint.replace(/-/g, " ")}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            {[
+              {
+                label: "robots.txt",
+                ok: liveEvidence.robots.found,
+                detail: liveEvidence.robots.found
+                  ? `HTTP ${liveEvidence.robots.status ?? "ok"}`
+                  : "Missing / unreachable",
+              },
+              {
+                label: "XML sitemap",
+                ok: liveEvidence.sitemap.found,
+                detail: liveEvidence.sitemap.found
+                  ? `HTTP ${liveEvidence.sitemap.status ?? "ok"}`
+                  : "Missing / invalid",
+              },
+              {
+                label: "/llms.txt",
+                ok: liveEvidence.llmsTxt.found,
+                detail: liveEvidence.llmsTxt.found
+                  ? `${liveEvidence.llmsTxt.bytes} bytes`
+                  : "Missing / empty",
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className={`rounded-md border px-3 py-2.5 ${
+                  item.ok
+                    ? "border-emerald-100 bg-emerald-50/60"
+                    : "border-amber-100 bg-amber-50/50"
+                }`}
+              >
+                <p className="text-xs font-semibold text-[#0B1220]">
+                  {item.label}{" "}
+                  <span className="font-bold">
+                    {item.ok ? "· found" : "· gap"}
+                  </span>
+                </p>
+                <p className="mt-0.5 text-[11px] text-[#4A5B73]">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       {/* AI feed readiness — competitor parity for agentic / AI shopping */}
       {aiFeed ? (

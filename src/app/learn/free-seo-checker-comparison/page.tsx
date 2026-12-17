@@ -45,6 +45,16 @@ export default function FreeSeoCheckerComparisonPage() {
                   "Rare / paid add-on",
                   "Yes — inline in free report",
                 ],
+                [
+                  "Core Web Vitals / mobile performance",
+                  "Often yes",
+                  "Yes — LCP · INP · CLS",
+                ],
+                [
+                  "Live robots.txt + sitemap + /llms.txt",
+                  "Often robots/sitemap",
+                  "Yes — plus AI crawler rules",
+                ],
                 ["Next step", "Software subscribe", "Call for solution"],
                 ["Website rebuild path", "Rare", "Starter website offer"],
                 ["NYC / nationwide agency", "Rare", "Yes — real phone"],

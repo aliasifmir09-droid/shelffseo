@@ -2,6 +2,7 @@ import { jsPDF } from "jspdf";
 import type { ScanIssueItem } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
+import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import {
   buildCategoryScores,
   rankFixFirst,
@@ -33,6 +34,7 @@ export function downloadFreeReportPdf(input: {
   issues: ScanIssueItem[];
   passedChecks?: PassedCheck[];
   aiFeed?: AiFeedSummary | null;
+  liveEvidence?: LiveEvidenceReport | null;
 }) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -97,6 +99,29 @@ export function downloadFreeReportPdf(input: {
     y,
   );
   y += 10;
+
+  if (input.liveEvidence) {
+    y = ensureSpace(doc, y, 28);
+    const perf = input.liveEvidence.performance;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("Live evidence · Core Web Vitals", margin, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text(
+      `Mode: ${input.liveEvidence.mode} · Perf ${perf.performanceScore ?? "—"}/100 · LCP ${perf.lcpMs ?? "—"}ms · INP ${perf.inpMs ?? "—"}ms · CLS ${perf.cls ?? "—"}`,
+      margin,
+      y,
+    );
+    y += 5;
+    doc.text(
+      `robots.txt: ${input.liveEvidence.robots.found ? "found" : "missing"} · sitemap: ${input.liveEvidence.sitemap.found ? "found" : "missing"} · /llms.txt: ${input.liveEvidence.llmsTxt.found ? "found" : "missing"}`,
+      margin,
+      y,
+    );
+    y += 8;
+  }
 
   if (input.aiFeed) {
     y = ensureSpace(doc, y, 28);

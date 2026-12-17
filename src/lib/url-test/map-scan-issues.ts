@@ -3,6 +3,7 @@ import { merchantCopyFor } from "@/lib/agent-ready/merchant-copy";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import type { AgenticFeedReport } from "@/lib/agentic/feed-validator";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
+import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 
 const RANKING_IMPACT: Record<string, string> = {
   ucp_manifest:
@@ -58,6 +59,24 @@ const RANKING_IMPACT: Record<string, string> = {
     "Blocked AI crawlers never index your catalog for answer engines or shopping agents.",
   feed_axp_summary:
     "Without AXP product summaries, agents scrape noisy HTML and miss price/SKU truth.",
+  live_robots:
+    "Missing robots.txt removes a standard crawl-control signal search engines expect.",
+  live_robots_ai_bots:
+    "Blocked or unclear AI crawler rules keep pages out of answer engines.",
+  live_robots_sitemap_ref:
+    "Sitemaps not linked from robots.txt are discovered more slowly.",
+  live_sitemap:
+    "Without a sitemap, deep and new pages are indexed more slowly.",
+  live_llms_txt:
+    "No live /llms.txt means AI crawlers lack a clean fact sheet for your site.",
+  live_psi_score:
+    "Weak mobile performance correlates with poorer engagement and LCP.",
+  live_cwv_lcp:
+    "Slow Largest Contentful Paint hurts page experience and conversions.",
+  live_cwv_cls:
+    "Layout shift frustrates users and weakens experience metrics.",
+  live_cwv_inp:
+    "Slow interaction latency hurts mobile usability and conversions.",
 };
 
 const FIX_PREVIEW: Record<string, string> = {
@@ -88,6 +107,15 @@ const FIX_PREVIEW: Record<string, string> = {
   feed_llms_txt: "Generate /llms.txt from accurate site props…",
   feed_robots_ai_bots: "Allowlist verified AI crawlers in robots.txt…",
   feed_axp_summary: "Add AXP summaries linked from /llms.txt…",
+  live_robots: "Publish a clear robots.txt with Sitemap…",
+  live_robots_ai_bots: "Allowlist verified AI crawlers…",
+  live_robots_sitemap_ref: "Add Sitemap: to robots.txt…",
+  live_sitemap: "Publish a valid XML sitemap…",
+  live_llms_txt: "Publish /llms.txt from accurate props…",
+  live_psi_score: "Improve mobile PageSpeed performance…",
+  live_cwv_lcp: "Fix LCP image and blocking resources…",
+  live_cwv_cls: "Reserve space to stop layout shift…",
+  live_cwv_inp: "Reduce long tasks on the main thread…",
 };
 
 function rankingImpactFor(id: string): string {
@@ -119,11 +147,12 @@ function feedStatusToSeverity(status: string): ReportSeverity {
   return "notice";
 }
 
-/** Build free-vs-subscribe scan issues from agent readiness + feed + SEO. */
+/** Build free-vs-subscribe scan issues from agent readiness + feed + SEO + live. */
 export function mapScanIssues(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
   feed?: AgenticFeedReport | null;
+  liveEvidence?: LiveEvidenceReport | null;
 }): ScanIssueItem[] {
   const issues: ScanIssueItem[] = [];
 
@@ -144,6 +173,23 @@ export function mapScanIssues(input: {
     }
   }
 
+  if (input.liveEvidence) {
+    for (const issue of input.liveEvidence.issues) {
+      if (issue.status === "pass") continue;
+      if (issues.some((i) => i.id === issue.id)) continue;
+      issues.push({
+        id: issue.id,
+        title: issue.title,
+        rankingImpact: rankingImpactFor(issue.id),
+        freeSummary: issue.detail,
+        aiFixPreview: previewFor(issue.id),
+        unlockedFixText: issue.fix,
+        unlockedDevNote: `Live evidence ${issue.id} (${input.liveEvidence.mode})`,
+        severity: issue.severity,
+      });
+    }
+  }
+
   if (input.feed) {
     for (const check of input.feed.checks) {
       if (check.status === "pass") continue;
@@ -160,6 +206,19 @@ export function mapScanIssues(input: {
         issues.some(
           (i) => i.id === "shipping_terms" || i.id === "return_policy",
         )
+      ) {
+        continue;
+      }
+      // Prefer live robots/llms issues over sample feed duplicates.
+      if (
+        check.id === "llms_txt" &&
+        issues.some((i) => i.id === "live_llms_txt")
+      ) {
+        continue;
+      }
+      if (
+        check.id === "robots_ai_bots" &&
+        issues.some((i) => i.id === "live_robots_ai_bots" || i.id === "live_robots")
       ) {
         continue;
       }
@@ -215,11 +274,15 @@ export function combinedScanScore(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
   feed?: AgenticFeedReport | null;
+  liveEvidence?: LiveEvidenceReport | null;
 }): number {
   const parts: number[] = [];
   if (input.agentReady) parts.push(input.agentReady.agentReadinessScore);
   if (input.urlTest) parts.push(input.urlTest.score);
   if (input.feed) parts.push(input.feed.readinessScore);
+  if (input.liveEvidence?.performance.performanceScore != null) {
+    parts.push(input.liveEvidence.performance.performanceScore);
+  }
   if (!parts.length) return 0;
   return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
 }

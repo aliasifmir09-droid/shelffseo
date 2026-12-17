@@ -1,0 +1,186 @@
+import dns from "node:dns/promises";
+import net from "node:net";
+
+const ALLOWED_PATHS = new Set([
+  "/robots.txt",
+  "/sitemap.xml",
+  "/sitemap_index.xml",
+  "/llms.txt",
+  "/.well-known/ucp",
+]);
+
+const MAX_BYTES = 256_000;
+const TIMEOUT_MS = 8_000;
+const MAX_REDIRECTS = 3;
+
+function isBlockedIp(ip: string): boolean {
+  if (net.isIP(ip) === 0) return true;
+  const lower = ip.toLowerCase();
+  if (lower === "::1" || lower === "0.0.0.0") return true;
+  if (lower.startsWith("fc") || lower.startsWith("fd") || lower.startsWith("fe80")) {
+    return true;
+  }
+  if (ip.includes(":")) {
+    // Block IPv4-mapped private ranges coarsely
+    if (lower.includes(".")) {
+      const mapped = lower.split(":").pop() || "";
+      return isBlockedIp(mapped);
+    }
+    return false;
+  }
+  const parts = ip.split(".").map(Number);
+  if (parts.length !== 4 || parts.some((n) => Number.isNaN(n))) return true;
+  const [a, b] = parts;
+  if (a === 10) return true;
+  if (a === 127) return true;
+  if (a === 0) return true;
+  if (a === 169 && b === 254) return true;
+  if (a === 172 && b >= 16 && b <= 31) return true;
+  if (a === 192 && b === 168) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+  if (a >= 224) return true; // multicast / reserved
+  return false;
+}
+
+async function assertPublicHostname(hostname: string): Promise<void> {
+  const host = hostname.toLowerCase();
+  if (
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    host === "metadata.google.internal"
+  ) {
+    throw new Error("Blocked hostname");
+  }
+  if (net.isIP(host)) {
+    if (isBlockedIp(host)) throw new Error("Blocked IP");
+    return;
+  }
+  const records = await dns.lookup(host, { all: true, verbatim: true });
+  if (!records.length) throw new Error("DNS lookup failed");
+  for (const record of records) {
+    if (isBlockedIp(record.address)) {
+      throw new Error("Blocked resolved IP");
+    }
+  }
+}
+
+function assertAllowedUrl(raw: string, expectedHost: string): URL {
+  const url = new URL(raw);
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error("Only http/https allowed");
+  }
+  if (url.username || url.password) throw new Error("Credentials not allowed");
+  if (url.port && url.port !== "80" && url.port !== "443") {
+    throw new Error("Non-standard ports blocked");
+  }
+  if (url.hostname.toLowerCase() !== expectedHost.toLowerCase()) {
+    throw new Error("Cross-host redirect blocked");
+  }
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  const normalized =
+    path === "/" ? url.pathname : path.endsWith("/") ? path.slice(0, -1) : path;
+  // Allow exact allowlist paths (with or without trailing slash already normalized)
+  const candidate = normalized.toLowerCase();
+  const ok = [...ALLOWED_PATHS].some(
+    (p) => candidate === p || candidate === `${p}/`,
+  );
+  if (!ok) throw new Error("Path not allowlisted");
+  return url;
+}
+
+export type SafeFetchResult = {
+  ok: boolean;
+  status: number;
+  finalUrl: string;
+  contentType: string;
+  bodyText: string;
+  truncated: boolean;
+};
+
+/**
+ * SSRF-safe GET for a small allowlist of discovery paths on the submitted host only.
+ * Resolves DNS, blocks private/link-local/metadata IPs, caps redirects/body/time.
+ */
+export async function safeOriginPathFetch(input: {
+  pageUrl: string;
+  path: string;
+}): Promise<SafeFetchResult> {
+  const page = new URL(input.pageUrl);
+  if (page.protocol !== "http:" && page.protocol !== "https:") {
+    throw new Error("Invalid page URL");
+  }
+  const expectedHost = page.hostname;
+  await assertPublicHostname(expectedHost);
+
+  let current = new URL(input.path, `${page.protocol}//${expectedHost}`);
+  assertAllowedUrl(current.toString(), expectedHost);
+
+  for (let i = 0; i <= MAX_REDIRECTS; i += 1) {
+    await assertPublicHostname(current.hostname);
+    assertAllowedUrl(current.toString(), expectedHost);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(current.toString(), {
+        method: "GET",
+        redirect: "manual",
+        signal: controller.signal,
+        headers: {
+          "User-Agent": "ShelfSEO-LiveEvidence/1.0 (+https://www.shelfseo.com)",
+          Accept: "text/plain,text/*,application/xml,application/json,*/*",
+        },
+      });
+
+      if ([301, 302, 303, 307, 308].includes(res.status)) {
+        const loc = res.headers.get("location");
+        if (!loc) {
+          return {
+            ok: false,
+            status: res.status,
+            finalUrl: current.toString(),
+            contentType: res.headers.get("content-type") || "",
+            bodyText: "",
+            truncated: false,
+          };
+        }
+        const next = new URL(loc, current);
+        current = next;
+        continue;
+      }
+
+      const contentType = res.headers.get("content-type") || "";
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const truncated = buf.byteLength > MAX_BYTES;
+      const slice = truncated ? buf.slice(0, MAX_BYTES) : buf;
+      const bodyText = new TextDecoder("utf-8", { fatal: false }).decode(slice);
+
+      return {
+        ok: res.ok,
+        status: res.status,
+        finalUrl: current.toString(),
+        contentType,
+        bodyText,
+        truncated,
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  throw new Error("Too many redirects");
+}
+
+export function isFictionalOrDemoHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return (
+    h.endsWith(".example") ||
+    h === "example.com" ||
+    h.endsWith(".example.com") ||
+    h === "localhost" ||
+    h.includes("northline") ||
+    h.includes("lumina-digital")
+  );
+}

@@ -13,6 +13,10 @@ import { sampleAgenticFeedReport } from "@/lib/agentic/feed-validator";
 import { buildAiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
 import {
+  applyLiveEvidenceToFeed,
+  type LiveEvidenceReport,
+} from "@/lib/url-test/live-evidence";
+import {
   combinedScanScore,
   mapScanIssues,
 } from "@/lib/url-test/map-scan-issues";
@@ -27,7 +31,7 @@ const HOW_STEPS = [
   {
     n: "2",
     t: "Get the free full report",
-    d: "SEO score, AI feed readiness, category bars, and what already works.",
+    d: "SEO score, Core Web Vitals, robots/sitemap/llms.txt, and AI feed gaps.",
   },
   {
     n: "3",
@@ -57,14 +61,19 @@ export function FreeUrlTest() {
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
   );
+  const [liveEvidence, setLiveEvidence] = useState<LiveEvidenceReport | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [agentPending, startAgent] = useTransition();
+  const [livePending, startLive] = useTransition();
 
   const isSampleScan =
     result?.mode === "demo" ||
     result?.source === "sample" ||
-    agentReady?.mode === "demo";
+    agentReady?.mode === "demo" ||
+    liveEvidence?.mode === "demo";
 
   function runFreeScan(nextUrl = url) {
     setError(null);
@@ -106,6 +115,26 @@ export function FreeUrlTest() {
         );
       }
     });
+    startLive(async () => {
+      try {
+        const res = await fetch("/api/live-evidence", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: nextUrl }),
+        });
+        if (!res.ok) {
+          const err = (await res.json().catch(() => null)) as {
+            error?: string;
+          } | null;
+          throw new Error(err?.error || `Live evidence failed (${res.status})`);
+        }
+        setLiveEvidence((await res.json()) as LiveEvidenceReport);
+      } catch (err) {
+        setError(
+          err instanceof Error ? err.message : "Live evidence scan failed",
+        );
+      }
+    });
   }
 
   useEffect(() => {
@@ -116,11 +145,17 @@ export function FreeUrlTest() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const busy = isPending || agentPending;
-  const hasResults = Boolean(result || agentReady);
-  const feedReport = hasResults
-    ? sampleAgenticFeedReport(agentReady?.url || result?.url || url)
+  const busy = isPending || agentPending || livePending;
+  const hasResults = Boolean(result || agentReady || liveEvidence);
+  const baseFeed = hasResults
+    ? sampleAgenticFeedReport(
+        agentReady?.url || result?.url || liveEvidence?.url || url,
+      )
     : null;
+  const feedReport =
+    baseFeed && liveEvidence
+      ? applyLiveEvidenceToFeed(baseFeed, liveEvidence)
+      : baseFeed;
   const aiFeed = buildAiFeedSummary({
     agentReady,
     feed: feedReport,
@@ -160,8 +195,8 @@ export function FreeUrlTest() {
         {/* Trust strip */}
         <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-semibold uppercase tracking-wide text-[#6B7C94]">
           <li>No signup for full report</li>
-          <li>Score + AI feed readiness</li>
-          <li>Errors · warnings · notices</li>
+          <li>Score + CWV + AI feed</li>
+          <li>robots · sitemap · /llms.txt</li>
           <li>Call {companyContact.phone} to fix</li>
           <li>NYC HQ · nationwide</li>
         </ul>
@@ -216,8 +251,8 @@ export function FreeUrlTest() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["SEO score /100", "Overall health snapshot"],
-          ["AI feed readiness", "UCP/ACP, /llms.txt, feed attrs"],
-          ["Fix these first", "Top problems ranked by severity"],
+          ["Core Web Vitals", "Mobile LCP · INP · CLS"],
+          ["AI feed + crawl", "robots · sitemap · /llms.txt"],
           ["Download PDF", "Save the full free report"],
         ].map(([t, d]) => (
           <div
@@ -239,24 +274,28 @@ export function FreeUrlTest() {
       {hasResults ? (
         <div className="mt-10">
           <ScanResultsPanel
-            url={agentReady?.url || result?.url || url}
+            url={agentReady?.url || result?.url || liveEvidence?.url || url}
             score={combinedScanScore({
               agentReady,
               urlTest: result,
               feed: feedReport,
+              liveEvidence,
             })}
             isSampleMode={Boolean(isSampleScan)}
             issues={mapScanIssues({
               agentReady,
               urlTest: result,
               feed: feedReport,
+              liveEvidence,
             })}
             passedChecks={mapPassedChecks({
               agentReady,
               urlTest: result,
               feed: feedReport,
+              liveEvidence,
             })}
             aiFeed={aiFeed}
+            liveEvidence={liveEvidence}
             onRescanClick={() => runFreeScan()}
           />
         </div>
