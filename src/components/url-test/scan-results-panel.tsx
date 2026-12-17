@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { ReportSeverity } from "@/lib/url-test/map-scan-issues";
+import { downloadFreeReportPdf } from "@/lib/url-test/download-report-pdf";
 import {
   buildCategoryScores,
   rankFixFirst,
@@ -59,6 +60,7 @@ export function ScanResultsPanel({
   passedChecks = [],
 }: ScanResultsPanelProps) {
   const [filter, setFilter] = useState<ReportSeverity | "all">("all");
+  const [pdfBusy, setPdfBusy] = useState(false);
 
   const counts = useMemo(() => {
     const next = { error: 0, warning: 0, notice: 0 };
@@ -78,8 +80,19 @@ export function ScanResultsPanel({
   const healthLabel =
     score >= 80 ? "Strong" : score >= 55 ? "Needs work" : "Critical gaps";
 
-  function printReport() {
-    window.print();
+  async function downloadPdf() {
+    setPdfBusy(true);
+    try {
+      downloadFreeReportPdf({
+        url,
+        score,
+        isSampleMode,
+        issues,
+        passedChecks,
+      });
+    } finally {
+      window.setTimeout(() => setPdfBusy(false), 400);
+    }
   }
 
   return (
@@ -127,10 +140,18 @@ export function ScanResultsPanel({
           </div>
           <button
             type="button"
-            onClick={printReport}
+            onClick={() => void downloadPdf()}
+            disabled={pdfBusy}
+            className="rounded-md bg-[#0B1220] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#152036] disabled:opacity-60 print:hidden"
+          >
+            {pdfBusy ? "Preparing PDF…" : "Download PDF report"}
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
             className="rounded-md border border-[#D7E0EE] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0B1220] hover:border-[#00B8D4] print:hidden"
           >
-            Print / save report
+            Print
           </button>
           {onRescanClick ? (
             <button

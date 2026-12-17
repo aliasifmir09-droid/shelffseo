@@ -209,7 +209,7 @@ export function FreeUrlTest() {
           ["SEO score /100", "Overall health snapshot"],
           ["6 category scores", "On-page, technical, content, more"],
           ["Fix these first", "Top problems ranked by severity"],
-          ["What’s working", "Passed checks, not only failures"],
+          ["Download PDF", "Save the full free report"],
         ].map(([t, d]) => (
           <div
             key={t}

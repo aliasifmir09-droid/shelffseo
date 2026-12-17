@@ -39,7 +39,7 @@ export default function FreeSeoCheckerComparisonPage() {
                 ["What’s already working", "Often", "Yes"],
                 ["Fix-these-first queue", "Often", "Yes"],
                 ["Full problem text free", "Often gated", "Yes — no signup"],
-                ["Print / save report", "Often PDF", "Print / save"],
+                ["Download PDF report", "Often PDF", "Yes — free PDF download"],
                 ["Next step", "Software subscribe", "Call for solution"],
                 ["Website rebuild path", "Rare", "Starter website offer"],
                 ["NYC / nationwide agency", "Rare", "Yes — real phone"],
