@@ -200,6 +200,99 @@
     color: rgba(255, 255, 255, 0.65);
   }
 
+  /* Machine typing panel — homepage-style status words on every page hero */
+  .ss-hero-machine-slot {
+    margin: 0 0 1.25rem;
+    max-width: 36rem;
+  }
+
+  .ss-hero-machine {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(2, 6, 23, 0.88)),
+      rgba(0, 0, 0, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 12px 40px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+  }
+
+  .ss-hero-machine-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(226, 232, 240, 0.7);
+  }
+
+  .ss-hero-machine-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #22c55e;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    animation: ss-soft-pulse 2.2s ease-in-out infinite;
+  }
+
+  .ss-hero-machine-label {
+    color: rgba(147, 197, 253, 0.95);
+  }
+
+  .ss-hero-machine-meta {
+    margin-left: auto;
+    color: rgba(148, 163, 184, 0.75);
+  }
+
+  .ss-hero-machine-line {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.4rem;
+    padding: 0.7rem 0.85rem 0.35rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(226, 232, 240, 0.92);
+  }
+
+  .ss-hero-machine-prompt {
+    color: #5eead4;
+    font-weight: 700;
+  }
+
+  .ss-hero-machine-caret {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    margin-left: 1px;
+    background: #93c5fd;
+    animation: ss-dev-cursor 1.05s steps(1) infinite;
+  }
+
+  .ss-hero-machine-log {
+    padding: 0.15rem 0.85rem 0.75rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 10px;
+    line-height: 1.55;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .ss-hero-machine-log-item {
+    color: rgba(148, 163, 184, 0.45);
+    transition: color 300ms ease, opacity 300ms ease;
+  }
+
+  .ss-hero-machine-log-item.is-active {
+    color: rgba(125, 211, 252, 0.9);
+  }
+
   /*
    * Hero word motion — stronger + slower so it's obvious on load.
    * fill-mode:both keeps first frames hidden, then words rise in.
@@ -2215,6 +2308,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ss-hero-machine-dot,
+    .ss-hero-machine-caret {
+      animation: none !important;
+    }
+
     .ss-page-hero .ss-container > .ss-dual-pills,
     .ss-page-hero .ss-container > .ss-eyebrow,
     .ss-page-hero .ss-container > .ss-page-hero-eyebrow,
