@@ -3,7 +3,16 @@ import { LeadForm } from "@/components/marketing/lead-form";
 import { PageHero } from "@/components/marketing/page-hero";
 import type { NationalLanding } from "@/lib/content/national-landings";
 
-export function NationalLandingView({ page }: { page: NationalLanding }) {
+export function NationalLandingView({
+  page,
+  showBuildCue = false,
+}: {
+  page: NationalLanding;
+  showBuildCue?: boolean;
+}) {
+  const isWebsitePath =
+    page.path.includes("website") || page.path.includes("web-design") || page.path.includes("development");
+
   return (
     <>
       <PageHero
@@ -11,6 +20,7 @@ export function NationalLandingView({ page }: { page: NationalLanding }) {
         title={page.headline}
         description={page.description}
         note="NYC-based team serving businesses nationwide."
+        showBuildCue={showBuildCue || isWebsitePath}
         primaryCta={{ href: page.ctaHref, label: page.ctaLabel }}
         secondaryCta={{ href: "/contact#website-seo-form", label: "Contact form" }}
       />

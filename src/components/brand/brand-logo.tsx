@@ -22,6 +22,7 @@ type MarkTone = "color" | "onDark" | "mono" | "black" | "white";
  * Visibility shelf mark — Direction 1 (layered shelf):
  * three horizontal shelf bars + a rising right bar for growth,
  * with a small highlight gap for discovery / search visibility.
+ * Motion: shelves stack, gap pulses, rise bar lifts (CSS-driven).
  */
 export function BrandMark({
   size = 34,
@@ -90,52 +91,81 @@ export function BrandMark({
       viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={cn("ss-logo-shine shrink-0", className)}
+      className={cn("ss-logo-mark shrink-0", className)}
       aria-hidden="true"
     >
-      {showTile ? <rect width="64" height="64" rx="14" fill={palette.tile} /> : null}
+      {showTile ? (
+        <rect className="ss-logo-tile" width="64" height="64" rx="14" fill={palette.tile} />
+      ) : null}
 
-      {/* Bottom shelf */}
-      <rect x="12" y="42" width="28" height="5.5" rx="1.75" fill={palette.shelfLow} />
-      {/* Middle shelf */}
-      <rect x="12" y="30" width="28" height="5.5" rx="1.75" fill={palette.shelfMid} />
-      {/* Top shelf — slight gap / discovery highlight on the right */}
-      <rect x="12" y="18" width="20" height="5.5" rx="1.75" fill={palette.shelfHigh} />
-      {mode !== "white" ? (
+      <g className="ss-logo-shelves">
         <rect
-          x="34"
-          y="18"
-          width="6"
+          className="ss-logo-shelf ss-logo-shelf-1"
+          x="12"
+          y="42"
+          width="28"
           height="5.5"
           rx="1.75"
-          fill={palette.gap}
-          opacity={mode === "black" ? 0 : 0.92}
+          fill={palette.shelfLow}
         />
-      ) : (
         <rect
-          x="34"
-          y="18"
-          width="6"
+          className="ss-logo-shelf ss-logo-shelf-2"
+          x="12"
+          y="30"
+          width="28"
           height="5.5"
           rx="1.75"
-          stroke="#FFFFFF"
-          strokeWidth="1.5"
-          fill="none"
+          fill={palette.shelfMid}
         />
-      )}
+        <rect
+          className="ss-logo-shelf ss-logo-shelf-3"
+          x="12"
+          y="18"
+          width="20"
+          height="5.5"
+          rx="1.75"
+          fill={palette.shelfHigh}
+        />
+        {mode !== "white" ? (
+          <rect
+            className="ss-logo-gap"
+            x="34"
+            y="18"
+            width="6"
+            height="5.5"
+            rx="1.75"
+            fill={palette.gap}
+            opacity={mode === "black" ? 0 : 0.92}
+          />
+        ) : (
+          <rect
+            className="ss-logo-gap"
+            x="34"
+            y="18"
+            width="6"
+            height="5.5"
+            rx="1.75"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+            fill="none"
+          />
+        )}
+      </g>
 
-      {/* Rising growth bar on the right — final shelf line lifts */}
-      <path
-        d="M46 47.5V22.5c0-1.5.9-2.5 2.2-2.5h1.6c1.3 0 2.2 1 2.2 2.5V47.5c0 1.2-.9 2.2-2.2 2.2h-1.6c-1.3 0-2.2-1-2.2-2.2Z"
-        fill={palette.rise}
-      />
-      {/* Soft rise tip — improved visibility */}
-      <path
-        d="M46.5 20.5c1.4-3.2 3.4-5.2 6-5.8"
-        stroke={palette.rise}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
+      <g className="ss-logo-rise-group">
+        <path
+          className="ss-logo-rise"
+          d="M46 47.5V22.5c0-1.5.9-2.5 2.2-2.5h1.6c1.3 0 2.2 1 2.2 2.5V47.5c0 1.2-.9 2.2-2.2 2.2h-1.6c-1.3 0-2.2-1-2.2-2.2Z"
+          fill={palette.rise}
+        />
+        <path
+          className="ss-logo-tip"
+          d="M46.5 20.5c1.4-3.2 3.4-5.2 6-5.8"
+          stroke={palette.rise}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      </g>
     </svg>
   );
 }
@@ -168,7 +198,7 @@ export function BrandWordmark({
   return (
     <span
       className={cn(
-        "truncate font-semibold tracking-[-0.04em]",
+        "ss-logo-word truncate font-semibold tracking-[-0.04em]",
         s.word,
         shelf,
         className,
@@ -177,12 +207,12 @@ export function BrandWordmark({
       {caps ? (
         <>
           SHELF
-          <span className={seo}>SEO</span>
+          <span className={cn("ss-logo-seo", seo)}>SEO</span>
         </>
       ) : (
         <>
           Shelf
-          <span className={seo}>SEO</span>
+          <span className={cn("ss-logo-seo", seo)}>SEO</span>
         </>
       )}
     </span>
@@ -198,7 +228,7 @@ export function BrandLogo({
 }: Props) {
   const s = sizes[size];
   const content = (
-    <span className={cn("inline-flex min-w-0 items-center", s.gap, className)}>
+    <span className={cn("ss-brand-logo inline-flex min-w-0 items-center", s.gap, className)}>
       <BrandMark size={s.mark} tone={tone} />
       {!markOnly ? <BrandWordmark tone={tone} size={size} /> : null}
     </span>

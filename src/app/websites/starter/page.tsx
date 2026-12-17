@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadForm } from "@/components/marketing/lead-form";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { PageHero } from "@/components/marketing/page-hero";
 import {
   basicSeoDefinition,
   monthlyUpsells,
@@ -23,40 +24,23 @@ export const metadata: Metadata = pageMetadata({
 export default function WebsiteStarterPage() {
   return (
     <MarketingShell>
-      <section className="ss-page-hero">
-        <div className="ss-container py-14">
-        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
-          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
-          <span className="font-mono text-[10px] text-white/35">×</span>
-          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
-        </div>
-          <p className="ss-eyebrow">SEO Starter Website · from $1,000</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            {websiteStarterOffer.headline}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            {websiteStarterOffer.supporting}
-          </p>
-          <p className="mt-3 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-            {websiteStarterOffer.localMessage}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/start-project?type=website-starter"
-              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              Start my $1,000 website
-            </Link>
-            <Link
-              href="/audit"
-              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
-            >
-              Get a free website and SEO review
-            </Link>
-          </div>
-          <p className="mt-4 text-xs text-[var(--ss-ink-soft)]">{pricingNote}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="SEO Starter Website · from $1,000"
+        title={websiteStarterOffer.headline}
+        description={websiteStarterOffer.supporting}
+        note={websiteStarterOffer.localMessage}
+        showBuildCue
+        primaryCta={{
+          href: "/start-project?type=website-starter",
+          label: "Start my $1,000 website",
+        }}
+        secondaryCta={{
+          href: "/audit",
+          label: "Get a free website and SEO review",
+        }}
+      >
+        <p className="mt-4 text-xs text-white/45">{pricingNote}</p>
+      </PageHero>
 
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-2">
         <div>

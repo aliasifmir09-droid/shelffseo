@@ -19,13 +19,15 @@ export default function GrowthWebsitePage() {
   return (
     <MarketingShell>
       <section className="ss-page-hero">
+        <span className="ss-hud-corner ss-hud-tl" aria-hidden />
+        <span className="ss-hud-corner ss-hud-tr" aria-hidden />
         <div className="ss-container grid gap-10 py-14 lg:grid-cols-2">
-        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
-          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
-          <span className="font-mono text-[10px] text-white/35">×</span>
-          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
-        </div>
           <div>
+            <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+              <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+              <span className="font-mono text-[10px] text-white/35">×</span>
+              <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+            </div>
             <p className="ss-eyebrow">Growth Website · {pkg.price}</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
               SEO-ready websites for growing U.S. businesses
@@ -55,9 +57,16 @@ export default function GrowthWebsitePage() {
                 Compare Starter
               </Link>
             </div>
+            <div className="ss-dev-terminal" aria-hidden>
+              <div>
+                <span className="ss-dev-prompt">$</span> shelfseo build --growth --seo
+                <span className="ss-dev-cursor" />
+              </div>
+              <div className="ss-dev-muted">→ structure · crawl · measure · ship</div>
+            </div>
           </div>
           <div id="request" className="ss-card h-fit scroll-mt-24 p-6">
-            <h2 className="text-lg font-semibold">Request Growth Website scope</h2>
+            <h2 className="text-lg font-semibold text-[var(--ss-ink)]">Request Growth Website scope</h2>
             <div className="mt-5">
               <LeadForm
                 path="seo"

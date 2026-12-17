@@ -31,7 +31,14 @@ export default function CorporateServicePage() {
             <Link href="/contact?intent=corporate-assessment" className="rounded-md bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white">Request a corporate growth assessment</Link>
             <Link href="/corporate" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Corporate overview</Link>
           </div>
-        </div>
+                  <div className="ss-dev-terminal" aria-hidden>
+            <div>
+              <span className="ss-dev-prompt">$</span> shelfseo build --seo --ai
+              <span className="ss-dev-cursor" />
+            </div>
+            <div className="ss-dev-muted">→ structure · crawl · measure · ship</div>
+          </div>
+</div>
       </section>
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

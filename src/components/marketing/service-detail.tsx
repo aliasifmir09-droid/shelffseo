@@ -51,6 +51,7 @@ export function ServiceDetail({
         eyebrow={collectionLabel}
         title={service.name}
         description={service.description}
+        showBuildCue
         primaryCta={{
           href: `/contact?service=${encodeURIComponent(service.name)}`,
           label: "Request a quote",

@@ -20,8 +20,14 @@ export function SiteHeader() {
   return (
     <header className="ss-site-header ss-site-header-digital relative sticky top-0 z-50 border-b border-white/10 bg-[var(--ss-near-black)]/95 backdrop-blur-md">
       <div className="ss-container flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
-        <BrandLogo size="sm" tone="dark" className="sm:hidden" />
-        <BrandLogo size="md" tone="dark" className="hidden sm:inline-flex" />
+        <div className="flex min-w-0 items-center gap-3">
+          <BrandLogo size="sm" tone="dark" className="sm:hidden" />
+          <BrandLogo size="md" tone="dark" className="hidden sm:inline-flex" />
+          <span className="ss-dev-status hidden md:inline-flex" aria-hidden>
+            <span className="ss-dev-status-dot" />
+            build · online
+          </span>
+        </div>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {primaryNav.map((item) => (

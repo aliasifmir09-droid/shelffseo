@@ -19,13 +19,15 @@ export default function CorporateWebsitePage() {
   return (
     <MarketingShell>
       <section className="ss-page-hero">
+        <span className="ss-hud-corner ss-hud-tl" aria-hidden />
+        <span className="ss-hud-corner ss-hud-tr" aria-hidden />
         <div className="ss-container grid gap-10 py-14 lg:grid-cols-2">
-        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
-          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
-          <span className="font-mono text-[10px] text-white/35">×</span>
-          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
-        </div>
           <div>
+            <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+              <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+              <span className="font-mono text-[10px] text-white/35">×</span>
+              <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+            </div>
             <p className="ss-eyebrow">Corporate · {pkg.price}</p>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
               SEO-ready corporate websites with measurable performance
@@ -53,20 +55,27 @@ export default function CorporateWebsitePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="#request"
-                className="rounded-md bg-[var(--ss-navy)] px-4 py-2.5 text-sm font-semibold text-white"
+                className="rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ss-near-black)]"
               >
                 Request a corporate growth assessment
               </Link>
               <Link
                 href="/technology"
-                className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+                className="rounded-md border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white"
               >
                 Technology overview
               </Link>
             </div>
+            <div className="ss-dev-terminal" aria-hidden>
+              <div>
+                <span className="ss-dev-prompt">$</span> shelfseo build --corporate --seo
+                <span className="ss-dev-cursor" />
+              </div>
+              <div className="ss-dev-muted">→ structure · crawl · measure · ship</div>
+            </div>
           </div>
           <div id="request" className="ss-card h-fit scroll-mt-24 border-[var(--ss-navy)] p-6">
-            <h2 className="text-lg font-semibold">Corporate website inquiry</h2>
+            <h2 className="text-lg font-semibold text-[var(--ss-ink)]">Corporate website inquiry</h2>
             <div className="mt-5">
               <LeadForm
                 path="corporate"

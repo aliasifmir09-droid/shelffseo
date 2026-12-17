@@ -34,7 +34,14 @@ export default function NycLandingPage() {
             <Link href="/contact#book" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Book an NYC consultation</Link>
             <Link href="/websites/starter" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Start a website project</Link>
           </div>
-        </div>
+                  <div className="ss-dev-terminal" aria-hidden>
+            <div>
+              <span className="ss-dev-prompt">$</span> shelfseo build --seo --ai
+              <span className="ss-dev-cursor" />
+            </div>
+            <div className="ss-dev-muted">→ structure · crawl · measure · ship</div>
+          </div>
+</div>
       </section>
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

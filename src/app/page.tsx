@@ -91,10 +91,18 @@ export default function HomePage() {
       <IntentMarquee />
 
       {/* Identity */}
-      <section className="border-b border-[var(--ss-border)] bg-white">
-        <div className="ss-container py-20 sm:py-28">
+      <section className="ss-dev-rail border-b border-[var(--ss-border)]">
+        <div className="ss-container relative z-10 py-20 sm:py-28">
           <MotionReveal>
             <div className="ss-identity-line mb-6" />
+            <div className="mb-5 flex flex-wrap gap-2">
+              <span className="ss-dev-chip">
+                <strong>studio</strong> website development
+              </span>
+              <span className="ss-dev-chip">
+                <strong>signal</strong> SEO + AI
+              </span>
+            </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ss-ink-soft)]">
               ShelfSEO
             </p>

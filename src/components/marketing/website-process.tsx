@@ -2,14 +2,8 @@ import { websiteDeliveryProcess } from "@/lib/content/website-packages";
 
 export function WebsiteProcess({ compact = false }: { compact?: boolean }) {
   return (
-    <section
-      className={
-        compact
-          ? "border-y border-[var(--ss-border)] bg-white"
-          : "border-b border-[var(--ss-border)] bg-white"
-      }
-    >
-      <div className={compact ? "ss-container py-12" : "ss-container py-16"}>
+    <section className={compact ? "ss-dev-rail" : "ss-dev-rail border-b-0"}>
+      <div className={compact ? "ss-container relative z-10 py-12" : "ss-container relative z-10 py-16"}>
         <div className="max-w-2xl">
           <p className="ss-eyebrow">Website process</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight">
@@ -23,9 +17,9 @@ export function WebsiteProcess({ compact = false }: { compact?: boolean }) {
           {websiteDeliveryProcess.map((item, index) => (
             <li
               key={item.step}
-              className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-4"
+              className="rounded-xl border border-[var(--ss-border)] bg-white/90 p-4 backdrop-blur-sm"
             >
-              <p className="text-xs font-semibold text-[var(--ss-blue)]">
+              <p className="font-mono text-xs font-semibold text-[var(--ss-blue)]">
                 {String(index + 1).padStart(2, "0")}
               </p>
               <h3 className="mt-2 text-sm font-semibold tracking-tight">{item.step}</h3>

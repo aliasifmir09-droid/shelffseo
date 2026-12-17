@@ -13,6 +13,8 @@ type PageHeroProps = {
   note?: string;
   primaryCta?: Cta;
   secondaryCta?: Cta;
+  /** Developer / build terminal cue for website & product pages */
+  showBuildCue?: boolean;
   children?: ReactNode;
 };
 
@@ -26,6 +28,7 @@ export function PageHero({
   note,
   primaryCta,
   secondaryCta,
+  showBuildCue = false,
   children,
 }: PageHeroProps) {
   return (
@@ -64,6 +67,15 @@ export function PageHero({
             ) : null}
           </div>
         )}
+        {showBuildCue ? (
+          <div className="ss-dev-terminal" aria-hidden>
+            <div>
+              <span className="ss-dev-prompt">$</span> shelfseo build --seo --ai
+              <span className="ss-dev-cursor" />
+            </div>
+            <div className="ss-dev-muted">→ structure · crawl · measure · ship</div>
+          </div>
+        ) : null}
         {children}
       </div>
     </section>
