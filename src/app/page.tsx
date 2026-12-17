@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { VisibilityObservatory } from "@/components/marketing/visibility-observatory";
+import { IntentMarquee } from "@/components/marketing/intent-marquee";
 import { HomeServices } from "@/components/marketing/home-services";
 import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { company } from "@/lib/content/company";
@@ -86,6 +87,8 @@ export default function HomePage() {
         headline={company.heroHeadline}
         subheadline={company.heroSubheadline}
       />
+
+      <IntentMarquee />
 
       {/* Identity */}
       <section className="border-b border-[var(--ss-border)] bg-white">

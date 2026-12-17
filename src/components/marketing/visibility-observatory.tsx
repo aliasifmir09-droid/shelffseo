@@ -47,6 +47,21 @@ const liveSites = [
   },
 ];
 
+const particles = [
+  { left: "8%", top: "22%", size: 3, delay: "0s", dur: "11s" },
+  { left: "18%", top: "68%", size: 2, delay: "1s", dur: "14s" },
+  { left: "28%", top: "36%", size: 2.5, delay: "2.2s", dur: "12s" },
+  { left: "42%", top: "18%", size: 2, delay: "0.4s", dur: "15s" },
+  { left: "58%", top: "72%", size: 3, delay: "1.6s", dur: "13s" },
+  { left: "72%", top: "28%", size: 2, delay: "2.8s", dur: "16s" },
+  { left: "82%", top: "58%", size: 2.5, delay: "0.8s", dur: "12s" },
+  { left: "90%", top: "40%", size: 2, delay: "3.2s", dur: "14s" },
+  { left: "12%", top: "48%", size: 3, delay: "1.4s", dur: "17s" },
+  { left: "66%", top: "14%", size: 2, delay: "2s", dur: "11s" },
+  { left: "48%", top: "84%", size: 2.5, delay: "0.6s", dur: "15s" },
+  { left: "34%", top: "12%", size: 2, delay: "2.4s", dur: "13s" },
+];
+
 type Props = {
   headline: string;
   subheadline: string;
@@ -84,7 +99,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     setProgress(0);
     setBootIndex(0);
     const started = Date.now();
-    const duration = 2400;
+    const duration = 1800;
     const tick = window.setInterval(() => {
       const elapsed = Date.now() - started;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
@@ -126,6 +141,14 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, start]);
 
+  // Auto-start so visitors see the wow without hunting for a button
+  useEffect(() => {
+    if (phase !== "idle") return;
+    const delay = reducedMotion ? 400 : 1600;
+    const timer = window.setTimeout(() => start(), delay);
+    return () => window.clearTimeout(timer);
+  }, [phase, reducedMotion, start]);
+
   return (
     <section
       ref={stageRef}
@@ -135,6 +158,22 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     >
       <div className="ss-obs-grid absolute inset-0" aria-hidden />
       <div className="ss-obs-glow absolute inset-0" aria-hidden />
+      <div className="ss-obs-scan absolute inset-0" aria-hidden />
+      {particles.map((particle, index) => (
+        <span
+          key={index}
+          className="ss-particle absolute rounded-full bg-[#60A5FA]/80"
+          style={{
+            left: particle.left,
+            top: particle.top,
+            width: particle.size,
+            height: particle.size,
+            animationDelay: particle.delay,
+            animationDuration: particle.dur,
+          }}
+          aria-hidden
+        />
+      ))}
       <p className="ss-obs-wordmark pointer-events-none absolute inset-x-0 top-[18%] text-center" aria-hidden>
         SHELFSEO
       </p>
@@ -157,10 +196,10 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
             NYC · USA · Website · SEO · AI visibility
           </p>
-          <h1 className="mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="ss-obs-headline mt-5 text-[2.2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             {headline}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+          <p className="ss-obs-subhead mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
             {subheadline}
           </p>
         </div>
@@ -199,13 +238,15 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             <button
               type="button"
               onClick={start}
-              className={`ss-obs-core group relative z-10 ${phase !== "idle" ? "is-active" : ""}`}
+              className={`ss-obs-core group relative z-10 ${phase !== "idle" ? "is-active" : ""} ${phase === "live" ? "is-live" : ""}`}
               aria-label={phase === "idle" ? "Start visibility agent" : "Visibility agent active"}
               disabled={phase !== "idle"}
             >
               <span className="ss-obs-core-ring" aria-hidden />
               <span className="ss-obs-core-ring ss-obs-core-ring-2" aria-hidden />
+              <span className="ss-obs-core-ring ss-obs-core-ring-3" aria-hidden />
               <span className="ss-obs-core-orb" aria-hidden />
+              <span className="ss-obs-core-flare" aria-hidden />
               <span className="relative z-10 flex flex-col items-center px-4 text-center">
                 {phase === "idle" ? (
                   <>
