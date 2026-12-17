@@ -26,13 +26,10 @@ export function HeroMachineMount() {
           slot = document.createElement("div");
           slot.setAttribute("data-ss-hero-machine-slot", "true");
           slot.className = "ss-hero-machine-slot";
-          // Place after dual-pills if present, otherwise at top of hero copy.
-          const pills = container.querySelector(".ss-dual-pills");
-          if (pills?.parentElement === container) {
-            pills.insertAdjacentElement("afterend", slot);
-          } else {
-            container.insertBefore(slot, container.firstChild);
-          }
+          // Top of hero — above pills — so typing machine is visible first.
+          container.insertBefore(slot, container.firstChild);
+        } else if (slot !== container.firstElementChild) {
+          container.insertBefore(slot, container.firstChild);
         }
         next.push(slot);
       }
