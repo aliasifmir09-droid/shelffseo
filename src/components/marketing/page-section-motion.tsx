@@ -2,27 +2,22 @@
 
 import { useEffect } from "react";
 
-const TARGET =
-  "main#main-content section > .ss-container > h2, main#main-content section.ss-container > h2, main#main-content section > .ss-container > .max-w-2xl, main#main-content section.ss-container > .max-w-2xl, main#main-content section > .ss-container > p.mt-3, main#main-content section.ss-container > p.mt-3, main#main-content .ss-card, main#main-content section .grid > a, main#main-content section .grid > article, main#main-content section .grid > li, main#main-content section .space-y-2 > li, main#main-content section .space-y-4 > div";
+const SECTION_TARGET =
+  "main#main-content section > .ss-container > h2, main#main-content section.ss-container > h2, main#main-content section > .ss-container > .max-w-2xl, main#main-content section.ss-container > .max-w-2xl, main#main-content section > .ss-container > p, main#main-content section.ss-container > p, main#main-content .ss-card, main#main-content section .grid > a, main#main-content section .grid > article, main#main-content section .grid > li, main#main-content section .space-y-2 > li, main#main-content section .space-y-4 > div, main#main-content section ol > li, main#main-content section ul > li";
 
 /**
- * Soft scroll motion for marketing page words/cards — same language as home,
- * kept light. Text stays in the DOM; only opacity/transform animate.
+ * Scroll reveals for body copy/cards. Hero word motion is CSS (ss-hero-word)
+ * so it plays on first paint and is easy to see.
  */
 export function PageSectionMotion() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>(TARGET));
-    if (!nodes.length) return;
+    const sectionNodes = Array.from(
+      document.querySelectorAll<HTMLElement>(SECTION_TARGET),
+    ).filter((node) => !node.closest(".ss-page-hero"));
 
-    const prepared: HTMLElement[] = [];
-    for (const node of nodes) {
-      if (node.closest(".ss-page-hero")) continue;
-      if (node.closest(".ss-obs-stage, [data-no-section-motion]")) continue;
-      if (node.classList.contains("ss-reveal")) continue;
-      prepared.push(node);
-    }
+    const animated: HTMLElement[] = [];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -33,35 +28,25 @@ export function PageSectionMotion() {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
     );
 
-    const pending: HTMLElement[] = [];
-    let stagger = 0;
+    sectionNodes.forEach((node, index) => {
+      if (node.classList.contains("ss-reveal")) return;
+      // Mark first, then observe next frame so transition can run.
+      node.classList.add("ss-reveal");
+      node.style.setProperty("--ss-reveal-delay", `${(index % 6) * 60}ms`);
+      animated.push(node);
+    });
 
-    for (const node of prepared) {
-      const rect = node.getBoundingClientRect();
-      const mostlyVisible = rect.top < window.innerHeight * 0.42;
-
-      // Skip motion for content already clearly on screen (avoids hide→show flash).
-      if (mostlyVisible) continue;
-
-      node.style.setProperty("--ss-reveal-delay", `${(stagger % 5) * 50}ms`);
-      stagger += 1;
-      pending.push(node);
-    }
-
-    // Apply hidden state in one frame, then observe — reduces flash.
-    requestAnimationFrame(() => {
-      for (const node of pending) {
-        node.classList.add("ss-reveal");
-        observer.observe(node);
-      }
+    const frame = window.requestAnimationFrame(() => {
+      for (const node of animated) observer.observe(node);
     });
 
     return () => {
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
-      for (const node of pending) {
+      for (const node of animated) {
         node.classList.remove("ss-reveal", "ss-reveal-visible");
         node.style.removeProperty("--ss-reveal-delay");
       }
