@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LeadForm } from "@/components/marketing/lead-form";
+import { PageHero } from "@/components/marketing/page-hero";
 import type { ServiceItem } from "@/lib/content/types";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/site";
 
@@ -46,45 +47,34 @@ export function ServiceDetail({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b border-[var(--ss-border)] bg-white">
-        <div className="ss-container py-14 sm:py-18">
-          <p className="ss-eyebrow">{collectionLabel}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-[var(--ss-ink)] sm:text-5xl">
-            {service.name}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--ss-ink-soft)]">
-            {service.description}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={`/contact?service=${encodeURIComponent(service.name)}`}
-              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+      <PageHero
+        eyebrow={collectionLabel}
+        title={service.name}
+        description={service.description}
+        primaryCta={{
+          href: `/contact?service=${encodeURIComponent(service.name)}`,
+          label: "Request a quote",
+        }}
+        secondaryCta={{ href: "/audit", label: "Get a free audit" }}
+      >
+        <dl className="mt-10 grid gap-4 sm:grid-cols-3">
+          {[
+            ["Who it is for", service.whoFor],
+            ["Timeline", service.timeline],
+            ["Starting price", service.startingPrice],
+          ].map(([k, v]) => (
+            <div
+              key={k}
+              className="rounded-xl border border-white/12 bg-white/5 p-4"
             >
-              Request a quote
-            </Link>
-            <Link
-              href="/audit"
-              className="rounded-md border border-[var(--ss-border)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
-            >
-              Get a free audit
-            </Link>
-          </div>
-          <dl className="mt-10 grid gap-4 sm:grid-cols-3">
-            {[
-              ["Who it is for", service.whoFor],
-              ["Timeline", service.timeline],
-              ["Starting price", service.startingPrice],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-xl border border-[var(--ss-border)] p-4">
-                <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ss-ink-soft)]">
-                  {k}
-                </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-[var(--ss-ink)]">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-sky-200/70">
+                {k}
+              </dt>
+              <dd className="mt-2 text-sm leading-relaxed text-white/85">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageHero>
 
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

@@ -13,8 +13,13 @@ export const metadata: Metadata = pageMetadata({
 export default function PerformancePage() {
   return (
     <MarketingShell>
-      <section className="border-b border-[var(--ss-border)] bg-white">
+      <section className="ss-page-hero">
         <div className="ss-container py-14">
+        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+          <span className="font-mono text-[10px] text-white/35">×</span>
+          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+        </div>
           <p className="ss-eyebrow">Performance</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             Fast, responsive sites that support SEO and conversion

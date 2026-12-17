@@ -18,17 +18,17 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="ss-site-header relative sticky top-0 z-50 border-b border-[var(--ss-border)] bg-white/95 backdrop-blur-md supports-[backdrop-filter]:bg-white/85">
+    <header className="ss-site-header ss-site-header-digital relative sticky top-0 z-50 border-b border-white/10 bg-[var(--ss-near-black)]/95 backdrop-blur-md">
       <div className="ss-container flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
-        <BrandLogo size="sm" className="sm:hidden" />
-        <BrandLogo size="md" className="hidden sm:inline-flex" />
+        <BrandLogo size="sm" tone="dark" className="sm:hidden" />
+        <BrandLogo size="md" tone="dark" className="hidden sm:inline-flex" />
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {primaryNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[var(--ss-ink-soft)] hover:bg-[var(--ss-muted)] hover:text-[var(--ss-ink)]"
+              className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-white/65 hover:bg-white/5 hover:text-white"
             >
               {item.label}
             </Link>
@@ -38,26 +38,26 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <Link
             href={headerCtas.primary.href}
-            className="hidden h-10 items-center rounded-md bg-[var(--ss-blue)] px-3 text-[13px] font-semibold text-white hover:bg-[var(--ss-blue-dark)] sm:inline-flex lg:hidden"
+            className="hidden h-10 items-center rounded-md bg-white px-3 text-[13px] font-semibold text-[var(--ss-near-black)] hover:bg-white/90 sm:inline-flex lg:hidden"
           >
             Analyze
           </Link>
           <div className="hidden items-center gap-2 lg:flex">
             <Link
               href={headerCtas.tertiary.href}
-              className="rounded-md px-3 py-2 text-[13px] font-medium text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+              className="rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white"
             >
               {headerCtas.tertiary.label}
             </Link>
             <Link
               href={headerCtas.secondary.href}
-              className="rounded-md border border-[var(--ss-border)] bg-white px-3 py-2 text-[13px] font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+              className="rounded-md border border-white/15 bg-white/5 px-3 py-2 text-[13px] font-semibold text-white hover:bg-white/10"
             >
               {headerCtas.secondary.label}
             </Link>
             <Link
               href={headerCtas.primary.href}
-              className="rounded-md bg-[var(--ss-blue)] px-3 py-2 text-[13px] font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+              className="rounded-md bg-white px-3 py-2 text-[13px] font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
             >
               {headerCtas.primary.label}
             </Link>
@@ -65,7 +65,7 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[var(--ss-border)] xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/15 text-white xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -79,7 +79,7 @@ export function SiteHeader() {
       <div
         id="mobile-nav"
         className={cn(
-          "fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto border-t border-[var(--ss-border)] bg-white sm:top-16 xl:hidden",
+          "fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto border-t border-white/10 bg-[var(--ss-near-black)] sm:top-16 xl:hidden",
           open ? "block" : "hidden",
         )}
       >
@@ -87,7 +87,7 @@ export function SiteHeader() {
           <Link
             href={headerCtas.primary.href}
             onClick={() => setOpen(false)}
-            className="mb-3 flex h-12 items-center justify-center rounded-md bg-[var(--ss-blue)] text-sm font-semibold text-white sm:hidden"
+            className="mb-3 flex h-12 items-center justify-center rounded-md bg-white text-sm font-semibold text-[var(--ss-near-black)] sm:hidden"
           >
             {headerCtas.primary.label}
           </Link>
@@ -96,7 +96,7 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-12 items-center rounded-md px-3 text-base font-medium text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+              className="flex min-h-12 items-center rounded-md px-3 text-base font-medium text-white hover:bg-white/5"
             >
               {item.label}
             </Link>
@@ -105,14 +105,14 @@ export function SiteHeader() {
             <Link
               href={headerCtas.secondary.href}
               onClick={() => setOpen(false)}
-              className="flex h-12 items-center justify-center rounded-md border border-[var(--ss-border)] text-sm font-semibold"
+              className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
             >
               {headerCtas.secondary.label}
             </Link>
             <Link
               href={headerCtas.tertiary.href}
               onClick={() => setOpen(false)}
-              className="flex h-12 items-center justify-center rounded-md border border-[var(--ss-border)] text-sm font-semibold"
+              className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
             >
               Starter from $1,000
             </Link>

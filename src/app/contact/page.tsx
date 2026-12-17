@@ -17,8 +17,13 @@ export const metadata: Metadata = pageMetadata({
 export default function ContactPage() {
   return (
     <MarketingShell>
-      <section className="border-b border-[var(--ss-border)] bg-white">
+      <section className="ss-page-hero">
         <div className="ss-container py-14">
+        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+          <span className="font-mono text-[10px] text-white/35">×</span>
+          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+        </div>
           <p className="ss-eyebrow">Contact</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             Tell us what you need — book or send a project brief
@@ -30,25 +35,25 @@ export default function ContactPage() {
             {companyContact.responseTime}
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            <Link href="#book" className="font-semibold text-[var(--ss-teal)]">
+            <Link href="#book" className="font-semibold text-teal-300">
               {hasLiveCalendar() ? "Book instantly" : "Book a consultation"}
             </Link>
-            <span className="text-[var(--ss-ink-soft)]">·</span>
-            <Link href="#website-seo-form" className="font-semibold text-[var(--ss-blue)]">
+            <span className="text-white/35">·</span>
+            <Link href="#website-seo-form" className="font-semibold text-sky-300">
               Website & SEO form
             </Link>
-            <span className="text-[var(--ss-ink-soft)]">·</span>
-            <Link href="#corporate-form" className="font-semibold text-[var(--ss-navy)]">
+            <span className="text-white/35">·</span>
+            <Link href="#corporate-form" className="font-semibold text-white/85">
               Corporate growth form
             </Link>
-            <span className="text-[var(--ss-ink-soft)]">·</span>
-            <a href={`mailto:${companyContact.email}`} className="text-[var(--ss-ink-soft)]">
+            <span className="text-white/35">·</span>
+            <a href={`mailto:${companyContact.email}`} className="text-white/55">
               {companyContact.email}
             </a>
             {hasLivePhone() ? (
               <>
-                <span className="text-[var(--ss-ink-soft)]">·</span>
-                <a href={companyContact.phoneHref} className="font-semibold text-[var(--ss-ink)]">
+                <span className="text-white/35">·</span>
+                <a href={companyContact.phoneHref} className="font-semibold text-white">
                   {companyContact.phone}
                 </a>
               </>

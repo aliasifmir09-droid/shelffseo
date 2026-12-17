@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LeadForm } from "@/components/marketing/lead-form";
+import { PageHero } from "@/components/marketing/page-hero";
 import { breadcrumbJsonLd } from "@/lib/seo/site";
 
 export type GuideSection = {
@@ -49,29 +50,13 @@ export function MarketingGuide({ page }: { page: GuidePageContent }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b border-[var(--ss-border)] bg-white">
-        <div className="ss-container py-14">
-          <p className="ss-eyebrow">{page.eyebrow}</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            {page.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">{page.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href={page.cta.href}
-              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              {page.cta.label}
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
-            >
-              Contact ShelfSEO
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={page.eyebrow}
+        title={page.title}
+        description={page.description}
+        primaryCta={{ href: page.cta.href, label: page.cta.label }}
+        secondaryCta={{ href: "/contact", label: "Contact ShelfSEO" }}
+      />
 
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-10">
@@ -82,7 +67,7 @@ export function MarketingGuide({ page }: { page: GuidePageContent }) {
               ["Solution", page.solution],
               ["Scope / pricing", page.scope],
             ].map(([label, body]) => (
-              <div key={label} className="rounded-xl border border-[var(--ss-border)] bg-white p-5">
+              <div key={label} className="ss-card rounded-xl border border-[var(--ss-border)] bg-white p-5">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
                   {label}
                 </h2>

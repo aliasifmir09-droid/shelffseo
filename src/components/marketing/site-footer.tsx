@@ -18,32 +18,32 @@ const legalLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-[var(--ss-border)] bg-white">
+    <footer className="ss-site-footer-digital mt-auto">
       <div className="ss-container grid gap-8 py-10 sm:gap-10 sm:py-14 md:grid-cols-[1.25fr_repeat(3,1fr)]">
         <div>
-          <BrandLogo size="md" />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+          <BrandLogo size="md" tone="dark" />
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
             {company.footerMessage}
           </p>
-          <p className="mt-3 text-sm font-medium text-[var(--ss-ink)]">
+          <p className="mt-3 text-sm font-medium text-white/85">
             Websites + SEO + Apps · Serving businesses nationwide.
           </p>
-          <div className="mt-5 space-y-1 text-sm text-[var(--ss-ink-soft)]">
+          <div className="mt-5 space-y-1 text-sm text-white/55">
             <p>
-              <a className="hover:text-[var(--ss-ink)]" href={`mailto:${companyContact.email}`}>
+              <a className="hover:text-white" href={`mailto:${companyContact.email}`}>
                 {companyContact.email}
               </a>
             </p>
             {hasLivePhone() ? (
               <p>
-                <a className="hover:text-[var(--ss-ink)]" href={companyContact.phoneHref}>
+                <a className="hover:text-white" href={companyContact.phoneHref}>
                   {companyContact.phone}
                 </a>
               </p>
             ) : (
               <p>
                 Prefer email or the{" "}
-                <Link href="/contact" className="hover:text-[var(--ss-ink)]">
+                <Link href="/contact" className="hover:text-white">
                   contact form
                 </Link>
               </p>
@@ -57,7 +57,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:contents">
           {footerColumns.map((col) => (
             <div key={col.title}>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200/70">
                 {col.title}
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -65,7 +65,7 @@ export function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-10 items-center text-sm text-[var(--ss-ink)] hover:text-[var(--ss-blue)] md:min-h-0"
+                      className="inline-flex min-h-10 items-center text-sm text-white/75 hover:text-white md:min-h-0"
                     >
                       {link.label}
                     </Link>
@@ -76,8 +76,8 @@ export function SiteFooter() {
           ))}
         </div>
       </div>
-      <div className="border-t border-[var(--ss-border)] bg-[var(--ss-bg)]">
-        <div className="ss-container flex flex-col gap-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-[var(--ss-ink-soft)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="border-t border-white/10 bg-black/25">
+        <div className="ss-container flex flex-col gap-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-white/45 lg:flex-row lg:items-center lg:justify-between">
           <p>© 2026 ShelfSEO. All rights reserved.</p>
           <nav
             className="flex flex-wrap items-center gap-x-4 gap-y-2"
@@ -87,7 +87,7 @@ export function SiteFooter() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-10 items-center hover:text-[var(--ss-ink)] lg:min-h-0"
+                className="inline-flex min-h-10 items-center hover:text-white lg:min-h-0"
               >
                 {link.label}
               </Link>
@@ -95,12 +95,12 @@ export function SiteFooter() {
             <button
               type="button"
               onClick={() => openCookiePreferences()}
-              className="inline-flex min-h-10 items-center hover:text-[var(--ss-ink)] lg:min-h-0"
+              className="inline-flex min-h-10 items-center hover:text-white lg:min-h-0"
             >
               Cookie settings
             </button>
           </nav>
-          <p className="font-medium text-[var(--ss-ink)]">
+          <p className="font-medium text-teal-200/80">
             Detected → recommended → in progress → verified
           </p>
         </div>

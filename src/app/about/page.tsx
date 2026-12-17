@@ -13,8 +13,13 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <MarketingShell>
-      <section className="border-b border-[var(--ss-border)] bg-white">
+      <section className="ss-page-hero">
         <div className="ss-container max-w-3xl py-14">
+        <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+          <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+          <span className="font-mono text-[10px] text-white/35">×</span>
+          <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+        </div>
           <p className="ss-eyebrow">About</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight">
             {company.positioning}
