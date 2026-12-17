@@ -1,18 +1,21 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Link from "next/link";
 
 /**
- * Semrush-style free site checker promo — paste URL → problem scan.
+ * Free SEO report promo — paste URL → problem scan.
+ * Powered by ShelfSEO toolkit + live SEO API when secrets are bound.
  */
 export function SiteCheckBand({
   id = "free-site-check",
   compact = false,
+  toolCount = 98,
 }: {
   id?: string;
   compact?: boolean;
+  toolCount?: number;
 }) {
   const router = useRouter();
   const [url, setUrl] = useState("");
@@ -49,26 +52,26 @@ export function SiteCheckBand({
         }
       >
         <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
-          <span className="ss-dual-pill ss-dual-pill-seo">Free check</span>
+          <span className="ss-dual-pill ss-dual-pill-seo">Free report</span>
           <span className="font-mono text-[10px] text-white/35">×</span>
-          <span className="ss-dual-pill ss-dual-pill-ai">Like Semrush</span>
+          <span className="ss-dual-pill ss-dual-pill-ai">{toolCount} tools</span>
         </div>
-        <p className="ss-page-hero-eyebrow">Website problem scanner</p>
+        <p className="ss-page-hero-eyebrow">Free SEO report · SEO API integrated</p>
         <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Paste your website. See the SEO problems holding you back.
+          Get a free SEO report for your website
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65">
-          Free site check — the same path customers use on tools like Semrush: enter a URL, get
-          clear issues, then talk to ShelfSEO about fixes. Sample/demo scans are labeled when live
-          data keys are not connected.
+          Paste your URL. ShelfSEO runs a site check powered by our {toolCount}-tool SEO toolkit
+          and live SEO API (when connected) — so customers see problems the same way they would in
+          Semrush-style tools, then we help fix them.
         </p>
 
         <div className="mt-8 flex max-w-3xl flex-col gap-3 sm:flex-row">
-          <label className="sr-only" htmlFor="site-check-url">
-            Website URL to check
+          <label className="sr-only" htmlFor={`${id}-url`}>
+            Website URL for free SEO report
           </label>
           <input
-            id="site-check-url"
+            id={`${id}-url`}
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
@@ -83,26 +86,30 @@ export function SiteCheckBand({
             onClick={runCheck}
             className="ss-cta ss-cta-solid inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-white px-6 text-sm font-semibold text-[var(--ss-near-black)]"
           >
-            Check my website
+            Get free report
           </button>
         </div>
 
         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
-          <li>Titles &amp; meta</li>
+          <li>On-page SEO</li>
           <li>Technical signals</li>
-          <li>Mobile / speed clues</li>
           <li>Schema gaps</li>
           <li>AI search readiness</li>
+          <li>{toolCount} toolkit</li>
         </ul>
 
         <p className="mt-5 text-sm text-white/45">
-          Prefer a guided review?{" "}
-          <Link href="/audit" className="font-semibold text-sky-300 hover:text-sky-200">
-            Request an SEO audit
-          </Link>{" "}
-          or{" "}
+          Explore the full toolkit on{" "}
+          <Link href="/tools" className="font-semibold text-sky-300 hover:text-sky-200">
+            /tools
+          </Link>
+          , see a{" "}
           <Link href="/sample-report" className="font-semibold text-sky-300 hover:text-sky-200">
-            view a sample report
+            sample report
+          </Link>
+          , or{" "}
+          <Link href="/audit" className="font-semibold text-sky-300 hover:text-sky-200">
+            request a specialist audit
           </Link>
           .
         </p>

@@ -9,7 +9,10 @@ import { HomeServices } from "@/components/marketing/home-services";
 import { MotionReveal } from "@/components/marketing/motion-reveal";
 import { company } from "@/lib/content/company";
 import { caseStudies, getCaseStudy } from "@/lib/content/case-studies";
+import { toolCount } from "@/lib/tools/catalog";
 import { pageMetadata } from "@/lib/seo/site";
+
+const toolkitCount = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
@@ -91,8 +94,8 @@ export default function HomePage() {
 
       <IntentMarquee />
 
-      {/* Semrush-style free site checker — paste URL → problems */}
-      <SiteCheckBand />
+      {/* Free SEO report — toolkit + SEO API */}
+      <SiteCheckBand toolCount={toolkitCount} />
 
       {/* Geo ranking markets — NYC · New York · Nationwide */}
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)]">
@@ -472,7 +475,7 @@ export default function HomePage() {
               href="/free-url-test"
               className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Free site check
+              Free SEO report
             </Link>
             <Link
               href="/websites/starter"

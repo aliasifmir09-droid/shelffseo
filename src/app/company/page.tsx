@@ -53,7 +53,7 @@ export default function CompanyIndexPage() {
               href="/audit"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Free SEO check
+              Free SEO report
             </Link>
           </div>
         </div>

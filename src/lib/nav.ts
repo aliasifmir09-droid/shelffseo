@@ -8,20 +8,20 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { href: "/websites", label: "Websites", description: "Starter to corporate sites" },
   { href: "/seo", label: "SEO", description: "Audits, local, national, AI visibility" },
+  { href: "/tools", label: "Tools", description: "SEO toolkit and free report" },
   {
     href: "/mobile-app-development",
     label: "Apps",
     description: "Mobile apps and digital products",
   },
   { href: "/portfolio", label: "Work", description: "Portfolio and case studies" },
-  { href: "/about", label: "About", description: "Who we are" },
   { href: "/contact", label: "Contact", description: "Start a project" },
 ];
 
 export const headerCtas = {
-  primary: { href: "/free-url-test", label: "Free site check" },
+  primary: { href: "/free-url-test", label: "Free SEO report" },
   secondary: { href: "/websites/starter", label: "Start a website" },
-  tertiary: { href: "/audit", label: "SEO audit" },
+  tertiary: { href: "/tools", label: "SEO tools" },
 } as const;
 
 /** Product / customer dashboard navigation. */
@@ -58,7 +58,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/websites", label: "Websites" },
       { href: "/websites/starter", label: "Starter from $1,000" },
       { href: "/seo", label: "SEO services" },
-      { href: "/free-url-test", label: "Free site check" },
+      { href: "/free-url-test", label: "Free SEO report" },
+      { href: "/tools", label: "SEO toolkit" },
       { href: "/seo/local-seo", label: "Local SEO" },
       { href: "/national-seo", label: "National SEO" },
       { href: "/ai-search-visibility", label: "AI search visibility" },

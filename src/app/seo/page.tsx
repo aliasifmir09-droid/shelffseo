@@ -90,7 +90,7 @@ export default function Page() {
               href="/free-url-test"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Free site check
+              Free SEO report
             </Link>
             <Link
               href="/audit"

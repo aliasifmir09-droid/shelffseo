@@ -531,7 +531,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               href="/free-url-test"
               className="ss-cta ss-cta-solid inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Check my website
+              Free SEO report
             </Link>
             <Link
               href="/websites/starter"

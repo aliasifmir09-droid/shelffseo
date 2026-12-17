@@ -191,15 +191,16 @@ export function FreeUrlTest() {
     <div className="space-y-5">
         <div className="rounded-2xl border border-[#E8EAF2] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-6">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#008CA3]">
-          Free store check · digital tools
+          Free SEO report · toolkit + SEO API
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#0B1220]">
-          Free store check: see what&apos;s costing you traffic
+          Free SEO report for your website
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
-          Paste your store URL to see what&apos;s blocking search engines and AI
-          shopping agents—in plain English. Subscribe to unlock step-by-step
-          fixes, developer briefs, and code patches.
+          Paste your URL. We run a site check powered by ShelfSEO&apos;s SEO
+          toolkit and live SEO API (when connected) — so you see on-page,
+          technical, schema, and AI-search problems in plain English. Subscribe
+          to unlock step-by-step fixes and code patches.
         </p>
 
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -219,7 +220,7 @@ export function FreeUrlTest() {
             onClick={() => runFreeScan()}
             disabled={busy}
           >
-            {busy ? "Checking…" : "Run free URL test"}
+            {busy ? "Checking…" : "Get free SEO report"}
           </Button>
         </div>
         </div>
