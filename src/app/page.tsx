@@ -472,7 +472,7 @@ export default function HomePage() {
           </MotionReveal>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/free-url-test"
+              href="/free-seo-report"
               className="ss-cta ss-cta-solid inline-flex h-12 items-center rounded-md bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Free SEO report

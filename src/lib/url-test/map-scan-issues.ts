@@ -70,6 +70,18 @@ function previewFor(id: string): string {
   return FIX_PREVIEW[id] || "Unlock the guided AI fix for this issue…";
 }
 
+export type ReportSeverity = "error" | "warning" | "notice";
+
+function toReportSeverity(
+  severity: "critical" | "high" | "medium" | "low" | string,
+  status?: string,
+): ReportSeverity {
+  if (status === "warn") return "warning";
+  if (severity === "critical" || severity === "high") return "error";
+  if (severity === "medium") return "warning";
+  return "notice";
+}
+
 /** Build free-vs-subscribe scan issues from agent readiness (+ optional SEO). */
 export function mapScanIssues(input: {
   agentReady?: AgentReadinessReport | null;
@@ -89,6 +101,7 @@ export function mapScanIssues(input: {
         aiFixPreview: previewFor(check.id),
         unlockedFixText: copy.merchantAction,
         unlockedDevNote: `${check.recommendedFix} Evidence: ${check.evidence}`,
+        severity: toReportSeverity(check.severity, check.status),
       });
     }
   }
@@ -115,6 +128,7 @@ export function mapScanIssues(input: {
         aiFixPreview: previewFor(issue.id),
         unlockedFixText: `Follow ShelfSEO’s guided fix for “${issue.title}” using live product props only—never invent price, SKU, or inventory.`,
         unlockedDevNote: `SEO/GEO issue ${issue.id} (${issue.severity}). Open ShelfSEO workspace patches after subscribe.`,
+        severity: toReportSeverity(issue.severity),
       });
     }
   }

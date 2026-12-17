@@ -9,6 +9,8 @@ export default function robots(): MetadataRoute.Robots {
         "/",
         "/audit",
         "/free-url-test",
+        "/free-seo-report",
+        "/free-seo-checker",
         "/tools",
         "/websites/starter",
         "/contact",

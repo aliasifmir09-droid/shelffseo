@@ -22,7 +22,7 @@ function ToolsHubBody() {
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
-          href="/free-url-test"
+          href="/free-seo-report"
           className="inline-flex h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
         >
           Get free SEO report

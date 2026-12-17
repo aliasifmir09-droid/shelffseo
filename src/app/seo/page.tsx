@@ -87,7 +87,7 @@ export default function Page() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/free-url-test"
+              href="/free-seo-report"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
               Free SEO report

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { PageHero } from "@/components/marketing/page-hero";
+import { FreeReportSeoBody } from "@/components/url-test/free-report-seo-body";
 import { FreeUrlTest } from "@/components/url-test/free-url-test";
+import { freeReportSlogans } from "@/lib/marketing/slogans";
 import { toolCount } from "@/lib/tools/catalog";
 import { pageMetadata } from "@/lib/seo/site";
 
@@ -10,19 +12,19 @@ const count = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-url-test",
-  title: "Free SEO report — check your website with our toolkit",
-  description: `Paste your website URL for a free SEO report. Powered by ShelfSEO’s ${count}-tool SEO toolkit and live SEO API — see problems, then get help fixing them.`,
+  title: "Free SEO Report & Website SEO Checker (No Signup)",
+  description: `Free SEO checker and website SEO report — paste your URL for a score, errors, warnings, and notices. ${count}-tool toolkit + live SEO API. Then get website development or SEO fixes from ShelfSEO — not another software subscription.`,
 });
 
 export default function FreeUrlTestPage() {
   return (
     <MarketingShell>
       <PageHero
-        eyebrow={`Free SEO report · ${count} tools`}
-        title="Paste your URL. Get a free SEO report."
-        description={`Like Semrush-style site checks: enter your website, get clear findings from ShelfSEO’s ${count}-tool toolkit and live SEO API, then talk to us about fixes.`}
-        primaryCta={{ href: "#site-checker", label: "Run free report" }}
-        secondaryCta={{ href: "/tools", label: `Browse ${count} tools` }}
+        eyebrow={`Free SEO checker · ${count} tools`}
+        title={freeReportSlogans.hero}
+        description={freeReportSlogans.support}
+        primaryCta={{ href: "#site-checker", label: "Run free SEO report" }}
+        secondaryCta={{ href: "/websites/starter", label: "Starter website" }}
       />
       <section id="site-checker" className="ss-container scroll-mt-24 py-10 sm:py-14">
         <Suspense
@@ -35,6 +37,7 @@ export default function FreeUrlTestPage() {
           <FreeUrlTest />
         </Suspense>
       </section>
+      <FreeReportSeoBody />
     </MarketingShell>
   );
 }

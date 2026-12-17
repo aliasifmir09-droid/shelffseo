@@ -528,7 +528,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="/free-url-test"
+              href="/free-seo-report"
               className="ss-cta ss-cta-solid inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Free SEO report
