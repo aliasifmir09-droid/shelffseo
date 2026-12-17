@@ -1,0 +1,159 @@
+/** Resend email helper — sample/log fallback when secrets are unset. */
+
+export type LeadMailPayload = {
+  intent: string;
+  path: string;
+  name: string;
+  company: string;
+  email: string;
+  phone: string;
+  website?: string;
+  cityState?: string;
+  service?: string;
+  businessType?: string;
+  budget?: string;
+  timeline?: string;
+  consultation?: string;
+  buyerIntent?: string;
+  message?: string;
+};
+
+export function hasResendSecrets(): boolean {
+  return Boolean(process.env.RESEND_API_KEY);
+}
+
+function fromAddress(): string {
+  return (
+    process.env.RESEND_FROM_EMAIL ||
+    process.env.NEXT_PUBLIC_BUSINESS_EMAIL ||
+    "ShelfSEO <onboarding@resend.dev>"
+  );
+}
+
+function notifyAddress(): string {
+  return (
+    process.env.LEADS_NOTIFY_EMAIL ||
+    process.env.NEXT_PUBLIC_BUSINESS_EMAIL ||
+    "hello@shelfseo.com"
+  );
+}
+
+function formatLeadHtml(lead: LeadMailPayload): string {
+  const rows = [
+    ["Intent", lead.intent],
+    ["Path", lead.path],
+    ["Name", lead.name],
+    ["Company", lead.company],
+    ["Email", lead.email],
+    ["Phone", lead.phone],
+    ["Website", lead.website || "—"],
+    ["City / state", lead.cityState || "—"],
+    ["Service", lead.service || "—"],
+    ["Business type", lead.businessType || "—"],
+    ["Budget", lead.budget || "—"],
+    ["Timeline", lead.timeline || "—"],
+    ["Consultation", lead.consultation || "—"],
+    ["Buyer intent", lead.buyerIntent || "—"],
+    ["Message", lead.message || "—"],
+  ];
+  return `
+    <div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5;color:#0B1220">
+      <h1 style="font-size:18px;margin:0 0 12px">New ShelfSEO lead</h1>
+      <table style="border-collapse:collapse;width:100%;max-width:640px">
+        ${rows
+          .map(
+            ([k, v]) =>
+              `<tr><td style="padding:6px 8px;border-bottom:1px solid #E6EDF7;font-weight:600;width:140px">${k}</td><td style="padding:6px 8px;border-bottom:1px solid #E6EDF7">${String(v).replace(/</g, "&lt;")}</td></tr>`,
+          )
+          .join("")}
+      </table>
+      <p style="margin-top:16px;font-size:12px;color:#4A5B73">Sent via Resend · ShelfSEO lead inbox</p>
+    </div>
+  `;
+}
+
+function formatLeadText(lead: LeadMailPayload): string {
+  return [
+    `New ShelfSEO lead`,
+    `Intent: ${lead.intent}`,
+    `Path: ${lead.path}`,
+    `Name: ${lead.name}`,
+    `Company: ${lead.company}`,
+    `Email: ${lead.email}`,
+    `Phone: ${lead.phone}`,
+    `Website: ${lead.website || "—"}`,
+    `City/state: ${lead.cityState || "—"}`,
+    `Service: ${lead.service || "—"}`,
+    `Business type: ${lead.businessType || "—"}`,
+    `Budget: ${lead.budget || "—"}`,
+    `Timeline: ${lead.timeline || "—"}`,
+    `Message: ${lead.message || "—"}`,
+  ].join("\n");
+}
+
+export async function sendLeadNotification(
+  lead: LeadMailPayload,
+): Promise<{ mode: "live" | "sample"; id?: string; error?: string }> {
+  if (!hasResendSecrets()) {
+    console.info("[lead:email:sample]", {
+      to: notifyAddress(),
+      from: fromAddress(),
+      subject: `New lead · ${lead.company || lead.name} · ${lead.intent}`,
+      preview: formatLeadText(lead).slice(0, 500),
+    });
+    return { mode: "sample" };
+  }
+
+  try {
+    const { Resend } = await import("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const subject = `New lead · ${lead.company || lead.name} · ${lead.intent}`;
+    const result = await resend.emails.send({
+      from: fromAddress(),
+      to: [notifyAddress()],
+      replyTo: lead.email,
+      subject,
+      html: formatLeadHtml(lead),
+      text: formatLeadText(lead),
+    });
+
+    if (result.error) {
+      console.error("[lead:email:error]", result.error);
+      return { mode: "sample", error: result.error.message };
+    }
+
+    return { mode: "live", id: result.data?.id };
+  } catch (err) {
+    console.error("[lead:email:exception]", err);
+    return {
+      mode: "sample",
+      error: err instanceof Error ? err.message : "Resend send failed",
+    };
+  }
+}
+
+/** Optional confirmation to the submitter — only when live Resend is configured. */
+export async function sendLeadConfirmation(
+  lead: LeadMailPayload,
+): Promise<void> {
+  if (!hasResendSecrets()) return;
+  try {
+    const { Resend } = await import("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    await resend.emails.send({
+      from: fromAddress(),
+      to: [lead.email],
+      subject: "We received your ShelfSEO request",
+      text: [
+        `Hi ${lead.name},`,
+        ``,
+        `Thanks for contacting ShelfSEO. We received your request (${lead.intent}).`,
+        `A specialist will follow up within one business day.`,
+        ``,
+        `— ShelfSEO · Jackson Heights, NY · (917) 460-5550`,
+      ].join("\n"),
+    });
+  } catch (err) {
+    console.error("[lead:confirm:error]", err);
+  }
+}

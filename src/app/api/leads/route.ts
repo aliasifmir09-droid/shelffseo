@@ -1,4 +1,10 @@
 import { NextResponse } from "next/server";
+import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
+import { checkRateLimit } from "@/lib/server/rate-limit";
+import {
+  sendLeadConfirmation,
+  sendLeadNotification,
+} from "@/lib/server/resend-mail";
 
 type LeadBody = {
   intent?: string;
@@ -21,21 +27,20 @@ type LeadBody = {
   company_website?: string;
 };
 
-function refuseCrossSite(request: Request) {
-  const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin" && site !== "none") {
-    return true;
-  }
-  return false;
-}
-
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export async function POST(request: Request) {
-  if (refuseCrossSite(request)) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const blocked = refuseCrossSiteWrite(request);
+  if (blocked) return blocked;
+
+  const ip = clientIp(request);
+  if (!checkRateLimit(`leads:${ip}`, 8)) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded. Try again later." },
+      { status: 429 },
+    );
   }
 
   let body: LeadBody;
@@ -58,7 +63,14 @@ export async function POST(request: Request) {
   const isAuditGate = body.path === "audit-gate";
 
   if (isAuditGate) {
-    const auditRequired = ["name", "company", "email", "phone", "website", "message"] as const;
+    const auditRequired = [
+      "name",
+      "company",
+      "email",
+      "phone",
+      "website",
+      "message",
+    ] as const;
     for (const key of auditRequired) {
       if (!body[key] || String(body[key]).trim().length < 1) {
         return NextResponse.json({ error: `Missing ${key}` }, { status: 400 });
@@ -92,31 +104,50 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid email" }, { status: 400 });
   }
 
-  // Sample mode until CRM/email secrets are bound.
-  console.info("[lead]", {
+  const lead = {
     intent: body.intent ?? "general",
     path: body.path ?? "general",
     buyerIntent: body.buyerIntent ?? "",
-    name: body.name,
-    company: body.company,
-    email: body.email,
-    phone: body.phone,
+    name: String(body.name),
+    company: String(body.company),
+    email: String(body.email),
+    phone: String(body.phone),
     website: body.website ?? "",
-    cityState: location,
+    cityState: String(location),
     service: body.service ?? "",
     businessType: body.businessType ?? "",
     budget: body.budget ?? "",
     timeline: body.timeline ?? "",
     consultation: body.consultation ?? "",
     message: body.message ?? "",
+  };
+
+  console.info("[lead]", {
+    ...lead,
     consent: true,
     receivedAt: new Date().toISOString(),
   });
 
+  const mailed = await sendLeadNotification(lead);
+  if (mailed.mode === "live") {
+    void sendLeadConfirmation(lead);
+  }
+
   return NextResponse.json({
     ok: true,
-    mode: "sample",
-    message: "Lead received. A specialist will follow up within one business day.",
+    mode: mailed.mode,
+    message:
+      mailed.mode === "live"
+        ? "Lead emailed to ShelfSEO. A specialist will follow up within one business day."
+        : "Lead received (email sample mode until Resend secrets are set). A specialist will follow up within one business day.",
     thankYouPath: "/thank-you",
+    emailId: mailed.id,
+  });
+}
+
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    hint: "POST lead JSON → notifies ShelfSEO via Resend when RESEND_API_KEY is bound.",
   });
 }

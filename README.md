@@ -37,7 +37,21 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 ## Lead capture
 
-`POST /api/leads` requires consent, validates email, honeypot-filters spam, and logs inquiries in sample mode until CRM or email secrets are bound. Successful form submits route to `/thank-you`. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
+`POST /api/leads` requires consent, validates email, honeypot-filters spam, rate-limits by IP, and emails ShelfSEO via Resend when secrets are bound. Without Resend, leads still save to server logs in sample mode. Successful form submits route to `/thank-you`. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
+
+When Resend is live, each lead also gets a short confirmation email (reply-to set to the lead).
+
+## Email (Resend)
+
+Bind these app secrets (Apps → App Secrets). Do not paste keys into chat.
+
+| Secret | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | API key from [resend.com/api-keys](https://resend.com/api-keys) |
+| `RESEND_FROM_EMAIL` | Verified sender, e.g. `ShelfSEO <hello@yourdomain.com>` (use `onboarding@resend.dev` only for tests) |
+| `LEADS_NOTIFY_EMAIL` | Inbox that receives new leads (defaults to `hello@shelfseo.com`) |
+
+Until these are set, forms still work and return `mode: "sample"`.
 
 ## Acquisition setup
 
@@ -47,6 +61,7 @@ Set these in Vercel / `.env` when ready (see `.env.example`):
 - `NEXT_PUBLIC_BUSINESS_PHONE` — real business phone only (no placeholders)
 - `NEXT_PUBLIC_BUSINESS_ADDRESS` — optional HQ / service-area line
 - `NEXT_PUBLIC_RESPONSE_TIME` — defaults to one business day
+- `RESEND_API_KEY` / `RESEND_FROM_EMAIL` / `LEADS_NOTIFY_EMAIL` — lead email (see above)
 
 ## Brand logo
 
