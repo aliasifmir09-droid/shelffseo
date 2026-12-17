@@ -23,11 +23,14 @@ export function hasResendSecrets(): boolean {
 }
 
 function fromAddress(): string {
-  return (
+  // Prefer an address on the verified shelfseo.com domain (Resend rejects
+  // onboarding@resend.dev once you need to notify non-account inboxes).
+  const configured =
     process.env.RESEND_FROM_EMAIL ||
     process.env.NEXT_PUBLIC_BUSINESS_EMAIL ||
-    "ShelfSEO <onboarding@resend.dev>"
-  );
+    "hello@shelfseo.com";
+  if (configured.includes("<")) return configured;
+  return `ShelfSEO <${configured}>`;
 }
 
 function notifyAddress(): string {
