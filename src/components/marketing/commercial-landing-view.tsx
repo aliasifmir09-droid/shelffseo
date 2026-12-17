@@ -1,0 +1,157 @@
+import Link from "next/link";
+import { CallRequestForm } from "@/components/marketing/call-request-form";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
+import type { CommercialLanding } from "@/lib/content/commercial-landings";
+import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
+import { breadcrumbJsonLd } from "@/lib/seo/site";
+
+export function CommercialLandingView({ page }: { page: CommercialLanding }) {
+  const jsonLd = [
+    breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/seo" },
+      { name: page.title, path: page.path },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: page.title,
+      description: page.description,
+      url: `https://www.shelfseo.com${page.path}`,
+      provider: {
+        "@type": "Organization",
+        name: "ShelfSEO",
+        telephone: "+19174605550",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: companyContact.streetAddress,
+          addressLocality: companyContact.addressLocality,
+          addressRegion: companyContact.addressRegion,
+          postalCode: companyContact.postalCode,
+          addressCountry: "US",
+        },
+      },
+      areaServed: ["New York City", "New York", "United States"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: page.faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+
+  return (
+    <MarketingShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <section className="ss-page-hero">
+        <div className="ss-container py-14">
+          <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
+            <span className="ss-dual-pill ss-dual-pill-seo">SEO</span>
+            <span className="font-mono text-[10px] text-white/35">×</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
+          </div>
+          <p className="ss-eyebrow">{page.eyebrow}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            {page.headline}
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">{page.description}</p>
+          <p className="mt-3 text-sm font-medium text-[var(--ss-ink)]">
+            {companyContact.responseTime}
+            {hasLivePhone() ? ` · ${companyContact.phone}` : ""}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/contact#request-call"
+              className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              We&apos;ll call you
+            </Link>
+            <Link
+              href="/free-seo-report"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Free SEO report
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">What you get</h2>
+          <ul className="mt-5 space-y-2">
+            {page.bullets.map((b) => (
+              <li
+                key={b}
+                className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm"
+              >
+                {b}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">Why this page exists</h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.context}</p>
+
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">Patterns we see</h2>
+          <ul className="mt-5 space-y-2">
+            {page.examples.map((b) => (
+              <li
+                key={b}
+                className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm text-[var(--ss-ink-soft)]"
+              >
+                {b}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing</h2>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
+
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">FAQ</h2>
+          <div className="mt-5 space-y-4">
+            {page.faqs.map((f) => (
+              <div key={f.q} className="ss-card p-5">
+                <h3 className="font-semibold text-[var(--ss-ink)]">{f.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{f.a}</p>
+              </div>
+            ))}
+          </div>
+
+          <h2 className="mt-10 text-2xl font-semibold tracking-tight">Related</h2>
+          <ul className="mt-4 flex flex-wrap gap-3 text-sm">
+            {page.related.map((href) => (
+              <li key={href}>
+                <Link href={href} className="font-medium text-[var(--ss-blue)]">
+                  {href.replace(/^\//, "").replace(/-/g, " ")}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/commercial-seo-websites" className="font-medium text-[var(--ss-blue)]">
+                All commercial pages
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <aside className="ss-card h-fit p-6">
+          <h2 className="text-lg font-semibold tracking-tight">We&apos;ll call you</h2>
+          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+            Name + phone. Usually within minutes on weekdays (ET).
+          </p>
+          <div className="mt-5">
+            <CallRequestForm intent={page.path} compact submitLabel="We'll call you" />
+          </div>
+        </aside>
+      </section>
+    </MarketingShell>
+  );
+}

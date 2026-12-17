@@ -42,6 +42,20 @@ ShelfSEO is for local businesses, professional services, growing brands, and cor
 - Websites: https://www.shelfseo.com/websites
 - Starter from $1,000: https://www.shelfseo.com/websites/starter
 - Portfolio: https://www.shelfseo.com/portfolio
+- Web design agency: https://www.shelfseo.com/web-design-agency
+- Website design NYC: https://www.shelfseo.com/website-design-nyc
+- Website design cost: https://www.shelfseo.com/website-design-cost
+
+## High-intent commercial pages
+
+- Index: https://www.shelfseo.com/commercial-seo-websites
+- Hire SEO agency: https://www.shelfseo.com/hire-seo-agency
+- SEO company NYC: https://www.shelfseo.com/seo-company-nyc
+- Local SEO NYC: https://www.shelfseo.com/local-seo-nyc
+- Google Business Profile: https://www.shelfseo.com/google-business-profile
+- Shopify SEO: https://www.shelfseo.com/shopify-seo
+- WordPress website: https://www.shelfseo.com/wordpress-website
+- Contact (we'll call you): https://www.shelfseo.com/contact
 
 ## Optional
 

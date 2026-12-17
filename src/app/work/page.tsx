@@ -87,7 +87,7 @@ export default function WorkPage() {
         </article>
         <div className="mt-10">
           <Link
-            href="/contact#website-seo-form"
+            href="/contact#request-call"
             className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
           >
             Start a project

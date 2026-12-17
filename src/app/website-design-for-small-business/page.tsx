@@ -29,7 +29,7 @@ export default function NationalLandingPage() {
           <p className="mt-3 text-sm font-medium text-[var(--ss-ink-soft)]">NYC-based team serving businesses nationwide.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={page.ctaHref} className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white">{page.ctaLabel}</Link>
-            <Link href="/contact#website-seo-form" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Contact form</Link>
+            <Link href="/contact#request-call" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Contact form</Link>
           </div>
                   <div className="ss-dev-terminal" aria-hidden>
             <div>
@@ -53,7 +53,7 @@ export default function NationalLandingPage() {
         </div>
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Start here</h2>
-          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">Full lead form. No manual email required.</p>
+          <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">Short call request — we call you back.</p>
           <div className="mt-5"><LeadForm path={page.formPath} intent={page.path} submitLabel={page.ctaLabel} /></div>
         </aside>
       </section>

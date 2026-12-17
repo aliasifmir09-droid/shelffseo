@@ -1,3 +1,4 @@
+import { commercialLandings } from "@/lib/content/commercial-landings";
 import { industries } from "@/lib/content/industries";
 import { nationalLandings } from "@/lib/content/national-landings";
 import { seoServices } from "@/lib/content/seo-services";
@@ -50,6 +51,11 @@ export function canonicalSitemapPaths(): {
   for (const landing of nationalLandings) {
     add(landing.path, 0.75);
   }
+
+  for (const landing of commercialLandings) {
+    add(landing.path, 0.92, "weekly");
+  }
+  add("/commercial-seo-websites", 0.9, "weekly");
 
   // Geo ranking hubs — NYC / New York / Nationwide first.
   add("/locations", 0.95, "weekly");

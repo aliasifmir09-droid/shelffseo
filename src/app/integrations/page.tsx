@@ -40,7 +40,7 @@ export default function IntegrationsPage() {
               Technology overview
             </Link>
             <Link
-              href="/contact#website-seo-form"
+              href="/contact#request-call"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               Talk through your stack
