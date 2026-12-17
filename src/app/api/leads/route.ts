@@ -122,8 +122,19 @@ export async function POST(request: Request) {
     message: body.message ?? "",
   };
 
+  // Redacted operational log — no raw PII in server logs.
   console.info("[lead]", {
-    ...lead,
+    intent: lead.intent,
+    path: lead.path,
+    hasName: Boolean(lead.name),
+    hasCompany: Boolean(lead.company),
+    hasEmail: Boolean(lead.email),
+    hasPhone: Boolean(lead.phone),
+    hasWebsite: Boolean(lead.website),
+    hasMessage: Boolean(lead.message),
+    service: lead.service || "",
+    budget: lead.budget || "",
+    timeline: lead.timeline || "",
     consent: true,
     receivedAt: new Date().toISOString(),
   });

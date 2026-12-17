@@ -96,10 +96,10 @@ export async function sendLeadNotification(
 ): Promise<{ mode: "live" | "sample"; id?: string; error?: string }> {
   if (!hasResendSecrets()) {
     console.info("[lead:email:sample]", {
-      to: notifyAddress(),
-      from: fromAddress(),
-      subject: `New lead · ${lead.company || lead.name} · ${lead.intent}`,
-      preview: formatLeadText(lead).slice(0, 500),
+      intent: lead.intent,
+      path: lead.path,
+      hasRecipient: Boolean(notifyAddress()),
+      fromConfigured: Boolean(fromAddress()),
     });
     return { mode: "sample" };
   }
