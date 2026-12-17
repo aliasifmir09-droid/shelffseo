@@ -3165,8 +3165,29 @@
   }
 
   @media (max-width: 767px) {
+    .ss-home-desktop-only {
+      display: none !important;
+    }
+
+    .ss-observatory {
+      min-height: auto !important;
+      padding-bottom: 1.5rem;
+    }
+
     .ss-mobile-home {
       padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .ss-proof-digital .ss-container,
+    .ss-buyer-paths .ss-container,
+    .ss-tech-band .ss-container,
+    .ss-scan-band .ss-container {
+      padding-top: 2rem !important;
+      padding-bottom: 2rem !important;
+    }
+
+    .ss-work-stage {
+      min-height: 220px !important;
     }
 
     .ss-mobile-action-bar {

@@ -87,7 +87,7 @@ export function NationwideTechBand() {
           ))}
         </ol>
 
-        <div className="ss-tech-marquee mt-8 overflow-hidden rounded-xl border border-white/10 bg-[#070B14]/70 sm:mt-10">
+        <div className="ss-tech-marquee ss-home-desktop-only mt-8 overflow-hidden rounded-xl border border-white/10 bg-[#070B14]/70 sm:mt-10">
           <div className="flex items-center gap-3 border-b border-white/10 px-4 py-2.5">
             <span className="ss-tech-live-dot" aria-hidden />
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
@@ -103,7 +103,7 @@ export function NationwideTechBand() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-3 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="ss-home-desktop-only mt-8 grid gap-3 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
               Coverage · U.S. delivery

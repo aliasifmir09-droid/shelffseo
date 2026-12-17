@@ -30,20 +30,29 @@ export function SiteFooter() {
           </p>
           <div className="mt-5 space-y-1 text-sm text-white/55">
             <p>
-              <a className="hover:text-white" href={`mailto:${companyContact.email}`}>
+              <a
+                className="inline-flex min-h-11 items-center px-1 hover:text-white"
+                href={`mailto:${companyContact.email}`}
+              >
                 {companyContact.email}
               </a>
             </p>
             {hasLivePhone() ? (
               <p>
-                <a className="hover:text-white" href={companyContact.phoneHref}>
+                <a
+                  className="inline-flex min-h-11 items-center px-1 hover:text-white"
+                  href={companyContact.phoneHref}
+                >
                   {companyContact.phone}
                 </a>
               </p>
             ) : (
               <p>
                 Prefer email or the{" "}
-                <Link href="/contact" className="hover:text-white">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-11 items-center px-1 hover:text-white"
+                >
                   contact form
                 </Link>
               </p>
@@ -54,18 +63,18 @@ export function SiteFooter() {
             <p>{companyContact.responseTime}</p>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:contents">
+        <div className="grid grid-cols-2 gap-6 sm:gap-8 sm:grid-cols-3 md:contents">
           {footerColumns.map((col) => (
             <div key={col.title}>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-200/70">
                 {col.title}
               </p>
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3 space-y-1">
                 {col.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-10 items-center text-sm text-white/75 hover:text-white md:min-h-0"
+                      className="inline-flex min-h-11 w-full items-center rounded-md px-2 text-sm text-white/75 hover:bg-white/5 hover:text-white md:min-h-9"
                     >
                       {link.label}
                     </Link>
@@ -77,17 +86,17 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10 bg-black/25">
-        <div className="ss-container flex flex-col gap-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-white/45 lg:flex-row lg:items-center lg:justify-between">
+        <div className="ss-container flex flex-col gap-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-white/45 lg:flex-row lg:items-center lg:justify-between">
           <p>© 2026 ShelfSEO. All rights reserved.</p>
           <nav
-            className="flex flex-wrap items-center gap-x-4 gap-y-2"
+            className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1"
             aria-label="Legal"
           >
             {legalLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-10 items-center hover:text-white lg:min-h-0"
+                className="inline-flex min-h-11 items-center justify-center rounded-md px-3 hover:bg-white/5 hover:text-white sm:justify-start lg:min-h-9"
               >
                 {link.label}
               </Link>
@@ -95,7 +104,7 @@ export function SiteFooter() {
             <button
               type="button"
               onClick={() => openCookiePreferences()}
-              className="inline-flex min-h-10 items-center hover:text-white lg:min-h-0"
+              className="inline-flex min-h-11 items-center justify-center rounded-md px-3 hover:bg-white/5 hover:text-white sm:justify-start lg:min-h-9"
             >
               Cookie settings
             </button>

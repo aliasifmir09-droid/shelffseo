@@ -81,7 +81,7 @@ export function ProofStrip() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-3 sm:grid-cols-3">
+        <div className="ss-home-desktop-only mt-8 grid gap-3 sm:grid-cols-3">
           {[
             {
               label: "Detected",

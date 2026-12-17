@@ -93,17 +93,21 @@ export default function HomePage() {
         subheadline={company.heroSubheadline}
       />
 
-      <NationwideTechBand />
+      {/* Mobile sales path: convert early, then proof */}
+      <SiteCheckBand toolCount={toolkitCount} />
       <ProofStrip />
       <BuyerPaths />
 
-      <IntentMarquee />
+      <div id="how-it-works" className="scroll-mt-20">
+        <NationwideTechBand />
+      </div>
 
-      {/* Free SEO report — toolkit + SEO API */}
-      <SiteCheckBand toolCount={toolkitCount} />
+      <div className="ss-home-desktop-only">
+        <IntentMarquee />
+      </div>
 
       {/* Identity */}
-      <section className="ss-dev-rail ss-identity-digital border-b border-[var(--ss-border)]">
+      <section className="ss-home-desktop-only ss-dev-rail ss-identity-digital border-b border-[var(--ss-border)]">
         <div className="ss-container relative z-10 py-20 sm:py-28">
           <MotionReveal>
             <div className="ss-identity-line mb-6" />
@@ -184,6 +188,8 @@ export default function HomePage() {
                   as="article"
                   delayMs={index * 80}
                   className={`ss-work-card overflow-hidden rounded-[1.25rem] border border-[var(--ss-border)] bg-white shadow-[var(--ss-shadow)] ${
+                    index > 0 ? "ss-home-desktop-only" : ""
+                  } ${
                     large ? "lg:grid lg:grid-cols-[1.35fr_1fr]" : "lg:grid lg:grid-cols-[1fr_1.35fr]"
                   }`}
                 >
@@ -225,6 +231,7 @@ export default function HomePage() {
                               height={900}
                               className="h-auto w-full object-cover object-top"
                               sizes="(max-width: 1024px) 100vw, 55vw"
+                              priority={index === 0}
                             />
                           </div>
                         ) : (
@@ -310,12 +317,16 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <HomeServices />
+      <div className="ss-home-desktop-only">
+        <HomeServices />
+      </div>
 
-      <MethodSequencer />
+      <div className="ss-home-desktop-only">
+        <MethodSequencer />
+      </div>
 
       {/* Metrics — large luminous numerals, atmospheric navy field */}
-      <section className="ss-metrics-panel relative overflow-hidden border-b border-white/5 text-white">
+      <section className="ss-home-desktop-only ss-metrics-panel relative overflow-hidden border-b border-white/5 text-white">
         <div className="ss-container relative py-20 sm:py-28">
           <MotionReveal className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">
@@ -348,7 +359,7 @@ export default function HomePage() {
 
       {/* Website offer */}
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
-        <div className="ss-container grid gap-12 py-20 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div className="ss-container grid gap-10 py-12 sm:gap-12 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <p className="ss-eyebrow">Website Starter</p>
             <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -394,7 +405,7 @@ export default function HomePage() {
       </section>
 
       {/* AI visibility */}
-      <section className="border-b border-[var(--ss-border)] bg-white">
+      <section className="ss-home-desktop-only border-b border-[var(--ss-border)] bg-white">
         <div className="ss-container grid gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <MotionReveal>
             <p className="ss-eyebrow">AI search</p>

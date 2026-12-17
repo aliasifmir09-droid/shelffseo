@@ -320,7 +320,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         <p className="mt-1 text-white/25">GOOGLE + AI · NATIONWIDE</p>
       </div>
 
-      <div className="ss-container relative z-10 flex min-h-[min(88vh,820px)] flex-col justify-center py-14 sm:min-h-[min(92vh,820px)] sm:py-24">
+      <div className="ss-container relative z-10 flex min-h-0 flex-col justify-center py-12 sm:min-h-[min(92vh,820px)] sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <div className="ss-dual-pills mx-auto flex flex-wrap items-center justify-center gap-2">
             <span className="ss-dual-pill ss-dual-pill-seo">Websites</span>
@@ -335,18 +335,39 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           </p>
           <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             <span className="sm:hidden">
-              Get more leads and sales from your website and SEO.
+              More qualified leads and sales from Google and AI search.
             </span>
             <span className="hidden sm:inline">{headline}</span>
           </h1>
           <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
             <span className="sm:hidden">
-              We find the problem, fix it, and show what improved — Google and AI search, from NYC
-              nationwide.
+              ShelfSEO finds the issue, ships the fix, and verifies what improved — Detected →
+              Verified.
             </span>
             <span className="hidden sm:inline">{subheadline}</span>
           </p>
-          <div className="mx-auto mt-6 grid w-full max-w-2xl gap-3 sm:grid-cols-3 sm:gap-2">
+
+          {/* Mobile: one dominant CTA + one secondary */}
+          <div className="mx-auto mt-6 flex w-full max-w-md flex-col gap-3 sm:hidden">
+            <Link
+              href="/free-seo-report"
+              className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Get my free SEO report
+            </Link>
+            <a
+              href="#how-it-works"
+              className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-white/80 underline-offset-4 hover:underline"
+            >
+              See how it works
+            </a>
+            <p className="text-xs text-white/50">
+              Live projects below · Call-back available anytime
+            </p>
+          </div>
+
+          {/* Desktop: path chooser */}
+          <div className="mx-auto mt-6 hidden w-full max-w-2xl gap-2 sm:grid sm:grid-cols-3">
             {[
               { href: "/websites/starter", label: "I need a website" },
               { href: "/seo", label: "I need more traffic" },
@@ -361,9 +382,6 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               </Link>
             ))}
           </div>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-white/55 sm:hidden">
-            Simple path: find → fix → verify
-          </p>
           <p className="mx-auto mt-4 hidden max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 sm:block">
             Nationwide tech · Detect → fix → verify · best-result delivery
           </p>
@@ -387,8 +405,8 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           ))}
         </div>
 
-        {/* Core stage */}
-        <div className="relative mx-auto mt-8 w-full max-w-5xl sm:mt-12">
+        {/* Core stage — desktop wow; hidden on phones to keep first screen conversion-focused */}
+        <div className="relative mx-auto mt-8 hidden w-full max-w-5xl sm:mt-12 sm:block">
           <div className="ss-obs-floor absolute inset-x-[10%] bottom-[8%] h-24 rounded-[100%] opacity-60" aria-hidden />
 
           <div className="relative flex min-h-[220px] items-center justify-center sm:min-h-[380px]">
@@ -544,7 +562,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 text-center">
+        <div className="mx-auto mt-10 hidden max-w-xl flex-col items-center gap-4 text-center sm:flex">
           {phase === "idle" ? (
             <button
               type="button"
@@ -562,13 +580,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             </p>
           ) : null}
 
-          <div className="flex w-full max-w-md flex-col gap-3 sm:max-w-xl sm:flex-row sm:flex-wrap sm:justify-center">
+          <div className="flex w-full max-w-xl flex-row flex-wrap justify-center gap-3">
             <Link
               href="/contact?intent=seo-opportunity#request-call"
               className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              <span className="sm:hidden">Request a call-back</span>
-              <span className="hidden sm:inline">Get a 15-minute SEO opportunity call</span>
+              Get a 15-minute SEO opportunity call
             </Link>
             <Link
               href="/free-seo-report"
