@@ -34,7 +34,13 @@ export default function robots(): MetadataRoute.Robots {
       ],
       // Allow /tools and /tools/* (public toolkit). Do not Disallow /tools/ —
       // that would block every tool detail URL while Allow:/tools only covers the hub.
-      disallow: [...privateAppRoutes, "/api/", "/thank-you", "/start-project"],
+      disallow: [
+        ...privateAppRoutes,
+        "/ops",
+        "/api/",
+        "/thank-you",
+        "/start-project",
+      ],
     },
     sitemap: "https://www.shelfseo.com/sitemap.xml",
     host: "https://www.shelfseo.com",

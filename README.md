@@ -33,11 +33,18 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
+- `/ops` — internal Ops VX command center (key-gated). Auto-ingests contacts from `/api/leads`, stores full lead details, auto-scans websites when present, and tracks Detected → Verified.
 - Private app routes (`/pages`, `/dashboard`, `/workspace`, …) redirect to `/sample-report`
+
+## Ops command center
+
+Open `/ops` and unlock with `OPS_DASHBOARD_KEY` (bind in App Secrets / Vercel). Every successful contact, call-back, and compare-unlock writes an ops case automatically. Cases with a website trigger a background auto-scan so issues show up without manual entry.
+
+Locally, leave `DATABASE_URL` unset to use PGlite (`.pglite/`). On Cursor publish, `cursor-app.json` requests Postgres and `DATABASE_URL` is injected. Run `npm run migrate` against Postgres when needed; `npm run build` applies migrations when `DATABASE_URL` is set.
 
 ## Lead capture
 
-`POST /api/leads` requires consent, validates email, honeypot-filters spam, rate-limits by IP, and emails ShelfSEO via Resend when secrets are bound. Without Resend, leads still save to server logs in sample mode. Successful form submits route to `/thank-you`. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
+`POST /api/leads` requires consent, validates email, honeypot-filters spam, rate-limits by IP, emails ShelfSEO via Resend when secrets are bound, and auto-ingests into `/ops`. Without Resend, leads still save to the ops store + server logs in sample mode. Successful form submits route to `/thank-you`. Cross-site writes with `Sec-Fetch-Site` other than `same-origin` or `none` are refused.
 
 When Resend is live, each lead also gets a short confirmation email (reply-to set to the lead).
 
@@ -50,8 +57,9 @@ Bind these app secrets (Apps → App Secrets). Do not paste keys into chat.
 | `RESEND_API_KEY` | API key from [resend.com/api-keys](https://resend.com/api-keys) |
 | `RESEND_FROM_EMAIL` | Verified sender, e.g. `ShelfSEO <hello@yourdomain.com>` (use `onboarding@resend.dev` only for tests) |
 | `LEADS_NOTIFY_EMAIL` | Inbox(es) for new leads — default `shelfseo@gmail.com,hello@shelfseo.com` |
+| `OPS_DASHBOARD_KEY` | Team unlock key for `/ops` command center |
 
-Until these are set, forms still work and return `mode: "sample"`.
+Until these are set, forms still work and return `mode: "sample"`. Ops unlock needs `OPS_DASHBOARD_KEY` in production.
 
 ## Live free reports (Vercel)
 

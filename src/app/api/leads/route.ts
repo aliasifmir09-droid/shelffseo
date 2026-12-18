@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { autoScanOpsCase } from "@/lib/ops/auto-scan";
+import { createOpsCaseFromLead } from "@/lib/ops/cases";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import {
@@ -194,6 +196,39 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   });
 
+  let opsCaseId: string | null = null;
+  try {
+    const opsCase = await createOpsCaseFromLead({
+      intent: lead.intent,
+      path: lead.path,
+      name: lead.name,
+      company: lead.company,
+      email: lead.email,
+      phone: lead.phone,
+      website: lead.website,
+      cityState: lead.cityState,
+      service: lead.service,
+      businessType: lead.businessType,
+      budget: lead.budget,
+      timeline: lead.timeline,
+      message: lead.message,
+    });
+    opsCaseId = opsCase.id;
+    if (opsCase.website.trim()) {
+      void autoScanOpsCase(opsCase.id, opsCase.website).catch((error) => {
+        console.error(
+          "[ops/auto-scan]",
+          error instanceof Error ? error.message : error,
+        );
+      });
+    }
+  } catch (error) {
+    console.error(
+      "[ops/ingest]",
+      error instanceof Error ? error.message : error,
+    );
+  }
+
   // Resend requires a to/from; confirmation only when the lead gave an email.
   const mailed = await sendLeadNotification({
     ...lead,
@@ -223,6 +258,7 @@ export async function POST(request: Request) {
     thankYouPath: "/thank-you",
     emailId: mailed.id,
     emailConfigured: Boolean(process.env.RESEND_API_KEY),
+    opsCaseId,
   });
 }
 
