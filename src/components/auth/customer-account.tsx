@@ -434,6 +434,10 @@ export function CustomerAccount() {
 
   return (
     <div className="ss-dash">
+      <div className="ss-dash-fx" aria-hidden>
+        <span className="ss-dash-grid" />
+        <span className="ss-dash-scan" />
+      </div>
       <aside className="ss-dash-rail" aria-label="Primary">
         <Link href="/" className="ss-dash-rail-brand" aria-label="ShelfSEO">
           <BrandMark size={28} tone="dark" />
@@ -470,7 +474,7 @@ export function CustomerAccount() {
         aria-label="Section"
       >
         <div className="ss-dash-side-head">
-          <BrandLogo href="/" size="sm" tone="light" />
+          <BrandLogo href="/" size="sm" tone="dark" />
           <button
             type="button"
             className="ss-dash-side-close"
@@ -573,6 +577,7 @@ export function CustomerAccount() {
             <strong>
               {stats.site ? hostOf(stats.site) : "Add your website"}
             </strong>
+            <em className="ss-dash-live">Live</em>
           </div>
           <form className="ss-dash-top-search" onSubmit={runAnalyze}>
             <Search size={16} aria-hidden />
@@ -1230,7 +1235,7 @@ function DigitalReport({ report }: { report: CustomerReport }) {
         <div
           className={`ss-dash-ring is-${scoreTone(report.score)}`}
           style={{
-            background: `conic-gradient(#2563eb ${Math.max(0, Math.min(100, report.score ?? 0)) * 3.6}deg, #e2e8f0 0)`,
+            background: `conic-gradient(#38bdf8 ${Math.max(0, Math.min(100, report.score ?? 0)) * 3.6}deg, #1e293b 0)`,
           }}
         >
           <strong>{report.score ?? "—"}</strong>
@@ -1418,11 +1423,45 @@ function Metric({
   return (
     <div className={`ss-dash-metric is-${tone}`}>
       <span>{label}</span>
-      <strong>{value}</strong>
+      <strong>
+        <CountUp value={value} />
+      </strong>
       <em>{hint}</em>
       <i className="ss-dash-spark" aria-hidden />
     </div>
   );
+}
+
+function CountUp({ value }: { value: string }) {
+  const numeric = Number(value);
+  const [shown, setShown] = useState(Number.isFinite(numeric) ? 0 : value);
+
+  useEffect(() => {
+    if (!Number.isFinite(numeric)) {
+      setShown(value);
+      return;
+    }
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setShown(numeric);
+      return;
+    }
+    const started = performance.now();
+    const duration = 700;
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / duration);
+      const eased = 1 - (1 - t) ** 3;
+      setShown(Math.round(numeric * eased));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [numeric, value]);
+
+  return <>{shown}</>;
 }
 
 function FlowStep({
