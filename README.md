@@ -33,14 +33,27 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
-- `/login` — customer login (email magic link, no password)
+- `/login` — customer login (Google, email/password, or magic link)
 - `/account` — customer dashboard after login (projects + Detected → Verified issues)
 - `/ops` — internal Ops VX command center (key-gated). Auto-ingests contacts from `/api/leads`, stores full lead details, auto-scans websites when present, and tracks Detected → Verified.
 - Private app routes (`/pages`, `/dashboard`, `/workspace`, …) redirect to `/sample-report`
 
 ## Customer login
 
-Customers open `/login`, enter the email they used on contact / free report, and get a one-tap email link (Resend). No password. After click they land on `/account` and see previous reports + projects.
+Customers open `/login` and can:
+
+1. **Continue with Google** (Gmail) — needs `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
+2. **Email + password** — create account or sign in (min 8 characters)
+3. **Email link** — one-tap magic link via Resend (optional fallback)
+
+After sign-in they land on `/account` and see previous reports + projects.
+
+**Google setup (Vercel live site):** create an OAuth Client ID in [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) (type: Web application). Authorized redirect URIs:
+
+- `https://www.shelfseo.com/api/auth/google/callback`
+- `https://shelfseo.com/api/auth/google/callback`
+
+Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Vercel env vars (and App Secrets for the published Cursor app), then redeploy.
 
 **Free check rule:** one free SEO report per visitor / email every **30 days**. After that, another check requires a **package** (`/pricing`) or **Contact**. Logged-in customers can still view past report data anytime.
 
@@ -68,8 +81,10 @@ Bind these app secrets (Apps → App Secrets). Do not paste keys into chat.
 | `RESEND_FROM_EMAIL` | Verified sender, e.g. `ShelfSEO <hello@yourdomain.com>` (use `onboarding@resend.dev` only for tests) |
 | `LEADS_NOTIFY_EMAIL` | Inbox(es) for new leads — default `shelfseo@gmail.com,hello@shelfseo.com` |
 | `OPS_DASHBOARD_KEY` | Team unlock key for `/ops` command center |
+| `GOOGLE_CLIENT_ID` | Google Cloud OAuth client ID (Continue with Google) |
+| `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth client secret |
 
-Until these are set, forms still work and return `mode: "sample"`. Ops unlock needs `OPS_DASHBOARD_KEY` in production.
+Until these are set, forms still work and return `mode: "sample"`. Ops unlock needs `OPS_DASHBOARD_KEY` in production. Email/password login works without Google; Google button activates once those two secrets are set.
 
 ## Live free reports (Vercel)
 
