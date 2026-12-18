@@ -8,17 +8,17 @@ export const company = {
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO is an NYC SEO agency that also serves clients nationwide. We win New York rankings first — then expand. SEO Fix Sprints, local SEO, and free reports lead; websites from $1,000 and apps from $8,000 support when needed.",
+    "ShelfSEO is a nationwide SEO company based in NYC. We win New York rankings as proof, then scale metro-by-metro across the United States with Fix Sprints, national architecture, and Detected → Verified reporting. Websites and apps support when needed.",
   footerMessage:
-    "ShelfSEO is an SEO agency headquartered in Jackson Heights, Queens (NYC). We help New York businesses rank and convert — then offer SEO-ready websites and apps when growth needs them.",
+    "ShelfSEO is a nationwide SEO agency headquartered in Jackson Heights, Queens (NYC). We help New York and U.S. businesses rank and convert — websites and apps when growth needs them.",
   supporting:
-    "Start with a free SEO report or NYC SEO call — then Fix Sprint, local SEO, or a starter website if the site is the bottleneck.",
+    "Start with a free SEO report — then NYC SEO, nationwide SEO, or a Fix Sprint. Website only if the site is the bottleneck.",
   heroHeadline:
-    "The NYC SEO agency for businesses that need to beat New York competition.",
+    "Nationwide SEO company from NYC — built to win New York, then the U.S.",
   heroSubheadline:
-    "Jackson Heights HQ. Free report → Fix Sprint → Detected → Verified. Websites and apps only when SEO needs them.",
+    "Free report → Fix Sprint → Detected → Verified. NYC proof first. National rollout next. Websites and apps only when SEO needs them.",
   coreMessage:
-    "Primary: SEO for NYC and New York (audits, Fix Sprints, local SEO, AI visibility). Secondary: SEO-ready websites and apps when the business is ready.",
+    "Primary: SEO for NYC, New York, and nationwide U.S. programs (audits, Fix Sprints, local + national, AI visibility). Secondary: SEO-ready websites and apps when the business is ready.",
   developmentSupportMessage:
     "Lead with free SEO report and Fix Sprint. Offer Website Starter from $1,000 when the site blocks rankings. Apps from $8,000 only when product growth is the next bottleneck.",
   websiteEntryOffer:
@@ -47,10 +47,10 @@ export const company = {
   googleBusinessProfileNote:
     "Google Business Profile should use HQ address 37-68 74th St, Jackson Heights, NY 11372 and phone (917) 460-5550.",
   trustPoints: [
-    "SEO agency first — built to win NYC and New York search",
+    "SEO agency first — NYC proof, then nationwide scale",
     "Free digital SEO report before you buy a retainer",
     "Detected → Verified: ship fixes and prove what improved",
-    "Page-by-page audits and Fix Sprints",
+    "National + priority-metro programs from NYC HQ",
     "Websites and apps offered after SEO when needed",
     "Human approval before deployment",
   ],

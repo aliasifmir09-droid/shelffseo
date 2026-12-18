@@ -6,7 +6,14 @@ const paths = [
     body: "Beat New York competition with audits, Fix Sprints, and Detected → Verified proof.",
     href: "/nyc-seo-agency",
     cta: "See SEO in NYC",
-    signal: "RANK",
+    signal: "NYC",
+  },
+  {
+    title: "I need nationwide SEO",
+    body: "National keyword map, priority metros, Fix Sprints, and hub → spoke expansion across the U.S.",
+    href: "/national-seo",
+    cta: "Nationwide SEO",
+    signal: "USA",
   },
   {
     title: "I need a free SEO report",
@@ -15,40 +22,33 @@ const paths = [
     cta: "Get a free SEO report",
     signal: "AUDIT",
   },
-  {
-    title: "I need a website too",
-    body: "SEO-ready sites from $1,000 when the site itself is blocking rankings.",
-    href: "/websites/starter",
-    cta: "Website packages",
-    signal: "BUILD",
-  },
 ];
 
 const journeys = [
+  {
+    title: "Nationwide SEO",
+    href: "/national-seo",
+    detail: "U.S. market growth",
+  },
+  {
+    title: "USA SEO services",
+    href: "/usa-seo-services",
+    detail: "National + metro hub",
+  },
   {
     title: "SEO in NYC",
     href: "/nyc-seo-agency",
     detail: "Flagship NYC SEO agency",
   },
   {
-    title: "New York SEO",
-    href: "/seo/new-york",
-    detail: "Statewide NY rankings",
+    title: "How we rank",
+    href: "/how-we-rank-nationwide",
+    detail: "90-day national method",
   },
   {
-    title: "Local / Maps",
-    href: "/seo/local-seo",
-    detail: "Google Business + local",
-  },
-  {
-    title: "Hire SEO agency",
-    href: "/hire-seo-agency",
-    detail: "Process + proof",
-  },
-  {
-    title: "Website (support)",
-    href: "/websites/starter",
-    detail: "When the site blocks SEO",
+    title: "Multi-location",
+    href: "/multi-location-seo",
+    detail: "City-by-city rollout",
   },
 ];
 
@@ -59,10 +59,10 @@ export function BuyerPaths() {
       <div className="ss-container relative z-10 py-10 sm:py-14">
         <p className="ss-eyebrow">Start here · SEO agency first</p>
         <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-          Win NYC and New York search first
+          Win NYC — then scale nationwide
         </h2>
         <p className="mt-2 max-w-2xl text-[15px] text-[var(--ss-ink-soft)] sm:text-sm">
-          Show the market you can rank — then add websites or apps when needed.
+          Prove you can rank locally, then expand metro by metro across the United States.
         </p>
 
         <div className="mt-8 grid gap-3 sm:gap-4 lg:grid-cols-3">

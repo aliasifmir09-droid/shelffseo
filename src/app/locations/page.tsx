@@ -5,23 +5,35 @@ import { GeoServiceBand } from "@/components/marketing/geo-service-band";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { PageHero } from "@/components/marketing/page-hero";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
+import { usaCitySlugs } from "@/lib/content/national-landings";
 import { GEO_PILLARS, geoServiceFaqJsonLd } from "@/lib/seo/geo";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/locations",
-  title: "SEO company NYC · New York · Nationwide",
+  title: "Nationwide SEO · NYC · New York · U.S. cities",
   description:
-    "ShelfSEO is an SEO company based in New York City. Rank locally in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, and AI search visibility.",
+    "ShelfSEO is a nationwide SEO company based in New York City. Rank in NYC, across New York, and in priority U.S. metros with Fix Sprints and Detected → Verified proof.",
 });
 
+function cityLabel(slug: string) {
+  if (slug === "washington-dc") return "Washington, D.C.";
+  if (slug === "new-york") return "New York";
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
 const related = [
+  { href: "/national-seo", label: "Nationwide SEO" },
+  { href: "/usa-seo-services", label: "USA SEO services" },
+  { href: "/how-we-rank-nationwide", label: "How we rank nationwide" },
+  { href: "/multi-location-seo", label: "Multi-location SEO" },
+  { href: "/nyc-seo-agency", label: "SEO in NYC" },
   { href: "/queens-seo", label: "Queens SEO (HQ)" },
   { href: "/manhattan-seo", label: "Manhattan SEO" },
   { href: "/brooklyn-seo", label: "Brooklyn SEO" },
-  { href: "/nyc-local-seo", label: "NYC local SEO" },
-  { href: "/usa-seo-services", label: "USA SEO services" },
-  { href: "/seo/local-seo", label: "Local SEO" },
   { href: "/seo", label: "All SEO services" },
 ];
 
@@ -41,12 +53,12 @@ export default function LocationsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageHero
-        eyebrow="Locations · SEO company coverage"
-        title="SEO company for NYC, New York, and nationwide"
-        description="ShelfSEO is built to help businesses become the number-one choice in search — in New York City, across New York, and nationwide. One NYC headquarters. Clear NAP. Programs scoped for local and national competition."
+        eyebrow="Locations · Nationwide SEO company"
+        title="Nationwide SEO from NYC — New York proof, U.S. scale"
+        description="ShelfSEO is a nationwide SEO company based in New York City. Win NYC and New York first, then expand metro by metro across the United States with Fix Sprints and Detected → Verified proof."
         note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
-        primaryCta={{ href: "/audit", label: "Analyze my website" }}
-        secondaryCta={{ href: "/contact", label: "Contact ShelfSEO" }}
+        primaryCta={{ href: "/free-seo-report", label: "Get a free SEO report" }}
+        secondaryCta={{ href: "/national-seo", label: "Nationwide SEO" }}
       />
 
       <GeoServiceBand />
@@ -77,7 +89,22 @@ export default function LocationsPage() {
           ))}
         </div>
 
-        <h2 className="mt-14 text-2xl font-semibold tracking-tight">Related New York pages</h2>
+        <h2 className="mt-14 text-2xl font-semibold tracking-tight">U.S. city SEO pages</h2>
+        <p className="mt-3 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
+          Priority metros from a nationwide SEO company based in NYC — each page links up to
+          national hubs and the free SEO report.
+        </p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {usaCitySlugs.map((slug) => (
+            <li key={slug}>
+              <Link href={`/seo/${slug}`} className="ss-card block p-4 text-sm font-medium">
+                {cityLabel(slug)} SEO
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-14 text-2xl font-semibold tracking-tight">Related SEO hubs</h2>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item) => (
             <li key={item.href}>

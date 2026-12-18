@@ -84,13 +84,17 @@ export function NationalLandingView({
       page.path === "/website-development" ||
       page.path === "/usa-website-development");
   const isNewYork = page.path === "/seo/new-york" || page.path.includes("new-york");
+  const isCitySeo = /^\/seo\/[a-z0-9-]+$/.test(page.path) && !isNewYork;
   const isNationwide =
     page.path === "/national-seo" ||
     page.path === "/usa-seo-services" ||
-    page.path === "/multi-location-seo";
+    page.path === "/multi-location-seo" ||
+    page.path === "/how-we-rank-nationwide" ||
+    isCitySeo;
   const isBuildNationwide = isWebsitePath || isAppPath;
   const active = isNewYork ? "ny" : isNationwide || isBuildNationwide ? "nationwide" : undefined;
   const showGeo = Boolean(active);
+  const showNationalProof = isNationwide && !isBuildNationwide;
 
   const jsonLd = [
     breadcrumbJsonLd([
@@ -111,16 +115,18 @@ export function NationalLandingView({
         eyebrow={
           isNewYork
             ? "New York SEO company · NYC headquarters"
-            : isNationwide
-              ? "Nationwide SEO company · NYC headquarters"
-              : "Nationwide U.S. · NYC headquarters"
+            : isCitySeo
+              ? "Nationwide SEO company · city SEO from NYC HQ"
+              : isNationwide
+                ? "Nationwide SEO company · NYC headquarters"
+                : "Nationwide U.S. · NYC headquarters"
         }
         title={page.headline}
         description={page.description}
-        note={`NYC-based team serving businesses nationwide.${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
+        note={`Nationwide SEO agency based in NYC.${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
         showBuildCue={showBuildCue || isWebsitePath}
         primaryCta={{ href: page.ctaHref, label: page.ctaLabel }}
-        secondaryCta={{ href: "/contact#request-call", label: "We'll call you" }}
+        secondaryCta={{ href: "/free-seo-report", label: "Free SEO report" }}
       />
       {showGeo ? <GeoServiceBand active={active} compact /> : null}
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
@@ -161,7 +167,7 @@ export function NationalLandingView({
           </p>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Scope and pricing</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
-          {isNationwide ? (
+          {showNationalProof ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">
                 National delivery proof (live properties)
@@ -337,8 +343,33 @@ export function NationalLandingView({
             ) : (
               <>
                 <li>
+                  <Link href="/national-seo" className="font-medium text-[var(--ss-blue)]">
+                    Nationwide SEO
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/usa-seo-services" className="font-medium text-[var(--ss-blue)]">
+                    USA SEO services
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/how-we-rank-nationwide" className="font-medium text-[var(--ss-blue)]">
+                    How we rank nationwide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/hire-seo-agency" className="font-medium text-[var(--ss-blue)]">
+                    Hire SEO agency
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/multi-location-seo" className="font-medium text-[var(--ss-blue)]">
+                    Multi-location SEO
+                  </Link>
+                </li>
+                <li>
                   <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
-                    NYC SEO company
+                    SEO in NYC
                   </Link>
                 </li>
                 <li>
@@ -347,13 +378,8 @@ export function NationalLandingView({
                   </Link>
                 </li>
                 <li>
-                  <Link href="/national-seo" className="font-medium text-[var(--ss-blue)]">
-                    Nationwide SEO
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/seo/local-seo" className="font-medium text-[var(--ss-blue)]">
-                    Local SEO
+                  <Link href="/free-seo-report" className="font-medium text-[var(--ss-blue)]">
+                    Free SEO report
                   </Link>
                 </li>
                 <li>
@@ -366,9 +392,9 @@ export function NationalLandingView({
           </ul>
         </div>
         <aside className="ss-card h-fit p-6">
-          <h2 className="text-lg font-semibold tracking-tight">Start with a review</h2>
+          <h2 className="text-lg font-semibold tracking-tight">Start nationwide</h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            Share your site and goals. We respond with next steps and scope options.
+            Free SEO report first — then a national call-back for market rollout.
             {hasLivePhone() ? (
               <>
                 {" "}
@@ -380,12 +406,19 @@ export function NationalLandingView({
               </>
             ) : null}
           </p>
+          <Link
+            href="/free-seo-report"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
+          >
+            Get a free SEO report
+          </Link>
           <div className="mt-5">
             <LeadForm
               path={page.formPath}
               intent={page.path}
-              submitLabel="Request a review"
+              submitLabel="Request a national call-back"
               compact
+              stayOnSuccess
             />
           </div>
         </aside>

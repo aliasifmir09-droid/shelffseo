@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     q: "Is this the same as digital shelf optimization?",
-    a: "No. ShelfSEO is a website, SEO, and app agency (shelfseo.com). Digital shelf optimization for retail marketplaces is a different category. See /what-is-shelfseo.",
+    a: "No. ShelfSEO is an SEO agency first (shelfseo.com), with websites and apps as supporting services. Digital shelf optimization for retail marketplaces is a different category. See /what-is-shelfseo.",
   },
 ];
 
@@ -114,16 +114,22 @@ export default function HowWeRankNationwidePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/contact?intent=seo-opportunity#request-call"
+              href="/free-seo-report"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
-              Call me about national SEO
+              Get a free SEO report
             </Link>
             <Link
               href="/national-seo"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               Nationwide SEO services
+            </Link>
+            <Link
+              href="/contact?intent=seo-opportunity#request-call"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              National SEO call-back
             </Link>
           </div>
         </div>
@@ -178,14 +184,17 @@ export default function HowWeRankNationwidePage() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight">Related offers</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">Related SEO hubs</h2>
           <ul className="mt-4 flex flex-wrap gap-3 text-sm">
             {[
               ["/national-seo", "Nationwide SEO"],
-              ["/usa-website-development", "USA website development"],
-              ["/usa-app-development", "USA app development"],
+              ["/usa-seo-services", "USA SEO services"],
+              ["/hire-seo-agency", "Hire SEO agency"],
+              ["/multi-location-seo", "Multi-location SEO"],
+              ["/nyc-seo-agency", "SEO in NYC"],
+              ["/locations", "All locations"],
+              ["/free-seo-report", "Free SEO report"],
               ["/google-business-profile-checklist", "GBP checklist"],
-              ["/what-is-shelfseo", "What is ShelfSEO?"],
             ].map(([href, label]) => (
               <li key={href}>
                 <Link href={href} className="font-medium text-[var(--ss-blue)]">

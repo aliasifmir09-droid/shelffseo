@@ -22,7 +22,7 @@ const toolkitCount = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "ShelfSEO — NYC SEO agency for New York rankings",
+  title: "ShelfSEO — Nationwide SEO company from NYC",
   description: company.heroSubheadline,
 });
 
@@ -116,37 +116,36 @@ export default function HomePage() {
                 <strong>agency</strong> SEO first
               </span>
               <span className="ss-dev-chip">
-                <strong>market</strong> NYC + New York
+                <strong>proof</strong> NYC + New York
               </span>
               <span className="ss-dev-chip">
-                <strong>support</strong> websites + apps
+                <strong>scale</strong> nationwide U.S.
               </span>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ss-ink-soft)]">
-              ShelfSEO · SEO agency · Jackson Heights HQ
+              ShelfSEO · nationwide SEO company · Jackson Heights HQ
             </p>
             <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
-              <span className="sm:hidden">SEO agency built to win New York search.</span>
+              <span className="sm:hidden">Nationwide SEO from NYC HQ.</span>
               <span className="hidden sm:inline">
-                NYC SEO agency for New York rankings — websites and apps when growth needs them.
+                Nationwide SEO company from NYC — win New York, then scale every metro that matters.
               </span>
             </h2>
             <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[var(--ss-ink-soft)] sm:text-lg">
               <span className="sm:hidden">
-                Free report, Fix Sprints, local SEO. Prove you can beat NYC competitors — then offer
-                the rest.
+                Free report and Fix Sprints for NYC and U.S. markets — websites later if needed.
               </span>
               <span className="hidden sm:inline">
-                National giants take time. ShelfSEO wins NYC and New York first: free report, shipped
-                fixes, Detected → Verified proof. Websites from $1,000 and apps from $8,000 stay
-                secondary until SEO has earned the trust.
+                ShelfSEO is an SEO agency first: free report, shipped fixes, Detected → Verified
+                proof in New York, then nationwide rollout across priority metros. Websites and apps
+                stay secondary until SEO has earned the trust.
               </span>
             </p>
             <div className="ss-identity-telemetry mt-8 grid max-w-2xl gap-2 sm:grid-cols-3">
               {[
                 { k: "MODE", v: "Detected → Verified" },
-                { k: "MARKET", v: "NYC + New York first" },
-                { k: "TARGET", v: "Beat local SEO agencies" },
+                { k: "PROOF", v: "NYC + New York" },
+                { k: "SCALE", v: "Nationwide U.S." },
               ].map((item) => (
                 <div key={item.k} className="ss-identity-tel-card rounded-xl border border-[var(--ss-border)] bg-white/70 px-3 py-3 backdrop-blur">
                   <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">

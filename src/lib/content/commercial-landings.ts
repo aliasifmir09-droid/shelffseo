@@ -90,25 +90,27 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-seo-agency",
-    title: "Hire an SEO Agency in NYC · ShelfSEO",
-    headline: "Hire an SEO agency in NYC that ships fixes—not slide decks",
+    title: "Hire an SEO Agency · Nationwide from NYC · ShelfSEO",
+    headline: "Hire an SEO agency that ships fixes—NYC proof, nationwide scale",
     description:
-      "Hire ShelfSEO when you want prioritized SEO work with clear reporting. NYC SEO agency for New York first: audits, Fix Sprints, local SEO, and monthly growth — websites only when the site blocks rankings.",
-    eyebrow: "Hire SEO agency NYC · Detected → Verified",
+      "Hire ShelfSEO when you want prioritized SEO work with clear reporting. Nationwide SEO company based in NYC: free report, Fix Sprints, local and national retainers — websites only when the site blocks rankings.",
+    eyebrow: "Hire SEO agency · NYC HQ · nationwide",
     bullets: [
       "Free SEO report to see gaps before you hire",
       "SEO Fix Sprint for urgent technical issues",
-      "Local and national retainers after scope",
-      "Human approval before anything goes live",
+      "NYC / New York programs and nationwide retainers",
+      "Detected → Verified reporting after each sprint",
       "Call-back—usually within minutes on weekdays",
     ],
     context:
-      "People searching “hire SEO agency” are comparing process, price floors, and proof. We lead with a free report and fixed-scope sprints so you are not buying a black box.",
-    pricing: "Fix Sprint $500–$1,500 · Local SEO $750–$2,000/mo starting ranges · Custom retainers after audit.",
+      "People searching “hire SEO agency” compare process, price floors, and proof. We lead with a free report and fixed-scope sprints — for New York buyers and U.S. brands that need national rollout.",
+    pricing:
+      "Free report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000/mo · National retainers after market map.",
     examples: [
       "Agencies that only deliver monthly PDFs",
       "Sites with index bloat and ignored Search Console",
       "Local businesses with strong reviews but weak pages",
+      "Multi-state brands needing one SEO operating system",
     ],
     faqs: [
       {
@@ -116,11 +118,15 @@ export const commercialLandings: CommercialLanding[] = [
         a: "After a short call we can start a Fix Sprint or audit within days, depending on access and scope.",
       },
       {
+        q: "Do you only work in New York?",
+        a: "No. NYC is headquarters and proof market. We run nationwide SEO programs across priority U.S. metros.",
+      },
+      {
         q: "Do you guarantee rankings?",
         a: "No honest agency can. We guarantee clear prioritization, shipped work, and re-measurement—not fabricated #1 promises.",
       },
     ],
-    related: ["/seo-fix-sprint", "/free-seo-report", "/nyc-seo-agency"],
+    related: ["/national-seo", "/usa-seo-services", "/how-we-rank-nationwide", "/nyc-seo-agency", "/free-seo-report"],
     intent: "seo",
   },
   {

@@ -18,11 +18,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shelfseo.com"),
   title: {
-    default: "ShelfSEO — SEO agency NYC & New York",
+    default: "ShelfSEO — Nationwide SEO company from NYC",
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO is an SEO agency in New York City (Jackson Heights). Free SEO report, Fix Sprints, and local SEO for NYC and New York businesses — websites and apps when you need them.",
+    "ShelfSEO is a nationwide SEO company based in New York City. Free SEO report, Fix Sprints, NYC and U.S. metro SEO — websites and apps when you need them.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   creator: "ShelfSEO",
