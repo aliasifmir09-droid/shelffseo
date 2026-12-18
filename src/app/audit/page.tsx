@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/audit",
-  title: "Free website SEO check & audit",
+  title: "Free SEO audit & website check — NYC SEO company",
   description:
-    "Paste your website URL for a free SEO problem scan — score, issues, and clear next steps — then unlock a specialist review. Paid audits start at $99–$249.",
+    "Paste your website URL for a free SEO problem scan from ShelfSEO, an NYC SEO company — score, issues, and clear next steps. Paid audits start at $99–$249.",
 });
 
 const steps = [
@@ -47,17 +47,21 @@ export default function AuditPage() {
           <span className="font-mono text-[10px] text-white/35">×</span>
           <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
         </div>
-          <p className="ss-eyebrow">Free website and SEO check</p>
+          <p className="ss-eyebrow">Free website and SEO check · NYC SEO company</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             See the top three problems affecting your website visibility
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Free automated initial findings in about a minute. Unlock the complete report after you
-            share contact details — then we follow up with audit, Website Starter, SEO Fix Sprint,
-            or monthly options.
+            Free automated initial findings in about a minute from ShelfSEO — an SEO company in NYC.
+            Unlock the complete report after you share contact details — then we follow up with
+            audit, Website Starter, SEO Fix Sprint, or monthly options.
           </p>
           <p className="mt-4 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-            We respond within one business day. See our{" "}
+            Need SEO in NYC after the check?{" "}
+            <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-ink)]">
+              See our NYC SEO company programs
+            </Link>
+            . We respond within one business day. See our{" "}
             <Link href="/privacy" className="font-medium text-[var(--ss-ink)]">
               privacy policy
             </Link>{" "}
@@ -127,12 +131,26 @@ export default function AuditPage() {
               Paid SEO audit details →
             </Link>
           </div>
-          <Link
-            href="/sample-report"
-            className="inline-flex text-sm font-semibold text-[var(--ss-blue)]"
-          >
-            See a fictional sample report →
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/free-seo-report"
+              className="inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+            >
+              Free full SEO report →
+            </Link>
+            <Link
+              href="/nyc-seo-agency"
+              className="inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+            >
+              SEO in NYC →
+            </Link>
+            <Link
+              href="/sample-report"
+              className="inline-flex text-sm font-semibold text-[var(--ss-blue)]"
+            >
+              Sample report →
+            </Link>
+          </div>
         </div>
       </section>
     </MarketingShell>

@@ -82,14 +82,14 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/mobile-app-development", label: "Companies building apps" },
       { href: "/seo-for-law-firms", label: "Law firms" },
       { href: "/seo-for-dentists", label: "Dentists" },
-      { href: "/nyc-seo-agency", label: "NYC SEO company" },
+      { href: "/nyc-seo-agency", label: "SEO in NYC" },
     ],
   },
   {
     title: "Locations",
     links: [
       { href: "/locations", label: "NYC · NY · Nationwide" },
-      { href: "/nyc-seo-agency", label: "NYC SEO company" },
+      { href: "/nyc-seo-agency", label: "SEO in NYC" },
       { href: "/seo/new-york", label: "New York SEO" },
       { href: "/national-seo", label: "Nationwide SEO" },
       { href: "/how-we-rank-nationwide", label: "How we rank nationwide" },

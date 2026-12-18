@@ -11,10 +11,10 @@ export const GEO_PILLARS = [
   {
     id: "nyc",
     label: "NYC",
-    title: "NYC SEO company",
+    title: "SEO in NYC",
     href: "/nyc-seo-agency",
     summary:
-      "SEO agency based in Jackson Heights, Queens — built for New York City search competition, Maps, and borough intent.",
+      "NYC SEO company based in Jackson Heights, Queens — built for New York City search competition, Maps, and borough intent.",
   },
   {
     id: "ny",

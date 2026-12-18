@@ -26,6 +26,11 @@ const paths = [
 
 const journeys = [
   {
+    title: "SEO in NYC",
+    href: "/nyc-seo-agency",
+    detail: "NYC SEO company",
+  },
+  {
     title: "Small business",
     href: "/websites/starter",
     detail: "Starter site + local SEO",

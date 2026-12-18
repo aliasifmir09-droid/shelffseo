@@ -15,10 +15,10 @@ export type NycLanding = {
 export const nycLandings: NycLanding[] = [
   {
     path: "/nyc-seo-agency",
-    title: "NYC SEO company & agency",
-    headline: "NYC SEO company for businesses that need to rank in New York City",
+    title: "SEO in NYC — NYC SEO company & agency",
+    headline: "SEO in NYC for businesses that need to rank in New York City",
     description:
-      "ShelfSEO is an SEO company in NYC (Jackson Heights, Queens). We audit your site, fix the highest-impact ranking problems, and prove what improved — for professional services and growing businesses across New York City, New York State, and nationwide. Customers searching for an SEO company in NYC need clear process, local market understanding, and proof — not vague retainers.",
+      "Looking for SEO in NYC? ShelfSEO is an SEO company in New York City (Jackson Heights, Queens). We audit your site, fix the highest-impact ranking problems, and prove what improved — for professional services and growing businesses across NYC, New York State, and nationwide. Customers searching for SEO in NYC need clear process, local market understanding, and proof — not vague retainers.",
     audience:
       "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that want to compete for page-one visibility in New York City search.",
     behavior:
@@ -121,9 +121,10 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/nyc-website-from-1000",
-    title: "NYC website from $1,000",
+    title: "NYC website from $1,000 — SEO-ready sites from an NYC SEO company",
     headline: "NYC website from $1,000 \u2014 SEO Starter for local businesses",
-    description: "A professional, mobile-friendly, SEO-ready website for New York small businesses that need calls and leads without a long agency process.",
+    description:
+      "A professional, mobile-friendly, SEO-ready website for New York small businesses that need calls and leads — built by an NYC SEO company without a long agency process.",
     audience: "Contractors, consultants, small law firms, dentists, real estate agents, restaurants, and new NYC businesses.",
     behavior: "Use the $1,000 offer to win local acquisition \u2014 not as the primary corporate message.",
     examples: ["New business with no website", "Outdated Wix/WordPress brochure site", "Mobile site that fails to show phone or form above the fold"],

@@ -25,7 +25,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageHero
-        eyebrow="NYC SEO company · New York headquarters"
+        eyebrow="SEO in NYC · New York headquarters"
         title={page.headline}
         description={page.description}
         note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""} · Serving NYC, New York, and nationwide.`}
@@ -79,7 +79,17 @@ export function NycLandingView({ page }: { page: NycLanding }) {
           <ul className="mt-4 flex flex-wrap gap-3 text-sm">
             <li>
               <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
+                SEO in NYC
+              </Link>
+            </li>
+            <li>
+              <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
                 NYC SEO company
+              </Link>
+            </li>
+            <li>
+              <Link href="/free-seo-report" className="font-medium text-[var(--ss-blue)]">
+                Free SEO report
               </Link>
             </li>
             <li>
