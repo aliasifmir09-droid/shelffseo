@@ -10,6 +10,7 @@ import {
   hasOpenRouterSecret,
   runOpenRouterAgent,
 } from "@/lib/server/openrouter-agent";
+import { allowPaidVendorSpend } from "@/lib/server/paid-vendor";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 
 const MAX_BODY_BYTES = 120_000;
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
   if (!keyword) keyword = "waterproof trail running shoes";
   if (!sourceCode) sourceCode = productPageBefore;
 
-  if (!hasOpenRouterSecret()) {
+  if (!hasOpenRouterSecret() || !allowPaidVendorSpend(request)) {
     const sample = await runAgentPrompt({ prompt, autoApply });
     return NextResponse.json({
       ...sample,

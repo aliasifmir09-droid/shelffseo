@@ -1,9 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  isValidEmail,
-  normalizeEmail,
-  readCustomerSession,
-} from "@/lib/auth/customer";
+import { readCustomerSession } from "@/lib/auth/customer";
 import { saveCustomerReport } from "@/lib/auth/reports";
 import type { OpsIssue } from "@/lib/ops/types";
 import {
@@ -24,8 +20,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
   }
 
+  const session = await readCustomerSession().catch(() => null);
+  if (!session?.email) {
+    return NextResponse.json(
+      { error: "Login required.", code: "UNAUTHORIZED" },
+      { status: 401 },
+    );
+  }
+
   let body: {
-    email?: string;
     website?: string;
     score?: number | null;
     mode?: string;
@@ -39,23 +42,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const session = await readCustomerSession().catch(() => null);
-  const email = normalizeEmail(
-    String(body.email || session?.email || ""),
-  );
-  if (!isValidEmail(email)) {
-    return NextResponse.json(
-      { error: "Valid email required to save history." },
-      { status: 400 },
-    );
-  }
-  if (session && session.email !== email) {
-    return NextResponse.json(
-      { error: "Email must match your logged-in account." },
-      { status: 403 },
-    );
-  }
-
+  const email = session.email;
   const website = String(body.website || "").trim();
   if (!website) {
     return NextResponse.json({ error: "Website required" }, { status: 400 });
@@ -103,7 +90,7 @@ export async function POST(request: Request) {
       website,
       score,
       mode,
-      source: session ? "account-save" : "email-save",
+      source: "account-save",
       summary,
       issues,
     });

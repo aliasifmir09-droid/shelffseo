@@ -44,20 +44,19 @@ export async function POST(request: Request) {
       loginUrl: token.url,
     });
 
-    const exposeLink =
-      mailed.mode === "sample" &&
-      process.env.NODE_ENV !== "production" &&
-      !process.env.VERCEL &&
-      !process.env.CURSOR_APP_ID;
+    // Never return the magic link in the API body — that would let anyone
+    // open another customer's account. Local/dev can inspect server logs.
+    if (mailed.mode === "sample") {
+      console.info("[auth/login:sample] magic link created (not emailed)");
+    }
+
     return NextResponse.json({
       ok: true,
       mode: mailed.mode,
       message:
         mailed.mode === "live"
           ? "Check your email for a secure login link. It expires in 20 minutes."
-          : "Login link ready (email sample mode — Resend not live on this host).",
-      // Local-only fallback when Resend is not sending — never in production.
-      loginUrl: exposeLink ? token.url : undefined,
+          : "If this email is on file, a login link will arrive when email delivery is configured.",
     });
   } catch (error) {
     console.error(

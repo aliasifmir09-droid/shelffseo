@@ -12,7 +12,6 @@ export function CustomerLogin() {
   const [pending, setPending] = useState(false);
   const [sent, setSent] = useState(false);
   const [message, setMessage] = useState("");
-  const [sampleLink, setSampleLink] = useState("");
   const [error, setError] = useState(
     errorParam === "invalid"
       ? "That login link expired or was already used. Request a new one."
@@ -25,7 +24,6 @@ export function CustomerLogin() {
     e.preventDefault();
     setPending(true);
     setError("");
-    setSampleLink("");
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
@@ -35,7 +33,6 @@ export function CustomerLogin() {
       const data = (await res.json()) as {
         error?: string;
         message?: string;
-        loginUrl?: string;
       };
       if (!res.ok) {
         setError(data.error || "Could not send login link.");
@@ -43,7 +40,6 @@ export function CustomerLogin() {
       }
       setSent(true);
       setMessage(data.message || "Check your email for a login link.");
-      if (data.loginUrl) setSampleLink(data.loginUrl);
     } catch {
       setError("Network error. Try again.");
     } finally {
@@ -66,13 +62,6 @@ export function CustomerLogin() {
           <div className="ss-login-sent" role="status">
             <strong>Check your inbox</strong>
             <p>{message}</p>
-            {sampleLink ? (
-              <p>
-                <a href={sampleLink} className="ss-login-sample-link">
-                  Open login link (sample mode)
-                </a>
-              </p>
-            ) : null}
             <button
               type="button"
               className="ss-login-ghost"
