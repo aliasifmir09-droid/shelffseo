@@ -10,9 +10,9 @@ const paths = [
   },
   {
     title: "I need more traffic",
-    body: "Audits and Fix Sprints that find issues, ship fixes, and show what improved.",
-    href: "/seo",
-    cta: "Grow organic traffic",
+    body: "Run a free SEO report, then Fix Sprints that ship fixes and show what improved.",
+    href: "/free-seo-report",
+    cta: "Get a free SEO report",
     signal: "RANK",
   },
   {

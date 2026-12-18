@@ -37,9 +37,9 @@ export const nycLandings: NycLanding[] = [
       "AI search visibility alongside classic Google SEO",
     ],
     pricing:
-      "Free website/SEO review · Starter from $1,000 · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly retainers scoped after audit.",
-    cta: "Analyze my website",
-    ctaHref: "/audit",
+      "Free SEO report · Starter from $1,000 · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly retainers scoped after audit.",
+    cta: "Get a free SEO report",
+    ctaHref: "/free-seo-report",
   },
   {
     path: "/nyc-website-development",

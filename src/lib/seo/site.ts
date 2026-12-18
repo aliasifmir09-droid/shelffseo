@@ -1,3 +1,5 @@
+import { presenceSameAs } from "@/lib/content/presence";
+
 /** Canonical public host — matches production redirect to www. */
 export const SITE_HOST = "https://www.shelfseo.com";
 
@@ -115,7 +117,14 @@ export function organizationJsonLd() {
       "ShelfSEO (shelfseo.com) is a website, SEO, and app development agency. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
     slogan:
       "SEO-ready websites, Google rankings, AI search visibility, and apps for U.S. businesses.",
-    sameAs: [SITE_HOST, absoluteUrl("/what-is-shelfseo"), absoluteUrl("/about")],
+    sameAs: [
+      SITE_HOST,
+      absoluteUrl("/what-is-shelfseo"),
+      absoluteUrl("/about"),
+      absoluteUrl("/nyc-seo-agency"),
+      absoluteUrl("/free-seo-report"),
+      ...presenceSameAs(),
+    ],
     mainEntityOfPage: absoluteUrl("/what-is-shelfseo"),
   };
 }

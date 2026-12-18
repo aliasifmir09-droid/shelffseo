@@ -36,20 +36,30 @@ export const guidePages: GuidePageContent[] = [
       },
     ],
     related: [
+      { href: "/free-seo-report", label: "Free SEO report" },
+      { href: "/nyc-seo-agency", label: "SEO in NYC" },
       { href: "/our-process", label: "Our process" },
-      { href: "/seo", label: "SEO services" },
+      { href: "/contact#request-call", label: "Request a call-back" },
       { href: "/portfolio", label: "Portfolio" },
-      { href: "/sample-report", label: "Sample report" },
     ],
-    cta: { href: "/audit", label: "Analyze my website" },
+    cta: { href: "/free-seo-report", label: "Get a free SEO report" },
     sections: [
       {
         heading: "What makes ShelfSEO different",
         body: "We design when the site is the bottleneck, fix technical and on-page issues when rankings are blocked, and expand AI answer readiness when classic SEO alone is not enough.",
         bullets: [
           "SEO-first packaging for local, national, and corporate buyers",
-          "Human approval before deploy",
-          "Honest proof standards — sample labeled until real",
+          "Free digital SEO report — then Fix Sprint or starter website",
+          "Human approval before deploy · Detected → Verified proof",
+        ],
+      },
+      {
+        heading: "Why SEO customers choose us over giant agencies",
+        body: "Giants sell long retainers and software dashboards. ShelfSEO sells clear prices, a free live problem report, and shipped fixes you can verify.",
+        bullets: [
+          "See problems free — call when you want them fixed",
+          "NYC HQ with nationwide delivery — not a faceless call center",
+          "No fake #1 guarantees — process and verification instead",
         ],
       },
     ],

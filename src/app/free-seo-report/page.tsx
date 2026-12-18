@@ -54,6 +54,18 @@ export default function FreeSeoReportPage() {
             >
               Call {companyContact.phone}
             </Link>
+            <Link
+              href="/contact?intent=seo-opportunity#request-call"
+              className="inline-flex min-h-11 items-center rounded-md border border-white/20 px-4 text-sm font-semibold text-white/90"
+            >
+              Request a call-back
+            </Link>
+            <Link
+              href="/nyc-seo-agency"
+              className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-[#93C5FD]"
+            >
+              SEO in NYC →
+            </Link>
           </div>
         </div>
       </section>

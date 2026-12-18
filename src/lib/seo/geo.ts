@@ -1,4 +1,5 @@
 import { companyContact } from "@/lib/content/company-contact";
+import { presenceSameAs } from "@/lib/content/presence";
 import { absoluteUrl, SITE_HOST } from "@/lib/seo/site";
 
 /** Jackson Heights HQ — 37-68 74th St, NY 11372 */
@@ -119,7 +120,14 @@ export function localBusinessJsonLd() {
         closes: "18:00",
       },
     ],
-    sameAs: [SITE_HOST, absoluteUrl("/what-is-shelfseo"), absoluteUrl("/about")],
+    sameAs: [
+      SITE_HOST,
+      absoluteUrl("/what-is-shelfseo"),
+      absoluteUrl("/about"),
+      absoluteUrl("/nyc-seo-agency"),
+      absoluteUrl("/free-seo-report"),
+      ...presenceSameAs(),
+    ],
   };
 }
 

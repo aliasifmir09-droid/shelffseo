@@ -113,6 +113,37 @@ export function ProofStrip() {
             </div>
           ))}
         </div>
+
+        <div className="mt-8 flex flex-col gap-3 rounded-xl border border-white/12 bg-white/[0.04] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
+              SEO customers start here
+            </p>
+            <p className="mt-1 text-sm text-white/70">
+              Free digital report → see the gaps → call ShelfSEO for the Fix Sprint.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/free-seo-report"
+              className="inline-flex min-h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Free SEO report
+            </Link>
+            <Link
+              href="/contact?intent=seo-opportunity#request-call"
+              className="inline-flex min-h-11 items-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white"
+            >
+              Request a call-back
+            </Link>
+            <Link
+              href="/nyc-seo-agency"
+              className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-[#93C5FD]"
+            >
+              SEO in NYC →
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

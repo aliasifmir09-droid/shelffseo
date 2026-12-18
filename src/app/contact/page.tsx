@@ -117,6 +117,11 @@ export default function ContactPage() {
                   Run a free SEO report
                 </Link>
               </p>
+              <p className="text-[var(--ss-ink-soft)]">
+                Google Business Profile and social pages are launching soon. Until then, the fastest
+                path is the free report or this call-back form — then we show Detected → Verified
+                proof on your site.
+              </p>
             </div>
           </div>
           <div className="ss-card p-6 sm:p-8">

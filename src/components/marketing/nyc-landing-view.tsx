@@ -75,6 +75,27 @@ export function NycLandingView({ page }: { page: NycLanding }) {
           </ul>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing approach</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
+          {page.path === "/nyc-seo-agency" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Why SEO customers pick ShelfSEO
+              </h2>
+              <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Free digital SEO report first — see the problems before you buy a retainer.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Clear prices: Fix Sprint $500–$1,500 · Local SEO from $750 · Website from $1,000.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Detected → Verified reporting — we ship fixes and re-check what improved.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  NYC headquarters with nationwide delivery — not a faceless national call center.
+                </li>
+              </ul>
+            </>
+          ) : null}
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">NYC · New York · Nationwide</h2>
           <ul className="mt-4 flex flex-wrap gap-3 text-sm">
             <li>
@@ -117,7 +138,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Start here</h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            Full lead form for NYC and U.S. prospects.
+            Fastest path for SEO customers: free report, then a call-back.
             {hasLivePhone() ? (
               <>
                 {" "}
@@ -129,13 +150,20 @@ export function NycLandingView({ page }: { page: NycLanding }) {
               </>
             ) : null}
           </p>
+          <Link
+            href="/free-seo-report"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
+          >
+            Get a free SEO report
+          </Link>
           <div className="mt-5">
             <LeadForm
               path="seo"
               intent={page.path}
-              submitLabel={page.cta}
+              submitLabel="Request a call-back"
               defaultLocation="New York"
               defaultState="NY"
+              stayOnSuccess
             />
           </div>
         </aside>

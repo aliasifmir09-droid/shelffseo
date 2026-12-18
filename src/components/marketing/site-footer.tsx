@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/brand/brand-logo";
 import { openCookiePreferences } from "@/components/site/cookie-consent";
 import { company } from "@/lib/content/company";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
+import { presenceLaunchNote, presenceLinks } from "@/lib/content/presence";
 import { footerColumns } from "@/lib/nav";
 
 const legalLinks = [
@@ -61,6 +62,32 @@ export function SiteFooter() {
             <p>{companyContact.locationStatement}</p>
             <p>{companyContact.hours}</p>
             <p>{companyContact.responseTime}</p>
+            <div className="pt-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/45">
+                Presence
+              </p>
+              <p className="mt-1 text-xs text-white/40">{presenceLaunchNote}</p>
+              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                {presenceLinks.map((link) =>
+                  link.href ? (
+                    <li key={link.id}>
+                      <a
+                        className="inline-flex min-h-11 items-center text-sm text-white/70 hover:text-white"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ) : (
+                    <li key={link.id} className="inline-flex min-h-11 items-center text-sm text-white/35">
+                      {link.label} · soon
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-6 sm:gap-8 sm:grid-cols-3 md:contents">
