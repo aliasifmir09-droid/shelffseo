@@ -41,19 +41,10 @@ export async function createPasswordAccount(input: {
   const email = normalizeEmail(input.email);
   const existing = await findAccountByEmail(email);
   if (existing) {
-    if (existing.password_hash) {
-      return { ok: false as const, error: "An account with this email already exists. Sign in instead." };
-    }
-    const passwordHash = await hashPassword(input.password);
-    await sql(
-      `update customer_accounts
-       set password_hash = $1,
-           name = coalesce(nullif($2, ''), name),
-           updated_at = now()
-       where id = $3`,
-      [passwordHash, input.name?.trim() || "", existing.id],
-    );
-    return { ok: true as const, account: { ...existing, password_hash: passwordHash } };
+    return {
+      ok: false as const,
+      error: "An account with this email already exists. Sign in instead.",
+    };
   }
 
   const id = `acct_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
@@ -78,11 +69,7 @@ export async function createPasswordAccount(input: {
 export async function authenticatePassword(email: string, password: string) {
   const account = await findAccountByEmail(email);
   if (!account?.password_hash) {
-    return {
-      ok: false as const,
-      error:
-        "No password for this email. Use Continue with Google, create an account, or request an email link.",
-    };
+    return { ok: false as const, error: "Incorrect email or password." };
   }
   const valid = await verifyPassword(password, account.password_hash);
   if (!valid) {
