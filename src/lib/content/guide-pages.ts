@@ -55,7 +55,7 @@ export const guidePages: GuidePageContent[] = [
       },
       {
         heading: "Why SEO customers choose us over giant agencies",
-        body: "National giants take time and spend. ShelfSEO wins NYC and New York first: clear prices, a free live problem report, and shipped fixes you can verify — then expand.",
+        body: "National giants take time and spend. ShelfSEO gives clear prices, a free live problem report, and shipped fixes you can verify.",
         bullets: [
           "SEO agency first — websites and apps are secondary offers",
           "See problems free — call when you want them fixed",

@@ -128,7 +128,7 @@ export default function HomePage() {
             <h2 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">
               <span className="sm:hidden">Nationwide SEO from NYC HQ.</span>
               <span className="hidden sm:inline">
-                Nationwide SEO company from NYC — win New York, then scale every metro that matters.
+                Nationwide SEO company from New York, for businesses across the U.S.
               </span>
             </h2>
             <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[var(--ss-ink-soft)] sm:text-lg">
@@ -136,9 +136,9 @@ export default function HomePage() {
                 Free report and Fix Sprints for NYC and U.S. markets — websites later if needed.
               </span>
               <span className="hidden sm:inline">
-                ShelfSEO is an SEO agency first: free report, shipped fixes, Detected → Verified
-                proof in New York, then nationwide rollout across priority metros. Websites and apps
-                stay secondary until SEO has earned the trust.
+                ShelfSEO is an SEO agency first: free report, shipped fixes, and Detected → Verified
+                proof for New York and U.S. businesses. Websites and apps stay secondary until SEO
+                has earned the trust.
               </span>
             </p>
             <div className="ss-identity-telemetry mt-8 grid max-w-2xl gap-2 sm:grid-cols-3">

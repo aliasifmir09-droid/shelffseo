@@ -335,13 +335,13 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           </p>
           <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             <span className="sm:hidden">
-              Nationwide SEO from NYC — win New York, then the U.S.
+              Nationwide SEO from New York
             </span>
             <span className="hidden sm:inline">{headline}</span>
           </h1>
           <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
             <span className="sm:hidden">
-              Free report → Fix Sprint → Detected → Verified. Scale metro by metro nationwide.
+              Free SEO report, Fix Sprints, and ongoing SEO for New York and U.S. businesses.
             </span>
             <span className="hidden sm:inline">{subheadline}</span>
           </p>

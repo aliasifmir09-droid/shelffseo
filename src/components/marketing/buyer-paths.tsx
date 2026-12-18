@@ -59,10 +59,10 @@ export function BuyerPaths() {
       <div className="ss-container relative z-10 py-10 sm:py-14">
         <p className="ss-eyebrow">Start here · SEO agency first</p>
         <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-          Win NYC — then scale nationwide
+          SEO for New York and U.S. businesses
         </h2>
         <p className="mt-2 max-w-2xl text-[15px] text-[var(--ss-ink-soft)] sm:text-sm">
-          Prove you can rank locally, then expand metro by metro across the United States.
+          Start with a free report, then choose local SEO, nationwide SEO, or a Fix Sprint.
         </p>
 
         <div className="mt-8 grid gap-3 sm:gap-4 lg:grid-cols-3">

@@ -54,8 +54,8 @@ export default function LocationsPage() {
       />
       <PageHero
         eyebrow="Locations · Nationwide SEO company"
-        title="Nationwide SEO from NYC — New York proof, U.S. scale"
-        description="ShelfSEO is a nationwide SEO company based in New York City. Win NYC and New York first, then expand metro by metro across the United States with Fix Sprints and Detected → Verified proof."
+        title="Nationwide SEO from New York"
+        description="ShelfSEO is a nationwide SEO company based in New York City. We help New York and U.S. businesses with Fix Sprints and Detected → Verified proof."
         note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
         primaryCta={{ href: "/free-seo-report", label: "Get a free SEO report" }}
         secondaryCta={{ href: "/national-seo", label: "Nationwide SEO" }}

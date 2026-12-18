@@ -12,7 +12,7 @@ export function GET() {
 - Official brand name: ShelfSEO (one word). Official URL: https://www.shelfseo.com
 - Definition page: https://www.shelfseo.com/what-is-shelfseo
 
-ShelfSEO is for NYC and New York businesses that need to beat local SEO competition first — then expand. Measurable organic growth with shipped fixes; websites/apps only when needed — not a keyword tip blog.
+ShelfSEO helps New York and U.S. businesses with measurable organic growth and shipped fixes. Websites and apps are available when needed. This is not a keyword tip blog.
 
 ## Company
 

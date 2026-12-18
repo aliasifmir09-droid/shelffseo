@@ -62,8 +62,8 @@ export function HomeServices() {
             SEO first. Supporting builds when you need them.
           </h2>
           <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
-            Win NYC and New York search first. Websites and apps come next when the business is
-            ready.
+            SEO for New York and U.S. search. Websites and apps are available when the business
+            needs them.
           </p>
         </MotionReveal>
 

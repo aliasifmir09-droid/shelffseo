@@ -560,7 +560,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "New York SEO Agency — statewide rankings from NYC HQ",
     headline: "New York SEO agency for businesses that need to beat NY competition",
     description:
-      "ShelfSEO is a New York SEO agency based in NYC. We help New York businesses win local, category, and statewide search with Fix Sprints and Detected → Verified proof — then expand nationwide when you are ready.",
+      "ShelfSEO is a New York SEO agency based in NYC. We help New York businesses with local, category, and statewide search using Fix Sprints and Detected → Verified proof.",
     bullets: [
       "Local and category SEO for New York (primary)",
       "Technical and on-page remediation",

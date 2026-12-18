@@ -8,15 +8,15 @@ export const company = {
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO is a nationwide SEO company based in NYC. We win New York rankings as proof, then scale metro-by-metro across the United States with Fix Sprints, national architecture, and Detected → Verified reporting. Websites and apps support when needed.",
+    "ShelfSEO is a nationwide SEO company based in New York City. We help New York and U.S. businesses with audits, Fix Sprints, and Detected → Verified reporting. Websites and apps are available when the site itself is the bottleneck.",
   footerMessage:
     "ShelfSEO is a nationwide SEO agency headquartered in Jackson Heights, Queens (NYC). We help New York and U.S. businesses rank and convert — websites and apps when growth needs them.",
   supporting:
     "Start with a free SEO report — then NYC SEO, nationwide SEO, or a Fix Sprint. Website only if the site is the bottleneck.",
   heroHeadline:
-    "Nationwide SEO company from NYC — built to win New York, then the U.S.",
+    "Nationwide SEO company from New York",
   heroSubheadline:
-    "Free report → Fix Sprint → Detected → Verified. NYC proof first. National rollout next. Websites and apps only when SEO needs them.",
+    "Free SEO report, Fix Sprints, and ongoing SEO for New York and U.S. businesses. Websites and apps are available when the site needs them.",
   coreMessage:
     "Primary: SEO for NYC, New York, and nationwide U.S. programs (audits, Fix Sprints, local + national, AI visibility). Secondary: SEO-ready websites and apps when the business is ready.",
   developmentSupportMessage:
