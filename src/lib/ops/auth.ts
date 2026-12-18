@@ -81,14 +81,10 @@ export function clearOpsSession(response: NextResponse) {
   return response;
 }
 
-export async function readOpsSessionOk() {
+/** Verify a raw ops session cookie value (HMAC against OPS_DASHBOARD_KEY). */
+export function verifyOpsSessionToken(token: string): boolean {
   const secret = signingSecret();
-  if (!secret) return false;
-
-  const jar = await cookies();
-  const token = jar.get(OPS_COOKIE)?.value || "";
-  if (!token) return false;
-
+  if (!secret || !token) return false;
   const material = expectedKey() || "dev-local";
   const expected = signSession(material);
   if (!expected) return false;
@@ -96,6 +92,22 @@ export async function readOpsSessionOk() {
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
   return timingSafeEqual(a, b);
+}
+
+export function readOpsSessionFromRequest(request: Request): boolean {
+  const raw = request.headers.get("cookie") || "";
+  const part = raw.split(";").map((p) => p.trim()).find((p) =>
+    p.startsWith(`${OPS_COOKIE}=`),
+  );
+  if (!part) return false;
+  const token = decodeURIComponent(part.slice(OPS_COOKIE.length + 1));
+  return verifyOpsSessionToken(token);
+}
+
+export async function readOpsSessionOk() {
+  const jar = await cookies();
+  const token = jar.get(OPS_COOKIE)?.value || "";
+  return verifyOpsSessionToken(token);
 }
 
 export function refuseOpsUnauthorized() {
