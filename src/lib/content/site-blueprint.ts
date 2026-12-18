@@ -145,7 +145,7 @@ export const siteBlueprint: BlueprintPage[] = [
 
   // —— Selective locations (first wave only) ——
   { path: "/locations", title: "SEO locations NYC NY Nationwide", group: "locations", purpose: "Geo ranking hub", priority: 0.95, wave: 1 },
-  { path: "/nyc-seo-agency", title: "NYC SEO company", group: "locations", purpose: "NYC flagship location", priority: 0.95, wave: 1 },
+  { path: "/nyc-seo-agency", title: "SEO in NYC", group: "locations", purpose: "NYC flagship location", priority: 0.95, wave: 1 },
   { path: "/queens-seo", title: "Queens SEO company", group: "locations", purpose: "HQ borough Queens", priority: 0.9, wave: 1 },
   { path: "/manhattan-seo", title: "Manhattan SEO", group: "locations", purpose: "Manhattan", priority: 0.75, wave: 3 },
   { path: "/brooklyn-seo", title: "Brooklyn SEO", group: "locations", purpose: "Brooklyn", priority: 0.75, wave: 3 },
