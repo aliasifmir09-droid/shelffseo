@@ -134,7 +134,7 @@ export function FreeUrlTest() {
   function runFreeScan(nextUrl = url) {
     if (freeLimitReached) {
       setError(
-        "Your free SEO report limit is over. Contact ShelfSEO for the next step.",
+        "Free check locked for 30 days. Buy a package or contact ShelfSEO — or log in to see your past report.",
       );
       return;
     }
@@ -144,10 +144,21 @@ export function FreeUrlTest() {
     setMerchantFeed(null);
     startTransition(async () => {
       try {
+        let email = "";
+        try {
+          const me = await fetch("/api/auth/me", { cache: "no-store" });
+          const meData = (await me.json()) as {
+            authenticated?: boolean;
+            email?: string;
+          };
+          if (meData.authenticated && meData.email) email = meData.email;
+        } catch {
+          /* guest scan */
+        }
         const res = await fetch("/api/free-url-test", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: nextUrl }),
+          body: JSON.stringify({ url: nextUrl, email: email || undefined }),
         });
         if (!res.ok) {
           const err = await readApiError(res);
@@ -318,31 +329,36 @@ export function FreeUrlTest() {
             Free limit reached
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Your free SEO report limit is over
+            Free check locked for 30 days
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70">
-            Each visitor gets one free digital SEO report. For another scan, a
-            competitor compare, or the Fix Sprint — contact ShelfSEO and we will
-            take it from here.
+            You already used your free SEO report. The next check opens after 30
+            days — or sooner if you buy a package or contact ShelfSEO.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={companyContact.phoneHref}
+            <Link
+              href="/pricing"
               className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Call {contactPhone}
-            </a>
+              View packages
+            </Link>
             <Link
               href={contactPath}
               className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 text-sm font-semibold text-white"
             >
-              Request a call-back
+              Contact us
             </Link>
-            <Link
-              href="/nyc-seo-agency"
+            <a
+              href={companyContact.phoneHref}
               className="inline-flex min-h-12 items-center justify-center px-3 text-sm font-semibold text-[#93C5FD]"
             >
-              SEO in NYC →
+              Call {contactPhone}
+            </a>
+            <Link
+              href="/login"
+              className="inline-flex min-h-12 items-center justify-center px-3 text-sm font-semibold text-[#93C5FD]"
+            >
+              Log in to see past report →
             </Link>
           </div>
           <p className="mt-4 text-xs text-white/50">
@@ -524,24 +540,30 @@ export function FreeUrlTest() {
       {hasResults && freeLimitReached ? (
         <div className="rounded-xl border border-[var(--ss-border)] bg-white p-4 sm:p-5">
           <p className="text-sm font-semibold text-[var(--ss-ink)]">
-            Your free SEO report limit is over
+            Free check locked for 30 days
           </p>
           <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
-            This was your one free report. For another scan, competitor compare, or
-            shipped fixes — contact ShelfSEO.
+            This was your free report. Log in with the same email to see it again.
+            For another scan within 30 days, buy a package or contact ShelfSEO.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a
-              href={companyContact.phoneHref}
+            <Link
+              href="/login"
               className="inline-flex min-h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
             >
-              Call {contactPhone}
-            </a>
+              Log in to past report
+            </Link>
+            <Link
+              href="/pricing"
+              className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+            >
+              View packages
+            </Link>
             <Link
               href={contactPath}
               className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
             >
-              Request a call-back
+              Contact us
             </Link>
           </div>
         </div>

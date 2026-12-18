@@ -1,0 +1,119 @@
+import { randomUUID } from "node:crypto";
+import { sql } from "@/lib/db";
+import { normalizeEmail } from "@/lib/auth/customer";
+import type { OpsIssue } from "@/lib/ops/types";
+
+export type CustomerReport = {
+  id: string;
+  email: string;
+  website: string;
+  hostname: string;
+  score: number | null;
+  mode: string;
+  source: string;
+  summary: string;
+  issues: OpsIssue[];
+  opsCaseId: string | null;
+  createdAt: string;
+};
+
+type ReportRow = {
+  id: string;
+  email: string;
+  website: string;
+  hostname: string;
+  score: number | null;
+  mode: string;
+  source: string;
+  summary: string;
+  issues_json: string;
+  ops_case_id: string | null;
+  created_at: string | Date;
+};
+
+function mapRow(row: ReportRow): CustomerReport {
+  let issues: OpsIssue[] = [];
+  try {
+    issues = JSON.parse(row.issues_json || "[]") as OpsIssue[];
+  } catch {
+    issues = [];
+  }
+  return {
+    id: row.id,
+    email: row.email,
+    website: row.website,
+    hostname: row.hostname,
+    score: row.score,
+    mode: row.mode,
+    source: row.source,
+    summary: row.summary,
+    issues,
+    opsCaseId: row.ops_case_id,
+    createdAt:
+      row.created_at instanceof Date
+        ? row.created_at.toISOString()
+        : new Date(row.created_at).toISOString(),
+  };
+}
+
+function hostnameOf(website: string) {
+  try {
+    return new URL(
+      website.startsWith("http") ? website : `https://${website}`,
+    ).hostname;
+  } catch {
+    return website;
+  }
+}
+
+export async function saveCustomerReport(input: {
+  email: string;
+  website: string;
+  score?: number | null;
+  mode?: string;
+  source?: string;
+  summary?: string;
+  issues?: OpsIssue[];
+  opsCaseId?: string | null;
+}): Promise<CustomerReport> {
+  const id = `rpt_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  const email = normalizeEmail(input.email);
+  const website = input.website.trim();
+  const hostname = hostnameOf(website);
+  await sql(
+    `insert into customer_reports (
+      id, email, website, hostname, score, mode, source, summary, issues_json, ops_case_id
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+    [
+      id,
+      email,
+      website,
+      hostname,
+      input.score ?? null,
+      input.mode || "",
+      input.source || "scan",
+      input.summary || "",
+      JSON.stringify(input.issues || []),
+      input.opsCaseId || null,
+    ],
+  );
+  const rows = await sql<ReportRow>(
+    `select * from customer_reports where id = $1`,
+    [id],
+  );
+  return mapRow(rows[0]!);
+}
+
+export async function listCustomerReports(
+  email: string,
+  limit = 40,
+): Promise<CustomerReport[]> {
+  const rows = await sql<ReportRow>(
+    `select * from customer_reports
+     where lower(email) = lower($1)
+     order by created_at desc
+     limit $2`,
+    [normalizeEmail(email), limit],
+  );
+  return rows.map(mapRow);
+}

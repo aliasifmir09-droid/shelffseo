@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { saveCustomerReport } from "@/lib/auth/reports";
 import { autoScanOpsCase } from "@/lib/ops/auto-scan";
 import { createOpsCaseFromLead } from "@/lib/ops/cases";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
@@ -215,12 +216,35 @@ export async function POST(request: Request) {
     });
     opsCaseId = opsCase.id;
     if (opsCase.website.trim()) {
-      void autoScanOpsCase(opsCase.id, opsCase.website).catch((error) => {
-        console.error(
-          "[ops/auto-scan]",
-          error instanceof Error ? error.message : error,
-        );
-      });
+      void autoScanOpsCase(opsCase.id, opsCase.website)
+        .then(async (scanned) => {
+          if (!scanned || !lead.email) return;
+          await saveCustomerReport({
+            email: lead.email,
+            website: scanned.website || opsCase.website,
+            score: scanned.score,
+            mode: scanned.scanMode,
+            source: "lead-auto-scan",
+            summary: `${scanned.issues.length} issues · status ${scanned.status}`,
+            issues: scanned.issues,
+            opsCaseId: scanned.id,
+          });
+        })
+        .catch((error) => {
+          console.error(
+            "[ops/auto-scan]",
+            error instanceof Error ? error.message : error,
+          );
+        });
+    } else if (lead.email) {
+      void saveCustomerReport({
+        email: lead.email,
+        website: lead.website || "",
+        source: "lead",
+        summary: lead.message || lead.service || "Contact request",
+        issues: [],
+        opsCaseId: opsCase.id,
+      }).catch(() => undefined);
     }
   } catch (error) {
     console.error(

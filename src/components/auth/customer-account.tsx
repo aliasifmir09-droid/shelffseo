@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
+import type { CustomerReport } from "@/lib/auth/reports";
 import type { OpsCase } from "@/lib/ops/types";
 
 type NavId = "overview" | "issues" | "seo" | "local" | "reports" | "settings";
@@ -108,13 +109,16 @@ function hostOf(raw: string) {
 export function CustomerAccount() {
   const [email, setEmail] = useState<string | null>(null);
   const [cases, setCases] = useState<OpsCase[]>([]);
+  const [reports, setReports] = useState<CustomerReport[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [nav, setNav] = useState<NavId>("overview");
   const [sub, setSub] = useState("summary");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedReportId, setSelectedReportId] = useState<string | null>(null);
   const [domain, setDomain] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
+  const [analyzeMsg, setAnalyzeMsg] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -130,26 +134,34 @@ export function CustomerAccount() {
         return;
       }
       setEmail(meData.email);
-      const res = await fetch("/api/account/cases", { cache: "no-store" });
+      const res = await fetch("/api/account/history", { cache: "no-store" });
       if (res.status === 401) {
         window.location.href = "/login";
         return;
       }
       const data = (await res.json()) as {
         cases?: OpsCase[];
+        reports?: CustomerReport[];
         error?: string;
       };
       if (!res.ok) {
-        setError(data.error || "Could not load your projects.");
+        setError(data.error || "Could not load your history.");
         return;
       }
       const next = data.cases || [];
+      const nextReports = data.reports || [];
       setCases(next);
+      setReports(nextReports);
       setSelectedId((prev) => {
         if (prev && next.some((c) => c.id === prev)) return prev;
         return next[0]?.id ?? null;
       });
+      setSelectedReportId((prev) => {
+        if (prev && nextReports.some((r) => r.id === prev)) return prev;
+        return nextReports[0]?.id ?? null;
+      });
       if (next[0]?.website) setDomain(hostOf(next[0].website));
+      else if (nextReports[0]?.website) setDomain(hostOf(nextReports[0].website));
     } catch {
       setError("Could not reach your dashboard.");
     } finally {
@@ -165,27 +177,35 @@ export function CustomerAccount() {
     () => cases.find((c) => c.id === selectedId) || null,
     [cases, selectedId],
   );
+  const selectedReport = useMemo(
+    () => reports.find((r) => r.id === selectedReportId) || null,
+    [reports, selectedReportId],
+  );
 
   const stats = useMemo(() => {
-    const allIssues = cases.flatMap((c) => c.issues);
+    const caseIssues = cases.flatMap((c) => c.issues);
+    const reportIssues = reports.flatMap((r) => r.issues);
+    const allIssues = caseIssues.length ? caseIssues : reportIssues;
     const open = allIssues.filter((i) => (i.status || "open") === "open").length;
     const fixed = allIssues.filter((i) => i.status === "fixed").length;
     const verified = allIssues.filter((i) => i.status === "verified").length;
-    const scores = cases
-      .map((c) => c.score)
-      .filter((s): s is number => typeof s === "number");
+    const scores = [
+      ...cases.map((c) => c.score),
+      ...reports.map((r) => r.score),
+    ].filter((s): s is number => typeof s === "number");
     const avgScore =
       scores.length > 0
         ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
         : null;
     const inProgress = cases.filter((c) => c.status === "in_progress").length;
     return {
-      projects: cases.length,
+      projects: Math.max(cases.length, reports.length ? 1 : 0),
       open,
       fixed,
       verified,
       avgScore,
       inProgress,
+      reports: reports.length,
       health:
         avgScore == null
           ? null
@@ -195,7 +215,7 @@ export function CustomerAccount() {
               ? "Needs work"
               : "Critical",
     };
-  }, [cases]);
+  }, [cases, reports]);
 
   const activeNav = NAV.find((n) => n.id === nav) || NAV[0];
 
@@ -204,12 +224,45 @@ export function CustomerAccount() {
     window.location.href = "/login";
   }
 
-  function runAnalyze(e: React.FormEvent) {
+  async function runAnalyze(e: React.FormEvent) {
     e.preventDefault();
     const q = domain.trim();
     if (!q) return;
     const url = q.startsWith("http") ? q : `https://${q}`;
-    window.location.href = `/free-seo-report?url=${encodeURIComponent(url)}`;
+    setAnalyzeMsg("");
+    try {
+      const res = await fetch("/api/account/save-report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ website: url, rescan: true }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        packagesPath?: string;
+        contactPath?: string;
+        report?: CustomerReport;
+      };
+      if (res.status === 429) {
+        setAnalyzeMsg(
+          data.error ||
+            "Free check locked for 30 days. Buy a package or contact us.",
+        );
+        return;
+      }
+      if (!res.ok) {
+        setAnalyzeMsg(data.error || "Could not run check.");
+        return;
+      }
+      if (data.report) {
+        setReports((prev) => [data.report!, ...prev]);
+        setSelectedReportId(data.report.id);
+        setNav("reports");
+        setSub("latest");
+        setAnalyzeMsg("Report saved to your history.");
+      }
+    } catch {
+      setAnalyzeMsg("Network error while running check.");
+    }
   }
 
   function switchNav(id: NavId) {
@@ -349,15 +402,27 @@ export function CustomerAccount() {
           ) : null}
           {error ? <p className="ss-dash-error">{error}</p> : null}
 
-          {!loading && !error && cases.length === 0 ? (
+          {analyzeMsg ? (
+            <p className="ss-dash-error" style={{ marginBottom: "0.85rem" }}>
+              {analyzeMsg}{" "}
+              {analyzeMsg.toLowerCase().includes("30") ? (
+                <>
+                  <Link href="/pricing">Packages</Link> ·{" "}
+                  <Link href="/contact">Contact</Link>
+                </>
+              ) : null}
+            </p>
+          ) : null}
+
+          {!loading && !error && cases.length === 0 && reports.length === 0 ? (
             <section className="ss-dash-hero">
               <p className="ss-dash-hero-kicker">
                 <Sparkles size={14} aria-hidden /> Get started
               </p>
               <h1>Uncover where your brand should rank</h1>
               <p>
-                Run a free SEO report or submit a project request with this email.
-                Your Detected → Verified workspace will fill in automatically.
+                One free check every 30 days. Run it with this email so the report
+                stays in your dashboard. Extra checks need a package or Contact.
               </p>
               <form className="ss-dash-hero-form" onSubmit={runAnalyze}>
                 <input
@@ -370,13 +435,13 @@ export function CustomerAccount() {
               </form>
               <div className="ss-dash-hero-links">
                 <Link href="/free-seo-report">Free SEO report</Link>
+                <Link href="/pricing">Packages</Link>
                 <Link href="/contact">Start a project</Link>
-                <Link href="/sample-report">View sample report</Link>
               </div>
             </section>
           ) : null}
 
-          {!loading && cases.length > 0 ? (
+          {!loading && (cases.length > 0 || reports.length > 0) ? (
             <>
               <div className="ss-dash-page-head">
                 <div>
@@ -477,12 +542,59 @@ export function CustomerAccount() {
                   tone="good"
                 />
                 <Metric
-                  label="Projects"
-                  value={String(stats.projects)}
-                  hint="Linked to your email"
+                  label="Past reports"
+                  value={String(stats.reports)}
+                  hint="Saved history"
                   tone="neutral"
                 />
               </section>
+
+              {reports.length > 0 ? (
+                <section className="ss-dash-panel" aria-label="Previous reports">
+                  <div className="ss-dash-panel-head">
+                    <h2>Previous reports</h2>
+                    <span>Login history · no re-check for 30 days</span>
+                  </div>
+                  <ul className="ss-dash-issue-rows">
+                    {reports.map((report) => (
+                      <li key={report.id}>
+                        <button
+                          type="button"
+                          className="ss-dash-side-link"
+                          style={{
+                            gridColumn: "1 / -1",
+                            display: "grid",
+                            gridTemplateColumns: "1fr auto auto",
+                            gap: "0.75rem",
+                            width: "100%",
+                            textAlign: "left",
+                          }}
+                          onClick={() => {
+                            setSelectedReportId(report.id);
+                            setNav("reports");
+                            setSub("latest");
+                            if (report.website) setDomain(hostOf(report.website));
+                          }}
+                        >
+                          <div>
+                            <strong>
+                              {report.hostname || hostOf(report.website) || "Report"}
+                            </strong>
+                            <p>
+                              {new Date(report.createdAt).toLocaleString()} ·{" "}
+                              {report.source}
+                            </p>
+                          </div>
+                          <em>
+                            {report.score != null ? `${report.score}/100` : "—"}
+                          </em>
+                          <em>{report.issues.length} issues</em>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
 
               <section className="ss-dash-panels">
                 <div className="ss-dash-panel">
@@ -490,9 +602,15 @@ export function CustomerAccount() {
                     <h2>Issue pipeline</h2>
                     <span>Detected → Verified</span>
                   </div>
-                  {selected && selected.issues.length > 0 ? (
+                  {(selected?.issues.length
+                    ? selected.issues
+                    : selectedReport?.issues || []
+                  ).length > 0 ? (
                     <ul className="ss-dash-issue-rows">
-                      {selected.issues.map((issue) => (
+                      {(selected?.issues.length
+                        ? selected.issues
+                        : selectedReport?.issues || []
+                      ).map((issue) => (
                         <li key={issue.id}>
                           <span
                             className={`ss-dash-sev is-${issue.severity === "critical" || issue.severity === "high" ? "hot" : "mid"}`}
@@ -511,8 +629,8 @@ export function CustomerAccount() {
                     <div className="ss-dash-empty-panel">
                       <AlertTriangle size={18} aria-hidden />
                       <p>
-                        No scanned issues yet. Run Analyze above or wait for the
-                        ShelfSEO team scan to land.
+                        No scanned issues yet. Your free check (once per 30 days)
+                        or a ShelfSEO package fills this queue.
                       </p>
                     </div>
                   )}

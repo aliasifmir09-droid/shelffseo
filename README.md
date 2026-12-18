@@ -40,7 +40,9 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 ## Customer login
 
-Customers open `/login`, enter the email they used on contact / free report, and get a one-tap email link (Resend). No password. After click they land on `/account` and see their projects and issue status.
+Customers open `/login`, enter the email they used on contact / free report, and get a one-tap email link (Resend). No password. After click they land on `/account` and see previous reports + projects.
+
+**Free check rule:** one free SEO report per visitor / email every **30 days**. After that, another check requires a **package** (`/pricing`) or **Contact**. Logged-in customers can still view past report data anytime.
 
 Staff open `/ops` with `OPS_DASHBOARD_KEY`.
 

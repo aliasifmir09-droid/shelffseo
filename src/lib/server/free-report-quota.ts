@@ -102,12 +102,15 @@ export function completeFreeReport(ip: string) {
   });
 }
 
-export function freeLimitPayload() {
+export function freeLimitPayload(untilIso?: string | null) {
   return {
     error:
-      "Your free SEO report limit is over. Contact ShelfSEO for the Fix Sprint and full audits.",
+      "Your free SEO check is locked for 30 days. Buy a package or contact ShelfSEO for another scan.",
     code: "FREE_LIMIT_REACHED" as const,
+    lockedDays: 30,
+    lockedUntil: untilIso || null,
     contactPath: "/contact?intent=seo-opportunity#request-call",
+    packagesPath: "/pricing",
     phone: "(917) 460-5550",
   };
 }
