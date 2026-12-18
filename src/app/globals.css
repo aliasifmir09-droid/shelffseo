@@ -4286,6 +4286,7 @@
 
   .ss-dash-rail {
     background: var(--dash-rail);
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -4601,6 +4602,114 @@
   .ss-dash-ok {
     color: #166534;
     font-weight: 600;
+  }
+
+  .ss-dash-tools {
+    margin: 0.85rem 0 1.1rem;
+  }
+
+  .ss-dash-tools-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    align-items: end;
+    margin-bottom: 0.85rem;
+  }
+
+  .ss-dash-tools-head h2,
+  .ss-dash-tools-group h3 {
+    margin: 0.15rem 0;
+    font-size: 1.15rem;
+  }
+
+  .ss-dash-tools-search input {
+    min-width: min(18rem, 100%);
+    min-height: 2.5rem;
+    border: 1px solid var(--dash-line);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    background: #fff;
+  }
+
+  .ss-dash-tools-group {
+    margin-bottom: 1rem;
+  }
+
+  .ss-dash-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .ss-dash-tool-card {
+    display: grid;
+    gap: 0.3rem;
+    text-align: left;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 1px solid var(--dash-line);
+    border-radius: 14px;
+    padding: 0.85rem 0.9rem;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .ss-dash-tool-card:hover {
+    transform: translateY(-2px);
+    border-color: #bfdbfe;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.1);
+  }
+
+  .ss-dash-tool-card strong {
+    font-size: 0.92rem;
+  }
+
+  .ss-dash-tool-card em {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: var(--dash-accent);
+    font-weight: 650;
+  }
+
+  .ss-dash-tool-card p {
+    margin: 0;
+    color: var(--dash-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .ss-dash-tool-card span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--dash-accent);
+  }
+
+  .ss-dash-sev-bars {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.85rem 0;
+  }
+
+  .ss-dash-sev-bars span {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--dash-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .ss-dash-sev-bars i {
+    display: block;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+  }
+
+  .ss-dash-reco {
+    margin-top: 0.9rem;
   }
 
   .ss-dash-hero {

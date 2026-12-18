@@ -5,25 +5,61 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
+  BarChart3,
   CheckCircle2,
   CircleDot,
+  FileText,
   Gauge,
+  KeyRound,
   LayoutDashboard,
+  Link2,
   LogOut,
   MapPin,
   Menu,
+  Radar,
   Search,
   Settings,
   ShieldCheck,
   Sparkles,
+  Target,
   Wrench,
   X,
 } from "lucide-react";
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
+import {
+  CustomerDashTools,
+  recommendedToolsForIssues,
+} from "@/components/auth/customer-dash-tools";
 import type { CustomerReport } from "@/lib/auth/reports";
 import type { OpsCase, OpsIssue } from "@/lib/ops/types";
+import { toolCategories, tools, type ToolCategoryId } from "@/lib/tools/catalog";
 
-type NavId = "overview" | "issues" | "seo" | "local" | "reports" | "settings";
+type NavId =
+  | "overview"
+  | "issues"
+  | "seo"
+  | "competitive"
+  | "keywords"
+  | "tracking"
+  | "links"
+  | "content"
+  | "geo"
+  | "local"
+  | "ads"
+  | "tools"
+  | "reports"
+  | "settings";
+
+const TOOL_NAV_IDS = new Set<NavId>([
+  "competitive",
+  "keywords",
+  "tracking",
+  "links",
+  "content",
+  "geo",
+  "ads",
+  "tools",
+]);
 
 const STATUS_LABEL: Record<string, string> = {
   detected: "Detected",
@@ -66,8 +102,44 @@ const NAV: {
     items: [
       { id: "score", label: "SEO score" },
       { id: "technical", label: "Technical" },
-      { id: "content", label: "Content" },
+      { id: "content", label: "On-page content" },
     ],
+  },
+  {
+    id: "competitive",
+    label: "Competitive",
+    icon: Target,
+    items: [{ id: "all", label: "All competitive tools" }],
+  },
+  {
+    id: "keywords",
+    label: "Keywords",
+    icon: KeyRound,
+    items: [{ id: "all", label: "Keyword tools" }],
+  },
+  {
+    id: "tracking",
+    label: "Tracking",
+    icon: Radar,
+    items: [{ id: "all", label: "Rank tracking" }],
+  },
+  {
+    id: "links",
+    label: "Backlinks",
+    icon: Link2,
+    items: [{ id: "all", label: "Link tools" }],
+  },
+  {
+    id: "content",
+    label: "Content",
+    icon: FileText,
+    items: [{ id: "all", label: "Content tools" }],
+  },
+  {
+    id: "geo",
+    label: "AI / GEO",
+    icon: Sparkles,
+    items: [{ id: "all", label: "AI visibility" }],
   },
   {
     id: "local",
@@ -77,6 +149,25 @@ const NAV: {
       { id: "gbp", label: "Google Business" },
       { id: "nap", label: "NAP consistency" },
       { id: "reviews", label: "Reviews" },
+      { id: "tools", label: "Local tools" },
+    ],
+  },
+  {
+    id: "ads",
+    label: "Ads",
+    icon: BarChart3,
+    items: [{ id: "all", label: "Advertising tools" }],
+  },
+  {
+    id: "tools",
+    label: "All tools",
+    icon: Wrench,
+    items: [
+      { id: "all", label: `All ${tools.length} tools` },
+      ...toolCategories.map((category) => ({
+        id: category.id,
+        label: category.title,
+      })),
     ],
   },
   {
@@ -389,6 +480,21 @@ export function CustomerAccount() {
             <X size={18} />
           </button>
         </div>
+        <p className="ss-dash-side-title">Workspace</p>
+        <nav className="ss-dash-side-nav ss-dash-side-sections" aria-label="Dashboard sections">
+          {NAV.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={
+                nav === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"
+              }
+              onClick={() => switchNav(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
         <p className="ss-dash-side-title">{activeNav.label}</p>
         <nav className="ss-dash-side-nav">
           {activeNav.items.map((item) => (
@@ -569,7 +675,35 @@ export function CustomerAccount() {
             </section>
           ) : null}
 
-          {!loading && !error && nav !== "settings" && nav !== "overview" && !hasData ? (
+          {!loading && !error && TOOL_NAV_IDS.has(nav) ? (
+            <CustomerDashTools
+              category={
+                nav === "tools"
+                  ? sub === "all"
+                    ? "all"
+                    : (sub as ToolCategoryId)
+                  : nav === "local"
+                    ? "local"
+                    : (nav as ToolCategoryId)
+              }
+              site={stats.site ? hostOf(stats.site) : undefined}
+            />
+          ) : null}
+
+          {!loading && !error && nav === "local" && sub === "tools" ? (
+            <CustomerDashTools
+              category="local"
+              site={stats.site ? hostOf(stats.site) : undefined}
+            />
+          ) : null}
+
+          {!loading &&
+          !error &&
+          nav !== "settings" &&
+          nav !== "overview" &&
+          !TOOL_NAV_IDS.has(nav) &&
+          !(nav === "local" && sub === "tools") &&
+          !hasData ? (
             <section className="ss-dash-panel">
               <div className="ss-dash-panel-head">
                 <h2>{activeNav.label}</h2>
@@ -598,7 +732,11 @@ export function CustomerAccount() {
             </section>
           ) : null}
 
-          {!loading && hasData && nav !== "settings" ? (
+          {!loading &&
+          hasData &&
+          nav !== "settings" &&
+          !TOOL_NAV_IDS.has(nav) &&
+          !(nav === "local" && sub === "tools") ? (
             <>
               <div className="ss-dash-page-head">
                 <div>
@@ -723,6 +861,58 @@ export function CustomerAccount() {
                 <DigitalReport report={selectedReport} />
               ) : null}
 
+              {nav === "overview" && sub === "summary" ? (
+                <section className="ss-dash-tools">
+                  <div className="ss-dash-tools-head">
+                    <div>
+                      <p className="ss-dash-crumb">Toolkit</p>
+                      <h2>{tools.length} tools on this board</h2>
+                      <p className="ss-dash-muted">
+                        Open a tool group, or jump into All tools.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="ss-dash-tools-grid">
+                    {toolCategories.map((category) => (
+                      <button
+                        key={category.id}
+                        type="button"
+                        className="ss-dash-tool-card"
+                        onClick={() => {
+                          const navId = (
+                            [
+                              "competitive",
+                              "keywords",
+                              "tracking",
+                              "links",
+                              "content",
+                              "geo",
+                              "local",
+                              "ads",
+                            ] as NavId[]
+                          ).includes(category.id as NavId)
+                            ? (category.id as NavId)
+                            : "tools";
+                          setNav(navId);
+                          setSub(navId === "tools" ? category.id : navId === "local" ? "tools" : "all");
+                        }}
+                      >
+                        <strong>{category.title}</strong>
+                        <em>
+                          {
+                            tools.filter((tool) => tool.category === category.id)
+                              .length
+                          }{" "}
+                          tools
+                        </em>
+                        <p>{category.blurb}</p>
+                        <span>Open group</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+
               {nav === "overview" && sub === "activity" ? (
                 <section className="ss-dash-panel">
                   <div className="ss-dash-panel-head">
@@ -820,7 +1010,13 @@ export function CustomerAccount() {
               ) : null}
 
               {nav === "reports" && sub === "latest" && selectedReport ? (
-                <DigitalReport report={selectedReport} />
+                <>
+                  <DigitalReport report={selectedReport} />
+                  <CustomerDashTools
+                    category="onpage"
+                    site={selectedReport.hostname}
+                  />
+                </>
               ) : null}
 
               {nav === "reports" && (sub === "history" || !selectedReport) ? (
@@ -1077,7 +1273,65 @@ function DigitalReport({ report }: { report: CustomerReport }) {
           tone="good"
         />
       </div>
+      <SeverityBars issues={report.issues} />
+      <ul className="ss-dash-issue-rows">
+        {report.issues.map((issue) => (
+          <li key={`${issue.id}-${issue.title}`}>
+            <span
+              className={`ss-dash-sev is-${
+                issue.severity === "critical" || issue.severity === "high"
+                  ? "hot"
+                  : "mid"
+              }`}
+            >
+              {issue.severity}
+            </span>
+            <div>
+              <strong>{issue.title}</strong>
+              <p>{issue.detail}</p>
+            </div>
+            <em>{issueStatus(issue)}</em>
+          </li>
+        ))}
+      </ul>
+      <div className="ss-dash-reco">
+        <p className="ss-dash-crumb">Open next</p>
+        <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
+          {recommendedToolsForIssues(report.issues.map((issue) => issue.title)).map(
+            (tool) => (
+              <Link key={tool.slug} href={`/tools/${tool.slug}`}>
+                {tool.name}
+              </Link>
+            ),
+          )}
+        </div>
+      </div>
     </section>
+  );
+}
+
+function SeverityBars({ issues }: { issues: OpsIssue[] }) {
+  const buckets = [
+    { key: "critical", label: "Critical" },
+    { key: "high", label: "High" },
+    { key: "medium", label: "Medium" },
+    { key: "pass", label: "Pass" },
+  ] as const;
+  const total = Math.max(issues.length, 1);
+  return (
+    <div className="ss-dash-sev-bars" aria-label="Issue severity">
+      {buckets.map((bucket) => {
+        const count = issues.filter((issue) => issue.severity === bucket.key).length;
+        return (
+          <div key={bucket.key}>
+            <span>
+              {bucket.label} · {count}
+            </span>
+            <i style={{ width: `${Math.round((count / total) * 100)}%` }} />
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

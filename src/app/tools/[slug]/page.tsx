@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AppShell } from "@/components/site/app-shell";
@@ -35,10 +36,14 @@ export async function generateMetadata({
 
 async function ToolPageBody({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ site?: string }>;
 }) {
   const { slug } = await params;
+  const { site } = await searchParams;
+  const customerSite = String(site || "").trim();
   const tool = getTool(slug);
   if (!tool) notFound();
 
@@ -72,6 +77,14 @@ async function ToolPageBody({
       eyebrow={`Digital tool · ≈ ${tool.suiteEquivalent}`}
       title={tool.name}
     >
+      <p className="mb-3">
+        <Link href="/account" className="text-sm font-semibold text-[var(--ss-blue)]">
+          Back to dashboard
+        </Link>
+        {customerSite ? (
+          <span className="ml-3 text-sm text-[#4A5B73]">Site: {customerSite}</span>
+        ) : null}
+      </p>
       <p className="mb-5 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>
       {body}
     </AppShell>
@@ -80,8 +93,10 @@ async function ToolPageBody({
 
 export default function ToolPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ site?: string }>;
 }) {
   return (
     <Suspense
@@ -93,7 +108,7 @@ export default function ToolPage({
         </AppShell>
       }
     >
-      <ToolPageBody params={params} />
+      <ToolPageBody params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
