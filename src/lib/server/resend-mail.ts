@@ -156,6 +156,7 @@ export async function sendLeadConfirmation(
   try {
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
+    const loginUrl = `${(process.env.NEXT_PUBLIC_APP_URL || "https://www.shelfseo.com").replace(/\/$/, "")}/login`;
     await resend.emails.send({
       from: fromAddress(),
       to: [lead.email],
@@ -166,10 +167,62 @@ export async function sendLeadConfirmation(
         `Thanks for contacting ShelfSEO. We received your request (${lead.intent}).`,
         `A specialist will follow up within one business day.`,
         ``,
+        `View your project anytime (email login — no password):`,
+        loginUrl,
+        ``,
         `— ShelfSEO · Jackson Heights, NY · (917) 460-5550`,
       ].join("\n"),
     });
   } catch (err) {
     console.error("[lead:confirm:error]", err);
+  }
+}
+
+/** One-tap customer login link. */
+export async function sendCustomerLoginLink(input: {
+  email: string;
+  loginUrl: string;
+}): Promise<{ mode: "live" | "sample"; error?: string }> {
+  if (!hasResendSecrets()) {
+    console.info("[auth:login:sample]", { email: input.email });
+    return { mode: "sample" };
+  }
+
+  try {
+    const { Resend } = await import("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
+      from: fromAddress(),
+      to: [input.email],
+      subject: "Your ShelfSEO login link",
+      text: [
+        `Sign in to ShelfSEO (no password needed):`,
+        ``,
+        input.loginUrl,
+        ``,
+        `This link expires in 20 minutes. If you did not request it, ignore this email.`,
+        ``,
+        `— ShelfSEO`,
+      ].join("\n"),
+      html: `
+        <div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5;color:#0B1220">
+          <h1 style="font-size:18px;margin:0 0 12px">Sign in to ShelfSEO</h1>
+          <p style="margin:0 0 16px">No password — use this secure link (expires in 20 minutes).</p>
+          <p><a href="${input.loginUrl}" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:600">Open my dashboard</a></p>
+          <p style="margin-top:16px;font-size:12px;color:#4A5B73">If you did not request this, you can ignore the email.</p>
+        </div>
+      `,
+    });
+    if (result.error) {
+      console.error("[auth:login:error]", result.error);
+      return { mode: "sample", error: result.error.message };
+    }
+    return { mode: "live" };
+  } catch (err) {
+    console.error("[auth:login:exception]", err);
+    return {
+      mode: "sample",
+      error: err instanceof Error ? err.message : "Resend send failed",
+    };
   }
 }

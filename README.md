@@ -33,14 +33,22 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
+- `/login` — customer login (email magic link, no password)
+- `/account` — customer dashboard after login (projects + Detected → Verified issues)
 - `/ops` — internal Ops VX command center (key-gated). Auto-ingests contacts from `/api/leads`, stores full lead details, auto-scans websites when present, and tracks Detected → Verified.
 - Private app routes (`/pages`, `/dashboard`, `/workspace`, …) redirect to `/sample-report`
+
+## Customer login
+
+Customers open `/login`, enter the email they used on contact / free report, and get a one-tap email link (Resend). No password. After click they land on `/account` and see their projects and issue status.
+
+Staff open `/ops` with `OPS_DASHBOARD_KEY`.
 
 ## Ops command center
 
 Open `/ops` and unlock with `OPS_DASHBOARD_KEY` (bind in App Secrets / Vercel). Every successful contact, call-back, and compare-unlock writes an ops case automatically. Cases with a website trigger a background auto-scan so issues show up without manual entry.
 
-Locally, leave `DATABASE_URL` unset to use PGlite (`.pglite/`). On Cursor publish, `cursor-app.json` requests Postgres and `DATABASE_URL` is injected. Run `npm run migrate` against Postgres when needed; `npm run build` applies migrations when `DATABASE_URL` is set.
+Locally, leave `DATABASE_URL` unset to use PGlite (`.pglite/`). On Cursor publish, `cursor-app.json` requests Postgres and `DATABASE_URL` is injected. **On Vercel**, add a Postgres `DATABASE_URL` (e.g. Neon free) so login sessions and ops cases persist across deploys. Run `npm run migrate` against Postgres when needed; `npm run build` applies migrations when `DATABASE_URL` is set.
 
 ## Lead capture
 

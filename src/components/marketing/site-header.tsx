@@ -47,11 +47,11 @@ export function SiteHeader() {
             <div className="ss-container flex-1 overflow-y-auto pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] pt-4">
               <div className="mb-4 grid grid-cols-2 gap-2">
                 <Link
-                  href="/contact?intent=seo-opportunity#request-call"
+                  href={headerCtas.login.href}
                   onClick={() => setOpen(false)}
                   className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
                 >
-                  Request call
+                  Log in
                 </Link>
                 <Link
                   href={headerCtas.primary.href}
@@ -137,6 +137,12 @@ export function SiteHeader() {
               Report
             </Link>
             <div className="hidden items-center gap-2 lg:flex">
+              <Link
+                href={headerCtas.login.href}
+                className="rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white"
+              >
+                {headerCtas.login.label}
+              </Link>
               <Link
                 href={headerCtas.tertiary.href}
                 className="rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white"

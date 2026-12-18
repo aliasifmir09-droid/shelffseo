@@ -19,6 +19,7 @@ export const headerCtas = {
   primary: { href: "/free-seo-report", label: "Free full report" },
   secondary: { href: "/nyc-seo-agency", label: "SEO in NYC" },
   tertiary: { href: "/contact", label: "Call for solution" },
+  login: { href: "/login", label: "Log in" },
 } as const;
 
 /** Product / customer dashboard navigation. */

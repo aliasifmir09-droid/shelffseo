@@ -37,6 +37,8 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         ...privateAppRoutes,
         "/ops",
+        "/login",
+        "/account",
         "/api/",
         "/thank-you",
         "/start-project",

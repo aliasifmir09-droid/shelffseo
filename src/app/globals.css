@@ -3960,6 +3960,246 @@
   }
 }
 
+/* —— Customer login + account —— */
+@layer components {
+  .ss-login-shell,
+  .ss-account-shell {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 420px at 12% -8%, rgba(37, 99, 235, 0.14), transparent 55%),
+      linear-gradient(180deg, #f7f9fc 0%, #eef3fa 100%);
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .ss-login-card {
+    max-width: 26rem;
+    margin: 10vh auto 0;
+    background: #fff;
+    border: 1px solid var(--ss-border);
+    border-radius: 16px;
+    padding: 1.75rem 1.5rem;
+    box-shadow: var(--ss-shadow);
+  }
+
+  .ss-login-kicker,
+  .ss-account-kicker {
+    margin: 1rem 0 0.35rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ss-blue);
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  .ss-login-card h1,
+  .ss-account-main h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 3vw, 1.9rem);
+    letter-spacing: -0.03em;
+  }
+
+  .ss-login-copy,
+  .ss-account-copy,
+  .ss-account-muted,
+  .ss-login-foot {
+    color: var(--ss-ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .ss-login-form {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1.25rem;
+  }
+
+  .ss-login-form label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ss-ink-soft);
+  }
+
+  .ss-login-form input {
+    min-height: 2.75rem;
+    border: 1px solid var(--ss-border);
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+    font: inherit;
+  }
+
+  .ss-login-form button,
+  .ss-account-top button,
+  .ss-login-ghost {
+    min-height: 2.75rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--ss-blue);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .ss-login-ghost {
+    background: transparent;
+    color: var(--ss-blue);
+    border-color: var(--ss-border);
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .ss-login-sent {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background: #f0f7ff;
+    border: 1px solid #dbeafe;
+  }
+
+  .ss-login-sent p {
+    margin: 0.4rem 0 0;
+    color: var(--ss-ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .ss-login-sample-link {
+    color: var(--ss-blue);
+    font-weight: 600;
+  }
+
+  .ss-login-error,
+  .ss-account-error {
+    color: var(--ss-critical);
+    font-size: 0.88rem;
+    margin-top: 0.75rem;
+  }
+
+  .ss-login-foot {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .ss-login-foot a,
+  .ss-account-empty a {
+    color: var(--ss-blue);
+    font-weight: 600;
+  }
+
+  .ss-account-top {
+    max-width: 880px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ss-account-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--ss-ink-soft);
+  }
+
+  .ss-account-top button {
+    min-height: 2.25rem;
+    padding: 0 0.9rem;
+    background: #fff;
+    color: var(--ss-ink);
+    border: 1px solid var(--ss-border);
+  }
+
+  .ss-account-main {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .ss-account-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .ss-account-card {
+    background: #fff;
+    border: 1px solid var(--ss-border);
+    border-radius: 14px;
+    padding: 1.1rem 1.15rem;
+  }
+
+  .ss-account-card h2 {
+    margin: 0.35rem 0;
+    font-size: 1.15rem;
+  }
+
+  .ss-account-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .ss-account-status {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    color: var(--ss-blue);
+  }
+
+  .ss-account-status.is-detected {
+    color: var(--ss-critical);
+  }
+  .ss-account-status.is-in_progress {
+    color: #b45309;
+  }
+  .ss-account-status.is-fixed,
+  .ss-account-status.is-verified {
+    color: #15803d;
+  }
+
+  .ss-account-score {
+    font-weight: 650;
+  }
+
+  .ss-account-meta {
+    font-size: 0.85rem;
+    color: var(--ss-ink-soft);
+  }
+
+  .ss-account-issues {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .ss-account-issues li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    border-top: 1px solid #eef2f7;
+    padding-top: 0.45rem;
+  }
+
+  .ss-account-issues span {
+    color: var(--ss-ink-soft);
+    white-space: nowrap;
+  }
+
+  .ss-account-empty {
+    margin-top: 1rem;
+    padding: 1.1rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--ss-border);
+  }
+}
+
 /* —— Ops VX command center —— */
 @layer components {
   .ss-ops-shell {

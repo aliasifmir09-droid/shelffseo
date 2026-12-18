@@ -78,6 +78,20 @@ export async function listOpsCases(limit = 80): Promise<OpsCase[]> {
   return rows.map(mapRow);
 }
 
+export async function listOpsCasesByEmail(
+  email: string,
+  limit = 40,
+): Promise<OpsCase[]> {
+  const rows = await sql<CaseRow>(
+    `select * from ops_cases
+     where lower(email) = lower($1)
+     order by updated_at desc
+     limit $2`,
+    [email.trim(), limit],
+  );
+  return rows.map(mapRow);
+}
+
 export async function getOpsCase(id: string): Promise<OpsCase | null> {
   const rows = await sql<CaseRow>(`select * from ops_cases where id = $1`, [id]);
   return rows[0] ? mapRow(rows[0]) : null;
