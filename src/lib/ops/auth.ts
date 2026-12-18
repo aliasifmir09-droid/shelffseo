@@ -1,8 +1,10 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
 export const OPS_COOKIE = "ss_ops_session";
+
+const cache = globalThis as unknown as { opsDevHmacSecret?: string };
 
 function expectedKey() {
   return process.env.OPS_DASHBOARD_KEY?.trim() || "";
@@ -12,9 +14,24 @@ export function opsAuthConfigured() {
   return Boolean(expectedKey());
 }
 
-/** Local/dev unlock when no OPS_DASHBOARD_KEY is set. */
+/**
+ * Local-only unlock when OPS_DASHBOARD_KEY is unset.
+ * Never active in production / Vercel / published Cursor apps.
+ */
 export function opsDevBypassAllowed() {
-  return !opsAuthConfigured() && process.env.NODE_ENV !== "production";
+  if (opsAuthConfigured()) return false;
+  if (process.env.NODE_ENV === "production") return false;
+  if (process.env.VERCEL === "1" || process.env.VERCEL_ENV) return false;
+  if (process.env.CURSOR_APP_ID?.trim()) return false;
+  return true;
+}
+
+function signingSecret(): string | null {
+  const key = expectedKey();
+  if (key) return key;
+  if (!opsDevBypassAllowed()) return null;
+  cache.opsDevHmacSecret ??= randomBytes(32).toString("hex");
+  return cache.opsDevHmacSecret;
 }
 
 export function verifyOpsKey(candidate: string) {
@@ -26,19 +43,23 @@ export function verifyOpsKey(candidate: string) {
   return timingSafeEqual(a, b);
 }
 
-function signSession(key: string) {
-  const secret = expectedKey() || "shelfseo-ops-dev";
-  return createHmac("sha256", secret).update(`ops:${key || "dev"}`).digest("hex");
+function signSession(material: string) {
+  const secret = signingSecret();
+  if (!secret) return "";
+  return createHmac("sha256", secret).update(`ops:${material}`).digest("hex");
 }
 
 export function attachOpsSession(response: NextResponse, key: string) {
+  const secret = signingSecret();
+  if (!secret) return response;
+  const material = expectedKey() ? key : "dev-local";
   const secure =
     process.env.NODE_ENV === "production" ||
     process.env.VERCEL_ENV === "production" ||
     process.env.VERCEL === "1";
   response.cookies.set({
     name: OPS_COOKIE,
-    value: signSession(key),
+    value: signSession(material),
     httpOnly: true,
     sameSite: "lax",
     secure,
@@ -61,10 +82,16 @@ export function clearOpsSession(response: NextResponse) {
 }
 
 export async function readOpsSessionOk() {
+  const secret = signingSecret();
+  if (!secret) return false;
+
   const jar = await cookies();
   const token = jar.get(OPS_COOKIE)?.value || "";
-  if (!token) return opsDevBypassAllowed();
-  const expected = signSession(expectedKey() || "dev");
+  if (!token) return false;
+
+  const material = expectedKey() || "dev-local";
+  const expected = signSession(material);
+  if (!expected) return false;
   const a = Buffer.from(token);
   const b = Buffer.from(expected);
   if (a.length !== b.length) return false;
@@ -73,7 +100,12 @@ export async function readOpsSessionOk() {
 
 export function refuseOpsUnauthorized() {
   return NextResponse.json(
-    { error: "Ops dashboard unlock required.", code: "OPS_UNAUTHORIZED" },
+    {
+      error: opsAuthConfigured()
+        ? "Ops dashboard unlock required."
+        : "OPS_DASHBOARD_KEY is not configured.",
+      code: "OPS_UNAUTHORIZED",
+    },
     { status: 401 },
   );
 }

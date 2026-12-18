@@ -44,6 +44,11 @@ export async function POST(request: Request) {
       loginUrl: token.url,
     });
 
+    const exposeLink =
+      mailed.mode === "sample" &&
+      process.env.NODE_ENV !== "production" &&
+      !process.env.VERCEL &&
+      !process.env.CURSOR_APP_ID;
     return NextResponse.json({
       ok: true,
       mode: mailed.mode,
@@ -51,8 +56,8 @@ export async function POST(request: Request) {
         mailed.mode === "live"
           ? "Check your email for a secure login link. It expires in 20 minutes."
           : "Login link ready (email sample mode — Resend not live on this host).",
-      // Only expose the link when Resend is not sending — local/dev fallback.
-      loginUrl: mailed.mode === "sample" ? token.url : undefined,
+      // Local-only fallback when Resend is not sending — never in production.
+      loginUrl: exposeLink ? token.url : undefined,
     });
   } catch (error) {
     console.error(
