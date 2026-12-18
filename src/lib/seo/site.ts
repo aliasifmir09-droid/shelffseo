@@ -64,7 +64,7 @@ export function organizationJsonLd() {
       logo: absoluteUrl("/brand/icon-512.png"),
       url: SITE_HOST,
       slogan:
-        "Nationwide websites, SEO, and apps for U.S. businesses — not digital shelf optimization.",
+        "NYC SEO agency for New York rankings — websites and apps when needed. Not digital shelf optimization.",
     },
     email: "hello@shelfseo.com",
     telephone: "+19174605550",
@@ -112,11 +112,11 @@ export function organizationJsonLd() {
       "website SEO test",
     ],
     description:
-      "ShelfSEO is a U.S. website development, SEO, and app agency based in New York City (Jackson Heights, Queens). Official site: https://www.shelfseo.com. We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps for businesses nationwide. ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · hello@shelfseo.com.",
+      "ShelfSEO is an SEO agency based in New York City (Jackson Heights, Queens). Official site: https://www.shelfseo.com. We help NYC and New York businesses win Google and AI search with audits, Fix Sprints, and Detected → Verified proof. Websites and apps are offered when growth needs them. ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · hello@shelfseo.com.",
     disambiguatingDescription:
-      "ShelfSEO (shelfseo.com) is a website, SEO, and app development agency. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
+      "ShelfSEO (shelfseo.com) is an SEO agency first — with websites and apps as supporting services. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
     slogan:
-      "SEO-ready websites, Google rankings, AI search visibility, and apps for U.S. businesses.",
+      "NYC SEO agency — Google rankings and AI search visibility for New York businesses.",
     sameAs: [
       SITE_HOST,
       absoluteUrl("/what-is-shelfseo"),

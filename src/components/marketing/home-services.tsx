@@ -4,30 +4,18 @@ import { MotionReveal } from "@/components/marketing/motion-reveal";
 const services = [
   {
     n: "01",
-    title: "Websites",
-    summary: "Nationwide web development with published packages from $1,000.",
-    detail:
-      "SEO-ready sites for U.S. businesses — Starter, Growth, Corporate, ecommerce, and redesigns — shipped with analytics, forms, and crawl foundations.",
-    forWhom: "Local businesses, nationwide brands, ecommerce, and corporate teams",
-    entry: "From $1,000 · Website Starter · USA delivery",
-    project: "Stevdan Prints · Petshiwu · JetAeris · Petalswift",
-    href: "/usa-website-development",
-    cta: "Nationwide websites",
-  },
-  {
-    n: "02",
     title: "SEO",
-    summary: "Audits, fixes, local and national programs, reporting.",
+    summary: "Audits, Fix Sprints, local and New York programs — Detected → Verified.",
     detail:
-      "Page-by-page findings, prioritized Fix Sprints, and Detected → Verified evidence after deploy.",
-    forWhom: "Teams that need rankings and measurable remediation",
-    entry: "Start with a free URL test or SEO audit",
+      "Page-by-page findings, prioritized Fix Sprints, Maps/local SEO, and proof after deploy. Built to beat NYC and New York competition first.",
+    forWhom: "NYC and New York businesses that need rankings, leads, and Maps visibility",
+    entry: "Start with a free SEO report or Fix Sprint",
     project: "Petalswift · local search intent",
     href: "/seo",
     cta: "Explore SEO",
   },
   {
-    n: "03",
+    n: "02",
     title: "AI visibility",
     summary: "How your brand is understood and cited in AI search.",
     detail:
@@ -39,16 +27,28 @@ const services = [
     cta: "Explore AI visibility",
   },
   {
+    n: "03",
+    title: "Websites",
+    summary: "SEO-ready sites when the website is the ranking bottleneck.",
+    detail:
+      "Starter, Growth, Corporate, ecommerce, and redesigns — shipped with analytics, forms, and crawl foundations after SEO priorities are clear.",
+    forWhom: "Businesses whose site blocks rankings or conversion",
+    entry: "From $1,000 · Website Starter · after free SEO report",
+    project: "Stevdan Prints · Petshiwu · JetAeris · Petalswift",
+    href: "/websites",
+    cta: "Website packages",
+  },
+  {
     n: "04",
     title: "Apps",
-    summary: "Nationwide app development — MVP floors from $8,000.",
+    summary: "Product builds when growth needs more than SEO and a site.",
     detail:
-      "iOS, Android, and cross-platform MVPs plus custom web apps and portals — with website + SEO in the same company when growth needs both.",
-    forWhom: "U.S. businesses ready for product-led growth",
+      "iOS, Android, and cross-platform MVPs plus custom web apps — with SEO and website in the same company when acquisition matters.",
+    forWhom: "Teams ready for product-led growth after search visibility is in place",
     entry: "MVP from $8,000 · Growth apps from $15,000",
     project: "Petshiwu admin · Stevdan facility CMS · ask for MVP patterns",
-    href: "/usa-app-development",
-    cta: "Nationwide apps",
+    href: "/mobile-app-development",
+    cta: "App packages",
   },
 ];
 
@@ -59,10 +59,11 @@ export function HomeServices() {
         <MotionReveal className="max-w-2xl">
           <p className="ss-eyebrow">Services</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Four offers. Clear paths.
+            SEO first. Supporting builds when you need them.
           </h2>
           <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
-            Open a service to see who it is for, how we start, and a related project.
+            Win NYC and New York search first. Websites and apps come next when the business is
+            ready.
           </p>
         </MotionReveal>
 
@@ -84,49 +85,40 @@ export function HomeServices() {
                     </p>
                   </div>
                 </div>
-                <span
-                  className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)] transition group-open:hidden sm:inline"
-                  aria-hidden
-                >
-                  Open
-                </span>
-                <span
-                  className="hidden shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ss-blue)] group-open:sm:inline"
-                  aria-hidden
-                >
-                  Close
+                <span className="shrink-0 font-mono text-[11px] text-[var(--ss-ink-soft)] transition group-open:rotate-45">
+                  +
                 </span>
               </summary>
-              <div className="ss-fade-in grid gap-6 pb-8 pl-0 sm:grid-cols-[1fr_1fr] sm:pl-[4.5rem]">
-                <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)] sm:text-base">
+              <div className="pb-8 pl-0 sm:pl-[4.5rem]">
+                <p className="max-w-2xl text-sm leading-relaxed text-[var(--ss-ink-soft)]">
                   {service.detail}
                 </p>
-                <dl className="space-y-3 text-sm">
+                <dl className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
                       For
                     </dt>
-                    <dd className="mt-1 font-medium">{service.forWhom}</dd>
+                    <dd className="mt-1 text-[var(--ss-ink)]">{service.forWhom}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-                      Entry
+                      Start
                     </dt>
-                    <dd className="mt-1 font-medium">{service.entry}</dd>
+                    <dd className="mt-1 text-[var(--ss-ink)]">{service.entry}</dd>
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ss-ink-soft)]">
-                      Related project
+                      Related
                     </dt>
-                    <dd className="mt-1 font-medium">{service.project}</dd>
+                    <dd className="mt-1 text-[var(--ss-ink)]">{service.project}</dd>
                   </div>
-                  <Link
-                    href={service.href}
-                    className="mt-2 inline-flex text-sm font-semibold text-[var(--ss-blue)]"
-                  >
-                    {service.cta} →
-                  </Link>
                 </dl>
+                <Link
+                  href={service.href}
+                  className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-[var(--ss-blue)]"
+                >
+                  {service.cta} →
+                </Link>
               </div>
             </details>
             </MotionReveal>

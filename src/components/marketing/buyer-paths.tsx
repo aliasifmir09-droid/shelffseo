@@ -2,25 +2,25 @@ import Link from "next/link";
 
 const paths = [
   {
-    title: "I need a website",
-    body: "SEO-ready sites from $1,000 — clear packages, ownership, and launch support.",
-    href: "/websites/starter",
-    cta: "Start a website",
-    signal: "BUILD",
-  },
-  {
-    title: "I need more traffic",
-    body: "Run a free SEO report, then Fix Sprints that ship fixes and show what improved.",
-    href: "/free-seo-report",
-    cta: "Get a free SEO report",
+    title: "I need SEO in NYC",
+    body: "Beat New York competition with audits, Fix Sprints, and Detected → Verified proof.",
+    href: "/nyc-seo-agency",
+    cta: "See SEO in NYC",
     signal: "RANK",
   },
   {
-    title: "I need AI visibility",
-    body: "Get found in AI answers as well as Google — clear pages and strong entities.",
-    href: "/ai-search-visibility",
-    cta: "Grow AI reach",
-    signal: "AI",
+    title: "I need a free SEO report",
+    body: "See the problems on your site first — then call for the Fix Sprint.",
+    href: "/free-seo-report",
+    cta: "Get a free SEO report",
+    signal: "AUDIT",
+  },
+  {
+    title: "I need a website too",
+    body: "SEO-ready sites from $1,000 when the site itself is blocking rankings.",
+    href: "/websites/starter",
+    cta: "Website packages",
+    signal: "BUILD",
   },
 ];
 
@@ -28,27 +28,27 @@ const journeys = [
   {
     title: "SEO in NYC",
     href: "/nyc-seo-agency",
-    detail: "NYC SEO company",
+    detail: "Flagship NYC SEO agency",
   },
   {
-    title: "Small business",
-    href: "/websites/starter",
-    detail: "Starter site + local SEO",
+    title: "New York SEO",
+    href: "/seo/new-york",
+    detail: "Statewide NY rankings",
   },
   {
-    title: "Ecommerce",
-    href: "/ecommerce-seo",
-    detail: "Store + product SEO",
-  },
-  {
-    title: "National brand",
-    href: "/national-seo",
-    detail: "U.S. market growth",
-  },
-  {
-    title: "Local business",
+    title: "Local / Maps",
     href: "/seo/local-seo",
-    detail: "Maps + Google Business",
+    detail: "Google Business + local",
+  },
+  {
+    title: "Hire SEO agency",
+    href: "/hire-seo-agency",
+    detail: "Process + proof",
+  },
+  {
+    title: "Website (support)",
+    href: "/websites/starter",
+    detail: "When the site blocks SEO",
   },
 ];
 
@@ -57,12 +57,12 @@ export function BuyerPaths() {
     <section className="ss-buyer-paths relative isolate overflow-hidden border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
       <div className="ss-buyer-paths-glow absolute inset-0" aria-hidden />
       <div className="ss-container relative z-10 py-10 sm:py-14">
-        <p className="ss-eyebrow">Start here</p>
+        <p className="ss-eyebrow">Start here · SEO agency first</p>
         <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-          What do you need first?
+          Win NYC and New York search first
         </h2>
         <p className="mt-2 max-w-2xl text-[15px] text-[var(--ss-ink-soft)] sm:text-sm">
-          Pick one path. We keep the next steps simple.
+          Show the market you can rank — then add websites or apps when needed.
         </p>
 
         <div className="mt-8 grid gap-3 sm:gap-4 lg:grid-cols-3">

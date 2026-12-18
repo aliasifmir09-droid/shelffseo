@@ -4,11 +4,12 @@ export type NavItem = {
   description?: string;
 };
 
-/** Simple primary nav — Websites, SEO, Apps first. */
+/** Simple primary nav — SEO agency first; websites/apps secondary. */
 export const primaryNav: NavItem[] = [
-  { href: "/websites", label: "Websites", description: "Starter to corporate sites" },
   { href: "/seo", label: "SEO", description: "Audits, local, national, AI visibility" },
+  { href: "/nyc-seo-agency", label: "SEO in NYC", description: "NYC SEO company & agency" },
   { href: "/tools", label: "Tools", description: "SEO toolkit and free report" },
+  { href: "/websites", label: "Websites", description: "Starter to corporate sites" },
   {
     href: "/mobile-app-development",
     label: "Apps",
@@ -20,7 +21,7 @@ export const primaryNav: NavItem[] = [
 
 export const headerCtas = {
   primary: { href: "/free-seo-report", label: "Free full report" },
-  secondary: { href: "/websites/starter", label: "Start a website" },
+  secondary: { href: "/nyc-seo-agency", label: "SEO in NYC" },
   tertiary: { href: "/contact", label: "Call for solution" },
 } as const;
 
@@ -55,22 +56,20 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
     title: "Services",
     links: [
-      { href: "/websites", label: "Websites" },
-      { href: "/websites/starter", label: "Starter from $1,000" },
-      { href: "/website-cost-estimator", label: "Cost estimator" },
       { href: "/seo", label: "SEO services" },
+      { href: "/nyc-seo-agency", label: "SEO in NYC" },
+      { href: "/seo/new-york", label: "New York SEO" },
       { href: "/free-seo-report", label: "Free SEO report" },
       { href: "/free-seo-checker", label: "Free SEO checker" },
-      { href: "/learn/free-seo-report", label: "How to read the report" },
-      { href: "/learn/website-seo-audit", label: "Website SEO audit guide" },
-      { href: "/tools", label: "SEO toolkit" },
+      { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
       { href: "/seo/local-seo", label: "Local SEO" },
-      { href: "/national-seo", label: "National SEO" },
-      { href: "/how-we-rank-nationwide", label: "How we rank nationwide" },
-      { href: "/google-business-profile-checklist", label: "GBP checklist" },
+      { href: "/tools", label: "SEO toolkit" },
       { href: "/ai-search-visibility", label: "AI search visibility" },
-      { href: "/mobile-app-development", label: "Apps" },
-      { href: "/mobile-apps", label: "App packages" },
+      { href: "/learn/free-seo-report", label: "How to read the report" },
+      { href: "/websites", label: "Websites (when needed)" },
+      { href: "/websites/starter", label: "Starter from $1,000" },
+      { href: "/mobile-app-development", label: "Apps (when needed)" },
+      { href: "/google-business-profile-checklist", label: "GBP checklist" },
       { href: "/compare/website-app-agency", label: "Agency checklist" },
     ],
   },

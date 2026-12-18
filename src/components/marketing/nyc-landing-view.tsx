@@ -82,16 +82,19 @@ export function NycLandingView({ page }: { page: NycLanding }) {
               </h2>
               <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  Free digital SEO report first — see the problems before you buy a retainer.
+                  SEO agency first — we win rankings before we pitch websites or apps.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  Clear prices: Fix Sprint $500–$1,500 · Local SEO from $750 · Website from $1,000.
+                  Free digital SEO report — see the problems before you buy a retainer.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  Detected → Verified reporting — we ship fixes and re-check what improved.
+                  Built for NYC/NY density: borough pages, Maps, Fix Sprints, Detected → Verified.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  NYC headquarters with nationwide delivery — not a faceless national call center.
+                  Clear prices: Fix Sprint $500–$1,500 · Local SEO from $750 · website only when needed.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Queens HQ — compete as a real NYC SEO company, not a faceless national call center.
                 </li>
               </ul>
             </>

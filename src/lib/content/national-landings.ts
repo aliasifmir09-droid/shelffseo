@@ -528,23 +528,23 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/new-york",
-    title: "New York SEO company & agency",
-    headline: "New York SEO company for businesses that need to rank in NY",
+    title: "New York SEO Agency — statewide rankings from NYC HQ",
+    headline: "New York SEO agency for businesses that need to beat NY competition",
     description:
-      "ShelfSEO is a New York SEO company based in NYC. We provide SEO and AI search reach for New York businesses — local, category, and statewide — with nationwide delivery when you expand beyond NY.",
+      "ShelfSEO is a New York SEO agency based in NYC. We help New York businesses win local, category, and statewide search with Fix Sprints and Detected → Verified proof — then expand nationwide when you are ready.",
     bullets: [
-      "Local and category SEO for New York",
+      "Local and category SEO for New York (primary)",
       "Technical and on-page remediation",
       "AI search visibility review",
-      "Website Starter or redesign when needed",
       "Monthly SEO with dashboard tracking",
+      "Website Starter only when the site blocks rankings",
     ],
     localContext:
       "Local search behavior in New York: dense borough and neighborhood competition; mobile compare-and-call behavior is extreme. Typical fit: Healthcare, Law, Finance, Real estate, Home services. HQ: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550.",
     pricing:
-      "Free website/SEO check · Website Starter from $1,000 · SEO Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+",
-    ctaHref: "/audit",
-    ctaLabel: "Analyze my website",
+      "Free SEO report · SEO Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website from $1,000 when needed",
+    ctaHref: "/free-seo-report",
+    ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: [
       "Midtown professional firm with thin practice pages",

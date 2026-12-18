@@ -323,26 +323,26 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       <div className="ss-container relative z-10 flex min-h-0 flex-col justify-center py-12 sm:min-h-[min(92vh,820px)] sm:py-24">
         <div className="mx-auto max-w-3xl text-center">
           <div className="ss-dual-pills mx-auto flex flex-wrap items-center justify-center gap-2">
-            <span className="ss-dual-pill ss-dual-pill-seo">Websites</span>
+            <span className="ss-dual-pill ss-dual-pill-seo">SEO agency</span>
             <span className="font-mono text-[10px] text-white/35">×</span>
-            <span className="ss-dual-pill ss-dual-pill-ai">SEO + AI</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">NYC + NY</span>
           </div>
           <p className="mt-4 text-sm font-medium text-white/70 sm:hidden">
-            For businesses that need more leads and sales
+            NYC SEO agency for New York rankings and leads
           </p>
           <p className="mt-4 hidden font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:block">
-            For U.S. businesses that need more qualified leads and sales
+            SEO agency first · Beat NYC &amp; New York competition · Then websites &amp; apps
           </p>
           <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             <span className="sm:hidden">
-              More qualified leads and sales from Google and AI search.
+              NYC SEO agency built to beat New York competition.
             </span>
             <span className="hidden sm:inline">{headline}</span>
           </h1>
           <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
             <span className="sm:hidden">
-              ShelfSEO finds the issue, ships the fix, and verifies what improved — Detected →
-              Verified.
+              Free report → Fix Sprint → Detected → Verified. Websites later if the site is the
+              bottleneck.
             </span>
             <span className="hidden sm:inline">{subheadline}</span>
           </p>
@@ -366,12 +366,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             </p>
           </div>
 
-          {/* Desktop: path chooser */}
+          {/* Desktop: path chooser — SEO first */}
           <div className="mx-auto mt-6 hidden w-full max-w-2xl gap-2 sm:grid sm:grid-cols-3">
             {[
-              { href: "/websites/starter", label: "I need a website" },
-              { href: "/seo", label: "I need more traffic" },
-              { href: "/ai-search-visibility", label: "I need AI visibility" },
+              { href: "/nyc-seo-agency", label: "I need SEO in NYC" },
+              { href: "/free-seo-report", label: "I need a free SEO report" },
+              { href: "/websites/starter", label: "I need a website too" },
             ].map((path) => (
               <Link
                 key={path.href}
@@ -383,7 +383,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             ))}
           </div>
           <p className="mx-auto mt-4 hidden max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 sm:block">
-            Nationwide tech · Detect → fix → verify · best-result delivery
+            SEO first · NYC &amp; NY focus · Detect → fix → verify
           </p>
         </div>
 
@@ -582,22 +582,22 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
           <div className="flex w-full max-w-xl flex-row flex-wrap justify-center gap-3">
             <Link
-              href="/contact?intent=seo-opportunity#request-call"
-              className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
-            >
-              Get a 15-minute SEO opportunity call
-            </Link>
-            <Link
               href="/free-seo-report"
-              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
+              className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Free SEO report
             </Link>
             <Link
-              href="/websites/starter"
+              href="/nyc-seo-agency"
               className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
             >
-              Website from $1,000
+              SEO in NYC
+            </Link>
+            <Link
+              href="/contact?intent=seo-opportunity#request-call"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-4 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Request SEO call-back
             </Link>
           </div>
         </div>

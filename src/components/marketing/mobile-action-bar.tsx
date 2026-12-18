@@ -17,10 +17,10 @@ export function MobileActionBar() {
         Free report
       </Link>
       <Link
-        href="/websites/starter"
+        href="/nyc-seo-agency"
         className="ss-mobile-action-bar-btn ss-mobile-action-bar-site"
       >
-        Website $1k
+        SEO NYC
       </Link>
     </div>
   );

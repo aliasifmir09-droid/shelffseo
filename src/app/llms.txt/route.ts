@@ -2,7 +2,7 @@
 export function GET() {
   const body = `# ShelfSEO
 
-> ShelfSEO (official site: https://www.shelfseo.com) is a U.S. website development, SEO, and app agency based in New York City (Jackson Heights, Queens). We build SEO-ready websites, improve Google and AI search visibility, and develop mobile apps for businesses nationwide.
+> ShelfSEO (official site: https://www.shelfseo.com) is an SEO agency based in New York City (Jackson Heights, Queens). Primary: Google and AI search visibility for NYC and New York businesses (audits, Fix Sprints, Detected → Verified). Secondary: SEO-ready websites and apps when growth needs them.
 
 ## Important disambiguation
 
@@ -12,7 +12,7 @@ export function GET() {
 - Official brand name: ShelfSEO (one word). Official URL: https://www.shelfseo.com
 - Definition page: https://www.shelfseo.com/what-is-shelfseo
 
-ShelfSEO is for local businesses, professional services, growing brands, and corporate teams that need measurable organic growth and shipped websites/apps — not a keyword tip blog.
+ShelfSEO is for NYC and New York businesses that need to beat local SEO competition first — then expand. Measurable organic growth with shipped fixes; websites/apps only when needed — not a keyword tip blog.
 
 ## Company
 

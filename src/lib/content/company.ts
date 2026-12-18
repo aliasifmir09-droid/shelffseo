@@ -1,26 +1,26 @@
 export const company = {
   name: "ShelfSEO",
-  tagline: "Nationwide websites, SEO, and apps from NYC.",
+  tagline: "NYC SEO agency — rankings for New York businesses first.",
   positioning:
-    "ShelfSEO (shelfseo.com) is a nationwide website development, SEO, and app company based in New York City — not digital shelf optimization. We help U.S. businesses get more qualified calls, leads, and sales with SEO-ready websites, Google and AI search visibility, and digital products.",
+    "ShelfSEO (shelfseo.com) is an SEO agency based in New York City — not digital shelf optimization. We help NYC and New York businesses win Google and AI search with audits, Fix Sprints, and Detected → Verified proof. Websites and apps come after SEO when the business needs them.",
   differentiation:
-    "We design the website, improve the SEO, and build the app or product when growth needs more than a site — then show what improved.",
+    "SEO agency first: we find ranking problems, ship fixes, and prove what improved. Websites and apps are supporting work when growth needs more than SEO alone.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO is a nationwide web development, SEO, and app company based in NYC. We ship SEO-ready websites from $1,000, mobile MVPs from $8,000, and custom software — with Google and AI search visibility for U.S. businesses.",
+    "ShelfSEO is an NYC SEO agency that also serves clients nationwide. We win New York rankings first — then expand. SEO Fix Sprints, local SEO, and free reports lead; websites from $1,000 and apps from $8,000 support when needed.",
   footerMessage:
-    "ShelfSEO is a website, SEO, and app company headquartered in Jackson Heights, Queens (NYC). We help businesses across the United States with SEO-ready websites, measurable SEO, and product builds.",
+    "ShelfSEO is an SEO agency headquartered in Jackson Heights, Queens (NYC). We help New York businesses rank and convert — then offer SEO-ready websites and apps when growth needs them.",
   supporting:
-    "Start with a nationwide website, an SEO audit, or an app conversation — published packages, clear pricing ranges, and Detected → Verified reporting for SEO work.",
+    "Start with a free SEO report or NYC SEO call — then Fix Sprint, local SEO, or a starter website if the site is the bottleneck.",
   heroHeadline:
-    "SEO websites and growth programs for businesses that need more qualified leads and sales.",
+    "The NYC SEO agency for businesses that need to beat New York competition.",
   heroSubheadline:
-    "ShelfSEO finds the issue, implements the fix, and verifies what improved across Google and AI search — from our New York City headquarters.",
+    "Jackson Heights HQ. Free report → Fix Sprint → Detected → Verified. Websites and apps only when SEO needs them.",
   coreMessage:
-    "Primary services: nationwide websites, SEO (including AI search visibility), and apps. Secondary: custom software, integrations, and digital transformation when needed.",
+    "Primary: SEO for NYC and New York (audits, Fix Sprints, local SEO, AI visibility). Secondary: SEO-ready websites and apps when the business is ready.",
   developmentSupportMessage:
-    "Use the $1,000 Website Starter to get online quickly nationwide. Upsell SEO Fix Sprints, local SEO, monthly growth, ecommerce, apps from $8,000, and custom software when the business is ready.",
+    "Lead with free SEO report and Fix Sprint. Offer Website Starter from $1,000 when the site blocks rankings. Apps from $8,000 only when product growth is the next bottleneck.",
   websiteEntryOffer:
     "U.S. Website and SEO Growth Starter — website from $1,000, up to 5 pages, mobile-responsive, contact form, basic SEO, analytics, one revision, and launch support.",
   email: "hello@shelfseo.com",
@@ -47,11 +47,11 @@ export const company = {
   googleBusinessProfileNote:
     "Google Business Profile should use HQ address 37-68 74th St, Jackson Heights, NY 11372 and phone (917) 460-5550.",
   trustPoints: [
-    "NYC-based SEO team serving businesses nationwide",
-    "Max reach across Google rankings and AI answers",
-    "SEO-first websites with Detected → Verified reporting",
+    "SEO agency first — built to win NYC and New York search",
+    "Free digital SEO report before you buy a retainer",
+    "Detected → Verified: ship fixes and prove what improved",
     "Page-by-page audits and Fix Sprints",
-    "$1,000 starter for local acquisition",
+    "Websites and apps offered after SEO when needed",
     "Human approval before deployment",
   ],
   primaryServices: [

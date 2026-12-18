@@ -7,7 +7,7 @@ export const guidePages: GuidePageContent[] = [
     eyebrow: "Why ShelfSEO",
     title: "Why businesses choose ShelfSEO",
     description:
-      "ShelfSEO is an SEO company that connects audits, fixes, websites, and AI search reach — then proves what improved with Detected → Verified reporting.",
+      "ShelfSEO is an SEO agency first — audits, Fix Sprints, and AI search reach for NYC and New York — then websites and apps when growth needs them, with Detected → Verified proof.",
     audience:
       "Founders, marketing leads, and operators who are tired of unread audit PDFs or website redesigns that ignore search.",
     problem:
@@ -55,11 +55,12 @@ export const guidePages: GuidePageContent[] = [
       },
       {
         heading: "Why SEO customers choose us over giant agencies",
-        body: "Giants sell long retainers and software dashboards. ShelfSEO sells clear prices, a free live problem report, and shipped fixes you can verify.",
+        body: "National giants take time and spend. ShelfSEO wins NYC and New York first: clear prices, a free live problem report, and shipped fixes you can verify — then expand.",
         bullets: [
+          "SEO agency first — websites and apps are secondary offers",
           "See problems free — call when you want them fixed",
-          "NYC HQ with nationwide delivery — not a faceless call center",
-          "No fake #1 guarantees — process and verification instead",
+          "Built to beat NYC and New York competitors on proof, not ads",
+          "No fake #1 guarantees — Detected → Verified instead",
         ],
       },
     ],

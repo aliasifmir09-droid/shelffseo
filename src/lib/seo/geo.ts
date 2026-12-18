@@ -65,9 +65,9 @@ export function localBusinessJsonLd() {
     telephone: "+19174605550",
     priceRange: "$$",
     description:
-      "ShelfSEO (shelfseo.com) is a U.S. website, SEO, and app development agency in New York City — not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. We help businesses rank in NYC, across New York, and nationwide with SEO-ready websites, Google rankings, AI search visibility, and apps.",
+      "ShelfSEO (shelfseo.com) is an SEO agency in New York City — not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. We help businesses beat NYC and New York competition with Google rankings, Fix Sprints, and AI search visibility. Websites and apps are supporting offers.",
     disambiguatingDescription:
-      "ShelfSEO is a website/SEO/app agency at shelfseo.com. It is not marketplace digital shelf optimization.",
+      "ShelfSEO is an SEO agency at shelfseo.com. It is not marketplace digital shelf optimization.",
     address: {
       "@type": "PostalAddress",
       streetAddress: companyContact.streetAddress,

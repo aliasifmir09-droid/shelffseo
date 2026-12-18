@@ -90,11 +90,11 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-seo-agency",
-    title: "Hire an SEO agency · ShelfSEO",
-    headline: "Hire an SEO agency that ships fixes—not slide decks",
+    title: "Hire an SEO Agency in NYC · ShelfSEO",
+    headline: "Hire an SEO agency in NYC that ships fixes—not slide decks",
     description:
-      "Hire ShelfSEO when you want prioritized SEO work with clear reporting. NYC-based team for New York and nationwide programs: audits, Fix Sprints, local SEO, and monthly growth.",
-    eyebrow: "Hire SEO agency · Detected → Verified",
+      "Hire ShelfSEO when you want prioritized SEO work with clear reporting. NYC SEO agency for New York first: audits, Fix Sprints, local SEO, and monthly growth — websites only when the site blocks rankings.",
+    eyebrow: "Hire SEO agency NYC · Detected → Verified",
     bullets: [
       "Free SEO report to see gaps before you hire",
       "SEO Fix Sprint for urgent technical issues",
@@ -429,30 +429,34 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/seo-company-nyc",
-    title: "SEO company NYC",
-    headline: "SEO company in NYC for New York rankings and leads",
+    title: "SEO Company NYC — New York rankings from Queens HQ",
+    headline: "SEO company NYC — built to beat New York competition",
     description:
-      "ShelfSEO is an SEO company in New York City. We help NYC and New York businesses improve Google visibility with technical SEO, local pages, and measurable Fix Sprints.",
-    eyebrow: "SEO company NYC",
+      "ShelfSEO is an SEO company in New York City. We help NYC and New York businesses outrank local competitors with technical SEO, borough pages, Fix Sprints, and Detected → Verified proof.",
+    eyebrow: "SEO company NYC · agency first",
     bullets: [
-      "NYC and New York local SEO",
-      "Technical SEO and content systems",
-      "Free full SEO report",
-      "Website + SEO packages together",
-      "Jackson Heights headquarters",
+      "NYC and New York local SEO (primary offer)",
+      "Free full SEO report before you hire",
+      "Technical SEO and Fix Sprints that ship",
+      "Detected → Verified reporting",
+      "Jackson Heights headquarters — websites only when needed",
     ],
     context:
-      "This page targets “SEO company NYC” intent. For borough-specific programs see Manhattan, Brooklyn, and Queens SEO pages.",
-    pricing: "Local retainers and Fix Sprints with published starting ranges.",
+      "This page targets “SEO company NYC” intent. We position as an SEO agency first so New York buyers can compare us against other NYC SEO shops on proof, not on website packages. For borough programs see Manhattan, Brooklyn, and Queens SEO pages.",
+    pricing: "Free report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Website from $1,000 when needed.",
     examples: [
       "Generic national SEO copy on an NYC business site",
-      "Missing borough landing pages",
-      "Strong GBP with a weak website",
+      "Missing borough landing pages losing to local agencies",
+      "Strong GBP with a weak website (site offered after SEO diagnosis)",
     ],
     faqs: [
       {
+        q: "Are you an SEO company or a web design shop?",
+        a: "SEO company first. Websites and apps support search visibility when the site is the bottleneck — not the lead offer.",
+      },
+      {
         q: "How are you different from a pure ads agency?",
-        a: "We focus on organic search, websites, and durable structure—not only paid media.",
+        a: "We focus on organic search, Fix Sprints, and durable structure—not only paid media.",
       },
     ],
     related: ["/nyc-seo-agency", "/local-seo-nyc", "/hire-seo-agency"],
