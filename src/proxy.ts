@@ -41,8 +41,6 @@ export const config = {
     "/visibility",
     "/fixes/:path*",
     "/fixes",
-    "/dashboard/:path*",
-    "/dashboard",
     "/corporate-dashboard/:path*",
     "/corporate-dashboard",
     "/content/:path*",

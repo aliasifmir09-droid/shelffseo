@@ -33,8 +33,8 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
-- `/login` — customer login (Google, email/password, or magic link)
-- `/account` — customer dashboard after login (projects + Detected → Verified issues)
+- `/login` — customer login (email/password now; Google later)
+- `/account` — customer dashboard: free check, digital SEO report, issue queue, past reports
 - `/ops` — internal Ops VX command center (key-gated). Auto-ingests contacts from `/api/leads`, stores full lead details, auto-scans websites when present, and tracks Detected → Verified.
 - Private app routes (`/pages`, `/dashboard`, `/workspace`, …) redirect to `/sample-report`
 
@@ -42,11 +42,11 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 Customers open `/login` and can:
 
-1. **Continue with Google** (Gmail) — needs `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
-2. **Email + password** — create account or sign in (min 8 characters)
-3. **Email link** — one-tap magic link via Resend (optional fallback)
+1. **Email + password** — create account or sign in (min 8 characters)
+2. **Email link** — one-tap magic link via Resend (optional fallback)
+3. **Continue with Google** — later, after OAuth credentials are added
 
-After sign-in they land on `/account` and see previous reports + projects.
+After sign-in they land on `/account`. From the dashboard they can run one free SEO check every 30 days, then review the digital report, issue queue, and past scans.
 
 **Google setup (Vercel live site):** create an OAuth Client ID in [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) (type: Web application). Authorized redirect URIs:
 

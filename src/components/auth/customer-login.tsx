@@ -10,11 +10,10 @@ type Mode = "signin" | "signup" | "magic";
 const ERROR_COPY: Record<string, string> = {
   invalid: "That login link expired or was already used. Request a new one.",
   store: "Login storage is not ready on this host yet.",
-  google_config:
-    "Google login is almost ready — add Google Client ID and Secret in Vercel, then try again.",
-  google_denied: "Google sign-in was cancelled. Try again or use email.",
-  google_state: "Google sign-in expired. Start again with Continue with Google.",
+  google_denied: "Google sign-in was cancelled. Use email and password instead.",
+  google_state: "Google sign-in expired. Use email and password, or try Google again later.",
   google_failed: "Google sign-in failed. Use email and password instead.",
+  google_config: "Google sign-in is not ready yet. Use email and password.",
 };
 
 export function CustomerLogin() {
@@ -23,7 +22,7 @@ export function CustomerLogin() {
   const errorParam = params.get("error");
 
   const [mode, setMode] = useState<Mode>("signin");
-  const [googleEnabled, setGoogleEnabled] = useState(true);
+  const [googleEnabled, setGoogleEnabled] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -63,9 +62,7 @@ export function CustomerLogin() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          mode === "signup"
-            ? { email, password, name }
-            : { email, password },
+          mode === "signup" ? { email, password, name } : { email, password },
         ),
       });
       const data = (await res.json()) as {
@@ -119,26 +116,21 @@ export function CustomerLogin() {
         <p className="ss-login-kicker">Customer access</p>
         <h1>Log in to your dashboard</h1>
         <p className="ss-login-copy">
-          Continue with Google, or use email and password. Your free report and
-          project history open in one place.
+          Sign in with email and password to open your SEO board, run the free
+          check, and keep every past report.
         </p>
 
         {googleEnabled ? (
-          <a className="ss-login-google" href="/api/auth/google">
-            <GoogleMark />
-            Continue with Google
-          </a>
-        ) : (
-          <p className="ss-login-google-hint">
-            Google login activates after you add{" "}
-            <strong>GOOGLE_CLIENT_ID</strong> and{" "}
-            <strong>GOOGLE_CLIENT_SECRET</strong> in Vercel.
-          </p>
-        )}
-
-        <div className="ss-login-divider" role="separator">
-          <span>or use email</span>
-        </div>
+          <>
+            <a className="ss-login-google" href="/api/auth/google">
+              <GoogleMark />
+              Continue with Google
+            </a>
+            <div className="ss-login-divider" role="separator">
+              <span>or use email</span>
+            </div>
+          </>
+        ) : null}
 
         <div className="ss-login-tabs" role="tablist" aria-label="Sign-in method">
           <button

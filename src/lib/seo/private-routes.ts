@@ -13,7 +13,6 @@ export const privateAppRoutes = [
   "/onboarding",
   "/visibility",
   "/fixes",
-  "/dashboard",
   "/corporate-dashboard",
   "/content",
   "/research",

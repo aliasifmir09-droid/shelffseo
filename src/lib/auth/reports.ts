@@ -2,6 +2,13 @@ import { randomUUID } from "node:crypto";
 import { sql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/auth/customer";
 import type { OpsIssue } from "@/lib/ops/types";
+import type { PerformanceEvidence } from "@/lib/url-test/pagespeed";
+
+export type CustomerReportDetails = {
+  performance?: PerformanceEvidence | null;
+  nextSteps?: string[];
+  scannedAt?: string;
+};
 
 export type CustomerReport = {
   id: string;
@@ -13,6 +20,7 @@ export type CustomerReport = {
   source: string;
   summary: string;
   issues: OpsIssue[];
+  details: CustomerReportDetails;
   opsCaseId: string | null;
   createdAt: string;
 };
@@ -27,6 +35,7 @@ type ReportRow = {
   source: string;
   summary: string;
   issues_json: string;
+  details_json?: string | null;
   ops_case_id: string | null;
   created_at: string | Date;
 };
@@ -38,6 +47,12 @@ function mapRow(row: ReportRow): CustomerReport {
   } catch {
     issues = [];
   }
+  let details: CustomerReportDetails = {};
+  try {
+    details = JSON.parse(row.details_json || "{}") as CustomerReportDetails;
+  } catch {
+    details = {};
+  }
   return {
     id: row.id,
     email: row.email,
@@ -48,6 +63,7 @@ function mapRow(row: ReportRow): CustomerReport {
     source: row.source,
     summary: row.summary,
     issues,
+    details,
     opsCaseId: row.ops_case_id,
     createdAt:
       row.created_at instanceof Date
@@ -74,6 +90,7 @@ export async function saveCustomerReport(input: {
   source?: string;
   summary?: string;
   issues?: OpsIssue[];
+  details?: CustomerReportDetails;
   opsCaseId?: string | null;
 }): Promise<CustomerReport> {
   const id = `rpt_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
@@ -82,8 +99,8 @@ export async function saveCustomerReport(input: {
   const hostname = hostnameOf(website);
   await sql(
     `insert into customer_reports (
-      id, email, website, hostname, score, mode, source, summary, issues_json, ops_case_id
-    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+      id, email, website, hostname, score, mode, source, summary, issues_json, details_json, ops_case_id
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`,
     [
       id,
       email,
@@ -94,6 +111,7 @@ export async function saveCustomerReport(input: {
       input.source || "scan",
       input.summary || "",
       JSON.stringify(input.issues || []),
+      JSON.stringify(input.details || {}),
       input.opsCaseId || null,
     ],
   );

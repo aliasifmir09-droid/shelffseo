@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   CircleDot,
+  Gauge,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -20,7 +21,7 @@ import {
 } from "lucide-react";
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
 import type { CustomerReport } from "@/lib/auth/reports";
-import type { OpsCase } from "@/lib/ops/types";
+import type { OpsCase, OpsIssue } from "@/lib/ops/types";
 
 type NavId = "overview" | "issues" | "seo" | "local" | "reports" | "settings";
 
@@ -93,10 +94,13 @@ const NAV: {
     icon: Settings,
     items: [
       { id: "account", label: "Account" },
-      { id: "notifications", label: "Notifications" },
+      { id: "notifications", label: "Free check" },
     ],
   },
 ];
+
+const CONTENT_IDS = ["title", "no-title", "no-description", "title-length", "schema", "no-schema"];
+const TECHNICAL_IDS = ["no-h1", "dup-h1", "cwv-lcp", "cwv-inp", "cwv-cls", "broken"];
 
 function hostOf(raw: string) {
   try {
@@ -106,11 +110,25 @@ function hostOf(raw: string) {
   }
 }
 
+function issueStatus(issue: OpsIssue) {
+  return issue.status || (issue.severity === "pass" ? "verified" : "open");
+}
+
+function scoreTone(score: number | null) {
+  if (score == null) return "neutral";
+  if (score >= 80) return "good";
+  if (score >= 55) return "warn";
+  return "bad";
+}
+
 export function CustomerAccount() {
   const [email, setEmail] = useState<string | null>(null);
   const [cases, setCases] = useState<OpsCase[]>([]);
   const [reports, setReports] = useState<CustomerReport[]>([]);
+  const [locked, setLocked] = useState(false);
+  const [lockedUntil, setLockedUntil] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [scanning, setScanning] = useState(false);
   const [error, setError] = useState("");
   const [nav, setNav] = useState<NavId>("overview");
   const [sub, setSub] = useState("summary");
@@ -142,6 +160,7 @@ export function CustomerAccount() {
       const data = (await res.json()) as {
         cases?: OpsCase[];
         reports?: CustomerReport[];
+        lock?: { locked?: boolean; until?: string | null };
         error?: string;
       };
       if (!res.ok) {
@@ -152,6 +171,8 @@ export function CustomerAccount() {
       const nextReports = data.reports || [];
       setCases(next);
       setReports(nextReports);
+      setLocked(Boolean(data.lock?.locked));
+      setLockedUntil(data.lock?.until || null);
       setSelectedId((prev) => {
         if (prev && next.some((c) => c.id === prev)) return prev;
         return next[0]?.id ?? null;
@@ -178,26 +199,32 @@ export function CustomerAccount() {
     [cases, selectedId],
   );
   const selectedReport = useMemo(
-    () => reports.find((r) => r.id === selectedReportId) || null,
+    () => reports.find((r) => r.id === selectedReportId) || reports[0] || null,
     [reports, selectedReportId],
   );
 
+  const allIssues = useMemo(() => {
+    if (selected?.issues.length) return selected.issues;
+    if (selectedReport?.issues.length) return selectedReport.issues;
+    return reports.flatMap((r) => r.issues);
+  }, [selected, selectedReport, reports]);
+
   const stats = useMemo(() => {
-    const caseIssues = cases.flatMap((c) => c.issues);
-    const reportIssues = reports.flatMap((r) => r.issues);
-    const allIssues = caseIssues.length ? caseIssues : reportIssues;
-    const open = allIssues.filter((i) => (i.status || "open") === "open").length;
-    const fixed = allIssues.filter((i) => i.status === "fixed").length;
-    const verified = allIssues.filter((i) => i.status === "verified").length;
+    const open = allIssues.filter((i) => issueStatus(i) === "open").length;
+    const fixed = allIssues.filter((i) => issueStatus(i) === "fixed").length;
+    const verified = allIssues.filter((i) => issueStatus(i) === "verified").length;
     const scores = [
-      ...cases.map((c) => c.score),
+      selectedReport?.score,
+      selected?.score,
       ...reports.map((r) => r.score),
     ].filter((s): s is number => typeof s === "number");
-    const avgScore =
-      scores.length > 0
-        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-        : null;
+    const avgScore = scores.length > 0 ? scores[0] : null;
     const inProgress = cases.filter((c) => c.status === "in_progress").length;
+    const site =
+      selected?.website ||
+      selectedReport?.website ||
+      selectedReport?.hostname ||
+      "";
     return {
       projects: Math.max(cases.length, reports.length ? 1 : 0),
       open,
@@ -206,6 +233,7 @@ export function CustomerAccount() {
       avgScore,
       inProgress,
       reports: reports.length,
+      site,
       health:
         avgScore == null
           ? null
@@ -215,9 +243,11 @@ export function CustomerAccount() {
               ? "Needs work"
               : "Critical",
     };
-  }, [cases, reports]);
+  }, [allIssues, cases, reports, selected, selectedReport]);
 
   const activeNav = NAV.find((n) => n.id === nav) || NAV[0];
+  const hasData = cases.length > 0 || reports.length > 0;
+  const latestPerf = selectedReport?.details?.performance || null;
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -227,9 +257,10 @@ export function CustomerAccount() {
   async function runAnalyze(e: React.FormEvent) {
     e.preventDefault();
     const q = domain.trim();
-    if (!q) return;
+    if (!q || scanning) return;
     const url = q.startsWith("http") ? q : `https://${q}`;
     setAnalyzeMsg("");
+    setScanning(true);
     try {
       const res = await fetch("/api/account/save-report", {
         method: "POST",
@@ -238,11 +269,10 @@ export function CustomerAccount() {
       });
       const data = (await res.json()) as {
         error?: string;
-        packagesPath?: string;
-        contactPath?: string;
         report?: CustomerReport;
       };
       if (res.status === 429) {
+        setLocked(true);
         setAnalyzeMsg(
           data.error ||
             "Free check locked for 30 days. Buy a package or contact us.",
@@ -256,12 +286,15 @@ export function CustomerAccount() {
       if (data.report) {
         setReports((prev) => [data.report!, ...prev]);
         setSelectedReportId(data.report.id);
+        setLocked(true);
         setNav("reports");
         setSub("latest");
-        setAnalyzeMsg("Report saved to your history.");
+        setAnalyzeMsg("Report saved to your dashboard.");
       }
     } catch {
       setAnalyzeMsg("Network error while running check.");
+    } finally {
+      setScanning(false);
     }
   }
 
@@ -271,6 +304,42 @@ export function CustomerAccount() {
     setSub(first);
     setMobileNav(false);
   }
+
+  const filteredIssues = useMemo(() => {
+    if (nav === "issues") {
+      if (sub === "verified") {
+        return allIssues.filter((i) => issueStatus(i) === "verified");
+      }
+      if (sub === "in_progress") {
+        return selected?.status === "in_progress"
+          ? allIssues.filter((i) => issueStatus(i) === "open")
+          : [];
+      }
+      return allIssues.filter((i) => issueStatus(i) === "open");
+    }
+    if (nav === "seo" && sub === "content") {
+      return allIssues.filter((i) =>
+        CONTENT_IDS.some((id) => i.id.includes(id) || i.title.toLowerCase().includes("title") || i.title.toLowerCase().includes("description") || i.title.toLowerCase().includes("schema")),
+      );
+    }
+    if (nav === "seo" && sub === "technical") {
+      return allIssues.filter(
+        (i) =>
+          TECHNICAL_IDS.some((id) => i.id.includes(id)) ||
+          /h1|canonical|https|speed|paint|layout|broken|robots/i.test(
+            `${i.id} ${i.title}`,
+          ),
+      );
+    }
+    if (nav === "local") {
+      return allIssues.filter((i) =>
+        /local|gbp|google business|\bnap\b|review|maps/i.test(
+          `${i.id} ${i.title} ${i.detail}`,
+        ),
+      );
+    }
+    return allIssues;
+  }, [allIssues, nav, selected?.status, sub]);
 
   return (
     <div className="ss-dash">
@@ -284,7 +353,9 @@ export function CustomerAccount() {
             <button
               key={item.id}
               type="button"
-              className={nav === item.id ? "ss-dash-rail-btn is-active" : "ss-dash-rail-btn"}
+              className={
+                nav === item.id ? "ss-dash-rail-btn is-active" : "ss-dash-rail-btn"
+              }
               aria-label={item.label}
               aria-pressed={nav === item.id}
               onClick={() => switchNav(item.id)}
@@ -324,7 +395,9 @@ export function CustomerAccount() {
             <button
               key={item.id}
               type="button"
-              className={sub === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"}
+              className={
+                sub === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"
+              }
               onClick={() => {
                 setSub(item.id);
                 setMobileNav(false);
@@ -334,9 +407,28 @@ export function CustomerAccount() {
             </button>
           ))}
         </nav>
-        {cases.length > 0 ? (
+        {reports.length > 0 || cases.length > 0 ? (
           <div className="ss-dash-projects">
-            <p className="ss-dash-side-title">Projects</p>
+            <p className="ss-dash-side-title">Sites</p>
+            {reports.map((report) => (
+              <button
+                key={report.id}
+                type="button"
+                className={
+                  selectedReportId === report.id
+                    ? "ss-dash-side-link is-active"
+                    : "ss-dash-side-link"
+                }
+                onClick={() => {
+                  setSelectedReportId(report.id);
+                  setNav("reports");
+                  setSub("latest");
+                  if (report.website) setDomain(hostOf(report.website));
+                }}
+              >
+                {report.hostname || hostOf(report.website) || "Report"}
+              </button>
+            ))}
             {cases.map((c) => (
               <button
                 key={c.id}
@@ -373,9 +465,7 @@ export function CustomerAccount() {
           <div className="ss-dash-site">
             <span className="ss-dash-site-dot" aria-hidden />
             <strong>
-              {selected
-                ? hostOf(selected.website) || selected.company || "Your project"
-                : "No project yet"}
+              {stats.site ? hostOf(stats.site) : "Add your website"}
             </strong>
           </div>
           <form className="ss-dash-top-search" onSubmit={runAnalyze}>
@@ -383,10 +473,12 @@ export function CustomerAccount() {
             <input
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
-              placeholder="Enter website or keyword"
+              placeholder="Enter website to scan"
               aria-label="Analyze website"
             />
-            <button type="submit">Analyze</button>
+            <button type="submit" disabled={scanning || locked}>
+              {scanning ? "Scanning…" : locked ? "Locked" : "Analyze"}
+            </button>
           </form>
           <div className="ss-dash-user">
             <span>{email}</span>
@@ -400,12 +492,26 @@ export function CustomerAccount() {
           {loading ? (
             <div className="ss-dash-loading">Loading your workspace…</div>
           ) : null}
+          {scanning ? (
+            <div className="ss-dash-scan-banner" role="status">
+              Scanning {hostOf(domain)} — score, issues, and Core Web Vitals
+              will land here.
+            </div>
+          ) : null}
           {error ? <p className="ss-dash-error">{error}</p> : null}
 
           {analyzeMsg ? (
-            <p className="ss-dash-error" style={{ marginBottom: "0.85rem" }}>
+            <p
+              className={
+                analyzeMsg.toLowerCase().includes("saved")
+                  ? "ss-dash-ok"
+                  : "ss-dash-error"
+              }
+              style={{ marginBottom: "0.85rem" }}
+            >
               {analyzeMsg}{" "}
-              {analyzeMsg.toLowerCase().includes("30") ? (
+              {analyzeMsg.toLowerCase().includes("30") ||
+              analyzeMsg.toLowerCase().includes("locked") ? (
                 <>
                   <Link href="/pricing">Packages</Link> ·{" "}
                   <Link href="/contact">Contact</Link>
@@ -414,42 +520,104 @@ export function CustomerAccount() {
             </p>
           ) : null}
 
-          {!loading && !error && cases.length === 0 && reports.length === 0 ? (
+          {!loading && !error && nav === "settings" ? (
+            <SettingsView
+              email={email}
+              locked={locked}
+              lockedUntil={lockedUntil}
+              onLogout={() => void logout()}
+            />
+          ) : null}
+
+          {!loading && !error && nav === "overview" && !hasData ? (
             <section className="ss-dash-hero">
               <p className="ss-dash-hero-kicker">
-                <Sparkles size={14} aria-hidden /> Get started
+                <Sparkles size={14} aria-hidden /> Your first report
               </p>
-              <h1>Uncover where your brand should rank</h1>
+              <h1>Run a free check and keep it on this board</h1>
               <p>
-                One free check every 30 days. Run it with this email so the report
-                stays in your dashboard. Extra checks need a package or Contact.
+                One free SEO report every 30 days. The score, issues, and
+                previous scans stay here after you log in.
               </p>
-              <form className="ss-dash-hero-form" onSubmit={runAnalyze}>
-                <input
-                  value={domain}
-                  onChange={(e) => setDomain(e.target.value)}
-                  placeholder="Enter your domain"
-                  aria-label="Domain to analyze"
-                />
-                <button type="submit">Analyze</button>
-              </form>
+              {locked ? (
+                <p className="ss-dash-error">
+                  Free check is locked
+                  {lockedUntil
+                    ? ` until ${new Date(lockedUntil).toLocaleDateString()}`
+                    : " for 30 days"}
+                  . <Link href="/pricing">See packages</Link> or{" "}
+                  <Link href="/contact">contact ShelfSEO</Link>.
+                </p>
+              ) : (
+                <form className="ss-dash-hero-form" onSubmit={runAnalyze}>
+                  <input
+                    value={domain}
+                    onChange={(e) => setDomain(e.target.value)}
+                    placeholder="Enter your domain"
+                    aria-label="Domain to analyze"
+                  />
+                  <button type="submit" disabled={scanning || locked}>
+                    {scanning ? "Scanning…" : "Analyze"}
+                  </button>
+                </form>
+              )}
               <div className="ss-dash-hero-links">
-                <Link href="/free-seo-report">Free SEO report</Link>
+                <Link href="/free-seo-report">Open full free report</Link>
                 <Link href="/pricing">Packages</Link>
                 <Link href="/contact">Start a project</Link>
               </div>
             </section>
           ) : null}
 
-          {!loading && (cases.length > 0 || reports.length > 0) ? (
+          {!loading && !error && nav !== "settings" && nav !== "overview" && !hasData ? (
+            <section className="ss-dash-panel">
+              <div className="ss-dash-panel-head">
+                <h2>{activeNav.label}</h2>
+                <span>Waiting for your first scan</span>
+              </div>
+              <div className="ss-dash-empty-panel">
+                <AlertTriangle size={18} aria-hidden />
+                <p>
+                  Run your free check from Overview. After that, issues, SEO
+                  scores, local notes, and report history show up here. Past
+                  reports stay visible after login.
+                </p>
+              </div>
+              <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
+                <button
+                  type="button"
+                  className="ss-dash-btn-primary"
+                  onClick={() => {
+                    setNav("overview");
+                    setSub("summary");
+                  }}
+                >
+                  Go to Overview
+                </button>
+              </div>
+            </section>
+          ) : null}
+
+          {!loading && hasData && nav !== "settings" ? (
             <>
               <div className="ss-dash-page-head">
                 <div>
-                  <p className="ss-dash-crumb">Home · {activeNav.label}</p>
+                  <p className="ss-dash-crumb">
+                    Home · {activeNav.label}
+                    {sub ? ` · ${activeNav.items.find((i) => i.id === sub)?.label}` : ""}
+                  </p>
                   <h1>
-                    {selected?.company || selected?.name || "SEO Dashboard"}
-                    {selected?.website ? (
-                      <span> · {hostOf(selected.website)}</span>
+                    {selected?.company ||
+                      selected?.name ||
+                      selectedReport?.hostname ||
+                      "SEO Dashboard"}
+                    {stats.site &&
+                    hostOf(stats.site) !==
+                      (selected?.company ||
+                        selected?.name ||
+                        selectedReport?.hostname ||
+                        "") ? (
+                      <span> · {hostOf(stats.site)}</span>
                     ) : null}
                   </h1>
                 </div>
@@ -457,264 +625,389 @@ export function CustomerAccount() {
                   <Link href="/contact" className="ss-dash-btn-ghost">
                     Request call
                   </Link>
-                  <Link href="/free-seo-report" className="ss-dash-btn-primary">
-                    New report
-                  </Link>
+                  <button
+                    type="button"
+                    className="ss-dash-btn-primary"
+                    disabled={scanning || locked}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      void runAnalyze(e as unknown as React.FormEvent);
+                    }}
+                  >
+                    {locked ? "Free check locked" : scanning ? "Scanning…" : "Run free check"}
+                  </button>
                 </div>
               </div>
 
-              <section className="ss-dash-setup" aria-label="Setup progress">
-                <div className="ss-dash-setup-top">
-                  <h2>Finish your dashboard setup</h2>
-                  <span>
-                    {[
-                      selected?.website,
-                      selected?.company,
-                      selected?.score != null,
-                      selected?.issues.length,
-                    ].filter(Boolean).length}
-                    /4 complete
-                  </span>
-                </div>
-                <div className="ss-dash-setup-grid">
-                  <SetupStep
-                    label="Domain"
-                    done={Boolean(selected?.website)}
-                    detail={selected?.website ? hostOf(selected.website) : "Add site"}
-                  />
-                  <SetupStep
-                    label="Brand profile"
-                    done={Boolean(selected?.company || selected?.name)}
-                    detail={selected?.company || selected?.name || "Not set"}
-                  />
-                  <SetupStep
-                    label="SEO score"
-                    done={selected?.score != null}
-                    detail={
-                      selected?.score != null
-                        ? `${selected.score}/100`
-                        : "Run scan"
-                    }
-                  />
-                  <SetupStep
-                    label="Issue queue"
-                    done={(selected?.issues.length || 0) > 0}
-                    detail={
-                      selected?.issues.length
-                        ? `${selected.issues.length} tracked`
-                        : "Waiting"
-                    }
-                  />
-                </div>
-              </section>
-
-              <section className="ss-dash-metrics" aria-label="Key metrics">
-                <Metric
-                  label="SEO score"
-                  value={stats.avgScore != null ? String(stats.avgScore) : "—"}
-                  hint={stats.health || "Awaiting scan"}
-                  tone={
-                    stats.avgScore == null
-                      ? "neutral"
-                      : stats.avgScore >= 80
-                        ? "good"
-                        : stats.avgScore >= 55
-                          ? "warn"
-                          : "bad"
-                  }
-                />
-                <Metric
-                  label="Open issues"
-                  value={String(stats.open)}
-                  hint="Needs attention"
-                  tone={stats.open > 0 ? "bad" : "good"}
-                />
-                <Metric
-                  label="In progress"
-                  value={String(stats.inProgress)}
-                  hint="Active fixes"
-                  tone="warn"
-                />
-                <Metric
-                  label="Verified"
-                  value={String(stats.verified)}
-                  hint="Confirmed fixed"
-                  tone="good"
-                />
-                <Metric
-                  label="Past reports"
-                  value={String(stats.reports)}
-                  hint="Saved history"
-                  tone="neutral"
-                />
-              </section>
-
-              {reports.length > 0 ? (
-                <section className="ss-dash-panel" aria-label="Previous reports">
-                  <div className="ss-dash-panel-head">
-                    <h2>Previous reports</h2>
-                    <span>Login history · no re-check for 30 days</span>
+              {nav === "overview" && (sub === "summary" || sub === "setup") ? (
+                <section className="ss-dash-setup" aria-label="Setup progress">
+                  <div className="ss-dash-setup-top">
+                    <h2>Dashboard setup</h2>
+                    <span>
+                      {[
+                        Boolean(stats.site),
+                        Boolean(email),
+                        stats.avgScore != null,
+                        allIssues.length > 0,
+                      ].filter(Boolean).length}
+                      /4 complete
+                    </span>
                   </div>
-                  <ul className="ss-dash-issue-rows">
-                    {reports.map((report) => (
+                  <div className="ss-dash-setup-grid">
+                    <SetupStep
+                      label="Domain"
+                      done={Boolean(stats.site)}
+                      detail={stats.site ? hostOf(stats.site) : "Add site"}
+                    />
+                    <SetupStep
+                      label="Account"
+                      done={Boolean(email)}
+                      detail={email || "Sign in"}
+                    />
+                    <SetupStep
+                      label="SEO score"
+                      done={stats.avgScore != null}
+                      detail={
+                        stats.avgScore != null
+                          ? `${stats.avgScore}/100`
+                          : "Run scan"
+                      }
+                    />
+                    <SetupStep
+                      label="Issue queue"
+                      done={allIssues.length > 0}
+                      detail={
+                        allIssues.length ? `${allIssues.length} tracked` : "Waiting"
+                      }
+                    />
+                  </div>
+                </section>
+              ) : null}
+
+              {nav === "overview" && sub === "summary" ? (
+                <section className="ss-dash-metrics" aria-label="Key metrics">
+                  <Metric
+                    label="SEO score"
+                    value={stats.avgScore != null ? String(stats.avgScore) : "—"}
+                    hint={stats.health || "Awaiting scan"}
+                    tone={scoreTone(stats.avgScore)}
+                  />
+                  <Metric
+                    label="Open issues"
+                    value={String(stats.open)}
+                    hint="Needs attention"
+                    tone={stats.open > 0 ? "bad" : "good"}
+                  />
+                  <Metric
+                    label="In progress"
+                    value={String(stats.inProgress)}
+                    hint="Active fixes"
+                    tone="warn"
+                  />
+                  <Metric
+                    label="Verified"
+                    value={String(stats.verified)}
+                    hint="Confirmed"
+                    tone="good"
+                  />
+                  <Metric
+                    label="Past reports"
+                    value={String(stats.reports)}
+                    hint={locked ? "30-day lock on" : "Free check ready"}
+                    tone="neutral"
+                  />
+                </section>
+              ) : null}
+
+              {nav === "overview" && sub === "summary" && selectedReport ? (
+                <DigitalReport report={selectedReport} />
+              ) : null}
+
+              {nav === "overview" && sub === "activity" ? (
+                <section className="ss-dash-panel">
+                  <div className="ss-dash-panel-head">
+                    <h2>Recent activity</h2>
+                    <span>Latest scans and projects</span>
+                  </div>
+                  <ul className="ss-dash-activity">
+                    {reports.slice(0, 8).map((report) => (
                       <li key={report.id}>
-                        <button
-                          type="button"
-                          className="ss-dash-side-link"
-                          style={{
-                            gridColumn: "1 / -1",
-                            display: "grid",
-                            gridTemplateColumns: "1fr auto auto",
-                            gap: "0.75rem",
-                            width: "100%",
-                            textAlign: "left",
-                          }}
-                          onClick={() => {
-                            setSelectedReportId(report.id);
-                            setNav("reports");
-                            setSub("latest");
-                            if (report.website) setDomain(hostOf(report.website));
-                          }}
-                        >
-                          <div>
-                            <strong>
-                              {report.hostname || hostOf(report.website) || "Report"}
-                            </strong>
-                            <p>
-                              {new Date(report.createdAt).toLocaleString()} ·{" "}
-                              {report.source}
-                            </p>
-                          </div>
-                          <em>
-                            {report.score != null ? `${report.score}/100` : "—"}
-                          </em>
-                          <em>{report.issues.length} issues</em>
-                        </button>
+                        <Gauge size={16} aria-hidden />
+                        <div>
+                          <strong>
+                            Scan · {report.hostname || hostOf(report.website)}
+                          </strong>
+                          <p>
+                            {new Date(report.createdAt).toLocaleString()} · score{" "}
+                            {report.score ?? "—"} · {report.issues.length} issues
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                    {cases.slice(0, 6).map((item) => (
+                      <li key={item.id}>
+                        <Wrench size={16} aria-hidden />
+                        <div>
+                          <strong>
+                            Project · {item.company || item.name || "ShelfSEO"}
+                          </strong>
+                          <p>
+                            {STATUS_LABEL[item.status] || item.status} ·{" "}
+                            {new Date(item.updatedAt).toLocaleString()}
+                          </p>
+                        </div>
                       </li>
                     ))}
                   </ul>
                 </section>
               ) : null}
 
-              <section className="ss-dash-panels">
-                <div className="ss-dash-panel">
+              {nav === "seo" && (sub === "score" || sub === "technical") ? (
+                <section className="ss-dash-metrics" aria-label="SEO and speed">
+                  <Metric
+                    label="Combined score"
+                    value={stats.avgScore != null ? String(stats.avgScore) : "—"}
+                    hint={selectedReport?.mode || "Last scan"}
+                    tone={scoreTone(stats.avgScore)}
+                  />
+                  <Metric
+                    label="PageSpeed"
+                    value={
+                      latestPerf?.performanceScore != null
+                        ? String(latestPerf.performanceScore)
+                        : "—"
+                    }
+                    hint={latestPerf?.source === "pagespeed" ? "Live mobile" : "Sample or pending"}
+                    tone={scoreTone(latestPerf?.performanceScore ?? null)}
+                  />
+                  <Metric
+                    label="LCP"
+                    value={latestPerf?.lcpMs != null ? `${latestPerf.lcpMs}ms` : "—"}
+                    hint={latestPerf?.lcpRating || "unknown"}
+                    tone={
+                      latestPerf?.lcpRating === "good"
+                        ? "good"
+                        : latestPerf?.lcpRating === "poor"
+                          ? "bad"
+                          : "warn"
+                    }
+                  />
+                  <Metric
+                    label="INP"
+                    value={latestPerf?.inpMs != null ? `${latestPerf.inpMs}ms` : "—"}
+                    hint={latestPerf?.inpRating || "unknown"}
+                    tone={
+                      latestPerf?.inpRating === "good"
+                        ? "good"
+                        : latestPerf?.inpRating === "poor"
+                          ? "bad"
+                          : "warn"
+                    }
+                  />
+                  <Metric
+                    label="CLS"
+                    value={latestPerf?.cls != null ? String(latestPerf.cls) : "—"}
+                    hint={latestPerf?.clsRating || "unknown"}
+                    tone={
+                      latestPerf?.clsRating === "good"
+                        ? "good"
+                        : latestPerf?.clsRating === "poor"
+                          ? "bad"
+                          : "warn"
+                    }
+                  />
+                </section>
+              ) : null}
+
+              {nav === "reports" && sub === "latest" && selectedReport ? (
+                <DigitalReport report={selectedReport} />
+              ) : null}
+
+              {nav === "reports" && (sub === "history" || !selectedReport) ? (
+                <section className="ss-dash-panel" aria-label="Previous reports">
                   <div className="ss-dash-panel-head">
-                    <h2>Issue pipeline</h2>
-                    <span>Detected → Verified</span>
+                    <h2>Report history</h2>
+                    <span>Saved after login · still visible during the 30-day lock</span>
                   </div>
-                  {(selected?.issues.length
-                    ? selected.issues
-                    : selectedReport?.issues || []
-                  ).length > 0 ? (
+                  {reports.length > 0 ? (
                     <ul className="ss-dash-issue-rows">
-                      {(selected?.issues.length
-                        ? selected.issues
-                        : selectedReport?.issues || []
-                      ).map((issue) => (
-                        <li key={issue.id}>
-                          <span
-                            className={`ss-dash-sev is-${issue.severity === "critical" || issue.severity === "high" ? "hot" : "mid"}`}
-                          >
-                            {issue.severity}
-                          </span>
+                      {reports.map((report) => (
+                        <li key={report.id}>
+                          <span className="ss-dash-sev is-mid">{report.score ?? "—"}</span>
                           <div>
-                            <strong>{issue.title}</strong>
-                            <p>{issue.detail}</p>
+                            <strong>
+                              {report.hostname || hostOf(report.website) || "Report"}
+                            </strong>
+                            <p>
+                              {new Date(report.createdAt).toLocaleString()} ·{" "}
+                              {report.source} · {report.issues.length} issues
+                            </p>
                           </div>
-                          <em>{issue.status || "open"}</em>
+                          <button
+                            type="button"
+                            className="ss-dash-side-link"
+                            onClick={() => {
+                              setSelectedReportId(report.id);
+                              setSub("latest");
+                            }}
+                          >
+                            Open
+                          </button>
                         </li>
                       ))}
                     </ul>
                   ) : (
                     <div className="ss-dash-empty-panel">
                       <AlertTriangle size={18} aria-hidden />
-                      <p>
-                        No scanned issues yet. Your free check (once per 30 days)
-                        or a ShelfSEO package fills this queue.
-                      </p>
+                      <p>No saved reports yet. Run your free check above.</p>
                     </div>
                   )}
-                </div>
+                </section>
+              ) : null}
 
-                <div className="ss-dash-panel">
-                  <div className="ss-dash-panel-head">
-                    <h2>Project details</h2>
-                    <span>{STATUS_LABEL[selected?.status || ""] || "—"}</span>
-                  </div>
-                  {selected ? (
-                    <dl className="ss-dash-detail-grid">
-                      <div>
-                        <dt>Contact</dt>
-                        <dd>{selected.name || "—"}</dd>
-                      </div>
-                      <div>
-                        <dt>Company</dt>
-                        <dd>{selected.company || "—"}</dd>
-                      </div>
-                      <div>
-                        <dt>Website</dt>
-                        <dd>
-                          {selected.website ? (
-                            <a
-                              href={
-                                selected.website.startsWith("http")
-                                  ? selected.website
-                                  : `https://${selected.website}`
-                              }
-                              target="_blank"
-                              rel="noreferrer"
+              {nav === "issues" ||
+              nav === "seo" ||
+              nav === "local" ||
+              (nav === "overview" && sub === "summary") ? (
+                <section className="ss-dash-panels">
+                  <div className="ss-dash-panel">
+                    <div className="ss-dash-panel-head">
+                      <h2>
+                        {nav === "local"
+                          ? "Local signals"
+                          : nav === "seo"
+                            ? sub === "content"
+                              ? "Content issues"
+                              : "Technical issues"
+                            : "Issue pipeline"}
+                      </h2>
+                      <span>Detected → Verified</span>
+                    </div>
+                    {filteredIssues.length > 0 ? (
+                      <ul className="ss-dash-issue-rows">
+                        {filteredIssues.map((issue) => (
+                          <li key={`${issue.id}-${issue.title}`}>
+                            <span
+                              className={`ss-dash-sev is-${
+                                issue.severity === "critical" ||
+                                issue.severity === "high"
+                                  ? "hot"
+                                  : "mid"
+                              }`}
                             >
-                              {hostOf(selected.website)}
-                            </a>
-                          ) : (
-                            "—"
-                          )}
-                        </dd>
+                              {issue.severity}
+                            </span>
+                            <div>
+                              <strong>{issue.title}</strong>
+                              <p>{issue.detail}</p>
+                            </div>
+                            <em>{issueStatus(issue)}</em>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div className="ss-dash-empty-panel">
+                        <AlertTriangle size={18} aria-hidden />
+                        <p>
+                          {nav === "local"
+                            ? "No local listing issues in this scan. Ask ShelfSEO for a Google Business and NAP audit."
+                            : "Nothing in this queue yet. Run the free check or contact us for a package."}
+                        </p>
                       </div>
-                      <div>
-                        <dt>Service</dt>
-                        <dd>{selected.service || "—"}</dd>
-                      </div>
-                      <div>
-                        <dt>Location</dt>
-                        <dd>{selected.cityState || "—"}</dd>
-                      </div>
-                      <div>
-                        <dt>Last scan</dt>
-                        <dd>
-                          {selected.lastScanAt
-                            ? new Date(selected.lastScanAt).toLocaleString()
-                            : "Not scanned"}
-                        </dd>
-                      </div>
-                    </dl>
-                  ) : (
-                    <p className="ss-dash-muted">Select a project.</p>
-                  )}
-                  <div className="ss-dash-flow">
-                    <FlowStep
-                      icon={CircleDot}
-                      label="Detected"
-                      active={selected?.status === "detected"}
-                    />
-                    <FlowStep
-                      icon={Activity}
-                      label="In progress"
-                      active={selected?.status === "in_progress"}
-                    />
-                    <FlowStep
-                      icon={CheckCircle2}
-                      label="Fixed"
-                      active={selected?.status === "fixed"}
-                    />
-                    <FlowStep
-                      icon={ShieldCheck}
-                      label="Verified"
-                      active={selected?.status === "verified"}
-                    />
+                    )}
                   </div>
-                </div>
-              </section>
+
+                  <div className="ss-dash-panel">
+                    <div className="ss-dash-panel-head">
+                      <h2>{selected ? "Project details" : "Next step"}</h2>
+                      <span>
+                        {selected
+                          ? STATUS_LABEL[selected.status] || selected.status
+                          : locked
+                            ? "Locked"
+                            : "Ready"}
+                      </span>
+                    </div>
+                    {selected ? (
+                      <dl className="ss-dash-detail-grid">
+                        <div>
+                          <dt>Contact</dt>
+                          <dd>{selected.name || "—"}</dd>
+                        </div>
+                        <div>
+                          <dt>Company</dt>
+                          <dd>{selected.company || "—"}</dd>
+                        </div>
+                        <div>
+                          <dt>Website</dt>
+                          <dd>
+                            {selected.website ? (
+                              <a
+                                href={
+                                  selected.website.startsWith("http")
+                                    ? selected.website
+                                    : `https://${selected.website}`
+                                }
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {hostOf(selected.website)}
+                              </a>
+                            ) : (
+                              "—"
+                            )}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Last scan</dt>
+                          <dd>
+                            {selected.lastScanAt
+                              ? new Date(selected.lastScanAt).toLocaleString()
+                              : "Not scanned"}
+                          </dd>
+                        </div>
+                      </dl>
+                    ) : (
+                      <p className="ss-dash-muted">
+                        {locked
+                          ? `Free check locked${lockedUntil ? ` until ${new Date(lockedUntil).toLocaleDateString()}` : " for 30 days"}. Buy a package or contact ShelfSEO for another scan. Past reports stay open.`
+                          : "Run one free scan from the top bar. After that, another check needs a package or Contact."}
+                      </p>
+                    )}
+                    <div className="ss-dash-flow">
+                      <FlowStep
+                        icon={CircleDot}
+                        label="Detected"
+                        active={
+                          selected?.status === "detected" ||
+                          (!selected && stats.open > 0)
+                        }
+                      />
+                      <FlowStep
+                        icon={Activity}
+                        label="In progress"
+                        active={selected?.status === "in_progress"}
+                      />
+                      <FlowStep
+                        icon={CheckCircle2}
+                        label="Fixed"
+                        active={selected?.status === "fixed"}
+                      />
+                      <FlowStep
+                        icon={ShieldCheck}
+                        label="Verified"
+                        active={
+                          selected?.status === "verified" || stats.verified > 0
+                        }
+                      />
+                    </div>
+                    <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
+                      <Link href="/pricing">See packages</Link>
+                      <Link href="/contact">Talk to ShelfSEO</Link>
+                    </div>
+                  </div>
+                </section>
+              ) : null}
             </>
           ) : null}
         </div>
@@ -729,6 +1022,113 @@ export function CustomerAccount() {
         />
       ) : null}
     </div>
+  );
+}
+
+function DigitalReport({ report }: { report: CustomerReport }) {
+  const perf = report.details?.performance;
+  const open = report.issues.filter((i) => issueStatus(i) === "open").length;
+  return (
+    <section className="ss-dash-report" aria-label="Digital SEO report">
+      <div className="ss-dash-report-score">
+        <div
+          className={`ss-dash-ring is-${scoreTone(report.score)}`}
+          style={{
+            background: `conic-gradient(#2563eb ${Math.max(0, Math.min(100, report.score ?? 0)) * 3.6}deg, #e2e8f0 0)`,
+          }}
+        >
+          <strong>{report.score ?? "—"}</strong>
+          <span>SEO</span>
+        </div>
+        <div>
+          <p className="ss-dash-crumb">Digital report</p>
+          <h2>{report.hostname || hostOf(report.website)}</h2>
+          <p className="ss-dash-muted">
+            {report.summary || "Scan complete."}{" "}
+            {new Date(report.createdAt).toLocaleString()}
+          </p>
+        </div>
+      </div>
+      <div className="ss-dash-metrics">
+        <Metric
+          label="Open issues"
+          value={String(open)}
+          hint={`${report.issues.length} total findings`}
+          tone={open > 0 ? "bad" : "good"}
+        />
+        <Metric
+          label="PageSpeed"
+          value={
+            perf?.performanceScore != null ? String(perf.performanceScore) : "—"
+          }
+          hint={perf?.mode === "live" ? "Live mobile" : "Estimate"}
+          tone={scoreTone(perf?.performanceScore ?? null)}
+        />
+        <Metric
+          label="Mode"
+          value={report.mode || "scan"}
+          hint={report.source}
+          tone="neutral"
+        />
+        <Metric
+          label="Saved"
+          value="Yes"
+          hint="Visible after login"
+          tone="good"
+        />
+      </div>
+    </section>
+  );
+}
+
+function SettingsView({
+  email,
+  locked,
+  lockedUntil,
+  onLogout,
+}: {
+  email: string | null;
+  locked: boolean;
+  lockedUntil: string | null;
+  onLogout: () => void;
+}) {
+  return (
+    <section className="ss-dash-panel">
+      <div className="ss-dash-panel-head">
+        <h2>Account</h2>
+        <span>Customer login</span>
+      </div>
+      <dl className="ss-dash-detail-grid">
+        <div>
+          <dt>Email</dt>
+          <dd>{email || "—"}</dd>
+        </div>
+        <div>
+          <dt>Free check</dt>
+          <dd>
+            {locked
+              ? `Locked until ${lockedUntil ? new Date(lockedUntil).toLocaleDateString() : "30 days pass"}`
+              : "1 free report available"}
+          </dd>
+        </div>
+        <div>
+          <dt>Sign-in</dt>
+          <dd>Email and password</dd>
+        </div>
+        <div>
+          <dt>Past reports</dt>
+          <dd>Always available after login</dd>
+        </div>
+      </dl>
+      <div className="ss-dash-page-actions" style={{ marginTop: "1rem" }}>
+        <Link href="/pricing" className="ss-dash-btn-ghost">
+          Packages
+        </Link>
+        <button type="button" className="ss-dash-btn-primary" onClick={onLogout}>
+          Log out
+        </button>
+      </div>
+    </section>
   );
 }
 

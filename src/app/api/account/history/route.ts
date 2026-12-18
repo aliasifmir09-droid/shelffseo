@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { listOpsCasesByEmail } from "@/lib/ops/cases";
+import { isFreeCheckLocked } from "@/lib/server/free-check-lock";
 
 export async function GET() {
   const session = await readCustomerSession().catch(() => null);
@@ -13,15 +14,21 @@ export async function GET() {
   }
 
   try {
-    const [cases, reports] = await Promise.all([
+    const [cases, reports, lock] = await Promise.all([
       listOpsCasesByEmail(session.email),
       listCustomerReports(session.email),
+      isFreeCheckLocked({ email: session.email }),
     ]);
     return NextResponse.json({
       ok: true,
       email: session.email,
       cases,
       reports,
+      lock: {
+        locked: lock.locked,
+        until: lock.until,
+        days: 30,
+      },
     });
   } catch (error) {
     console.error(

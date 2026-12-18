@@ -45,6 +45,16 @@ const nextConfig: NextConfig = {
         destination: "/free-seo-report",
         permanent: true,
       },
+      {
+        source: "/dashboard",
+        destination: "/account",
+        permanent: false,
+      },
+      {
+        source: "/dashboard/:path*",
+        destination: "/account",
+        permanent: false,
+      },
       // Canonical winners for overlapping commercial intents (audit P1).
       { source: "/seo/enterprise-seo", destination: "/enterprise-seo", permanent: true },
       { source: "/seo/ecommerce-seo", destination: "/ecommerce-seo", permanent: true },

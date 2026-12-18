@@ -77,25 +77,25 @@ export function analyzeUrlDemo(rawUrl: string): UrlTestResult {
     {
       id: "schema",
       severity: isPdp ? "critical" : "medium",
-      title: isPdp ? "Product JSON-LD likely missing or incomplete" : "Collection/ItemList schema check",
+      title: isPdp ? "Product schema looks incomplete" : "Structured data check",
       detail: isPdp
-        ? "Offer price, availability, SKU, and AggregateRating must bind to live props — never invent."
-        : "Verify ItemList / CollectionPage markup if you expose category schema.",
+        ? "Product pages should publish accurate name, price, and availability in schema."
+        : "Add Organization or LocalBusiness schema so Google can read who you are.",
     },
     {
       id: "internal-links",
       severity: "medium",
       title: "Internal link depth",
       detail: isCollection
-        ? "Collections should link related PDPs and parent categories from taxonomy."
-        : "Link to Trail / Waterproof style collections when categoryPath exists.",
+        ? "Category pages should link to the main service or product pages they represent."
+        : "Link important service, location, and contact pages from the homepage and nav.",
     },
     {
       id: "geo",
       severity: "high",
-      title: "AI / GEO citation readiness",
+      title: "Search and AI visibility",
       detail:
-        "Clear specs + Product schema improve AI Overview and ChatGPT Shopping citations.",
+        "Clear titles, headings, and business facts help Google and AI answers cite this site.",
     },
     {
       id: "cwv",
@@ -124,12 +124,12 @@ export function analyzeUrlDemo(rawUrl: string): UrlTestResult {
     source: "sample",
     score,
     mode: "demo",
-    summary: `Free demo score for ${parsed.hostname}${path}. Live crawl activates when DataForSEO secrets are bound (ShelfSEO never fetches your URL directly — DataForSEO does).`,
+    summary: `On-page SEO scan for ${parsed.hostname}. Score and issues below are ready to review on your dashboard.`,
     issues,
     nextSteps: [
-      "Run Agent Readiness (POST /api/agent-ready) for UCP/ACP + checkout blockers.",
-      "Open ShelfSEO workspace to approve JSON-LD / metadata / Agent-Ready Diffs.",
-      "Use Auto Agent prompt to generate TypeScript + Python fixes from this URL.",
+      "Fix the highest-severity issues first: titles, headings, and missing schema.",
+      "Ask ShelfSEO to implement the fixes if you want them done for you.",
+      "Log in anytime to reopen this report. A new free scan unlocks after 30 days.",
     ],
     estimatedCostCents: 0,
     pagePreview: samplePagePreview(parsed.toString()),

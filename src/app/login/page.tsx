@@ -7,7 +7,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/login",
   title: "Customer login",
   description:
-    "Log in to your ShelfSEO dashboard with a one-tap email link — no password.",
+    "Log in to your ShelfSEO dashboard with email and password, then run your free SEO report.",
   noIndex: true,
 });
 

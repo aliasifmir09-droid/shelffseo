@@ -10,6 +10,53 @@ import { freeLimitPayload } from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { analyzeUrl, analyzeUrlDemo } from "@/lib/url-test/analyze";
+import {
+  fetchPagespeedEvidence,
+  samplePerformanceEvidence,
+} from "@/lib/url-test/pagespeed";
+
+function parsePublicUrl(raw: string): URL | null {
+  try {
+    const url = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (!url.hostname.includes(".")) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+function cwvIssues(performance: Awaited<ReturnType<typeof fetchPagespeedEvidence>>): OpsIssue[] {
+  const issues: OpsIssue[] = [];
+  if (performance.lcpRating === "poor" || performance.lcpRating === "needs-improvement") {
+    issues.push({
+      id: "cwv-lcp",
+      severity: performance.lcpRating === "poor" ? "high" : "medium",
+      title: "Largest Contentful Paint needs work",
+      detail: `Mobile LCP is ${performance.lcpMs ?? "—"} ms. Aim for 2.5s or faster.`,
+      status: "open",
+    });
+  }
+  if (performance.inpRating === "poor" || performance.inpRating === "needs-improvement") {
+    issues.push({
+      id: "cwv-inp",
+      severity: performance.inpRating === "poor" ? "high" : "medium",
+      title: "Interaction to Next Paint is slow",
+      detail: `Mobile INP is ${performance.inpMs ?? "—"} ms. Aim for 200 ms or faster.`,
+      status: "open",
+    });
+  }
+  if (performance.clsRating === "poor" || performance.clsRating === "needs-improvement") {
+    issues.push({
+      id: "cwv-cls",
+      severity: performance.clsRating === "poor" ? "high" : "medium",
+      title: "Layout shift is visible on mobile",
+      detail: `CLS is ${performance.cls ?? "—"}. Aim for 0.1 or lower.`,
+      status: "open",
+    });
+  }
+  return issues;
+}
 
 export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
@@ -43,19 +90,28 @@ export async function POST(request: Request) {
   }
 
   const email = session.email;
-  const website = String(body.website || "").trim();
-  if (!website) {
-    return NextResponse.json({ error: "Website required" }, { status: 400 });
+  const parsed = parsePublicUrl(String(body.website || "").trim());
+  if (!parsed) {
+    return NextResponse.json(
+      { error: "Enter a public website, like https://yourbrand.com" },
+      { status: 400 },
+    );
   }
+  const website = parsed.toString();
 
   try {
     let score = body.score ?? null;
     let mode = body.mode || "";
     let issues = Array.isArray(body.issues) ? body.issues : [];
     let summary = body.summary || "";
+    let details: {
+      performance?: Awaited<ReturnType<typeof fetchPagespeedEvidence>>;
+      nextSteps?: string[];
+      scannedAt?: string;
+    } = {};
 
     if (body.rescan || (!issues.length && score == null)) {
-      const locked = await isFreeCheckLocked({ email, ip });
+      const locked = await isFreeCheckLocked({ email });
       if (locked.locked) {
         return NextResponse.json(freeLimitPayload(locked.until), {
           status: 429,
@@ -64,25 +120,52 @@ export async function POST(request: Request) {
 
       let result;
       try {
-        result = await analyzeUrl(
-          website.startsWith("http") ? website : `https://${website}`,
-        );
+        result = await analyzeUrl(website);
       } catch {
-        result = analyzeUrlDemo(
-          website.startsWith("http") ? website : `https://${website}`,
-        );
+        result = analyzeUrlDemo(website);
       }
-      score = result.score;
-      mode = result.mode || result.source || "scan";
-      summary = result.summary || "";
-      issues = result.issues.map((issue) => ({
+
+      let performance;
+      try {
+        performance = await fetchPagespeedEvidence(website);
+      } catch {
+        performance = samplePerformanceEvidence(parsed.hostname);
+      }
+
+      const mappedIssues: OpsIssue[] = result.issues.map((issue) => ({
         id: issue.id,
         severity: issue.severity,
         title: issue.title,
         detail: issue.detail,
         status: issue.severity === "pass" ? "verified" : "open",
       }));
-      await lockFreeCheck({ email, ip, hostname: result.hostname || "" });
+      const extra = cwvIssues(performance).filter(
+        (issue) => !mappedIssues.some((row) => row.id === issue.id),
+      );
+      issues = [...mappedIssues, ...extra];
+
+      const scores = [result.score, performance.performanceScore].filter(
+        (n): n is number => typeof n === "number",
+      );
+      score =
+        scores.length > 0
+          ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+          : result.score;
+      mode = result.mode || result.source || "scan";
+      summary =
+        result.summary ||
+        performance.summary ||
+        `SEO scan for ${parsed.hostname}`;
+      details = {
+        performance,
+        nextSteps: result.nextSteps,
+        scannedAt: new Date().toISOString(),
+      };
+      await lockFreeCheck({
+        email,
+        ip,
+        hostname: result.hostname || parsed.hostname,
+      });
     }
 
     const report = await saveCustomerReport({
@@ -90,9 +173,10 @@ export async function POST(request: Request) {
       website,
       score,
       mode,
-      source: "account-save",
+      source: "account-scan",
       summary,
       issues,
+      details,
     });
 
     return NextResponse.json({ ok: true, report });

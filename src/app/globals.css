@@ -4349,6 +4349,13 @@
   }
 
   .ss-dash-top-search button,
+  .ss-dash-hero-form button:disabled,
+  .ss-dash-top-search button:disabled,
+  .ss-dash-btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
   .ss-dash-hero-form button,
   .ss-dash-btn-primary {
     border: 0;
@@ -4394,8 +4401,100 @@
     color: var(--dash-muted);
   }
 
+  .ss-dash-scan-banner {
+    margin-bottom: 0.85rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  .ss-dash-report {
+    background: var(--dash-panel);
+    border: 1px solid var(--dash-line);
+    border-radius: 16px;
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .ss-dash-report-score {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 0.9rem;
+  }
+
+  .ss-dash-report-score h2 {
+    margin: 0.15rem 0 0.25rem;
+    font-size: 1.25rem;
+  }
+
+  .ss-dash-ring {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+
+  .ss-dash-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0.55rem;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .ss-dash-ring strong,
+  .ss-dash-ring span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ss-dash-ring strong {
+    font-size: 1.35rem;
+    line-height: 1;
+  }
+
+  .ss-dash-ring span {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dash-muted);
+  }
+
+  .ss-dash-activity {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .ss-dash-activity li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    align-items: start;
+  }
+
+  .ss-dash-activity p {
+    margin: 0.2rem 0 0;
+    color: var(--dash-muted);
+    font-size: 0.82rem;
+  }
+
   .ss-dash-error {
     color: var(--dash-bad);
+  }
+
+  .ss-dash-ok {
+    color: #166534;
+    font-weight: 600;
   }
 
   .ss-dash-hero {
