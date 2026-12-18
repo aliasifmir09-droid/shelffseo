@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`leads:${ip}`, 8)) {
+  if (!checkRateLimit(`leads:${ip}`, 6)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again later." },
       { status: 429 },

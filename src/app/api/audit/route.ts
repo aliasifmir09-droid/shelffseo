@@ -1,20 +1,19 @@
 import { NextResponse } from "next/server";
 import { runAudit } from "@/lib/audit/run-audit";
-
-function refuseCrossSiteWrite(request: Request): NextResponse | null {
-  const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin" && site !== "none") {
-    return NextResponse.json(
-      { error: "Cross-site writes are not allowed." },
-      { status: 403 },
-    );
-  }
-  return null;
-}
+import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
+import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 
 export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
+
+  const ip = clientIp(request);
+  if (!checkRateLimit(`audit:${ip}`, VENDOR_RATE.audit.max, VENDOR_RATE.audit.windowMs)) {
+    return NextResponse.json(
+      { error: "Rate limit exceeded. Try again in an hour." },
+      { status: 429 },
+    );
+  }
 
   let productSlug: string | undefined;
   try {

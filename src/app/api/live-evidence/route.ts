@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
+import {
+  allowCompanionScan,
+  freeLimitResponse,
+} from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
-import { checkRateLimit } from "@/lib/server/rate-limit";
+import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import {
   collectLiveEvidence,
   type LiveEvidenceReport,
@@ -14,11 +18,20 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`live-evidence:${ip}`, 6)) {
+  if (
+    !checkRateLimit(
+      `live-evidence:${ip}`,
+      VENDOR_RATE.liveEvidence.max,
+      VENDOR_RATE.liveEvidence.windowMs,
+    )
+  ) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },
     );
+  }
+  if (!allowCompanionScan(ip, request)) {
+    return freeLimitResponse();
   }
 
   const rawText = await request.text();

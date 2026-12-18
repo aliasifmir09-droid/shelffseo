@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { scanAgentReady } from "@/lib/agent-ready/scan";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
+import {
+  allowCompanionScan,
+  freeLimitResponse,
+} from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
-import { checkRateLimit } from "@/lib/server/rate-limit";
+import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 
 const MAX_BODY_BYTES = 8_000;
@@ -12,11 +16,20 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`agent-ready:${ip}`, 8)) {
+  if (
+    !checkRateLimit(
+      `agent-ready:${ip}`,
+      VENDOR_RATE.agentReady.max,
+      VENDOR_RATE.agentReady.windowMs,
+    )
+  ) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },
     );
+  }
+  if (!allowCompanionScan(ip, request)) {
+    return freeLimitResponse();
   }
 
   const rawText = await request.text();

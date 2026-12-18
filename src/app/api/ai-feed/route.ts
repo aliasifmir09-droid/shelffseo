@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
+import {
+  allowCompanionScan,
+  freeLimitResponse,
+} from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
-import { checkRateLimit } from "@/lib/server/rate-limit";
+import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import { isFictionalOrDemoHost, safeSameHostFetch } from "@/lib/server/safe-origin-fetch";
 import {
   collectMerchantFeed,
@@ -16,11 +20,14 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`ai-feed:${ip}`, 6)) {
+  if (!checkRateLimit(`ai-feed:${ip}`, VENDOR_RATE.aiFeed.max, VENDOR_RATE.aiFeed.windowMs)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },
     );
+  }
+  if (!allowCompanionScan(ip, request)) {
+    return freeLimitResponse();
   }
 
   const rawText = await request.text();

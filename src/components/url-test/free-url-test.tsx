@@ -29,7 +29,7 @@ const HOW_STEPS = [
   {
     n: "1",
     t: "Paste your website",
-    d: "Any public site — no signup needed.",
+    d: "One free report per visitor — no signup.",
   },
   {
     n: "2",
@@ -39,9 +39,16 @@ const HOW_STEPS = [
   {
     n: "3",
     t: "Call us to fix it",
-    d: `ShelfSEO ships the fixes — ${companyContact.phone}.`,
+    d: `Limit used? Contact ShelfSEO — ${companyContact.phone}.`,
   },
 ];
+
+type LimitInfo = {
+  freeLimitReached: boolean;
+  freeReportRemaining: number;
+  contactPath: string;
+  phone: string;
+};
 
 export function FreeUrlTest() {
   const searchParams = useSearchParams();
@@ -84,11 +91,39 @@ export function FreeUrlTest() {
     null,
   );
   const [error, setError] = useState<string | null>(null);
+  const [limitInfo, setLimitInfo] = useState<LimitInfo | null>(null);
   const [isPending, startTransition] = useTransition();
   const [agentPending, startAgent] = useTransition();
   const [livePending, startLive] = useTransition();
   const [comparePending, startCompare] = useTransition();
   const [feedPending, startFeed] = useTransition();
+
+  const freeLimitReached = Boolean(limitInfo?.freeLimitReached);
+
+  function markLimitReached(payload?: Partial<LimitInfo>) {
+    setLimitInfo({
+      freeLimitReached: true,
+      freeReportRemaining: 0,
+      contactPath:
+        payload?.contactPath || "/contact?intent=seo-opportunity#request-call",
+      phone: payload?.phone || companyContact.phone,
+    });
+  }
+
+  async function readApiError(res: Response) {
+    const err = (await res.json().catch(() => null)) as {
+      error?: string;
+      code?: string;
+      contactPath?: string;
+      phone?: string;
+    } | null;
+    if (err?.code === "FREE_LIMIT_REACHED" || res.status === 429) {
+      if (err?.code === "FREE_LIMIT_REACHED") {
+        markLimitReached(err);
+      }
+    }
+    return err;
+  }
 
   const isSampleScan =
     result?.mode === "demo" ||
@@ -97,6 +132,12 @@ export function FreeUrlTest() {
     liveEvidence?.mode === "demo";
 
   function runFreeScan(nextUrl = url) {
+    if (freeLimitReached) {
+      setError(
+        "Your free SEO report limit is over. Contact ShelfSEO for the next step.",
+      );
+      return;
+    }
     setError(null);
     setCompareResult(null);
     setCompareLive(null);
@@ -109,12 +150,14 @@ export function FreeUrlTest() {
           body: JSON.stringify({ url: nextUrl }),
         });
         if (!res.ok) {
-          const err = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
+          const err = await readApiError(res);
           throw new Error(err?.error || `Test failed (${res.status})`);
         }
-        setResult((await res.json()) as UrlTestResult);
+        const data = (await res.json()) as UrlTestResult & {
+          freeLimitReached?: boolean;
+        };
+        setResult(data);
+        markLimitReached();
       } catch (err) {
         setError(err instanceof Error ? err.message : "Test failed");
       }
@@ -127,9 +170,8 @@ export function FreeUrlTest() {
           body: JSON.stringify({ url: nextUrl }),
         });
         if (!res.ok) {
-          const err = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
+          const err = await readApiError(res);
+          if (err?.code === "FREE_LIMIT_REACHED") return;
           throw new Error(err?.error || `Agent readiness failed (${res.status})`);
         }
         setAgentReady((await res.json()) as AgentReadinessReport);
@@ -147,9 +189,8 @@ export function FreeUrlTest() {
           body: JSON.stringify({ url: nextUrl }),
         });
         if (!res.ok) {
-          const err = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
+          const err = await readApiError(res);
+          if (err?.code === "FREE_LIMIT_REACHED") return;
           throw new Error(err?.error || `Live evidence failed (${res.status})`);
         }
         setLiveEvidence((await res.json()) as LiveEvidenceReport);
@@ -171,9 +212,8 @@ export function FreeUrlTest() {
           }),
         });
         if (!res.ok) {
-          const err = (await res.json().catch(() => null)) as {
-            error?: string;
-          } | null;
+          const err = await readApiError(res);
+          if (err?.code === "FREE_LIMIT_REACHED") return;
           throw new Error(err?.error || `AI feed failed (${res.status})`);
         }
         setMerchantFeed((await res.json()) as MerchantFeedReport);
@@ -193,60 +233,32 @@ export function FreeUrlTest() {
   }
 
   function runCompetitorCompare(rivalRaw = compareUrl) {
-    const rival = withProtocol(rivalRaw);
-    const yours = withProtocol(url);
-    if (!rival || !yours || rival === yours) {
-      setError("Enter a different competitor website to compare.");
-      return;
-    }
-    if (!compareUnlocked && !readCompareUnlocked()) {
-      setError("Enter your email to unlock competitor compare.");
-      return;
-    }
-    setError(null);
-    setCompareUrl(rival);
-    startCompare(async () => {
-      try {
-        const [seoRes, liveRes] = await Promise.all([
-          fetch("/api/free-url-test", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ url: rival }),
-          }),
-          fetch("/api/live-evidence", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ url: rival }),
-          }),
-        ]);
-        if (!seoRes.ok && !liveRes.ok) {
-          const err = (await seoRes.json().catch(() => null)) as {
-            error?: string;
-          } | null;
-          throw new Error(err?.error || "Competitor compare failed");
-        }
-        if (seoRes.ok) {
-          setCompareResult((await seoRes.json()) as UrlTestResult);
-        }
-        if (liveRes.ok) {
-          setCompareLive((await liveRes.json()) as LiveEvidenceReport);
-        }
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Competitor compare failed — try again or call ShelfSEO.",
-        );
-      }
-    });
+    markLimitReached();
+    setError(
+      "Your free SEO report is used. Call ShelfSEO for competitor compare and the Fix Sprint.",
+    );
+    void rivalRaw;
   }
 
   useEffect(() => {
     setCompareUnlocked(readCompareUnlocked());
-    const handle = window.setTimeout(() => {
-      if (autoScan) runFreeScan(initialUrl);
-    }, 0);
-    return () => window.clearTimeout(handle);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/free-url-test", { method: "GET" });
+        if (!res.ok || cancelled) return;
+        const status = (await res.json()) as LimitInfo;
+        if (cancelled) return;
+        setLimitInfo(status);
+        if (status.freeLimitReached) return;
+        if (autoScan) runFreeScan(initialUrl);
+      } catch {
+        if (!cancelled && autoScan) runFreeScan(initialUrl);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -294,6 +306,57 @@ export function FreeUrlTest() {
     }
   }
 
+  const contactPath =
+    limitInfo?.contactPath || "/contact?intent=seo-opportunity#request-call";
+  const contactPhone = limitInfo?.phone || companyContact.phone;
+
+  if (freeLimitReached && !hasResults) {
+    return (
+      <div className="space-y-5">
+        <div className="rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-near-black)] p-6 text-white sm:p-8">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FCA5A5]">
+            Free limit reached
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+            Your free SEO report limit is over
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70">
+            Each visitor gets one free digital SEO report. For another scan, a
+            competitor compare, or the Fix Sprint — contact ShelfSEO and we will
+            take it from here.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={companyContact.phoneHref}
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)]"
+            >
+              Call {contactPhone}
+            </a>
+            <Link
+              href={contactPath}
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 text-sm font-semibold text-white"
+            >
+              Request a call-back
+            </Link>
+            <Link
+              href="/nyc-seo-agency"
+              className="inline-flex min-h-12 items-center justify-center px-3 text-sm font-semibold text-[#93C5FD]"
+            >
+              SEO in NYC →
+            </Link>
+          </div>
+          <p className="mt-4 text-xs text-white/50">
+            Preview a{" "}
+            <Link href="/sample-report" className="font-semibold text-[#93C5FD]">
+              sample report
+            </Link>{" "}
+            anytime — live free scans resume after you work with us.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
       {!hasResults ? (
@@ -324,7 +387,7 @@ export function FreeUrlTest() {
               {freeReportSlogans.chip}
             </p>
             <p className="ss-scan-live inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#86EFAC]">
-              <i aria-hidden /> Systems live
+              <i aria-hidden /> {freeLimitReached ? "Free limit used" : "1 free report"}
             </p>
           </div>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -335,7 +398,7 @@ export function FreeUrlTest() {
           </p>
 
           <ul className="mt-4 grid grid-cols-2 gap-2 text-xs text-white/65 sm:flex sm:flex-wrap sm:gap-x-4">
-            <li>No signup</li>
+            <li>One free report</li>
             <li>Score + problem list</li>
             <li>Instant scan</li>
             <li>Call {companyContact.phone} to fix</li>
@@ -356,7 +419,8 @@ export function FreeUrlTest() {
               autoComplete="url"
               inputMode="url"
               name="shelfseo-free-url-test"
-              className="min-h-12 flex-1 rounded-xl border-white/15 bg-white/5 text-base !text-white placeholder:!text-white/35"
+              disabled={freeLimitReached}
+              className="min-h-12 flex-1 rounded-xl border-white/15 bg-white/5 text-base !text-white placeholder:!text-white/35 disabled:opacity-50"
               onKeyDown={(e) => {
                 if (e.key === "Enter") runFreeScan();
               }}
@@ -364,11 +428,15 @@ export function FreeUrlTest() {
             <Button
               className="ss-scan-cta min-h-12 rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
               onClick={() => runFreeScan()}
-              disabled={busy || !url.trim()}
+              disabled={busy || !url.trim() || freeLimitReached}
             >
-              {busy ? "Scanning your site…" : freeReportSlogans.ctaPrimary}
+              {busy
+                ? "Scanning your site…"
+                : freeLimitReached
+                  ? "Free limit used — contact us"
+                  : freeReportSlogans.ctaPrimary}
             </Button>
-            {!url.trim() && !busy ? (
+            {!url.trim() && !busy && !freeLimitReached ? (
               <p className="text-xs text-white/50">
                 Type your website above, then tap Run free report.
               </p>
@@ -453,6 +521,32 @@ export function FreeUrlTest() {
         </p>
       ) : null}
 
+      {hasResults && freeLimitReached ? (
+        <div className="rounded-xl border border-[var(--ss-border)] bg-white p-4 sm:p-5">
+          <p className="text-sm font-semibold text-[var(--ss-ink)]">
+            Your free SEO report limit is over
+          </p>
+          <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
+            This was your one free report. For another scan, competitor compare, or
+            shipped fixes — contact ShelfSEO.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a
+              href={companyContact.phoneHref}
+              className="inline-flex min-h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
+            >
+              Call {contactPhone}
+            </a>
+            <Link
+              href={contactPath}
+              className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+            >
+              Request a call-back
+            </Link>
+          </div>
+        </div>
+      ) : null}
+
       {hasResults ? (
         <div className="mt-4 space-y-4">
           <CompareUnlockPanel
@@ -500,7 +594,12 @@ export function FreeUrlTest() {
             liveEvidence={liveEvidence}
             pagePreview={result?.pagePreview ?? null}
             compareUrl={compareUnlocked ? compareUrl || null : null}
-            onRescanClick={() => runFreeScan()}
+            onRescanClick={() => {
+              markLimitReached();
+              setError(
+                "Your free SEO report limit is over. Contact ShelfSEO for another scan.",
+              );
+            }}
           />
         </div>
       ) : null}

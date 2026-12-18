@@ -33,7 +33,7 @@ export default function FreeSeoReportPage() {
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white">
         <div className="ss-container py-8 sm:py-10">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
-            Free SEO report · no signup
+            Free SEO report · 1 per visitor · then contact us
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
             {freeReportSlogans.hero}

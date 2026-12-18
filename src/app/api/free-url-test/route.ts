@@ -4,8 +4,15 @@ import {
   fetchOnPageInstant,
   hasDataForSeoSecrets,
 } from "@/lib/server/dataforseo";
+import {
+  attachFreeReportUsedCookie,
+  beginFreeReport,
+  completeFreeReport,
+  freeLimitResponse,
+  getFreeReportQuota,
+} from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
-import { checkRateLimit } from "@/lib/server/rate-limit";
+import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import {
   analyzeUrlDemo,
   mapOnPageToUrlTestResult,
@@ -14,12 +21,22 @@ import {
 
 const MAX_BODY_BYTES = 8_000;
 
+function finishReport(ip: string, body: Record<string, unknown>) {
+  completeFreeReport(ip);
+  const response = NextResponse.json({
+    ...body,
+    freeReportRemaining: 0,
+    freeLimitReached: true,
+  });
+  return attachFreeReportUsedCookie(response);
+}
+
 export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`free-url:${ip}`, 5)) {
+  if (!checkRateLimit(`free-url:${ip}`, VENDOR_RATE.freeUrl.max, VENDOR_RATE.freeUrl.windowMs)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },
@@ -51,16 +68,20 @@ export async function POST(request: Request) {
   }
 
   const normalizedUrl = parsedUrl.toString();
+  const started = beginFreeReport(ip, request, parsedUrl.hostname);
+  if (!started.ok) {
+    return freeLimitResponse();
+  }
 
   if (!hasDataForSeoSecrets()) {
     const demo = analyzeUrlDemo(normalizedUrl);
-    return NextResponse.json({ ...demo, cached: false, mode: "demo" });
+    return finishReport(ip, { ...demo, cached: false, mode: "demo" });
   }
 
   const cacheKey = `free-onpage:${normalizedUrl}`;
   const cached = getCachedAudit<UrlTestResult>(cacheKey);
   if (cached) {
-    return NextResponse.json({ ...cached, cached: true, mode: "live" });
+    return finishReport(ip, { ...cached, cached: true, mode: "live" });
   }
 
   try {
@@ -94,7 +115,6 @@ export async function POST(request: Request) {
       },
     });
 
-    // Extra title-length guidance from the launch guide
     if (
       meta.title &&
       (meta.title.length < 30 || meta.title.length > 65) &&
@@ -109,7 +129,7 @@ export async function POST(request: Request) {
     }
 
     setCachedAudit(cacheKey, mapped);
-    return NextResponse.json({
+    return finishReport(ip, {
       ...mapped,
       cached: false,
       mode: "live",
@@ -122,19 +142,26 @@ export async function POST(request: Request) {
     });
   } catch {
     const demo = analyzeUrlDemo(normalizedUrl);
-    return NextResponse.json({
+    return finishReport(ip, {
       ...demo,
       cached: false,
       mode: "demo",
-      // Do not surface vendor error bodies to clients.
       liveError: "Live crawl unavailable; showing sample results.",
     });
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const ip = clientIp(request);
+  const quota = getFreeReportQuota(ip, request);
+  const used = !quota.allowed;
+
   return NextResponse.json({
     ok: true,
+    freeReportRemaining: used ? 0 : 1,
+    freeLimitReached: used,
+    contactPath: "/contact?intent=seo-opportunity#request-call",
+    phone: "(917) 460-5550",
     dataforseoConfigured: Boolean(
       process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD,
     ),
@@ -142,6 +169,6 @@ export async function GET() {
       process.env.PAGESPEED_API_KEY?.trim() ||
         process.env.GOOGLE_PSI_API_KEY?.trim(),
     ),
-    hint: "POST { url } — live DataForSEO On-Page when secrets are set; sample fallback otherwise.",
+    hint: "One free SEO report per visitor. POST { url } when remaining is 1.",
   });
 }

@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`agent:${ip}`, 20, 60 * 60 * 1000)) {
+  if (!checkRateLimit(`agent:${ip}`, 10, 60 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Agent rate limit reached. Try again in an hour." },
       { status: 429 },

@@ -1,8 +1,6 @@
 /**
- * Best-effort per-instance limiter.
- * Hosted multi-instance traffic needs a shared store (e.g. Upstash Redis);
- * until then we also refuse unpaid live vendor calls when secrets are unset
- * and keep depth/caps tight in DataForSEO + OpenRouter helpers.
+ * Best-effort per-instance limiter with fail-closed flood behavior.
+ * Shared Redis (e.g. Upstash) can replace this later for multi-instance caps.
  */
 const ipHits = new Map<string, { count: number; resetAt: number }>();
 
@@ -34,3 +32,15 @@ export function checkRateLimit(
   record.count += 1;
   return true;
 }
+
+/** Stricter hourly caps for paid-vendor routes. */
+export const VENDOR_RATE = {
+  freeUrl: { max: 3, windowMs: 60 * 60 * 1000 },
+  liveEvidence: { max: 4, windowMs: 60 * 60 * 1000 },
+  agentReady: { max: 4, windowMs: 60 * 60 * 1000 },
+  aiFeed: { max: 4, windowMs: 60 * 60 * 1000 },
+  agentRun: { max: 10, windowMs: 60 * 60 * 1000 },
+  rankdiff: { max: 3, windowMs: 60 * 60 * 1000 },
+  leads: { max: 6, windowMs: 60 * 60 * 1000 },
+  audit: { max: 20, windowMs: 60 * 60 * 1000 },
+} as const;

@@ -46,7 +46,11 @@ export function writeConsentCookie(state: ConsentState) {
   if (typeof document === "undefined") return;
   const value = encodeURIComponent(JSON.stringify(state));
   const maxAge = 60 * 60 * 24 * 365;
-  document.cookie = `${CONSENT_COOKIE}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+  const secure =
+    typeof window !== "undefined" && window.location.protocol === "https:"
+      ? "; Secure"
+      : "";
+  document.cookie = `${CONSENT_COOKIE}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: state }));
 }
 

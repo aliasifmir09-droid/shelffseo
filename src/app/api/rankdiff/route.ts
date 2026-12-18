@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`compile:${ip}`, 5)) {
+  if (!checkRateLimit(`compile:${ip}`, 3)) {
     return NextResponse.json(
       { error: "Compile rate limit reached. Try again in an hour." },
       { status: 429 },
