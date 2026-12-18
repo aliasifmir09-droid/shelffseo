@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -228,6 +228,7 @@ export function CustomerAccount() {
   const [domain, setDomain] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
   const [analyzeMsg, setAnalyzeMsg] = useState("");
+  const boardRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -284,6 +285,28 @@ export function CustomerAccount() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    if (reduce || !fine) return;
+    let frame = 0;
+    const onMove = (event: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const rect = board.getBoundingClientRect();
+        board.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+        board.style.setProperty("--my", `${event.clientY - rect.top}px`);
+      });
+    };
+    board.addEventListener("pointermove", onMove);
+    return () => {
+      board.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const selected = useMemo(
     () => cases.find((c) => c.id === selectedId) || null,
@@ -352,6 +375,7 @@ export function CustomerAccount() {
     const url = q.startsWith("http") ? q : `https://${q}`;
     setAnalyzeMsg("");
     setScanning(true);
+    const started = performance.now();
     try {
       const res = await fetch("/api/account/save-report", {
         method: "POST",
@@ -385,11 +409,17 @@ export function CustomerAccount() {
     } catch {
       setAnalyzeMsg("Network error while running check.");
     } finally {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const left = reduce ? 0 : 1200 - (performance.now() - started);
+      if (left > 0) {
+        await new Promise((resolve) => window.setTimeout(resolve, left));
+      }
       setScanning(false);
     }
   }
 
   function switchNav(id: NavId) {
+    setAnalyzeMsg("");
     setNav(id);
     const first = NAV.find((n) => n.id === id)?.items[0]?.id || "summary";
     setSub(first);
@@ -433,10 +463,19 @@ export function CustomerAccount() {
   }, [allIssues, nav, selected?.status, sub]);
 
   return (
-    <div className="ss-dash">
+    <div
+      ref={boardRef}
+      className={scanning ? "ss-dash is-scanning" : "ss-dash"}
+    >
       <div className="ss-dash-fx" aria-hidden>
         <span className="ss-dash-grid" />
+        <span className="ss-dash-hex" />
+        <span className="ss-dash-floor" />
+        <span className="ss-dash-orb ss-dash-orb-a" />
+        <span className="ss-dash-orb ss-dash-orb-b" />
+        <span className="ss-dash-radar-bg" />
         <span className="ss-dash-scan" />
+        <span className="ss-dash-glow" />
       </div>
       <aside className="ss-dash-rail" aria-label="Primary">
         <Link href="/" className="ss-dash-rail-brand" aria-label="ShelfSEO">
@@ -575,7 +614,11 @@ export function CustomerAccount() {
           <div className="ss-dash-site">
             <span className="ss-dash-site-dot" aria-hidden />
             <strong>
-              {stats.site ? hostOf(stats.site) : "Add your website"}
+              {stats.site
+                ? hostOf(stats.site)
+                : domain.trim()
+                  ? hostOf(domain)
+                  : "Add your website"}
             </strong>
             <em className="ss-dash-live">Live</em>
           </div>
@@ -599,14 +642,37 @@ export function CustomerAccount() {
           </div>
         </header>
 
+        {!loading && email ? (
+          <SignalStrip
+            site={
+              scanning && domain.trim()
+                ? hostOf(domain)
+                : stats.site
+                  ? hostOf(stats.site)
+                  : "No site"
+            }
+            score={stats.avgScore}
+            open={stats.open}
+            reports={stats.reports}
+            locked={locked}
+            scanning={scanning}
+          />
+        ) : null}
+
         <div className="ss-dash-body">
-          {loading ? (
-            <div className="ss-dash-loading">Loading your workspace…</div>
-          ) : null}
           {scanning ? (
-            <div className="ss-dash-scan-banner" role="status">
-              Scanning {hostOf(domain)} — score, issues, and Core Web Vitals
-              will land here.
+            <div className="ss-dash-radar-overlay" role="status">
+              <div className="ss-dash-radar" aria-hidden>
+                <span />
+              </div>
+              <p>Scanning {hostOf(domain)}</p>
+              <em>Score, issues, and speed will land on this board.</em>
+            </div>
+          ) : null}
+          {loading ? (
+            <div className="ss-dash-loading">
+              <span className="ss-dash-boot" aria-hidden />
+              Opening your signal board…
             </div>
           ) : null}
           {error ? <p className="ss-dash-error">{error}</p> : null}
@@ -1232,14 +1298,19 @@ function DigitalReport({ report }: { report: CustomerReport }) {
   return (
     <section className="ss-dash-report" aria-label="Digital SEO report">
       <div className="ss-dash-report-score">
-        <div
-          className={`ss-dash-ring is-${scoreTone(report.score)}`}
-          style={{
-            background: `conic-gradient(#38bdf8 ${Math.max(0, Math.min(100, report.score ?? 0)) * 3.6}deg, #1e293b 0)`,
-          }}
-        >
-          <strong>{report.score ?? "—"}</strong>
-          <span>SEO</span>
+        <div className="ss-dash-scope">
+          <span className="ss-dash-scope-orbit" aria-hidden />
+          <div
+            className={`ss-dash-ring is-${scoreTone(report.score)}`}
+            style={{
+              background: `conic-gradient(#38bdf8 ${Math.max(0, Math.min(100, report.score ?? 0)) * 3.6}deg, #1e293b 0)`,
+            }}
+          >
+            <strong>
+              {report.score == null ? "—" : <CountUp value={String(report.score)} />}
+            </strong>
+            <span>SEO</span>
+          </div>
         </div>
         <div>
           <p className="ss-dash-crumb">Digital report</p>
@@ -1405,6 +1476,41 @@ function SetupStep({
       <span>{done ? "Done" : "Not set"}</span>
       <strong>{label}</strong>
       <em>{detail}</em>
+    </div>
+  );
+}
+
+function SignalStrip({
+  site,
+  score,
+  open,
+  reports,
+  locked,
+  scanning,
+}: {
+  site: string;
+  score: number | null;
+  open: number;
+  reports: number;
+  locked: boolean;
+  scanning: boolean;
+}) {
+  return (
+    <div className="ss-dash-signal" aria-label="Live board status">
+      <span>
+        <i aria-hidden />
+        {scanning ? "SCAN" : "NODE"} {site}
+      </span>
+      <span>SCORE {score == null ? "—" : score}</span>
+      <span>QUEUE {open}</span>
+      <span>REPORTS {reports}</span>
+      <span>TOOLS {tools.length}</span>
+      <span>{locked ? "WINDOW LOCKED" : "WINDOW OPEN"}</span>
+      <b className="ss-dash-signal-wave" aria-hidden>
+        {Array.from({ length: 16 }, (_, index) => (
+          <i key={index} style={{ animationDelay: `${index * 0.08}s` }} />
+        ))}
+      </b>
     </div>
   );
 }

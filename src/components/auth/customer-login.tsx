@@ -68,13 +68,16 @@ export function CustomerLogin() {
   return (
     <div className="ss-login-shell">
       <div className="ss-login-grid" aria-hidden />
+      <div className="ss-login-hex" aria-hidden />
+      <div className="ss-login-radar" aria-hidden />
       <div className="ss-login-orb ss-login-orb-a" aria-hidden />
       <div className="ss-login-orb ss-login-orb-b" aria-hidden />
       <div className="ss-login-scan" aria-hidden />
 
       <div className="ss-login-card">
+        <span className="ss-login-frame" aria-hidden />
         <BrandLogo href="/" size="sm" tone="dark" />
-        <p className="ss-login-kicker">Digital dashboard</p>
+        <p className="ss-login-kicker">Live SEO board</p>
         <h1>{mode === "signup" ? "Create your account" : "Welcome back"}</h1>
         <p className="ss-login-copy">
           Open your SEO board, run the free check, and keep every past report.
