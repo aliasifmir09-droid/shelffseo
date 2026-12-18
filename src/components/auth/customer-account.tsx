@@ -1,9 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import { BrandLogo } from "@/components/brand/brand-logo";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  Activity,
+  AlertTriangle,
+  CheckCircle2,
+  CircleDot,
+  LayoutDashboard,
+  LogOut,
+  MapPin,
+  Menu,
+  Search,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+  X,
+} from "lucide-react";
+import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
 import type { OpsCase } from "@/lib/ops/types";
+
+type NavId = "overview" | "issues" | "seo" | "local" | "reports" | "settings";
 
 const STATUS_LABEL: Record<string, string> = {
   detected: "Detected",
@@ -13,11 +31,90 @@ const STATUS_LABEL: Record<string, string> = {
   closed: "Closed",
 };
 
+const NAV: {
+  id: NavId;
+  label: string;
+  icon: typeof LayoutDashboard;
+  items: { id: string; label: string }[];
+}[] = [
+  {
+    id: "overview",
+    label: "Overview",
+    icon: LayoutDashboard,
+    items: [
+      { id: "summary", label: "Dashboard" },
+      { id: "setup", label: "Setup checklist" },
+      { id: "activity", label: "Recent activity" },
+    ],
+  },
+  {
+    id: "issues",
+    label: "Issues",
+    icon: Wrench,
+    items: [
+      { id: "open", label: "Open issues" },
+      { id: "in_progress", label: "In progress" },
+      { id: "verified", label: "Verified" },
+    ],
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    icon: Search,
+    items: [
+      { id: "score", label: "SEO score" },
+      { id: "technical", label: "Technical" },
+      { id: "content", label: "Content" },
+    ],
+  },
+  {
+    id: "local",
+    label: "Local",
+    icon: MapPin,
+    items: [
+      { id: "gbp", label: "Google Business" },
+      { id: "nap", label: "NAP consistency" },
+      { id: "reviews", label: "Reviews" },
+    ],
+  },
+  {
+    id: "reports",
+    label: "Reports",
+    icon: Activity,
+    items: [
+      { id: "latest", label: "Latest report" },
+      { id: "history", label: "History" },
+    ],
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    icon: Settings,
+    items: [
+      { id: "account", label: "Account" },
+      { id: "notifications", label: "Notifications" },
+    ],
+  },
+];
+
+function hostOf(raw: string) {
+  try {
+    return new URL(raw.startsWith("http") ? raw : `https://${raw}`).hostname;
+  } catch {
+    return raw || "—";
+  }
+}
+
 export function CustomerAccount() {
   const [email, setEmail] = useState<string | null>(null);
   const [cases, setCases] = useState<OpsCase[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [nav, setNav] = useState<NavId>("overview");
+  const [sub, setSub] = useState("summary");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [domain, setDomain] = useState("");
+  const [mobileNav, setMobileNav] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -46,7 +143,13 @@ export function CustomerAccount() {
         setError(data.error || "Could not load your projects.");
         return;
       }
-      setCases(data.cases || []);
+      const next = data.cases || [];
+      setCases(next);
+      setSelectedId((prev) => {
+        if (prev && next.some((c) => c.id === prev)) return prev;
+        return next[0]?.id ?? null;
+      });
+      if (next[0]?.website) setDomain(hostOf(next[0].website));
     } catch {
       setError("Could not reach your dashboard.");
     } finally {
@@ -58,91 +161,511 @@ export function CustomerAccount() {
     void load();
   }, [load]);
 
+  const selected = useMemo(
+    () => cases.find((c) => c.id === selectedId) || null,
+    [cases, selectedId],
+  );
+
+  const stats = useMemo(() => {
+    const allIssues = cases.flatMap((c) => c.issues);
+    const open = allIssues.filter((i) => (i.status || "open") === "open").length;
+    const fixed = allIssues.filter((i) => i.status === "fixed").length;
+    const verified = allIssues.filter((i) => i.status === "verified").length;
+    const scores = cases
+      .map((c) => c.score)
+      .filter((s): s is number => typeof s === "number");
+    const avgScore =
+      scores.length > 0
+        ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+        : null;
+    const inProgress = cases.filter((c) => c.status === "in_progress").length;
+    return {
+      projects: cases.length,
+      open,
+      fixed,
+      verified,
+      avgScore,
+      inProgress,
+      health:
+        avgScore == null
+          ? null
+          : avgScore >= 80
+            ? "Strong"
+            : avgScore >= 55
+              ? "Needs work"
+              : "Critical",
+    };
+  }, [cases]);
+
+  const activeNav = NAV.find((n) => n.id === nav) || NAV[0];
+
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     window.location.href = "/login";
   }
 
+  function runAnalyze(e: React.FormEvent) {
+    e.preventDefault();
+    const q = domain.trim();
+    if (!q) return;
+    const url = q.startsWith("http") ? q : `https://${q}`;
+    window.location.href = `/free-seo-report?url=${encodeURIComponent(url)}`;
+  }
+
+  function switchNav(id: NavId) {
+    setNav(id);
+    const first = NAV.find((n) => n.id === id)?.items[0]?.id || "summary";
+    setSub(first);
+    setMobileNav(false);
+  }
+
   return (
-    <div className="ss-account-shell">
-      <header className="ss-account-top">
-        <BrandLogo href="/" size="sm" />
-        <div className="ss-account-top-meta">
-          {email ? <span>{email}</span> : null}
-          <button type="button" onClick={() => void logout()}>
-            Log out
+    <div className="ss-dash">
+      <aside className="ss-dash-rail" aria-label="Primary">
+        <Link href="/" className="ss-dash-rail-brand" aria-label="ShelfSEO">
+          <BrandMark size={28} tone="dark" />
+        </Link>
+        {NAV.map((item) => {
+          const Icon = item.icon;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={nav === item.id ? "ss-dash-rail-btn is-active" : "ss-dash-rail-btn"}
+              aria-label={item.label}
+              aria-pressed={nav === item.id}
+              onClick={() => switchNav(item.id)}
+            >
+              <Icon size={18} strokeWidth={1.75} />
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className="ss-dash-rail-btn ss-dash-rail-logout"
+          aria-label="Log out"
+          onClick={() => void logout()}
+        >
+          <LogOut size={18} strokeWidth={1.75} />
+        </button>
+      </aside>
+
+      <aside
+        className={mobileNav ? "ss-dash-side is-open" : "ss-dash-side"}
+        aria-label="Section"
+      >
+        <div className="ss-dash-side-head">
+          <BrandLogo href="/" size="sm" tone="light" />
+          <button
+            type="button"
+            className="ss-dash-side-close"
+            aria-label="Close menu"
+            onClick={() => setMobileNav(false)}
+          >
+            <X size={18} />
           </button>
         </div>
-      </header>
-
-      <main className="ss-account-main">
-        <p className="ss-account-kicker">Your ShelfSEO workspace</p>
-        <h1>Project status</h1>
-        <p className="ss-account-copy">
-          Issues move Detected → In progress → Fixed → Verified as our team
-          works. Contact us anytime if something looks off.
-        </p>
-
-        {loading ? <p className="ss-account-muted">Loading your projects…</p> : null}
-        {error ? <p className="ss-account-error">{error}</p> : null}
-
-        {!loading && !error && cases.length === 0 ? (
-          <div className="ss-account-empty">
-            <p>No projects linked to this email yet.</p>
-            <p>
-              Submit a request on{" "}
-              <Link href="/contact">Contact</Link> or run a{" "}
-              <Link href="/free-seo-report">free SEO report</Link> — then log in
-              with the same email.
-            </p>
+        <p className="ss-dash-side-title">{activeNav.label}</p>
+        <nav className="ss-dash-side-nav">
+          {activeNav.items.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={sub === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"}
+              onClick={() => {
+                setSub(item.id);
+                setMobileNav(false);
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+        {cases.length > 0 ? (
+          <div className="ss-dash-projects">
+            <p className="ss-dash-side-title">Projects</p>
+            {cases.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={
+                  selectedId === c.id
+                    ? "ss-dash-side-link is-active"
+                    : "ss-dash-side-link"
+                }
+                onClick={() => {
+                  setSelectedId(c.id);
+                  setNav("overview");
+                  setSub("summary");
+                  if (c.website) setDomain(hostOf(c.website));
+                }}
+              >
+                {c.company || c.name || hostOf(c.website) || "Project"}
+              </button>
+            ))}
           </div>
         ) : null}
+      </aside>
 
-        <ul className="ss-account-list">
-          {cases.map((c) => {
-            const open = c.issues.filter(
-              (i) => (i.status || "open") === "open",
-            ).length;
-            return (
-              <li key={c.id} className="ss-account-card">
-                <div className="ss-account-card-top">
-                  <span className={`ss-account-status is-${c.status}`}>
-                    {STATUS_LABEL[c.status] || c.status}
-                  </span>
-                  {c.score != null ? (
-                    <span className="ss-account-score">{c.score}/100</span>
-                  ) : null}
+      <div className="ss-dash-main">
+        <header className="ss-dash-top">
+          <button
+            type="button"
+            className="ss-dash-menu"
+            aria-label="Open menu"
+            onClick={() => setMobileNav(true)}
+          >
+            <Menu size={18} />
+          </button>
+          <div className="ss-dash-site">
+            <span className="ss-dash-site-dot" aria-hidden />
+            <strong>
+              {selected
+                ? hostOf(selected.website) || selected.company || "Your project"
+                : "No project yet"}
+            </strong>
+          </div>
+          <form className="ss-dash-top-search" onSubmit={runAnalyze}>
+            <Search size={16} aria-hidden />
+            <input
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+              placeholder="Enter website or keyword"
+              aria-label="Analyze website"
+            />
+            <button type="submit">Analyze</button>
+          </form>
+          <div className="ss-dash-user">
+            <span>{email}</span>
+            <button type="button" onClick={() => void logout()}>
+              Log out
+            </button>
+          </div>
+        </header>
+
+        <div className="ss-dash-body">
+          {loading ? (
+            <div className="ss-dash-loading">Loading your workspace…</div>
+          ) : null}
+          {error ? <p className="ss-dash-error">{error}</p> : null}
+
+          {!loading && !error && cases.length === 0 ? (
+            <section className="ss-dash-hero">
+              <p className="ss-dash-hero-kicker">
+                <Sparkles size={14} aria-hidden /> Get started
+              </p>
+              <h1>Uncover where your brand should rank</h1>
+              <p>
+                Run a free SEO report or submit a project request with this email.
+                Your Detected → Verified workspace will fill in automatically.
+              </p>
+              <form className="ss-dash-hero-form" onSubmit={runAnalyze}>
+                <input
+                  value={domain}
+                  onChange={(e) => setDomain(e.target.value)}
+                  placeholder="Enter your domain"
+                  aria-label="Domain to analyze"
+                />
+                <button type="submit">Analyze</button>
+              </form>
+              <div className="ss-dash-hero-links">
+                <Link href="/free-seo-report">Free SEO report</Link>
+                <Link href="/contact">Start a project</Link>
+                <Link href="/sample-report">View sample report</Link>
+              </div>
+            </section>
+          ) : null}
+
+          {!loading && cases.length > 0 ? (
+            <>
+              <div className="ss-dash-page-head">
+                <div>
+                  <p className="ss-dash-crumb">Home · {activeNav.label}</p>
+                  <h1>
+                    {selected?.company || selected?.name || "SEO Dashboard"}
+                    {selected?.website ? (
+                      <span> · {hostOf(selected.website)}</span>
+                    ) : null}
+                  </h1>
                 </div>
-                <h2>{c.company || c.name || "Your project"}</h2>
-                <p className="ss-account-muted">
-                  {c.website || c.service || c.path}
-                  {c.cityState ? ` · ${c.cityState}` : ""}
-                </p>
-                <p className="ss-account-meta">
-                  {open} open issue{open === 1 ? "" : "s"} · {c.issues.length}{" "}
-                  total
-                </p>
-                {c.issues.length > 0 ? (
-                  <ul className="ss-account-issues">
-                    {c.issues.slice(0, 6).map((issue) => (
-                      <li key={issue.id}>
-                        <strong>{issue.title}</strong>
-                        <span>
-                          {issue.status || "open"} · {issue.severity}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="ss-account-muted">
-                    Scan issues will appear here after we review your site.
-                  </p>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </main>
+                <div className="ss-dash-page-actions">
+                  <Link href="/contact" className="ss-dash-btn-ghost">
+                    Request call
+                  </Link>
+                  <Link href="/free-seo-report" className="ss-dash-btn-primary">
+                    New report
+                  </Link>
+                </div>
+              </div>
+
+              <section className="ss-dash-setup" aria-label="Setup progress">
+                <div className="ss-dash-setup-top">
+                  <h2>Finish your dashboard setup</h2>
+                  <span>
+                    {[
+                      selected?.website,
+                      selected?.company,
+                      selected?.score != null,
+                      selected?.issues.length,
+                    ].filter(Boolean).length}
+                    /4 complete
+                  </span>
+                </div>
+                <div className="ss-dash-setup-grid">
+                  <SetupStep
+                    label="Domain"
+                    done={Boolean(selected?.website)}
+                    detail={selected?.website ? hostOf(selected.website) : "Add site"}
+                  />
+                  <SetupStep
+                    label="Brand profile"
+                    done={Boolean(selected?.company || selected?.name)}
+                    detail={selected?.company || selected?.name || "Not set"}
+                  />
+                  <SetupStep
+                    label="SEO score"
+                    done={selected?.score != null}
+                    detail={
+                      selected?.score != null
+                        ? `${selected.score}/100`
+                        : "Run scan"
+                    }
+                  />
+                  <SetupStep
+                    label="Issue queue"
+                    done={(selected?.issues.length || 0) > 0}
+                    detail={
+                      selected?.issues.length
+                        ? `${selected.issues.length} tracked`
+                        : "Waiting"
+                    }
+                  />
+                </div>
+              </section>
+
+              <section className="ss-dash-metrics" aria-label="Key metrics">
+                <Metric
+                  label="SEO score"
+                  value={stats.avgScore != null ? String(stats.avgScore) : "—"}
+                  hint={stats.health || "Awaiting scan"}
+                  tone={
+                    stats.avgScore == null
+                      ? "neutral"
+                      : stats.avgScore >= 80
+                        ? "good"
+                        : stats.avgScore >= 55
+                          ? "warn"
+                          : "bad"
+                  }
+                />
+                <Metric
+                  label="Open issues"
+                  value={String(stats.open)}
+                  hint="Needs attention"
+                  tone={stats.open > 0 ? "bad" : "good"}
+                />
+                <Metric
+                  label="In progress"
+                  value={String(stats.inProgress)}
+                  hint="Active fixes"
+                  tone="warn"
+                />
+                <Metric
+                  label="Verified"
+                  value={String(stats.verified)}
+                  hint="Confirmed fixed"
+                  tone="good"
+                />
+                <Metric
+                  label="Projects"
+                  value={String(stats.projects)}
+                  hint="Linked to your email"
+                  tone="neutral"
+                />
+              </section>
+
+              <section className="ss-dash-panels">
+                <div className="ss-dash-panel">
+                  <div className="ss-dash-panel-head">
+                    <h2>Issue pipeline</h2>
+                    <span>Detected → Verified</span>
+                  </div>
+                  {selected && selected.issues.length > 0 ? (
+                    <ul className="ss-dash-issue-rows">
+                      {selected.issues.map((issue) => (
+                        <li key={issue.id}>
+                          <span
+                            className={`ss-dash-sev is-${issue.severity === "critical" || issue.severity === "high" ? "hot" : "mid"}`}
+                          >
+                            {issue.severity}
+                          </span>
+                          <div>
+                            <strong>{issue.title}</strong>
+                            <p>{issue.detail}</p>
+                          </div>
+                          <em>{issue.status || "open"}</em>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div className="ss-dash-empty-panel">
+                      <AlertTriangle size={18} aria-hidden />
+                      <p>
+                        No scanned issues yet. Run Analyze above or wait for the
+                        ShelfSEO team scan to land.
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="ss-dash-panel">
+                  <div className="ss-dash-panel-head">
+                    <h2>Project details</h2>
+                    <span>{STATUS_LABEL[selected?.status || ""] || "—"}</span>
+                  </div>
+                  {selected ? (
+                    <dl className="ss-dash-detail-grid">
+                      <div>
+                        <dt>Contact</dt>
+                        <dd>{selected.name || "—"}</dd>
+                      </div>
+                      <div>
+                        <dt>Company</dt>
+                        <dd>{selected.company || "—"}</dd>
+                      </div>
+                      <div>
+                        <dt>Website</dt>
+                        <dd>
+                          {selected.website ? (
+                            <a
+                              href={
+                                selected.website.startsWith("http")
+                                  ? selected.website
+                                  : `https://${selected.website}`
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {hostOf(selected.website)}
+                            </a>
+                          ) : (
+                            "—"
+                          )}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Service</dt>
+                        <dd>{selected.service || "—"}</dd>
+                      </div>
+                      <div>
+                        <dt>Location</dt>
+                        <dd>{selected.cityState || "—"}</dd>
+                      </div>
+                      <div>
+                        <dt>Last scan</dt>
+                        <dd>
+                          {selected.lastScanAt
+                            ? new Date(selected.lastScanAt).toLocaleString()
+                            : "Not scanned"}
+                        </dd>
+                      </div>
+                    </dl>
+                  ) : (
+                    <p className="ss-dash-muted">Select a project.</p>
+                  )}
+                  <div className="ss-dash-flow">
+                    <FlowStep
+                      icon={CircleDot}
+                      label="Detected"
+                      active={selected?.status === "detected"}
+                    />
+                    <FlowStep
+                      icon={Activity}
+                      label="In progress"
+                      active={selected?.status === "in_progress"}
+                    />
+                    <FlowStep
+                      icon={CheckCircle2}
+                      label="Fixed"
+                      active={selected?.status === "fixed"}
+                    />
+                    <FlowStep
+                      icon={ShieldCheck}
+                      label="Verified"
+                      active={selected?.status === "verified"}
+                    />
+                  </div>
+                </div>
+              </section>
+            </>
+          ) : null}
+        </div>
+      </div>
+
+      {mobileNav ? (
+        <button
+          type="button"
+          className="ss-dash-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setMobileNav(false)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function SetupStep({
+  label,
+  done,
+  detail,
+}: {
+  label: string;
+  done: boolean;
+  detail: string;
+}) {
+  return (
+    <div className={done ? "ss-dash-setup-step is-done" : "ss-dash-setup-step"}>
+      <span>{done ? "Done" : "Not set"}</span>
+      <strong>{label}</strong>
+      <em>{detail}</em>
+    </div>
+  );
+}
+
+function Metric({
+  label,
+  value,
+  hint,
+  tone,
+}: {
+  label: string;
+  value: string;
+  hint: string;
+  tone: "good" | "warn" | "bad" | "neutral";
+}) {
+  return (
+    <div className={`ss-dash-metric is-${tone}`}>
+      <span>{label}</span>
+      <strong>{value}</strong>
+      <em>{hint}</em>
+      <i className="ss-dash-spark" aria-hidden />
+    </div>
+  );
+}
+
+function FlowStep({
+  icon: Icon,
+  label,
+  active,
+}: {
+  icon: typeof CircleDot;
+  label: string;
+  active?: boolean;
+}) {
+  return (
+    <div className={active ? "ss-dash-flow-step is-active" : "ss-dash-flow-step"}>
+      <Icon size={16} />
+      <span>{label}</span>
     </div>
   );
 }
