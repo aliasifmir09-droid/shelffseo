@@ -19,7 +19,7 @@ const steps = [
   },
   {
     title: "2. See top findings",
-    detail: "Within about a minute you get three sample-priority visibility problems.",
+    detail: "The scan reads the public page and lists the problems found on that URL.",
   },
   {
     title: "3. Unlock the full report",

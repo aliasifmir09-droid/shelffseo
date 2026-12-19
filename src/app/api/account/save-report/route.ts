@@ -9,10 +9,11 @@ import {
 import { freeLimitPayload } from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
-import { analyzeUrl, analyzeUrlDemo } from "@/lib/url-test/analyze";
+import { analyzeUrl } from "@/lib/url-test/analyze";
+import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
 import {
   fetchPagespeedEvidence,
-  samplePerformanceEvidence,
+  unavailablePerformanceEvidence,
 } from "@/lib/url-test/pagespeed";
 
 function parsePublicUrl(raw: string): URL | null {
@@ -122,14 +123,17 @@ export async function POST(request: Request) {
       try {
         result = await analyzeUrl(website);
       } catch {
-        result = analyzeUrlDemo(website);
+        result = await analyzeUrlLive(website);
       }
 
       let performance;
       try {
         performance = await fetchPagespeedEvidence(website);
       } catch {
-        performance = samplePerformanceEvidence(parsed.hostname);
+        performance = unavailablePerformanceEvidence(
+          parsed.hostname,
+          "The PageSpeed request failed.",
+        );
       }
 
       const mappedIssues: OpsIssue[] = result.issues.map((issue) => ({
@@ -139,14 +143,18 @@ export async function POST(request: Request) {
         detail: issue.detail,
         status: issue.severity === "pass" ? "verified" : "open",
       }));
-      const extra = cwvIssues(performance).filter(
-        (issue) => !mappedIssues.some((row) => row.id === issue.id),
-      );
+      const extra =
+        performance.mode === "live"
+          ? cwvIssues(performance).filter(
+              (issue) => !mappedIssues.some((row) => row.id === issue.id),
+            )
+          : [];
       issues = [...mappedIssues, ...extra];
 
-      const scores = [result.score, performance.performanceScore].filter(
-        (n): n is number => typeof n === "number",
-      );
+      const scores = [
+        result.score,
+        performance.mode === "live" ? performance.performanceScore : null,
+      ].filter((n): n is number => typeof n === "number");
       score =
         scores.length > 0
           ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)

@@ -28,7 +28,7 @@ export const nationalLandings: NationalLanding[] = [
       "Detected → Verified executive reporting",
     ],
     localContext:
-      "Nationwide SEO still needs prioritization by market, intent, and capacity. We win priority metros first (often starting from New York proof), then roll the pattern into LA, Chicago, Texas, Florida, and beyond. Method: /how-we-rank-nationwide. USA hub: /usa-seo-services. Hire path: /hire-seo-agency.",
+      "Nationwide SEO still needs prioritization by market, intent, and capacity. Programs cover New York and other U.S. metros, including Los Angeles, Chicago, Texas, and Florida. Method: /how-we-rank-nationwide. USA hub: /usa-seo-services. Hire path: /hire-seo-agency.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · National assessments then monthly retainers by market scope · Website from $1,000 when needed",
     ctaHref: "/free-seo-report",
@@ -590,7 +590,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/los-angeles",
-    title: "Los Angeles SEO · nationwide SEO company from NYC",
+    title: "Los Angeles SEO Company",
     headline: "Los Angeles SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Los Angeles businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Los Angeles.",
@@ -618,7 +618,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/chicago",
-    title: "Chicago SEO · nationwide SEO company from NYC",
+    title: "Chicago SEO Company",
     headline: "Chicago SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Chicago businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Chicago.",
@@ -646,7 +646,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/houston",
-    title: "Houston SEO · nationwide SEO company from NYC",
+    title: "Houston SEO Company",
     headline: "Houston SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Houston businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Houston.",
@@ -674,7 +674,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/phoenix",
-    title: "Phoenix SEO · nationwide SEO company from NYC",
+    title: "Phoenix SEO Company",
     headline: "Phoenix SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Phoenix businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Phoenix.",
@@ -702,7 +702,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/philadelphia",
-    title: "Philadelphia SEO · nationwide SEO company from NYC",
+    title: "Philadelphia SEO Company",
     headline: "Philadelphia SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Philadelphia businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Philadelphia.",
@@ -730,7 +730,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-antonio",
-    title: "San Antonio SEO · nationwide SEO company from NYC",
+    title: "San Antonio SEO Company",
     headline: "San Antonio SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help San Antonio businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Antonio.",
@@ -758,7 +758,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-diego",
-    title: "San Diego SEO · nationwide SEO company from NYC",
+    title: "San Diego SEO Company",
     headline: "San Diego SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help San Diego businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Diego.",
@@ -786,7 +786,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/dallas",
-    title: "Dallas SEO · nationwide SEO company from NYC",
+    title: "Dallas SEO Company",
     headline: "Dallas SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Dallas businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Dallas.",
@@ -814,7 +814,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-jose",
-    title: "San Jose SEO · nationwide SEO company from NYC",
+    title: "San Jose SEO Company",
     headline: "San Jose SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help San Jose businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Jose.",
@@ -842,7 +842,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/austin",
-    title: "Austin SEO · nationwide SEO company from NYC",
+    title: "Austin SEO Company",
     headline: "Austin SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Austin businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Austin.",
@@ -870,7 +870,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/jacksonville",
-    title: "Jacksonville SEO · nationwide SEO company from NYC",
+    title: "Jacksonville SEO Company",
     headline: "Jacksonville SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Jacksonville businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Jacksonville.",
@@ -898,7 +898,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-francisco",
-    title: "San Francisco SEO · nationwide SEO company from NYC",
+    title: "San Francisco SEO Company",
     headline: "San Francisco SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help San Francisco businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Francisco.",
@@ -926,7 +926,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/columbus",
-    title: "Columbus SEO · nationwide SEO company from NYC",
+    title: "Columbus SEO Company",
     headline: "Columbus SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Columbus businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Columbus.",
@@ -954,7 +954,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/indianapolis",
-    title: "Indianapolis SEO · nationwide SEO company from NYC",
+    title: "Indianapolis SEO Company",
     headline: "Indianapolis SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Indianapolis businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Indianapolis.",
@@ -982,7 +982,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/charlotte",
-    title: "Charlotte SEO · nationwide SEO company from NYC",
+    title: "Charlotte SEO Company",
     headline: "Charlotte SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Charlotte businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Charlotte.",
@@ -1010,7 +1010,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/seattle",
-    title: "Seattle SEO · nationwide SEO company from NYC",
+    title: "Seattle SEO Company",
     headline: "Seattle SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Seattle businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Seattle.",
@@ -1038,7 +1038,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/denver",
-    title: "Denver SEO · nationwide SEO company from NYC",
+    title: "Denver SEO Company",
     headline: "Denver SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Denver businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Denver.",
@@ -1066,7 +1066,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/washington-dc",
-    title: "Washington, D.C. SEO · nationwide SEO company from NYC",
+    title: "Washington DC SEO Company",
     headline: "Washington, D.C. SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Washington, D.C. businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Washington, D.C..",
@@ -1094,7 +1094,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/nashville",
-    title: "Nashville SEO · nationwide SEO company from NYC",
+    title: "Nashville SEO Company",
     headline: "Nashville SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Nashville businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Nashville.",
@@ -1122,7 +1122,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/boston",
-    title: "Boston SEO · nationwide SEO company from NYC",
+    title: "Boston SEO Company",
     headline: "Boston SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Boston businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Boston.",
@@ -1150,7 +1150,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/miami",
-    title: "Miami SEO · nationwide SEO company from NYC",
+    title: "Miami SEO Company",
     headline: "Miami SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Miami businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Miami.",
@@ -1178,7 +1178,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/atlanta",
-    title: "Atlanta SEO · nationwide SEO company from NYC",
+    title: "Atlanta SEO Company",
     headline: "Atlanta SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Atlanta businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Atlanta.",
@@ -1206,7 +1206,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/minneapolis",
-    title: "Minneapolis SEO · nationwide SEO company from NYC",
+    title: "Minneapolis SEO Company",
     headline: "Minneapolis SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Minneapolis businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Minneapolis.",
@@ -1234,7 +1234,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/detroit",
-    title: "Detroit SEO · nationwide SEO company from NYC",
+    title: "Detroit SEO Company",
     headline: "Detroit SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Detroit businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Detroit.",
@@ -1262,7 +1262,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/tampa",
-    title: "Tampa SEO · nationwide SEO company from NYC",
+    title: "Tampa SEO Company",
     headline: "Tampa SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Tampa businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Tampa.",
@@ -1290,7 +1290,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/orlando",
-    title: "Orlando SEO · nationwide SEO company from NYC",
+    title: "Orlando SEO Company",
     headline: "Orlando SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Orlando businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Orlando.",
@@ -1318,7 +1318,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/las-vegas",
-    title: "Las Vegas SEO · nationwide SEO company from NYC",
+    title: "Las Vegas SEO Company",
     headline: "Las Vegas SEO from a nationwide SEO company based in NYC",
     description:
       "ShelfSEO is a nationwide SEO company based in New York City. We help Las Vegas businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Las Vegas.",

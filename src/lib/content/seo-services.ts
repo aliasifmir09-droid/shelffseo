@@ -4,8 +4,8 @@ export const seoServices: ServiceItem[] = [
   {
     slug: "seo-audit",
     name: "SEO audit",
-    title: "SEO audit \u2014 ShelfSEO",
-    description: "A structured crawl of public pages with a page-by-page report covering technical, content, ranking, and conversion issues.",
+    title: "Professional SEO Audit for U.S. Businesses",
+    description: "Professional SEO audit for U.S. businesses: a structured crawl of public pages with technical, content, ranking, and conversion findings.",
     whoFor: "Owners who need a clear diagnosis before investing in fixes.",
     timeline: "1\u20135 days",
     startingPrice: "Starting at $99\u2013$249",
@@ -389,8 +389,8 @@ export const seoServices: ServiceItem[] = [
   {
     slug: "website-migration-seo",
     name: "Website migration SEO",
-    title: "Website migration SEO \u2014 ShelfSEO",
-    description: "URL mapping, redirects, parity checks, and post-launch monitoring for redesigns and platform moves.",
+    title: "NYC Website Migration SEO Services",
+    description: "NYC website migration SEO services: URL mapping, redirects, parity checks, and post-launch monitoring for redesigns and platform moves.",
     whoFor: "Companies changing platforms or domains.",
     timeline: "2\u20138 weeks",
     startingPrice: "Custom quote",

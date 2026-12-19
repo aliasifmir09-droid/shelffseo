@@ -76,7 +76,7 @@ export function downloadFreeReportPdf(input: {
   doc.text(`Generated ${date}`, margin, y);
   y += 5;
   doc.text(
-    input.isSampleMode ? "Mode: Sample / demo" : "Mode: Live SEO API",
+    input.isSampleMode ? "Mode: Sample / demo" : "Mode: Live crawl",
     margin,
     y,
   );

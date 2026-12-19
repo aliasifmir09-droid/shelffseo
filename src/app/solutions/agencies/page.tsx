@@ -4,36 +4,36 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/solutions/agencies",
-  title: "Agencies — white-label digests & prospect pitch",
+  title: "White Label SEO Reports for Agencies",
   description:
-    "ShelfSEO for agencies — white-label digests, prospect pitch, multi-project hubs.",
+    "White-label SEO reports and prospect pitches for agencies. Share a before-and-after audit under your name, without a separate client dashboard login.",
 });
 
 export default function AgenciesSolutionPage() {
   return (
     <MarketingPage
       eyebrow="Solutions · Agencies"
-      title="Win clients with Before vs After — not another dashboard login"
-      description="Agency AI portals sell dashboards. ShelfSEO gives agencies prospect pitch links, white-label win digests, and diffs you can show in the sales call."
+      title="White-label SEO reports agencies can show in a sales call"
+      description="ShelfSEO gives agencies prospect pitch links, white-label findings, and a before-and-after view of a client site. The report is built to be shown to the client."
       primaryCta={{ href: "/prospect-pitch", label: "Open prospect pitch" }}
     >
       <ul className="grid gap-4 sm:grid-cols-2">
         {[
           {
             t: "Prospect pitch workspace",
-            d: "Shareable Before/After audit + live diff preview for any domain.",
+            d: "Share a before-and-after audit for a client domain during the sales call.",
           },
           {
-            t: "White-label weekly digest",
-            d: "Your logo/name on citation wins, shipped diffs, and attributed orders.",
+            t: "White-label SEO report",
+            d: "Put your agency name on the findings, shipped fixes, and next steps.",
           },
           {
-            t: "Multi-project hub",
-            d: "A project hub rail for each client storefront.",
+            t: "Multi-client projects",
+            d: "Keep each client website in its own project, with its own scan history.",
           },
           {
             t: "Execution proof",
-            d: "Bot crawl → revenue attribution samples clients actually care about.",
+            d: "Show what the crawl found, what was fixed, and what still needs work.",
           },
         ].map((item) => (
           <li

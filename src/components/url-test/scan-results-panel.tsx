@@ -166,7 +166,7 @@ export function ScanResultsPanel({
                 <i aria-hidden /> Scan complete
               </span>
               <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
-                {isSampleMode ? "Sample mode" : "Live SEO API"}
+                {isSampleMode ? "Sample mode" : "Live crawl"}
               </span>
               <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
                 {healthLabel}
@@ -351,7 +351,9 @@ export function ScanResultsPanel({
                 Live evidence · Core Web Vitals
               </p>
               <p className="mt-1 max-w-2xl text-sm text-white/60">
-                Mobile performance plus robots.txt, XML sitemap, and /llms.txt probes.
+                {liveEvidence.performance.mode === "live"
+                  ? "Mobile PageSpeed plus robots.txt, XML sitemap, and /llms.txt probes."
+                  : liveEvidence.performance.summary}
               </p>
             </div>
             <span

@@ -13,7 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = getSeoBySlug(slug);
   if (!item) return {};
-  return pageMetadata({ path: `/seo/${item.slug}`, title: item.name, description: item.description });
+  const title = item.title.replace(/\s+[—-]\s+ShelfSEO$/, "").trim() || item.name;
+  return pageMetadata({ path: `/seo/${item.slug}`, title, description: item.description });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

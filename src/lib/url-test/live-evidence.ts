@@ -416,7 +416,18 @@ export async function collectLiveEvidence(
   }
 
   const performance = await fetchPagespeedEvidence(parsed.toString());
-  if (performance.performanceScore !== null && performance.performanceScore < 70) {
+  if (performance.mode !== "live") {
+    issues.push({
+      id: "live_psi_unavailable",
+      title: "PageSpeed measurements unavailable",
+      detail: performance.summary,
+      rankingImpact:
+        "Core Web Vitals stay unverified until Google PageSpeed returns a live result.",
+      fix: "Retry the scan. If PageSpeed keeps failing, check the PageSpeed API key and quota.",
+      severity: "warning",
+      status: "warn",
+    });
+  } else if (performance.performanceScore !== null && performance.performanceScore < 70) {
     issues.push({
       id: "live_psi_score",
       title: "Mobile performance score needs work",
@@ -434,7 +445,10 @@ export async function collectLiveEvidence(
     });
   }
 
-  if (performance.lcpRating === "poor" || performance.lcpRating === "needs-improvement") {
+  if (
+    performance.mode === "live" &&
+    (performance.lcpRating === "poor" || performance.lcpRating === "needs-improvement")
+  ) {
     issues.push({
       id: "live_cwv_lcp",
       title: `LCP is ${performance.lcpRating.replace("-", " ")}`,
@@ -444,7 +458,7 @@ export async function collectLiveEvidence(
       severity: performance.lcpRating === "poor" ? "error" : "warning",
       status: performance.lcpRating === "poor" ? "fail" : "warn",
     });
-  } else if (performance.lcpRating === "good") {
+  } else if (performance.mode === "live" && performance.lcpRating === "good") {
     passed.push({
       id: "live_cwv_lcp_pass",
       title: "LCP looks good",
@@ -452,7 +466,10 @@ export async function collectLiveEvidence(
     });
   }
 
-  if (performance.clsRating === "poor" || performance.clsRating === "needs-improvement") {
+  if (
+    performance.mode === "live" &&
+    (performance.clsRating === "poor" || performance.clsRating === "needs-improvement")
+  ) {
     issues.push({
       id: "live_cwv_cls",
       title: `CLS is ${performance.clsRating.replace("-", " ")}`,
@@ -464,7 +481,10 @@ export async function collectLiveEvidence(
     });
   }
 
-  if (performance.inpRating === "poor" || performance.inpRating === "needs-improvement") {
+  if (
+    performance.mode === "live" &&
+    (performance.inpRating === "poor" || performance.inpRating === "needs-improvement")
+  ) {
     issues.push({
       id: "live_cwv_inp",
       title: `INP is ${performance.inpRating.replace("-", " ")}`,

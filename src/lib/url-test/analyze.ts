@@ -15,7 +15,7 @@ export type UrlTestIssue = {
 export type UrlTestResult = {
   url: string;
   hostname: string;
-  source: "sample" | "dataforseo";
+  source: "sample" | "dataforseo" | "live-crawl";
   score: number;
   mode: "demo" | "live";
   summary: string;
@@ -262,12 +262,14 @@ export async function analyzeUrl(rawUrl: string): Promise<UrlTestResult> {
     "@/lib/server/audit-cache"
   );
 
+  const { analyzeUrlLive } = await import("@/lib/url-test/live-onpage");
+
   if (!hasDataForSeoSecrets()) {
-    return analyzeUrlDemo(rawUrl);
+    return analyzeUrlLive(rawUrl);
   }
 
   const parsed = isValidHttpUrl(rawUrl);
-  if (!parsed) return analyzeUrlDemo(rawUrl);
+  if (!parsed) return analyzeUrlLive(rawUrl);
 
   const normalizedUrl = parsed.toString();
   const cached = getCachedAudit<UrlTestResult>(`onpage:${normalizedUrl}`);
@@ -307,7 +309,7 @@ export async function analyzeUrl(rawUrl: string): Promise<UrlTestResult> {
     setCachedAudit(`onpage:${normalizedUrl}`, mapped);
     return mapped;
   } catch {
-    // Keep free funnel working if live vendor fails.
-    return analyzeUrlDemo(rawUrl);
+    const { analyzeUrlLive } = await import("@/lib/url-test/live-onpage");
+    return analyzeUrlLive(normalizedUrl);
   }
 }

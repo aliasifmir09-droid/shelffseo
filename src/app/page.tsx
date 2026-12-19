@@ -471,6 +471,18 @@ export default function HomePage() {
               Free SEO report
             </Link>
             <Link
+              href="/free-seo-checker"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Free SEO checker
+            </Link>
+            <Link
+              href="/queens-seo"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Queens SEO
+            </Link>
+            <Link
               href="/nyc-seo-agency"
               className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >

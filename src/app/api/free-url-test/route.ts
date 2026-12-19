@@ -21,10 +21,10 @@ import {
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import {
-  analyzeUrlDemo,
   mapOnPageToUrlTestResult,
   type UrlTestResult,
 } from "@/lib/url-test/analyze";
+import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
 
 const MAX_BODY_BYTES = 8_000;
 
@@ -132,10 +132,10 @@ export async function POST(request: Request) {
   }
 
   if (!hasDataForSeoSecrets()) {
-    const demo = analyzeUrlDemo(normalizedUrl);
+    const live = await analyzeUrlLive(normalizedUrl);
     return finishReport(
       ip,
-      { ...demo, cached: false, mode: "demo" },
+      { ...live, cached: false },
       email || undefined,
     );
   }
@@ -211,14 +211,13 @@ export async function POST(request: Request) {
       email || undefined,
     );
   } catch {
-    const demo = analyzeUrlDemo(normalizedUrl);
+    const live = await analyzeUrlLive(normalizedUrl);
     return finishReport(
       ip,
       {
-        ...demo,
+        ...live,
         cached: false,
-        mode: "demo",
-        liveError: "Live crawl unavailable; showing sample results.",
+        liveError: "DataForSEO was unavailable, so this report used a direct page crawl.",
       },
       email || undefined,
     );

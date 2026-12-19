@@ -38,6 +38,25 @@ function metricMs(metrics: Record<string, { numericValue?: number }> | undefined
   return typeof v === "number" ? Math.round(v) : null;
 }
 
+export function unavailablePerformanceEvidence(
+  hostname: string,
+  reason: string,
+): PerformanceEvidence {
+  return {
+    mode: "demo",
+    strategy: "mobile",
+    performanceScore: null,
+    lcpMs: null,
+    lcpRating: "unknown",
+    inpMs: null,
+    inpRating: "unknown",
+    cls: null,
+    clsRating: "unknown",
+    summary: `PageSpeed did not return live measurements for ${hostname}. ${reason}`,
+    source: "sample",
+  };
+}
+
 export function samplePerformanceEvidence(hostname: string): PerformanceEvidence {
   // Deterministic-ish demo so the same host looks stable.
   const seed = hostname.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -85,13 +104,25 @@ export async function fetchPagespeedEvidence(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 20_000);
   try {
-    const res = await fetch(endpoint.toString(), {
+    let res = await fetch(endpoint.toString(), {
       method: "GET",
       signal: controller.signal,
       headers: { Accept: "application/json" },
     });
+    // A rejected key should not block a keyless retry. Shared quota may still fail.
+    if (!res.ok && key && (res.status === 400 || res.status === 403)) {
+      endpoint.searchParams.delete("key");
+      res = await fetch(endpoint.toString(), {
+        method: "GET",
+        signal: controller.signal,
+        headers: { Accept: "application/json" },
+      });
+    }
     if (!res.ok) {
-      return samplePerformanceEvidence(hostname);
+      return unavailablePerformanceEvidence(
+        hostname,
+        `Google PageSpeed returned HTTP ${res.status}.`,
+      );
     }
     const json = (await res.json()) as {
       lighthouseResult?: {
@@ -141,7 +172,10 @@ export async function fetchPagespeedEvidence(
           : null;
 
     if (performanceScore === null && lcpMs === null) {
-      return samplePerformanceEvidence(hostname);
+      return unavailablePerformanceEvidence(
+        hostname,
+        "The PageSpeed response did not include a performance score or LCP.",
+      );
     }
 
     return {
@@ -158,7 +192,10 @@ export async function fetchPagespeedEvidence(
       source: "pagespeed",
     };
   } catch {
-    return samplePerformanceEvidence(hostname);
+    return unavailablePerformanceEvidence(
+      hostname,
+      "The PageSpeed request timed out or failed.",
+    );
   } finally {
     clearTimeout(timer);
   }
