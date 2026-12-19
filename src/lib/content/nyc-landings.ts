@@ -18,7 +18,7 @@ export const nycLandings: NycLanding[] = [
     title: "NYC SEO Agency — Beat New York Competition | ShelfSEO",
     headline: "NYC SEO agency built to beat New York competition",
     description:
-      "ShelfSEO is an SEO agency in New York City (Jackson Heights, Queens). We help NYC and New York businesses outrank local competitors with free reports, Fix Sprints, borough SEO, and Detected → Verified proof — not vague retainers. Websites and apps stay secondary until SEO earns the win.",
+      "ShelfSEO is an SEO, website development, and application company in New York City (Jackson Heights, Queens). We help NYC and New York businesses with free reports, Fix Sprints, borough SEO, websites from $1,000, and apps from $8,000.",
     audience:
       "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that need to beat other NYC SEO agencies and directory noise for page-one visibility.",
     behavior:
@@ -34,10 +34,10 @@ export const nycLandings: NycLanding[] = [
       "Local and borough ranking programs",
       "Dashboard reporting: Detected → Verified",
       "AI search visibility alongside classic Google SEO",
-      "SEO-ready website only when the site blocks rankings",
+      "Website development from $1,000 and apps from $8,000",
     ],
     pricing:
-      "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Website from $1,000 when needed · Monthly retainers after audit.",
+      "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Website development from $1,000 · apps from $8,000 · Monthly retainers after audit.",
     cta: "Get a free SEO report",
     ctaHref: "/free-seo-report",
   },
@@ -76,7 +76,7 @@ export const nycLandings: NycLanding[] = [
     behavior: "Brooklyn searches frequently include neighborhood modifiers. Service-area pages and GBP hygiene outperform generic citywide copy.",
     examples: ["Park Slope practice with thin treatment pages", "Contractor covering multiple Brooklyn neighborhoods from one homepage", "Retailer with strong Instagram traffic but weak local SEO"],
     services: ["Neighborhood and service-area pages", "Google Business Profile support", "SEO Starter or redesign", "SEO Fix Sprint", "Monthly local growth"],
-    pricing: "Local SEO $750–$2,000 · Fix Sprint $500–$1,500 · Website from $1,000 when needed.",
+    pricing: "Local SEO $750–$2,000 · Fix Sprint $500–$1,500 · Website development from $1,000 · apps from $8,000.",
     cta: "Get a free SEO report",
     ctaHref: "/free-seo-report",
   },

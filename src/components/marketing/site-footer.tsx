@@ -27,7 +27,7 @@ export function SiteFooter() {
             {company.footerMessage}
           </p>
           <p className="mt-3 text-sm font-medium text-white/85">
-            SEO for New York and U.S. businesses
+            SEO, websites, and apps for New York and U.S. businesses
           </p>
           <div className="mt-5 space-y-1 text-sm text-white/55">
             <p>

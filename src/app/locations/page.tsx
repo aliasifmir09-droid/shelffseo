@@ -35,6 +35,8 @@ const related = [
   { href: "/manhattan-seo", label: "Manhattan SEO" },
   { href: "/brooklyn-seo", label: "Brooklyn SEO" },
   { href: "/seo", label: "All SEO services" },
+  { href: "/websites", label: "Website development" },
+  { href: "/mobile-app-development", label: "App development" },
 ];
 
 export default function LocationsPage() {

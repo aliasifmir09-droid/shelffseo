@@ -86,6 +86,13 @@ export function SiteHeader() {
                 >
                   Starter from $1,000
                 </Link>
+                <Link
+                  href="/mobile-app-development"
+                  onClick={() => setOpen(false)}
+                  className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white sm:col-span-2"
+                >
+                  Apps from $8,000
+                </Link>
               </div>
             </div>
           </div>,

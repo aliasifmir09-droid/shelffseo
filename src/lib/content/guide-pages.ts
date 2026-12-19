@@ -7,7 +7,7 @@ export const guidePages: GuidePageContent[] = [
     eyebrow: "Why ShelfSEO",
     title: "Why businesses choose ShelfSEO",
     description:
-      "ShelfSEO is an SEO agency first — audits, Fix Sprints, and AI search reach for NYC and New York — then websites and apps when growth needs them, with Detected → Verified proof.",
+      "ShelfSEO provides SEO, website development, and application development for New York and U.S. businesses, with Detected → Verified proof on search work.",
     audience:
       "Founders, marketing leads, and operators who are tired of unread audit PDFs or website redesigns that ignore search.",
     problem:
@@ -28,7 +28,7 @@ export const guidePages: GuidePageContent[] = [
     faqs: [
       {
         q: "Are you an SEO company or a web design shop?",
-        a: "SEO company first. Websites, AI reach, and software exist to support search visibility and conversion — not as random upsells.",
+        a: "ShelfSEO does SEO and also develops websites and applications. You can hire any of those services.",
       },
       {
         q: "Do you guarantee rankings?",
@@ -46,7 +46,7 @@ export const guidePages: GuidePageContent[] = [
     sections: [
       {
         heading: "What makes ShelfSEO different",
-        body: "We design when the site is the bottleneck, fix technical and on-page issues when rankings are blocked, and expand AI answer readiness when classic SEO alone is not enough.",
+        body: "We develop websites and applications, fix technical and on-page issues when rankings are blocked, and expand AI answer readiness when classic SEO alone is not enough.",
         bullets: [
           "SEO-first packaging for local, national, and corporate buyers",
           "Free digital SEO report — then Fix Sprint or starter website",
@@ -57,7 +57,7 @@ export const guidePages: GuidePageContent[] = [
         heading: "Why SEO customers choose us over giant agencies",
         body: "National giants take time and spend. ShelfSEO gives clear prices, a free live problem report, and shipped fixes you can verify.",
         bullets: [
-          "SEO agency first — websites and apps are secondary offers",
+          "SEO, website development, and applications from one company",
           "See problems free — call when you want them fixed",
           "Built to beat NYC and New York competitors on proof, not ads",
           "No fake #1 guarantees — Detected → Verified instead",
@@ -227,7 +227,7 @@ export const guidePages: GuidePageContent[] = [
     audience: "Prospective clients comparing SEO agencies and preparing for a first call.",
     problem: "Buyers waste time when agencies hide packaging, invent proof, or blur local vs corporate offers.",
     solution:
-      "Clear packaging: audits and Fix Sprints, local and national SEO, AI reach, starter websites from $1,000, and corporate assessments.",
+      "Clear packaging: audits and Fix Sprints, local and national SEO, AI reach, websites from $1,000, apps from $8,000, and corporate assessments.",
     scope: "General FAQ. Service pages include deeper service-specific questions.",
     process: [
       "Pick your path: audit, website starter, national SEO, or corporate assessment",

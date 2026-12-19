@@ -22,6 +22,20 @@ const paths = [
     cta: "Get a free SEO report",
     signal: "AUDIT",
   },
+  {
+    title: "I need a website",
+    body: "Website development from $1,000, including starter sites, redesigns, and ecommerce builds.",
+    href: "/websites",
+    cta: "See website packages",
+    signal: "WEB",
+  },
+  {
+    title: "I need an application",
+    body: "Mobile apps and custom software from $8,000 for customers, booking, and business operations.",
+    href: "/mobile-app-development",
+    cta: "See app development",
+    signal: "APP",
+  },
 ];
 
 const journeys = [
@@ -50,6 +64,16 @@ const journeys = [
     href: "/multi-location-seo",
     detail: "City-by-city rollout",
   },
+  {
+    title: "Website development",
+    href: "/websites",
+    detail: "From $1,000",
+  },
+  {
+    title: "App development",
+    href: "/mobile-app-development",
+    detail: "From $8,000",
+  },
 ];
 
 export function BuyerPaths() {
@@ -57,12 +81,12 @@ export function BuyerPaths() {
     <section className="ss-buyer-paths relative isolate overflow-hidden border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
       <div className="ss-buyer-paths-glow absolute inset-0" aria-hidden />
       <div className="ss-container relative z-10 py-10 sm:py-14">
-        <p className="ss-eyebrow">Start here · SEO agency first</p>
+        <p className="ss-eyebrow">Start here</p>
         <h2 className="mt-2 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-          SEO for New York and U.S. businesses
+          SEO, websites, and apps for New York and U.S. businesses
         </h2>
         <p className="mt-2 max-w-2xl text-[15px] text-[var(--ss-ink-soft)] sm:text-sm">
-          Start with a free report, then choose local SEO, nationwide SEO, or a Fix Sprint.
+          Choose SEO, a website from $1,000, or an application from $8,000.
         </p>
 
         <div className="mt-8 grid gap-3 sm:gap-4 lg:grid-cols-3">

@@ -309,20 +309,20 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             <span className="ss-dual-pill ss-dual-pill-ai">Nationwide</span>
           </div>
           <p className="mt-4 text-sm font-medium text-white/70 sm:hidden">
-            Nationwide SEO company from NYC
+            SEO, websites, and apps from NYC
           </p>
           <p className="mt-4 hidden font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:block">
-            SEO for New York and U.S. businesses
+            SEO, websites, and apps for New York and U.S. businesses
           </p>
           <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             <span className="sm:hidden">
-              Nationwide SEO from New York
+              SEO, websites, and apps from New York
             </span>
             <span className="hidden sm:inline">{headline}</span>
           </h1>
           <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
             <span className="sm:hidden">
-              Free SEO report, Fix Sprints, and ongoing SEO for New York and U.S. businesses.
+              SEO, websites from $1,000, and apps from $8,000 for New York and U.S. businesses.
             </span>
             <span className="hidden sm:inline">{subheadline}</span>
           </p>
@@ -346,12 +346,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             </p>
           </div>
 
-          {/* Desktop: path chooser — SEO first */}
-          <div className="mx-auto mt-6 hidden w-full max-w-2xl gap-2 sm:grid sm:grid-cols-3">
+          {/* Desktop: path chooser */}
+          <div className="mx-auto mt-6 hidden w-full max-w-3xl gap-2 sm:grid sm:grid-cols-3">
             {[
-              { href: "/nyc-seo-agency", label: "I need SEO in NYC" },
-              { href: "/national-seo", label: "I need nationwide SEO" },
-              { href: "/free-seo-report", label: "I need a free SEO report" },
+              { href: "/free-seo-report", label: "I need SEO" },
+              { href: "/websites", label: "I need a website" },
+              { href: "/mobile-app-development", label: "I need an app" },
             ].map((path) => (
               <Link
                 key={path.href}

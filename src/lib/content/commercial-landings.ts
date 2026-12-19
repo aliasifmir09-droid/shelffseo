@@ -93,7 +93,7 @@ export const commercialLandings: CommercialLanding[] = [
     title: "Hire an SEO Agency · Nationwide from NYC · ShelfSEO",
     headline: "Hire an SEO agency that ships fixes for New York and U.S. businesses",
     description:
-      "Hire ShelfSEO when you want prioritized SEO work with clear reporting. Nationwide SEO company based in NYC: free report, Fix Sprints, local and national retainers — websites only when the site blocks rankings.",
+      "Hire ShelfSEO for prioritized SEO work with clear reporting. We also develop websites from $1,000 and applications from $8,000 for New York and U.S. businesses.",
     eyebrow: "Hire SEO agency · NYC HQ · nationwide",
     bullets: [
       "Free SEO report to see gaps before you hire",
@@ -445,20 +445,20 @@ export const commercialLandings: CommercialLanding[] = [
       "Free full SEO report before you hire",
       "Technical SEO and Fix Sprints that ship",
       "Detected → Verified reporting",
-      "Jackson Heights headquarters — websites only when needed",
+      "Jackson Heights headquarters — SEO, websites, and apps",
     ],
     context:
-      "This page targets “SEO company NYC” intent. We position as an SEO agency first so New York buyers can compare us against other NYC SEO shops on proof, not on website packages. For borough programs see Manhattan, Brooklyn, and Queens SEO pages.",
-    pricing: "Free report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Website from $1,000 when needed.",
+      "ShelfSEO is an NYC SEO company that also develops websites and applications. For borough programs see Manhattan, Brooklyn, and Queens SEO pages.",
+    pricing: "Free report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · websites from $1,000 · apps from $8,000.",
     examples: [
       "Generic national SEO copy on an NYC business site",
       "Missing borough landing pages losing to local agencies",
-      "Strong GBP with a weak website (site offered after SEO diagnosis)",
+      "Strong Google Business Profile with a weak website",
     ],
     faqs: [
       {
         q: "Are you an SEO company or a web design shop?",
-        a: "SEO company first. Websites and apps support search visibility when the site is the bottleneck — not the lead offer.",
+        a: "ShelfSEO provides SEO, website development, and application development. You can hire SEO, a website, or an app on its own.",
       },
       {
         q: "How are you different from a pure ads agency?",

@@ -1,27 +1,27 @@
 export const company = {
   name: "ShelfSEO",
   legalName: "Shelf SEO Inc",
-  tagline: "NYC SEO agency — rankings for New York businesses first.",
+  tagline: "SEO, website development, and applications for New York and U.S. businesses.",
   positioning:
-    "ShelfSEO (shelfseo.com) is an SEO agency based in New York City — not digital shelf optimization. We help NYC and New York businesses win Google and AI search with audits, Fix Sprints, and Detected → Verified proof. Websites and apps come after SEO when the business needs them.",
+    "ShelfSEO (shelfseo.com) is an SEO, website development, and application company based in New York City — not digital shelf optimization. We help New York and U.S. businesses with audits, Fix Sprints, new websites, and custom apps.",
   differentiation:
-    "SEO agency first: we find ranking problems, ship fixes, and prove what improved. Websites and apps are supporting work when growth needs more than SEO alone.",
+    "We improve search visibility, build websites from $1,000, and develop mobile apps and custom software from $8,000. SEO, websites, and applications are services you can hire on their own.",
   workflow:
     "Crawl → Diagnose → Prioritize → Generate fix → Review diff → Approve → Deploy → Re-scan → Report improvement",
   nationwidePositioning:
-    "ShelfSEO is a nationwide SEO company based in New York City. We help New York and U.S. businesses with audits, Fix Sprints, and Detected → Verified reporting. Websites and apps are available when the site itself is the bottleneck.",
+    "ShelfSEO is a nationwide SEO, website, and application company based in New York City. We help New York and U.S. businesses with audits, Fix Sprints, website development, and custom apps.",
   footerMessage:
-    "ShelfSEO is a nationwide SEO agency headquartered in Jackson Heights, Queens (NYC). We help New York and U.S. businesses rank and convert — websites and apps when growth needs them.",
+    "ShelfSEO is headquartered in Jackson Heights, Queens. We provide SEO, website development, and application development for New York and U.S. businesses.",
   supporting:
-    "Start with a free SEO report — then NYC SEO, nationwide SEO, or a Fix Sprint. Website only if the site is the bottleneck.",
+    "Start with a free SEO report, a website from $1,000, or an application from $8,000.",
   heroHeadline:
-    "Nationwide SEO company from New York",
+    "SEO, websites, and apps from New York",
   heroSubheadline:
-    "Free SEO report, Fix Sprints, and ongoing SEO for New York and U.S. businesses. Websites and apps are available when the site needs them.",
+    "Free SEO report, Fix Sprints, website development from $1,000, and applications from $8,000 for New York and U.S. businesses.",
   coreMessage:
-    "Primary: SEO for NYC, New York, and nationwide U.S. programs (audits, Fix Sprints, local + national, AI visibility). Secondary: SEO-ready websites and apps when the business is ready.",
+    "SEO for New York and U.S. businesses, website development from $1,000, and mobile apps and custom software from $8,000.",
   developmentSupportMessage:
-    "Lead with free SEO report and Fix Sprint. Offer Website Starter from $1,000 when the site blocks rankings. Apps from $8,000 only when product growth is the next bottleneck.",
+    "Website development starts at $1,000. Mobile apps and custom software start at $8,000. You can hire either service with or without an SEO program.",
   websiteEntryOffer:
     "U.S. Website and SEO Growth Starter — website from $1,000, up to 5 pages, mobile-responsive, contact form, basic SEO, analytics, one revision, and launch support.",
   email: "hello@shelfseo.com",
@@ -52,7 +52,7 @@ export const company = {
     "Free digital SEO report before you buy a retainer",
     "Detected → Verified: ship fixes and prove what improved",
     "National + priority-metro programs from NYC HQ",
-    "Websites and apps offered after SEO when needed",
+    "Website development from $1,000 and applications from $8,000",
     "Human approval before deployment",
   ],
   primaryServices: [
@@ -100,7 +100,7 @@ export const company = {
     },
     {
       name: "Nationwide apps and custom software",
-      summary: "Mobile MVPs from $8,000 plus portals and systems when growth needs more than a website.",
+      summary: "Mobile apps from $8,000, plus portals and custom software for U.S. businesses.",
       href: "/usa-app-development",
       cta: "Call me about an app",
     },
@@ -138,12 +138,12 @@ export const company = {
     {
       name: "Mobile apps",
       href: "/mobile-app-development",
-      summary: "Apps when your growth plan needs a customer or booking product.",
+      summary: "Customer, booking, and business apps from $8,000.",
     },
     {
       name: "Custom software",
       href: "/custom-software-development",
-      summary: "Systems and integrations required to support SEO-driven growth.",
+      summary: "Custom systems, portals, and integrations for business operations.",
     },
   ],
   offers: [

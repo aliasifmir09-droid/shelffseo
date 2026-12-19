@@ -4,13 +4,13 @@ export type NavItem = {
   description?: string;
 };
 
-/** Simple primary nav — SEO agency first; websites/apps secondary. */
 export const primaryNav: NavItem[] = [
   { href: "/seo", label: "SEO", description: "Audits, local, national, AI visibility" },
   { href: "/nyc-seo-agency", label: "SEO in NYC", description: "NYC SEO company & agency" },
   { href: "/national-seo", label: "Nationwide", description: "National SEO company from NYC" },
   { href: "/tools", label: "Tools", description: "SEO toolkit and free report" },
-  { href: "/websites", label: "Websites", description: "Starter to corporate sites" },
+  { href: "/websites", label: "Websites", description: "Website development from $1,000" },
+  { href: "/mobile-app-development", label: "Apps", description: "Mobile apps and custom software" },
   { href: "/portfolio", label: "Work", description: "Portfolio and case studies" },
   { href: "/contact", label: "Contact", description: "Start a project" },
 ];
@@ -66,7 +66,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/seo/local-seo", label: "Local SEO" },
       { href: "/ai-search-visibility", label: "AI search visibility" },
       { href: "/tools", label: "SEO toolkit" },
-      { href: "/websites", label: "Websites (when needed)" },
+      { href: "/websites", label: "Website development" },
+      { href: "/mobile-app-development", label: "App development" },
       { href: "/google-business-profile-checklist", label: "GBP checklist" },
     ],
   },
@@ -79,7 +80,8 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/seo-for-law-firms", label: "Law firms" },
       { href: "/seo-for-dentists", label: "Dentists" },
       { href: "/ecommerce-seo", label: "Ecommerce SEO" },
-      { href: "/websites/starter", label: "Website when needed" },
+      { href: "/websites/starter", label: "Website from $1,000" },
+      { href: "/mobile-app-development", label: "Apps from $8,000" },
     ],
   },
   {

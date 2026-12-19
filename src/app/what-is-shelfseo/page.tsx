@@ -8,13 +8,13 @@ export const metadata: Metadata = pageMetadata({
   path: "/what-is-shelfseo",
   title: "What is ShelfSEO? — NYC SEO agency (not digital shelf)",
   description:
-    "ShelfSEO is an SEO agency based in New York City. We help NYC and New York businesses win search — then offer websites and apps when needed. Not digital shelf optimization (DSO), shelf.io, or Shelfscope.",
+    "ShelfSEO is an SEO, website development, and application company based in New York City. We build websites from $1,000 and apps from $8,000. Not digital shelf optimization (DSO), shelf.io, or Shelfscope.",
 });
 
 const faqs = [
   {
     q: "What is ShelfSEO?",
-    a: "ShelfSEO is the brand of Shelf SEO Inc. The office is at 37-68 74th St, Jackson Heights, NY 11372. We help New York and U.S. businesses with audits, Fix Sprints, and ranking work. Websites and apps are supporting services when the business needs them.",
+    a: "ShelfSEO is the brand of Shelf SEO Inc. The office is at 37-68 74th St, Jackson Heights, NY 11372. We provide SEO, website development, and application development for New York and U.S. businesses.",
   },
   {
     q: "Is ShelfSEO the same as digital shelf optimization (DSO)?",
@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     q: "What does ShelfSEO sell?",
-    a: "Primary: free SEO reports, Fix Sprints, local and New York SEO, AI search visibility, Detected → Verified reporting. Secondary: SEO-ready websites from $1,000 and app MVPs from $8,000 when the business needs them after SEO.",
+    a: "SEO reports, Fix Sprints, local and national SEO, AI search visibility, websites from $1,000, and mobile apps and custom software from $8,000.",
   },
 ];
 
@@ -47,7 +47,7 @@ export default function WhatIsShelfSeoPage() {
       name: "What is ShelfSEO?",
       url: absoluteUrl("/what-is-shelfseo"),
       description:
-        "Official definition of ShelfSEO: an SEO agency based in New York City — not digital shelf optimization. Websites and apps are supporting services.",
+        "Official definition of ShelfSEO: an SEO, website development, and application company based in New York City — not digital shelf optimization.",
       isPartOf: { "@id": `${absoluteUrl("/")}#website` },
       about: { "@id": `${absoluteUrl("/")}#organization` },
       mainEntity: { "@id": `${absoluteUrl("/")}#organization` },
@@ -76,11 +76,10 @@ export default function WhatIsShelfSeoPage() {
             What is ShelfSEO?
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            <strong className="font-semibold text-white">ShelfSEO</strong> (one word,{" "}
+            <strong className="font-semibold text-white">            ShelfSEO</strong> (one word,{" "}
             <span className="font-mono text-sm text-white/80">shelfseo.com</span>) is the brand of
-            Shelf SEO Inc, an SEO company based in New York City. We help New York and U.S.
-            businesses with audits, Fix Sprints, and ranking work, then offer websites and apps
-            when growth needs them.
+            Shelf SEO Inc. We provide SEO, website development, and application development from
+            New York City for businesses in New York and across the United States.
           </p>
           <p className="mt-4 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
             HQ {companyContact.addressLine}
@@ -93,9 +92,9 @@ export default function WhatIsShelfSeoPage() {
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Official definition</h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
-            ShelfSEO is an SEO agency first: we improve organic search performance (Google and AI
-            answer surfaces) for New York and U.S. businesses, then design websites and apps when
-            the business needs them. Our operating loop is detect → prioritize → fix → verify.
+            ShelfSEO improves organic search for New York and U.S. businesses, develops websites
+            from $1,000, and builds mobile apps and custom software from $8,000. SEO work follows
+            detect → prioritize → fix → verify.
           </p>
         </div>
 

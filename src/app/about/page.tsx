@@ -63,9 +63,9 @@ export default function AboutPage() {
         </p>
         <h2 className="mt-10 text-2xl font-semibold tracking-tight">Who we serve</h2>
         <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
-          Local businesses use our starter website and SEO path. Nationwide brands use national SEO
-          programs. Corporate teams use enterprise assessments, platforms, and software systems —
-          with separate packaging and pricing.
+          Local businesses hire SEO, a starter website, or both. Nationwide brands use national SEO
+          programs and website development. Corporate teams use assessments, platforms, mobile apps,
+          and custom software.
         </p>
         <h2 className="mt-10 text-2xl font-semibold tracking-tight">How to start</h2>
         <div className="mt-6 flex flex-wrap gap-3">

@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/pricing",
   title: "Pricing — SEO, Website Starter from $1,000, and monthly growth",
   description:
-    "ShelfSEO pricing for SEO audits, Website Starter from $1,000, Growth and Custom websites, and monthly SEO maintenance.",
+    "ShelfSEO pricing for SEO audits, websites from $1,000, applications from $8,000, and monthly SEO maintenance.",
 });
 
 export default function PricingPage() {
@@ -118,6 +118,12 @@ export default function PricingPage() {
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
             Get a free website and SEO review
+          </Link>
+          <Link
+            href="/mobile-app-development"
+            className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+          >
+            Apps from $8,000
           </Link>
         </div>
       </section>

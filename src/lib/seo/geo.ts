@@ -66,7 +66,7 @@ export function localBusinessJsonLd() {
     telephone: "+19174605550",
     priceRange: "$$",
     description:
-      "ShelfSEO (shelfseo.com) is a nationwide SEO company in New York City — not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. We help businesses improve Google rankings, Fix Sprints, and AI search visibility across New York and U.S. metros. Websites and apps are supporting offers.",
+      "ShelfSEO (shelfseo.com) is a nationwide SEO, website development, and application company in New York City — not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. We provide SEO, websites from $1,000, and apps from $8,000 across New York and U.S. metros.",
     disambiguatingDescription:
       "ShelfSEO is a nationwide SEO agency at shelfseo.com. It is not marketplace digital shelf optimization.",
     address: {

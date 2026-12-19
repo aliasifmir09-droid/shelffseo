@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     q: "Is this the same as digital shelf optimization?",
-    a: "No. ShelfSEO is an SEO agency first (shelfseo.com), with websites and apps as supporting services. Digital shelf optimization for retail marketplaces is a different category. See /what-is-shelfseo.",
+    a: "No. ShelfSEO provides SEO, website development, and applications at shelfseo.com. Digital shelf optimization for retail marketplaces is a different category. See /what-is-shelfseo.",
   },
 ];
 

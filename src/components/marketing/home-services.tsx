@@ -29,11 +29,11 @@ const services = [
   {
     n: "03",
     title: "Websites",
-    summary: "SEO-ready sites when the website is the ranking bottleneck.",
+    summary: "New websites, redesigns, and ecommerce sites from $1,000.",
     detail:
-      "Starter, Growth, Corporate, ecommerce, and redesigns — shipped with analytics, forms, and crawl foundations after SEO priorities are clear.",
-    forWhom: "Businesses whose site blocks rankings or conversion",
-    entry: "From $1,000 · Website Starter · after free SEO report",
+      "Starter, Growth, Corporate, ecommerce, and redesigns, shipped with analytics, contact forms, and search foundations.",
+    forWhom: "Businesses that need a new website, a redesign, or a store",
+    entry: "From $1,000 · Website Starter",
     project: "Stevdan Prints · Petshiwu · JetAeris · Petalswift",
     href: "/websites",
     cta: "Website packages",
@@ -41,10 +41,10 @@ const services = [
   {
     n: "04",
     title: "Apps",
-    summary: "Product builds when growth needs more than SEO and a site.",
+    summary: "Mobile apps and custom software from $8,000.",
     detail:
-      "iOS, Android, and cross-platform MVPs plus custom web apps — with SEO and website in the same company when acquisition matters.",
-    forWhom: "Teams ready for product-led growth after search visibility is in place",
+      "iOS, Android, and cross-platform apps, plus custom web apps, portals, and business software.",
+    forWhom: "Businesses that need an app, a portal, or custom software",
     entry: "MVP from $8,000 · Growth apps from $15,000",
     project: "Petshiwu admin · Stevdan facility CMS · ask for MVP patterns",
     href: "/mobile-app-development",
@@ -59,11 +59,11 @@ export function HomeServices() {
         <MotionReveal className="max-w-2xl">
           <p className="ss-eyebrow">Services</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            SEO first. Supporting builds when you need them.
+            SEO, website development, and applications.
           </h2>
           <p className="mt-4 text-base text-[var(--ss-ink-soft)]">
-            SEO for New York and U.S. search. Websites and apps are available when the business
-            needs them.
+            Search programs for New York and U.S. businesses, websites from $1,000, and apps from
+            $8,000.
           </p>
         </MotionReveal>
 

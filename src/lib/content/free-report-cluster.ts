@@ -85,7 +85,7 @@ export const freeReportCluster = {
       d: "You already see the problems. On the call we translate them into a clear fix plan — website, SEO, or both.",
     },
     {
-      t: "Website fixes when the site is the bottleneck",
+      t: "Website development from $1,000",
       d: "Starter websites from $1,000, redesigns, and corporate builds that are structured for search from day one.",
     },
     {

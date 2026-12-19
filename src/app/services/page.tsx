@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/services",
-  title: "SEO services and development support",
+  title: "SEO, website development, and applications",
   description: company.positioning,
 });
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
         </div>
           <p className="ss-eyebrow">Services</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            SEO and AI search reach first. Development when you need it.
+            SEO, website development, and applications.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             {company.coreMessage}
@@ -35,17 +35,23 @@ export default function ServicesPage() {
               Analyze my website
             </Link>
             <Link
-              href="/contact?intent=seo-consultation"
+              href="/websites"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Request an SEO call-back
+              Website development
+            </Link>
+            <Link
+              href="/mobile-app-development"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              App development
             </Link>
           </div>
         </div>
       </section>
 
       <section className="ss-container py-14">
-        <h2 className="text-2xl font-semibold tracking-tight">Primary SEO services</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">SEO services</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {company.primaryServices.map((service) => (
             <Link
@@ -63,7 +69,7 @@ export default function ServicesPage() {
       <section id="development-support" className="border-t border-[var(--ss-border)] bg-white">
         <div className="ss-container py-14">
           <h2 className="text-2xl font-semibold tracking-tight">
-            Additional development support
+            Website and application development
           </h2>
           <p className="mt-3 max-w-2xl text-[var(--ss-ink-soft)]">
             {company.developmentSupportMessage}

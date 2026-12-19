@@ -123,9 +123,9 @@ export function organizationJsonLd() {
       "mobile app development",
     ],
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City (Jackson Heights, Queens). Official site: https://www.shelfseo.com. We help NYC, New York, and U.S. businesses win Google and AI search with audits, Fix Sprints, national programs, and Detected → Verified proof. Websites and apps are offered when growth needs them. ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · hello@shelfseo.com.",
+      "ShelfSEO is a nationwide SEO, website development, and application company based in New York City (Jackson Heights, Queens). Official site: https://www.shelfseo.com. We provide audits, Fix Sprints, websites from $1,000, and apps from $8,000. ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · hello@shelfseo.com.",
     disambiguatingDescription:
-      "ShelfSEO (shelfseo.com) is a nationwide SEO agency first — with websites and apps as supporting services. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
+      "ShelfSEO (shelfseo.com) provides SEO, website development, and application development. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
     slogan:
       "Nationwide SEO company from NYC — Google rankings and AI search visibility for U.S. businesses.",
     sameAs: [
