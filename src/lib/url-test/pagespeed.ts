@@ -110,7 +110,7 @@ export async function fetchPagespeedEvidence(
       headers: { Accept: "application/json" },
     });
     // A rejected key should not block a keyless retry. Shared quota may still fail.
-    if (!res.ok && key && (res.status === 400 || res.status === 403)) {
+    if (!res.ok && key && (res.status === 400 || res.status === 401 || res.status === 403)) {
       endpoint.searchParams.delete("key");
       res = await fetch(endpoint.toString(), {
         method: "GET",
