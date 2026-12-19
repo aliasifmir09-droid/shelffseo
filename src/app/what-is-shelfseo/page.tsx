@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 const faqs = [
   {
     q: "What is ShelfSEO?",
-    a: "ShelfSEO is an SEO agency based at 37-68 74th St, Jackson Heights, NY 11372. We help NYC and New York businesses win Google and AI search with audits, Fix Sprints, and Detected → Verified proof. Websites and apps are supporting services when growth needs them.",
+    a: "ShelfSEO is the brand of Shelf SEO Inc. The office is at 37-68 74th St, Jackson Heights, NY 11372. We help New York and U.S. businesses with audits, Fix Sprints, and ranking work. Websites and apps are supporting services when the business needs them.",
   },
   {
     q: "Is ShelfSEO the same as digital shelf optimization (DSO)?",
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Where is ShelfSEO located?",
-    a: "Headquarters: 37-68 74th St, Jackson Heights, NY 11372. Phone: (917) 460-5550. Email: hello@shelfseo.com. Primary market: New York City and New York State. Nationwide when clients expand.",
+    a: "Shelf SEO Inc operates from 37-68 74th St, Jackson Heights, NY 11372. Phone: (917) 460-5550. Email: hello@shelfseo.com. We serve New York City, New York State, and businesses across the United States.",
   },
   {
     q: "What does ShelfSEO sell?",
@@ -77,10 +77,10 @@ export default function WhatIsShelfSeoPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             <strong className="font-semibold text-white">ShelfSEO</strong> (one word,{" "}
-            <span className="font-mono text-sm text-white/80">shelfseo.com</span>) is an SEO agency
-            based in New York City. We help NYC and New York businesses beat local search
-            competition with audits, Fix Sprints, and Detected → Verified proof — then offer
-            websites and apps when growth needs them.
+            <span className="font-mono text-sm text-white/80">shelfseo.com</span>) is the brand of
+            Shelf SEO Inc, an SEO company based in New York City. We help New York and U.S.
+            businesses with audits, Fix Sprints, and ranking work, then offer websites and apps
+            when growth needs them.
           </p>
           <p className="mt-4 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
             HQ {companyContact.addressLine}
@@ -94,9 +94,8 @@ export default function WhatIsShelfSeoPage() {
           <h2 className="text-2xl font-semibold tracking-tight">Official definition</h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
             ShelfSEO is an SEO agency first: we improve organic search performance (Google and AI
-            answer surfaces) for NYC and New York businesses, then design websites and apps when
+            answer surfaces) for New York and U.S. businesses, then design websites and apps when
             the business needs them. Our operating loop is detect → prioritize → fix → verify.
-            National expansion comes after we win the New York market on proof.
           </p>
         </div>
 

@@ -3,20 +3,22 @@ export const legalPages = {
     slug: "about",
     title: "About ShelfSEO",
     description:
-      "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, websites, and digital growth.",
-    body: "ShelfSEO is a NYC-based SEO agency helping businesses across the United States improve Google rankings, organic traffic, websites, and digital growth. Local starter packages and corporate engagements are packaged separately. Headquarters: 37-68 74th St, Jackson Heights, NY 11372. Phone: (917) 460-5550.",
+      "Shelf SEO Inc operates ShelfSEO, an SEO company serving businesses in New York and across the United States.",
+    body: "Shelf SEO Inc operates the ShelfSEO website at shelfseo.com. ShelfSEO is an SEO company serving businesses in New York and across the United States. Local starter packages and corporate engagements are packaged separately. Office: 37-68 74th St, Jackson Heights, NY 11372. Phone: (917) 460-5550.",
   },
   "privacy": {
     slug: "privacy",
     title: "Privacy policy",
-    description: "ShelfSEO collects contact and project information you submit through forms, plus standard server logs needed to operate the website. We use this informatio...",
-    body: "ShelfSEO collects contact and project information you submit through forms, plus standard server logs needed to operate the website. We use this information to respond to inquiries, deliver services, and improve our site. We do not sell personal information. Contact hello@shelfseo.com for privacy requests.",
+    description:
+      "Shelf SEO Inc collects contact and project information submitted on shelfseo.com, plus standard server logs needed to operate the website.",
+    body: "Shelf SEO Inc collects contact and project information you submit through forms on shelfseo.com, plus standard server logs needed to operate the website. We use this information to respond to inquiries, deliver services, and improve our site. We do not sell personal information. Contact hello@shelfseo.com for privacy requests.",
   },
   "terms": {
     slug: "terms",
     title: "Terms of service",
-    description: "By using shelfseo.com you agree to use the site lawfully and understand that published content is informational. Service engagements are governed by a writ...",
-    body: "By using shelfseo.com you agree to use the site lawfully and understand that published content is informational. Service engagements are governed by a written proposal or service agreement. Website materials may change without notice.",
+    description:
+      "Shelf SEO Inc operates shelfseo.com. By using the site you agree to use it lawfully. Service engagements are governed by a written proposal or service agreement.",
+    body: "Shelf SEO Inc operates shelfseo.com. By using the site you agree to use it lawfully and understand that published content is informational. Service engagements are governed by a written proposal or service agreement. Website materials may change without notice.",
   },
   "cookies": {
     slug: "cookies",
@@ -43,7 +45,7 @@ export const legalPages = {
     slug: "data-processing",
     title: "Data processing policy",
     description: "When ShelfSEO processes customer or end-user data while delivering services, we act according to the written agreement and applicable instructions. We limi...",
-    body: "When ShelfSEO processes customer or end-user data while delivering services, we act according to the written agreement and applicable instructions. We limit access to personnel who need it for delivery and support.",
+    body: "When Shelf SEO Inc processes customer or end-user data while delivering services, we act according to the written agreement and applicable instructions. We limit access to personnel who need it for delivery and support.",
   },
   "refund": {
     slug: "refund",
@@ -61,18 +63,18 @@ export const legalPages = {
     slug: "service-agreement",
     title: "Service agreement",
     description:
-      "ShelfSEO project terms covering scope, payment, IP, confidentiality, SEO limitations, liability, and termination. Have counsel review before deposits at scale.",
+      "Shelf SEO Inc project terms covering scope, payment, IP, confidentiality, SEO limitations, liability, and termination. Have counsel review before deposits at scale.",
     body: [
-      "Projects begin only after written scope, commercial terms, and kickoff confirmation. ShelfSEO delivers against agreed milestones. Out-of-scope work follows the project change policy. Client approval is required before production deployment unless otherwise agreed in writing.",
-      "Intellectual property: Upon full payment, the client owns deliverables expressly created for the engagement, excluding ShelfSEO pre-existing tools, frameworks, templates, and third-party components. ShelfSEO retains the right to reuse non-confidential methods and generic patterns.",
-      "Client content: The client is responsible for providing accurate copy, images, credentials, legal disclosures, and product claims. ShelfSEO is not responsible for delayed delivery caused by missing client materials or approvals.",
+      "Shelf SEO Inc provides these services under the ShelfSEO brand. Projects begin only after written scope, commercial terms, and kickoff confirmation. Shelf SEO Inc delivers against agreed milestones. Out-of-scope work follows the project change policy. Client approval is required before production deployment unless otherwise agreed in writing.",
+      "Intellectual property: Upon full payment, the client owns deliverables expressly created for the engagement, excluding Shelf SEO Inc pre-existing tools, frameworks, templates, and third-party components. Shelf SEO Inc retains the right to reuse non-confidential methods and generic patterns.",
+      "Client content: The client is responsible for providing accurate copy, images, credentials, legal disclosures, and product claims. Shelf SEO Inc is not responsible for delayed delivery caused by missing client materials or approvals.",
       "Payment: Deposits and milestone invoices are due as stated in the proposal. Late payments may pause work. Hosting, domains, plugins, ads, stock assets, and third-party SaaS fees are client costs unless listed as included.",
       "Refunds and cancellation: Completed discovery, audits, and accepted milestones are generally non-refundable. If either party cancels, fees for work performed and non-recoverable costs remain due. See the refund policy for additional detail.",
       "Warranty and support: A limited warranty period for defects in delivered work is defined in the proposal (commonly 14–30 days after launch for website packages). Ongoing support requires a retainer or separate order.",
-      "Limitation of liability: ShelfSEO’s aggregate liability for an engagement is limited to fees paid for that engagement in the prior three months, except where prohibited by law. ShelfSEO is not liable for indirect, incidental, or consequential damages.",
+      "Limitation of liability: Shelf SEO Inc’s aggregate liability for an engagement is limited to fees paid for that engagement in the prior three months, except where prohibited by law. Shelf SEO Inc is not liable for indirect, incidental, or consequential damages.",
       "Confidentiality and data: Each party will protect confidential information disclosed for the project. Data processing and retention follow the privacy, data-processing, and data-retention policies unless a signed DPA says otherwise.",
-      "Portfolio permission: Unless the client opts out in writing, ShelfSEO may show anonymized process samples. Named logos, screenshots, and testimonials require separate written permission.",
-      "SEO and marketing results: Search rankings, traffic, leads, and revenue are influenced by competition, content, budgets, and third-party platforms. ShelfSEO does not guarantee specific rankings or ROI.",
+      "Portfolio permission: Unless the client opts out in writing, Shelf SEO Inc may show anonymized process samples. Named logos, screenshots, and testimonials require separate written permission.",
+      "SEO and marketing results: Search rankings, traffic, leads, and revenue are influenced by competition, content, budgets, and third-party platforms. Shelf SEO Inc does not guarantee specific rankings or ROI.",
       "Termination: Either party may terminate for material breach uncured within a written cure period stated in the proposal. Upon termination, client receives paid-for work product subject to IP terms.",
       "Governing law: Unless otherwise agreed, these terms are governed by the laws of the State of New York, without regard to conflict-of-law rules. Venue for disputes is New York County, New York.",
       "This page is an operational summary for transparency. For deposits at scale, use a signed proposal or MSA reviewed by a qualified professional. The Website Starter package links here as applicable terms.",

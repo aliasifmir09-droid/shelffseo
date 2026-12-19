@@ -43,7 +43,7 @@ export default function AboutPage() {
       <section className="ss-container max-w-3xl py-14">
         <h2 className="text-2xl font-semibold tracking-tight">Brand clarity</h2>
         <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
-          <strong className="text-[var(--ss-ink)]">ShelfSEO</strong> (one word) is the company at{" "}
+          <strong className="text-[var(--ss-ink)]">ShelfSEO</strong> is the brand of Shelf SEO Inc, at{" "}
           <a className="font-medium text-[var(--ss-blue)]" href="https://www.shelfseo.com">
             shelfseo.com
           </a>

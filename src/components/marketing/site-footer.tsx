@@ -112,7 +112,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10 bg-black/25">
         <div className="ss-container flex flex-col gap-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-white/45 lg:flex-row lg:items-center lg:justify-between">
-          <p>© 2026 ShelfSEO. All rights reserved.</p>
+          <p>© 2026 Shelf SEO Inc. All rights reserved.</p>
           <nav
             className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1"
             aria-label="Legal"

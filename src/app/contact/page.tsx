@@ -26,6 +26,7 @@ export default function ContactPage() {
     mainEntity: {
       "@type": "Organization",
       name: "ShelfSEO",
+      legalName: "Shelf SEO Inc",
       telephone: "+19174605550",
       email: companyContact.email,
       address: {

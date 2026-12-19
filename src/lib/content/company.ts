@@ -1,5 +1,6 @@
 export const company = {
   name: "ShelfSEO",
+  legalName: "Shelf SEO Inc",
   tagline: "NYC SEO agency — rankings for New York businesses first.",
   positioning:
     "ShelfSEO (shelfseo.com) is an SEO agency based in New York City — not digital shelf optimization. We help NYC and New York businesses win Google and AI search with audits, Fix Sprints, and Detected → Verified proof. Websites and apps come after SEO when the business needs them.",

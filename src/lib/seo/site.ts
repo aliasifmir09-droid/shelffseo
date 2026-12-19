@@ -57,9 +57,10 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_HOST}/#organization`,
     name: "ShelfSEO",
-    legalName: "ShelfSEO",
+    legalName: "Shelf SEO Inc",
     alternateName: [
       "Shelf SEO",
+      "Shelf SEO Inc",
       "ShelfSEO NYC",
       "ShelfSEO New York",
       "ShelfSEO.com",
