@@ -1,6 +1,7 @@
 import { updateOpsCase } from "@/lib/ops/cases";
 import type { OpsIssue } from "@/lib/ops/types";
-import { analyzeUrl, analyzeUrlDemo } from "@/lib/url-test/analyze";
+import { analyzeUrl } from "@/lib/url-test/analyze";
+import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
 
 function withProtocol(raw: string) {
   const trimmed = raw.trim();
@@ -18,7 +19,7 @@ export async function autoScanOpsCase(id: string, website: string) {
   try {
     result = await analyzeUrl(url);
   } catch {
-    result = analyzeUrlDemo(url);
+    result = await analyzeUrlLive(url);
   }
 
   const issues: OpsIssue[] = (result.issues || []).map((issue) => ({

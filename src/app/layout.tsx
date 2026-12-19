@@ -50,12 +50,21 @@ export const metadata: Metadata = {
     title: "ShelfSEO — SEO company for NYC, New York & nationwide",
     description:
       "SEO company in NYC helping businesses rank in New York City, across New York, and nationwide — websites, Google SEO, and AI search visibility.",
+    images: [
+      {
+        url: "/brand/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "ShelfSEO",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "ShelfSEO — SEO company for NYC, New York & nationwide",
     description:
       "SEO company in NYC helping businesses rank in New York City, across New York, and nationwide — websites, Google SEO, and AI search visibility.",
+    images: ["/brand/icon-512.png"],
   },
   icons: {
     icon: [

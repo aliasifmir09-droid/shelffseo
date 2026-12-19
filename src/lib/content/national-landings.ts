@@ -19,7 +19,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Nationwide SEO Company · National SEO Agency from NYC",
     headline: "Nationwide SEO company for brands competing across the United States",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help U.S. brands win organic search across markets with national keyword architecture, Fix Sprints, multi-location SEO, AI search reach, and Detected → Verified reporting — from Jackson Heights HQ.",
+      "ShelfSEO is a nationwide SEO company based in New York City. We help U.S. brands compete in organic search with national keyword architecture, Fix Sprints, multi-location SEO, and AI search visibility from Jackson Heights.",
     bullets: [
       "National keyword and topic architecture by market",
       "Technical SEO and Fix Sprints that ship",
@@ -591,9 +591,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/los-angeles",
     title: "Los Angeles SEO Company",
-    headline: "Los Angeles SEO from a nationwide SEO company based in NYC",
+    headline: "Los Angeles SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Los Angeles businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Los Angeles.",
+      "Los Angeles SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Los Angeles: Metro + neighborhood modifiers; high category competition and mobile conversion pressure. Typical fit: Healthcare, Entertainment-adjacent services, Home services, Ecommerce. We handle audits, technical fixes, and local pages for Los Angeles businesses.",
     bullets: [
       "Local and category SEO for Los Angeles",
       "Technical SEO and Fix Sprints that ship",
@@ -619,9 +619,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/chicago",
     title: "Chicago SEO Company",
-    headline: "Chicago SEO from a nationwide SEO company based in NYC",
+    headline: "Chicago SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Chicago businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Chicago.",
+      "Chicago SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Chicago: Neighborhood and suburb modifiers matter; Loop vs neighborhood intent splits. Typical fit: Law, Healthcare, B2B, Home services. We handle audits, technical fixes, and local pages for Chicago businesses.",
     bullets: [
       "Local and category SEO for Chicago",
       "Technical SEO and Fix Sprints that ship",
@@ -647,9 +647,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/houston",
     title: "Houston SEO Company",
-    headline: "Houston SEO from a nationwide SEO company based in NYC",
+    headline: "Houston SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Houston businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Houston.",
+      "Houston SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Houston: Large metro with strong service-area searches and multi-suburb coverage needs. Typical fit: Energy/B2B, Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Houston businesses.",
     bullets: [
       "Local and category SEO for Houston",
       "Technical SEO and Fix Sprints that ship",
@@ -675,9 +675,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/phoenix",
     title: "Phoenix SEO Company",
-    headline: "Phoenix SEO from a nationwide SEO company based in NYC",
+    headline: "Phoenix SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Phoenix businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Phoenix.",
+      "Phoenix SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Phoenix: Fast-growing metro with strong local services demand and seasonal search swings. Typical fit: Home services, Healthcare, Real estate, Local retail. We handle audits, technical fixes, and local pages for Phoenix businesses.",
     bullets: [
       "Local and category SEO for Phoenix",
       "Technical SEO and Fix Sprints that ship",
@@ -703,9 +703,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/philadelphia",
     title: "Philadelphia SEO Company",
-    headline: "Philadelphia SEO from a nationwide SEO company based in NYC",
+    headline: "Philadelphia SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Philadelphia businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Philadelphia.",
+      "Philadelphia SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Philadelphia: City + suburb intent; professional services and healthcare are competitive. Typical fit: Law, Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Philadelphia businesses.",
     bullets: [
       "Local and category SEO for Philadelphia",
       "Technical SEO and Fix Sprints that ship",
@@ -731,9 +731,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/san-antonio",
     title: "San Antonio SEO Company",
-    headline: "San Antonio SEO from a nationwide SEO company based in NYC",
+    headline: "San Antonio SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help San Antonio businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Antonio.",
+      "San Antonio SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Antonio: Local service and healthcare demand with bilingual opportunity scoped carefully. Typical fit: Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for San Antonio businesses.",
     bullets: [
       "Local and category SEO for San Antonio",
       "Technical SEO and Fix Sprints that ship",
@@ -759,9 +759,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/san-diego",
     title: "San Diego SEO Company",
-    headline: "San Diego SEO from a nationwide SEO company based in NYC",
+    headline: "San Diego SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help San Diego businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Diego.",
+      "San Diego SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Diego: Tourism + resident mix; coastal neighborhood modifiers matter. Typical fit: Healthcare, Hospitality-adjacent, Home services, Professional services. We handle audits, technical fixes, and local pages for San Diego businesses.",
     bullets: [
       "Local and category SEO for San Diego",
       "Technical SEO and Fix Sprints that ship",
@@ -787,9 +787,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/dallas",
     title: "Dallas SEO Company",
-    headline: "Dallas SEO from a nationwide SEO company based in NYC",
+    headline: "Dallas SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Dallas businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Dallas.",
+      "Dallas SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Dallas: DFW sprawl requires service-area architecture beyond a single city page. Typical fit: Healthcare, B2B, Home services, Professional services. We handle audits, technical fixes, and local pages for Dallas businesses.",
     bullets: [
       "Local and category SEO for Dallas",
       "Technical SEO and Fix Sprints that ship",
@@ -815,9 +815,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/san-jose",
     title: "San Jose SEO Company",
-    headline: "San Jose SEO from a nationwide SEO company based in NYC",
+    headline: "San Jose SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help San Jose businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Jose.",
+      "San Jose SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Jose: Tech-heavy market; SaaS and professional services compete on commercial intent. Typical fit: SaaS, Professional services, Healthcare, B2B. We handle audits, technical fixes, and local pages for San Jose businesses.",
     bullets: [
       "Local and category SEO for San Jose",
       "Technical SEO and Fix Sprints that ship",
@@ -843,9 +843,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/austin",
     title: "Austin SEO Company",
-    headline: "Austin SEO from a nationwide SEO company based in NYC",
+    headline: "Austin SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Austin businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Austin.",
+      "Austin SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Austin: Startup and local services mix; buyers expect modern mobile UX. Typical fit: SaaS/startups, Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Austin businesses.",
     bullets: [
       "Local and category SEO for Austin",
       "Technical SEO and Fix Sprints that ship",
@@ -871,9 +871,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/jacksonville",
     title: "Jacksonville SEO Company",
-    headline: "Jacksonville SEO from a nationwide SEO company based in NYC",
+    headline: "Jacksonville SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Jacksonville businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Jacksonville.",
+      "Jacksonville SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Jacksonville: Coastal metro with strong home services and healthcare local intent. Typical fit: Home services, Healthcare, Professional services. We handle audits, technical fixes, and local pages for Jacksonville businesses.",
     bullets: [
       "Local and category SEO for Jacksonville",
       "Technical SEO and Fix Sprints that ship",
@@ -899,9 +899,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/san-francisco",
     title: "San Francisco SEO Company",
-    headline: "San Francisco SEO from a nationwide SEO company based in NYC",
+    headline: "San Francisco SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help San Francisco businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for San Francisco.",
+      "San Francisco SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Francisco: High competition and sophisticated buyers; technical trust signals matter. Typical fit: SaaS, Professional services, Healthcare, B2B. We handle audits, technical fixes, and local pages for San Francisco businesses.",
     bullets: [
       "Local and category SEO for San Francisco",
       "Technical SEO and Fix Sprints that ship",
@@ -927,9 +927,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/columbus",
     title: "Columbus SEO Company",
-    headline: "Columbus SEO from a nationwide SEO company based in NYC",
+    headline: "Columbus SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Columbus businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Columbus.",
+      "Columbus SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Columbus: Midwest hub with healthcare, education-adjacent, and local services demand. Typical fit: Healthcare, Home services, B2B, Education-adjacent. We handle audits, technical fixes, and local pages for Columbus businesses.",
     bullets: [
       "Local and category SEO for Columbus",
       "Technical SEO and Fix Sprints that ship",
@@ -955,9 +955,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/indianapolis",
     title: "Indianapolis SEO Company",
-    headline: "Indianapolis SEO from a nationwide SEO company based in NYC",
+    headline: "Indianapolis SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Indianapolis businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Indianapolis.",
+      "Indianapolis SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Indianapolis: Local services and healthcare compete on city + suburb queries. Typical fit: Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Indianapolis businesses.",
     bullets: [
       "Local and category SEO for Indianapolis",
       "Technical SEO and Fix Sprints that ship",
@@ -983,9 +983,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/charlotte",
     title: "Charlotte SEO Company",
-    headline: "Charlotte SEO from a nationwide SEO company based in NYC",
+    headline: "Charlotte SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Charlotte businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Charlotte.",
+      "Charlotte SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Charlotte: Banking/professional services plus strong local contractor demand. Typical fit: Financial services, Home services, Healthcare, Professional services. We handle audits, technical fixes, and local pages for Charlotte businesses.",
     bullets: [
       "Local and category SEO for Charlotte",
       "Technical SEO and Fix Sprints that ship",
@@ -1011,9 +1011,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/seattle",
     title: "Seattle SEO Company",
-    headline: "Seattle SEO from a nationwide SEO company based in NYC",
+    headline: "Seattle SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Seattle businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Seattle.",
+      "Seattle SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Seattle: Tech + local services; content quality and technical SEO are differentiating. Typical fit: SaaS, Healthcare, Home services, B2B. We handle audits, technical fixes, and local pages for Seattle businesses.",
     bullets: [
       "Local and category SEO for Seattle",
       "Technical SEO and Fix Sprints that ship",
@@ -1039,9 +1039,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/denver",
     title: "Denver SEO Company",
-    headline: "Denver SEO from a nationwide SEO company based in NYC",
+    headline: "Denver SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Denver businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Denver.",
+      "Denver SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Denver: Front Range coverage often needs multi-city service pages. Typical fit: Home services, Healthcare, B2B, Outdoor/consumer brands. We handle audits, technical fixes, and local pages for Denver businesses.",
     bullets: [
       "Local and category SEO for Denver",
       "Technical SEO and Fix Sprints that ship",
@@ -1067,9 +1067,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/washington-dc",
     title: "Washington DC SEO Company",
-    headline: "Washington, D.C. SEO from a nationwide SEO company based in NYC",
+    headline: "Washington DC SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Washington, D.C. businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Washington, D.C..",
+      "Washington DC SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Washington, D.C.: Associations, professional services, and multi-state metro demand (DC/MD/VA). Typical fit: Associations, Professional services, Healthcare, B2B. We handle audits, technical fixes, and local pages for Washington DC businesses.",
     bullets: [
       "Local and category SEO for Washington, D.C.",
       "Technical SEO and Fix Sprints that ship",
@@ -1095,9 +1095,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/nashville",
     title: "Nashville SEO Company",
-    headline: "Nashville SEO from a nationwide SEO company based in NYC",
+    headline: "Nashville SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Nashville businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Nashville.",
+      "Nashville SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Nashville: Healthcare, hospitality-adjacent, and local services growth market. Typical fit: Healthcare, Hospitality-adjacent, Home services, Professional services. We handle audits, technical fixes, and local pages for Nashville businesses.",
     bullets: [
       "Local and category SEO for Nashville",
       "Technical SEO and Fix Sprints that ship",
@@ -1123,9 +1123,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/boston",
     title: "Boston SEO Company",
-    headline: "Boston SEO from a nationwide SEO company based in NYC",
+    headline: "Boston SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Boston businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Boston.",
+      "Boston SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Boston: Research-heavy buyers; healthcare and education-adjacent categories are competitive. Typical fit: Healthcare, SaaS, Professional services, Education-adjacent. We handle audits, technical fixes, and local pages for Boston businesses.",
     bullets: [
       "Local and category SEO for Boston",
       "Technical SEO and Fix Sprints that ship",
@@ -1151,9 +1151,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/miami",
     title: "Miami SEO Company",
-    headline: "Miami SEO from a nationwide SEO company based in NYC",
+    headline: "Miami SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Miami businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Miami.",
+      "Miami SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Miami: Resident + visitor intent mix; mobile speed and trust signals are critical. Typical fit: Healthcare, Real estate, Professional services, Hospitality-adjacent. We handle audits, technical fixes, and local pages for Miami businesses.",
     bullets: [
       "Local and category SEO for Miami",
       "Technical SEO and Fix Sprints that ship",
@@ -1179,9 +1179,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/atlanta",
     title: "Atlanta SEO Company",
-    headline: "Atlanta SEO from a nationwide SEO company based in NYC",
+    headline: "Atlanta SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Atlanta businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Atlanta.",
+      "Atlanta SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Atlanta: Large metro with strong multi-county service-area needs. Typical fit: Healthcare, Law, Home services, Professional services. We handle audits, technical fixes, and local pages for Atlanta businesses.",
     bullets: [
       "Local and category SEO for Atlanta",
       "Technical SEO and Fix Sprints that ship",
@@ -1207,9 +1207,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/minneapolis",
     title: "Minneapolis SEO Company",
-    headline: "Minneapolis SEO from a nationwide SEO company based in NYC",
+    headline: "Minneapolis SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Minneapolis businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Minneapolis.",
+      "Minneapolis SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Minneapolis: Twin Cities coverage often needs Minneapolis + St. Paul architecture. Typical fit: Healthcare, B2B, Home services, Professional services. We handle audits, technical fixes, and local pages for Minneapolis businesses.",
     bullets: [
       "Local and category SEO for Minneapolis",
       "Technical SEO and Fix Sprints that ship",
@@ -1235,9 +1235,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/detroit",
     title: "Detroit SEO Company",
-    headline: "Detroit SEO from a nationwide SEO company based in NYC",
+    headline: "Detroit SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Detroit businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Detroit.",
+      "Detroit SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Detroit: Metro + suburb intent; automotive-adjacent B2B and local services mix. Typical fit: Professional services, Healthcare, B2B, Home services. We handle audits, technical fixes, and local pages for Detroit businesses.",
     bullets: [
       "Local and category SEO for Detroit",
       "Technical SEO and Fix Sprints that ship",
@@ -1263,9 +1263,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/tampa",
     title: "Tampa SEO Company",
-    headline: "Tampa SEO from a nationwide SEO company based in NYC",
+    headline: "Tampa SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Tampa businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Tampa.",
+      "Tampa SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Tampa: Tampa Bay coverage often needs Tampa + St. Pete service pages. Typical fit: Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Tampa businesses.",
     bullets: [
       "Local and category SEO for Tampa",
       "Technical SEO and Fix Sprints that ship",
@@ -1291,9 +1291,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/orlando",
     title: "Orlando SEO Company",
-    headline: "Orlando SEO from a nationwide SEO company based in NYC",
+    headline: "Orlando SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Orlando businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Orlando.",
+      "Orlando SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Orlando: Tourism + resident demand; local services and healthcare compete heavily. Typical fit: Healthcare, Home services, Hospitality-adjacent, Professional services. We handle audits, technical fixes, and local pages for Orlando businesses.",
     bullets: [
       "Local and category SEO for Orlando",
       "Technical SEO and Fix Sprints that ship",
@@ -1319,9 +1319,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo/las-vegas",
     title: "Las Vegas SEO Company",
-    headline: "Las Vegas SEO from a nationwide SEO company based in NYC",
+    headline: "Las Vegas SEO for local businesses and nearby search",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help Las Vegas businesses win Google and AI search with audits, Fix Sprints, local pages, and Detected → Verified proof — remote national delivery with local market understanding for Las Vegas.",
+      "Las Vegas SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Las Vegas: Hospitality-adjacent plus strong local services; mobile CTAs matter. Typical fit: Healthcare, Home services, Hospitality-adjacent, Professional services. We handle audits, technical fixes, and local pages for Las Vegas businesses.",
     bullets: [
       "Local and category SEO for Las Vegas",
       "Technical SEO and Fix Sprints that ship",

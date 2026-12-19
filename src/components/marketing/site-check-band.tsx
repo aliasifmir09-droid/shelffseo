@@ -25,7 +25,6 @@ const delivers = [
 export function SiteCheckBand({
   id = "free-site-check",
   compact = false,
-  toolCount = 98,
 }: {
   id?: string;
   compact?: boolean;
@@ -74,7 +73,7 @@ export function SiteCheckBand({
           <div className="ss-dual-pills flex flex-wrap items-center gap-2">
             <span className="ss-dual-pill ss-dual-pill-seo">{freeReportSlogans.chip}</span>
             <span className="font-mono text-[10px] text-white/35">×</span>
-            <span className="ss-dual-pill ss-dual-pill-ai">{toolCount} systems</span>
+            <span className="ss-dual-pill ss-dual-pill-ai">Live page check</span>
           </div>
           <p className="ss-scan-live inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#86EFAC]">
             <i aria-hidden /> Scanner online · NYC → Nationwide

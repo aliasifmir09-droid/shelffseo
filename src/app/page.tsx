@@ -335,8 +335,8 @@ export default function HomePage() {
               Numbers that explain the business.
             </h2>
             <p className="mt-4 max-w-xl text-base text-white/55">
-              Customer ranking lifts appear only when verified. Sample report figures elsewhere are
-              labeled fictional sample data.
+              Prices and delivery times below are the published offers. Ranking results are reported
+              only from a client’s own Search Console after the work is live.
             </p>
           </MotionReveal>
           <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">

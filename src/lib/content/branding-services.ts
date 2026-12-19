@@ -15,8 +15,8 @@ export const brandingServices: ServiceItem[] = [
       "Export package",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach logo design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Logo design?", a: "Distinctive logos that work across web, app, and print. The work includes Concepts, Final marks, and Export package." },
+      { q: "Who is Logo design for, and how long does it take?", a: "New and refreshing brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const brandingServices: ServiceItem[] = [
       "Asset kit",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach brand identity?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Brand identity?", a: "Full identity systems beyond a single logo mark. The work includes Identity system, Usage rules, and Asset kit." },
+      { q: "Who is Brand identity for, and how long does it take?", a: "Companies defining their brand. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const brandingServices: ServiceItem[] = [
       "Examples",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach visual systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Visual systems?", a: "Color, type, and layout systems for consistent execution. The work includes Tokens, Components, and Examples." },
+      { q: "Who is Visual systems for, and how long does it take?", a: "Growing brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const brandingServices: ServiceItem[] = [
       "Template starters",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach brand guidelines?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Brand guidelines?", a: "Practical guidelines teams can actually follow. The work includes Guideline doc, Do/don't examples, and Template starters." },
+      { q: "Who is Brand guidelines for, and how long does it take?", a: "Multi-team organizations. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const brandingServices: ServiceItem[] = [
       "Handoff",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ui design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for UI design?", a: "Interface design for websites and products. The work includes UI screens, Component states, and Handoff." },
+      { q: "Who is UI design for, and how long does it take?", a: "Product and marketing teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const brandingServices: ServiceItem[] = [
       "Usability notes",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ux design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for UX design?", a: "Research-informed flows that reduce friction. The work includes Flows, Wireframes, and Usability notes." },
+      { q: "Who is UX design for, and how long does it take?", a: "Teams improving conversion or usability. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -123,8 +123,8 @@ export const brandingServices: ServiceItem[] = [
       "UI system",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach product design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Product design?", a: "End-to-end product design from problem to polished UI. The work includes Discovery, Prototype, and UI system." },
+      { q: "Who is Product design for, and how long does it take?", a: "SaaS and app teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -141,8 +141,8 @@ export const brandingServices: ServiceItem[] = [
       "Docs",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach design systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Design systems?", a: "Reusable design systems for scale. The work includes Foundations, Components, and Docs." },
+      { q: "Who is Design systems for, and how long does it take?", a: "Teams shipping many surfaces. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const brandingServices: ServiceItem[] = [
       "Export",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach pitch decks?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Pitch decks?", a: "Investor and sales decks with clear narrative. The work includes Story structure, Designed slides, and Export." },
+      { q: "Who is Pitch decks for, and how long does it take?", a: "Founders and sales leaders. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -177,8 +177,8 @@ export const brandingServices: ServiceItem[] = [
       "Source files",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach marketing graphics?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Marketing graphics?", a: "Campaign and website graphics that match brand standards. The work includes Asset set, Variants, and Source files." },
+      { q: "Who is Marketing graphics for, and how long does it take?", a: "Marketing teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -195,8 +195,8 @@ export const brandingServices: ServiceItem[] = [
       "Brand rules",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach social media design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Social media design?", a: "Templates and branded social creative systems. The work includes Template kit, Launch set, and Brand rules." },
+      { q: "Who is Social media design for, and how long does it take?", a: "Social-led brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const brandingServices: ServiceItem[] = [
       "Editable file",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach presentation design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Presentation design?", a: "Executive presentations that stay on-brand. The work includes Slide system, Key deck, and Editable file." },
+      { q: "Who is Presentation design for, and how long does it take?", a: "Leaders and consultants. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -231,8 +231,8 @@ export const brandingServices: ServiceItem[] = [
       "Dev-ready specs",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach landing page design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Landing page design?", a: "High-clarity landing page design for campaigns. The work includes Layout design, Variant options, and Dev-ready specs." },
+      { q: "Who is Landing page design for, and how long does it take?", a: "Growth teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const brandingServices: ServiceItem[] = [
       "States",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach dashboard design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Dashboard design?", a: "Readable operational and analytics dashboard design. The work includes Information hierarchy, UI kit, and States." },
+      { q: "Who is Dashboard design for, and how long does it take?", a: "Product and ops teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -267,8 +267,8 @@ export const brandingServices: ServiceItem[] = [
       "Prototype",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach mobile app design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Mobile app design?", a: "Mobile UI/UX for iOS and Android experiences. The work includes App flows, UI screens, and Prototype." },
+      { q: "Who is Mobile app design for, and how long does it take?", a: "App teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

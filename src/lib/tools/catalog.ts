@@ -599,7 +599,7 @@ export const tools: ShelfSeoTool[] = [
     name: "Brand Monitoring",
     suiteEquivalent: "Brand Monitoring / Mentions",
     category: "geo",
-    summary: "Brand and product mentions across web and AI answers (sample until live).",
+    summary: "Brand and product mentions across the web and AI answers.",
     dataforseo: ["content_analysis/search", "serp/google/organic/live"],
     codeHook: "Turn positive mention themes into grounded FAQ/spec copy.",
   },
@@ -732,7 +732,7 @@ export const tools: ShelfSeoTool[] = [
     suiteEquivalent: "Prompt Tracking / Position Tracking AI",
     category: "geo",
     summary:
-      "Daily visibility for custom prompts on Google AI Overviews, AI Mode, and ChatGPT (sample until live).",
+      "Daily visibility for custom prompts on Google AI Overviews, AI Mode, and ChatGPT.",
     dataforseo: ["serp/google/organic/live", "ai_optimization"],
     codeHook: "Re-run Agent Readiness + schema diffs when a tracked prompt drops citations.",
   },
@@ -845,7 +845,7 @@ export const tools: ShelfSeoTool[] = [
     summary:
       "Google Shopping / Merchant feed readiness: Offer schema, GTIN gaps, availability grounding.",
     dataforseo: ["on_page/instant_pages", "merchant/google/products/spec"],
-    codeHook: "Bind Offer price/availability to live catalog — TODO missing GTINs.",
+    codeHook: "Bind Offer price and availability to the live catalog. Leave GTIN blank when it is unknown.",
   },
   {
     slug: "gsc-insights",
@@ -853,7 +853,7 @@ export const tools: ShelfSeoTool[] = [
     suiteEquivalent: "Organic Traffic Insights / GSC-style",
     category: "tracking",
     summary:
-      "Query × page opportunity shape (sample until GSC OAuth) for US Google Search performance.",
+      "Query and page opportunities from Google Search Console, once that account is connected.",
     dataforseo: ["dataforseo_labs/google/ranked_keywords"],
     codeHook: "Patch titles/meta on queries with impressions but weak CTR.",
   },
@@ -924,7 +924,7 @@ export const tools: ShelfSeoTool[] = [
       "Bulk-rewrite thin SKU titles/descriptions into multi-constraint buyer language AI shoppers match — then export Shopify CSV / code diff.",
     dataforseo: ["content_analysis/summary", "dataforseo_labs/google/keyword_ideas"],
     codeHook:
-      "Rewrite only from live product props (material, fit, use-case); leave TODOs for missing attributes.",
+      "Rewrite only from live product details. Leave a missing attribute blank instead of guessing it.",
   },
   {
     slug: "llms-txt-generator",
@@ -1008,7 +1008,7 @@ export const tools: ShelfSeoTool[] = [
       "Combine GPTBot / ClaudeBot / PerplexityBot crawl tracking with GA4 + Shopify order webhooks to prove revenue after ShelfSEO fixes.",
     dataforseo: ["traffic_analytics/similarweb/desktop_and_mobile"],
     codeHook:
-      "Surface crawl → citation → order attribution; TODO real GA4/Shopify webhook binding.",
+      "Connect crawl findings to Search Console and store orders only after those accounts are connected.",
   },
 
   // —— Landscape close: AI visibility platforms 12+ engines, funnel-visibility tools, AI narrative tools, local listing monitors ——
@@ -1032,7 +1032,7 @@ export const tools: ShelfSeoTool[] = [
       "Map prompts into Discovery → Comparison → Ready-to-Buy; flag every Brand A vs B trap where AI picks a rival; ship comparison table / spec-block diffs.",
     dataforseo: ["ai_optimization", "serp/google/organic/live", "dataforseo_labs/google/keyword_ideas"],
     codeHook:
-      "Generate props-safe comparison tables only from live catalog facts — TODO missing specs.",
+      "Build comparison tables only from live catalog facts. Leave a missing spec blank.",
   },
   {
     slug: "information-gain-enricher",
@@ -1043,7 +1043,7 @@ export const tools: ShelfSeoTool[] = [
       "Compare your PDP/category page to top pages cited by Google AI and ChatGPT; highlight missing unique specs and output a ready-to-merge HTML/Liquid diff.",
     dataforseo: ["content_analysis/summary", "serp/google/organic/live", "on_page/instant_pages"],
     codeHook:
-      "Merge only enrichments backed by catalog props; leave lab tests / proprietary claims as TODO.",
+      "Add only facts backed by the catalog. Leave lab tests and unverified claims out.",
   },
   {
     slug: "local-ai-grid",
@@ -1076,7 +1076,7 @@ export const tools: ShelfSeoTool[] = [
       "Agency logo/domain branding plus automated weekly digest of new AI citations, code diffs shipped, and attributed traffic/orders — sample preview until email binding.",
     dataforseo: ["content_analysis/search", "dataforseo_labs/google/domain_rank_overview"],
     codeHook:
-      "Preview white-label HTML digest; TODO bind agency logo + outbound email after secrets.",
+      "Preview a white-label digest. Agency logo and outbound email wait until those accounts are connected.",
   },
 ];
 

@@ -15,8 +15,8 @@ export const softwareServices: ServiceItem[] = [
       "Cloud deploy",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach custom web applications?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Custom web applications?", a: "Browser-based applications tailored to your workflows. The work includes Product discovery, Full-stack build, and Cloud deploy." },
+      { q: "Who is Custom web applications for, and how long does it take?", a: "Companies outgrowing spreadsheets and point tools. Typical timeline: 2\u20136 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const softwareServices: ServiceItem[] = [
       "Admin console",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach saas applications?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for SaaS applications?", a: "Multi-tenant SaaS foundations with billing and admin. The work includes MVP architecture, Auth & billing, and Admin console." },
+      { q: "Who is SaaS applications for, and how long does it take?", a: "Founders building software products. Typical timeline: 2\u20136 weeks. Price: Starting at $25,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const softwareServices: ServiceItem[] = [
       "Permissions",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach internal business tools?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Internal business tools?", a: "Internal apps that replace brittle manual processes. The work includes Workflow mapping, Tool build, and Permissions." },
+      { q: "Who is Internal business tools for, and how long does it take?", a: "Ops and finance teams. Typical timeline: 2\u20136 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const softwareServices: ServiceItem[] = [
       "Integrations",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach crm systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for CRM systems?", a: "CRM tailored to your pipeline instead of forcing a generic mold. The work includes Pipeline model, CRM UI, and Integrations." },
+      { q: "Who is CRM systems for, and how long does it take?", a: "Sales-led organizations. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const softwareServices: ServiceItem[] = [
       "Access control",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach dashboards?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Dashboards?", a: "Executive and ops dashboards with clear metrics. The work includes Metric model, Dashboard UI, and Access control." },
+      { q: "Who is Dashboards for, and how long does it take?", a: "Leaders needing visibility. Typical timeline: 2\u20136 weeks. Price: Starting at $8,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const softwareServices: ServiceItem[] = [
       "Audit logs",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach admin panels?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Admin panels?", a: "Back-office panels for content, users, and operations. The work includes Admin IA, CRUD workflows, and Audit logs." },
+      { q: "Who is Admin panels for, and how long does it take?", a: "Teams managing complex products. Typical timeline: 2\u20136 weeks. Price: Starting at $8,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -123,8 +123,8 @@ export const softwareServices: ServiceItem[] = [
       "Notifications",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach customer portals?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Customer portals?", a: "Secure portals for documents, tickets, and account data. The work includes Portal auth, Document flows, and Notifications." },
+      { q: "Who is Customer portals for, and how long does it take?", a: "B2B companies with client accounts. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -141,8 +141,8 @@ export const softwareServices: ServiceItem[] = [
       "Staff tools",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach booking systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Booking systems?", a: "Scheduling systems for appointments and resources. The work includes Calendar engine, Customer booking, and Staff tools." },
+      { q: "Who is Booking systems for, and how long does it take?", a: "Service businesses. Typical timeline: 2\u20136 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const softwareServices: ServiceItem[] = [
       "Reporting",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach workflow systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Workflow systems?", a: "Approval and task workflows across teams. The work includes Workflow design, Notifications, and Reporting." },
+      { q: "Who is Workflow systems for, and how long does it take?", a: "Operations-heavy companies. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -177,8 +177,8 @@ export const softwareServices: ServiceItem[] = [
       "Integrations",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach inventory systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Inventory systems?", a: "Inventory tracking with locations and adjustments. The work includes Inventory model, Adjustment UX, and Integrations." },
+      { q: "Who is Inventory systems for, and how long does it take?", a: "Retail and warehouse teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -195,8 +195,8 @@ export const softwareServices: ServiceItem[] = [
       "Stripe wiring",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach billing systems?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Billing systems?", a: "Invoicing, subscriptions, and payment state machines. The work includes Billing rules, Invoice UX, and Stripe wiring." },
+      { q: "Who is Billing systems for, and how long does it take?", a: "Companies with complex billing. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const softwareServices: ServiceItem[] = [
       "Trust tools",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach marketplace platforms?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Marketplace platforms?", a: "Platform foundations for buyers and sellers. The work includes Two-sided architecture, Payments plan, and Trust tools." },
+      { q: "Who is Marketplace platforms for, and how long does it take?", a: "Marketplace operators. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -231,8 +231,8 @@ export const softwareServices: ServiceItem[] = [
       "Docs",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach api development?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for API development?", a: "Well-documented APIs for products and partners. The work includes API design, Auth, and Docs." },
+      { q: "Who is API development for, and how long does it take?", a: "Teams exposing or consuming services. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const softwareServices: ServiceItem[] = [
       "Monitoring",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach third-party integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Third-party integrations?", a: "Connect CRM, payments, shipping, and marketing tools. The work includes Integration map, Implementation, and Monitoring." },
+      { q: "Who is Third-party integrations for, and how long does it take?", a: "Companies with fragmented stacks. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -267,8 +267,8 @@ export const softwareServices: ServiceItem[] = [
       "Performance tuning",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach database development?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Database development?", a: "Schema design, migrations, and query performance. The work includes Schema design, Migrations, and Performance tuning." },
+      { q: "Who is Database development for, and how long does it take?", a: "Products with growing data needs. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -285,8 +285,8 @@ export const softwareServices: ServiceItem[] = [
       "Observability basics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach cloud deployment?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Cloud deployment?", a: "Reliable deploy pipelines on modern cloud infrastructure. The work includes CI/CD, Environments, and Observability basics." },
+      { q: "Who is Cloud deployment for, and how long does it take?", a: "Teams shipping production software. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -303,8 +303,8 @@ export const softwareServices: ServiceItem[] = [
       "Hardening",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach authentication?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Authentication?", a: "Secure sign-in, SSO-ready patterns, and session handling. The work includes Auth design, Implementation, and Hardening." },
+      { q: "Who is Authentication for, and how long does it take?", a: "Apps with user accounts. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -321,8 +321,8 @@ export const softwareServices: ServiceItem[] = [
       "Secure SDLC guidance",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach security?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Security?", a: "Application security practices and remediation support. The work includes Threat review, Fixes, and Secure SDLC guidance." },
+      { q: "Who is Security for, and how long does it take?", a: "Teams preparing for growth or audits. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -339,8 +339,8 @@ export const softwareServices: ServiceItem[] = [
       "Re-benchmark",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach performance optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Performance optimization?", a: "Backend and frontend performance for production systems. The work includes Profiling, Optimizations, and Re-benchmark." },
+      { q: "Who is Performance optimization for, and how long does it take?", a: "Products hitting scale friction. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -357,8 +357,8 @@ export const softwareServices: ServiceItem[] = [
       "Data migration",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach legacy system modernization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Legacy system modernization?", a: "Replace or wrap legacy systems without big-bang risk. The work includes Modernization plan, Incremental rebuild, and Data migration." },
+      { q: "Who is Legacy system modernization for, and how long does it take?", a: "Companies stuck on aging software. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -375,8 +375,8 @@ export const softwareServices: ServiceItem[] = [
       "Launch metrics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach mvp development?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for MVP development?", a: "Focused MVPs that test a real buyer workflow. The work includes Scope lock, Build, and Launch metrics." },
+      { q: "Who is MVP development for, and how long does it take?", a: "Early-stage founders. Typical timeline: 2\u20136 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -393,8 +393,8 @@ export const softwareServices: ServiceItem[] = [
       "Build estimate",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach prototype development?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Prototype development?", a: "Clickable or technical prototypes for fundraising and validation. The work includes Prototype, User tests, and Build estimate." },
+      { q: "Who is Prototype development for, and how long does it take?", a: "Teams validating before full build. Typical timeline: 2\u20136 weeks. Price: Starting at $5,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -411,8 +411,8 @@ export const softwareServices: ServiceItem[] = [
       "Support model",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach enterprise software?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Enterprise software?", a: "Larger programs with governance, roles, and integration depth. The work includes Program plan, Phased delivery, and Support model." },
+      { q: "Who is Enterprise software for, and how long does it take?", a: "Enterprises and multi-team orgs. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

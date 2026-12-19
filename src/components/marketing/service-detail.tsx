@@ -49,7 +49,7 @@ export function ServiceDetail({
       />
       <PageHero
         eyebrow={collectionLabel}
-        title={service.name}
+        title={service.title.replace(/\s+[—-]\s+ShelfSEO$/, "").trim() || service.name}
         description={service.description}
         showBuildCue
         primaryCta={{

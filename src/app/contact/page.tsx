@@ -118,9 +118,8 @@ export default function ContactPage() {
                 </Link>
               </p>
               <p className="text-[var(--ss-ink-soft)]">
-                Google Business Profile and social pages are launching soon. Until then, the fastest
-                path is the free report or this call-back form — then we show Detected → Verified
-                proof on your site.
+                Call (917) 460-5550, run a free SEO report, or use this call-back form. The office is
+                at 37-68 74th St, Jackson Heights, NY 11372.
               </p>
             </div>
           </div>

@@ -20,10 +20,10 @@ const bootLines = [
 ];
 
 const glassCards = [
-  { tab: "SEO", label: "Organic visibility", value: 72, bar: 78, note: "SAMPLE" },
-  { tab: "AI", label: "Answer mentions", value: 12, bar: 48, note: "SAMPLE" },
-  { tab: "LOCAL", label: "Local pack coverage", value: 64, bar: 70, note: "SAMPLE" },
-  { tab: "FIX", label: "Verified SEO fixes", value: 18, bar: 62, note: "SAMPLE" },
+  { tab: "HQ", label: "Office", value: "Queens", note: "Jackson Heights" },
+  { tab: "START", label: "First step", value: "Free report", note: "Live page check" },
+  { tab: "FIX", label: "Repair sprint", value: "From $500", note: "Published price" },
+  { tab: "WEB", label: "Website starter", value: "From $1,000", note: "Published price" },
 ];
 
 const hudTicker = [
@@ -37,11 +37,11 @@ const hudTicker = [
 
 const seoAiChips = [
   { label: "Nationwide systems", side: "left", top: "22%" },
-  { label: "More qualified leads", side: "right", top: "28%" },
+  { label: "Jackson Heights HQ", side: "right", top: "28%" },
   { label: "Google + AI search", side: "left", top: "52%" },
   { label: "Verified live fixes", side: "right", top: "58%" },
-  { label: "Top-tier tech stack", side: "left", top: "72%" },
-  { label: "Measurable results", side: "right", top: "76%" },
+  { label: "Free SEO report", side: "left", top: "72%" },
+  { label: "Published offers", side: "right", top: "76%" },
 ];
 
 const liveSites = [
@@ -95,7 +95,6 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
   const [bootIndex, setBootIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [counts, setCounts] = useState(glassCards.map(() => 0));
   const [tickerIndex, setTickerIndex] = useState(0);
   const [clock, setClock] = useState("--:--:--");
 
@@ -173,24 +172,6 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     const timer = window.setTimeout(() => start(), delay);
     return () => window.clearTimeout(timer);
   }, [phase, reducedMotion, start]);
-
-  // Count-up metrics when agent goes live
-  useEffect(() => {
-    if (phase !== "live") return;
-    if (reducedMotion) {
-      setCounts(glassCards.map((card) => card.value));
-      return;
-    }
-    const started = Date.now();
-    const duration = 1100;
-    const tick = window.setInterval(() => {
-      const t = Math.min(1, (Date.now() - started) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setCounts(glassCards.map((card) => Math.round(card.value * eased)));
-      if (t >= 1) window.clearInterval(tick);
-    }, 24);
-    return () => window.clearInterval(tick);
-  }, [phase, reducedMotion]);
 
   useEffect(() => {
     if (phase !== "live" || reducedMotion) return;
@@ -331,7 +312,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             Nationwide SEO company from NYC
           </p>
           <p className="mt-4 hidden font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:block">
-            SEO agency first · NYC proof · Nationwide U.S. scale
+            SEO for New York and U.S. businesses
           </p>
           <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
             <span className="sm:hidden">
@@ -382,7 +363,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             ))}
           </div>
           <p className="mx-auto mt-4 hidden max-w-xl font-mono text-[11px] uppercase tracking-[0.14em] text-white/40 sm:block">
-            SEO first · NYC proof · Nationwide scale · Detect → fix → verify
+            Audit · Fix · Recheck
           </p>
         </div>
 
@@ -445,16 +426,9 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                   <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">
                     {card.label}
                   </p>
-                  <p className="ss-obs-card-value mt-2 font-mono text-3xl font-semibold tracking-tight text-white">
-                    {counts[index]}
+                  <p className="ss-obs-card-value mt-2 text-lg font-semibold tracking-tight text-white">
+                    {card.value}
                   </p>
-                  <div className="ss-obs-mini-bar mt-2">
-                    <span
-                      style={{
-                        width: `${Math.round((counts[index] / card.value) * card.bar)}%`,
-                      }}
-                    />
-                  </div>
                   <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.14em] text-[#22C55E]/90">
                     {card.note}
                   </p>
@@ -575,7 +549,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             </button>
           ) : phase === "live" ? (
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
-              Fictional sample metrics · Live project frames · Click a desktop to open the real site
+              Live project frames · Click a desktop to open the real site
             </p>
           ) : null}
 
@@ -604,7 +578,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
       <div className="ss-obs-hud-desktop pointer-events-none absolute inset-x-0 bottom-3 z-20 hidden justify-between px-4 font-mono text-[9px] uppercase tracking-[0.14em] text-white/25 sm:px-6 md:flex">
         <span>SS / VISIBILITY-OBSERVATORY</span>
-        <span>SAMPLE DATA LABELED · REAL SITES LIVE</span>
+        <span>JACKSON HEIGHTS · NEW YORK</span>
       </div>
     </section>
   );

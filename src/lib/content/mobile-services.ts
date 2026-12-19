@@ -15,8 +15,8 @@ export const mobileServices: ServiceItem[] = [
       "App Store submission",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach iphone apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for iPhone apps?", a: "Native-quality iOS apps with App Store submission support. The work includes iOS build, TestFlight QA, and App Store submission." },
+      { q: "Who is iPhone apps for, and how long does it take?", a: "Businesses targeting iPhone users. Typical timeline: 8\u201320 weeks. Price: Starting at $8,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const mobileServices: ServiceItem[] = [
       "Play submission",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach android apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Android apps?", a: "Android apps with Play Console readiness and device QA. The work includes Android build, Device QA, and Play submission." },
+      { q: "Who is Android apps for, and how long does it take?", a: "Businesses targeting Android users. Typical timeline: 8\u201320 weeks. Price: Starting at $8,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const mobileServices: ServiceItem[] = [
       "Release pipeline",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach cross-platform apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Cross-platform apps?", a: "Shared codebase apps that ship to iOS and Android efficiently. The work includes Shared architecture, Dual-store builds, and Release pipeline." },
+      { q: "Who is Cross-platform apps for, and how long does it take?", a: "Teams needing both stores faster. Typical timeline: 10\u201322 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const mobileServices: ServiceItem[] = [
       "Store releases",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach react native apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for React Native apps?", a: "React Native products with native modules where needed. The work includes RN app build, API wiring, and Store releases." },
+      { q: "Who is React Native apps for, and how long does it take?", a: "Teams standardized on JS/TS. Typical timeline: 10\u201322 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const mobileServices: ServiceItem[] = [
       "Store releases",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach flutter apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Flutter apps?", a: "Flutter apps for polished multi-platform UI. The work includes Flutter build, Design system, and Store releases." },
+      { q: "Who is Flutter apps for, and how long does it take?", a: "Teams preferring Flutter. Typical timeline: 10\u201322 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const mobileServices: ServiceItem[] = [
       "Analytics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach customer apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Customer apps?", a: "Branded apps for loyalty, orders, content, and support. The work includes Customer journeys, Push & accounts, and Analytics." },
+      { q: "Who is Customer apps for, and how long does it take?", a: "Consumer brands. Typical timeline: 12\u201324 weeks. Price: Starting at $12,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -123,8 +123,8 @@ export const mobileServices: ServiceItem[] = [
       "Admin calendar",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach booking apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Booking apps?", a: "Appointment booking, reminders, and staff calendars. The work includes Booking flows, Notifications, and Admin calendar." },
+      { q: "Who is Booking apps for, and how long does it take?", a: "Clinics, salons, services. Typical timeline: 10\u201320 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -141,8 +141,8 @@ export const mobileServices: ServiceItem[] = [
       "Ops dashboard",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach delivery apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Delivery apps?", a: "Order, dispatch, and tracking experiences for delivery businesses. The work includes Customer + driver flows, Maps tracking, and Ops dashboard." },
+      { q: "Who is Delivery apps for, and how long does it take?", a: "Local delivery operators. Typical timeline: 12\u201324 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const mobileServices: ServiceItem[] = [
       "Trust & safety basics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach marketplace apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Marketplace apps?", a: "Two-sided mobile marketplaces with listings and messaging. The work includes Role-based apps, Payments plan, and Trust & safety basics." },
+      { q: "Who is Marketplace apps for, and how long does it take?", a: "Marketplace startups. Typical timeline: 14\u201328 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -177,8 +177,8 @@ export const mobileServices: ServiceItem[] = [
       "Push campaigns",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ecommerce apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Ecommerce apps?", a: "Mobile shopping apps connected to existing catalogs and checkout. The work includes Catalog UX, Cart/checkout, and Push campaigns." },
+      { q: "Who is Ecommerce apps for, and how long does it take?", a: "Retail brands. Typical timeline: 12\u201324 weeks. Price: Starting at $12,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -195,8 +195,8 @@ export const mobileServices: ServiceItem[] = [
       "Progress tracking",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach fitness apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Fitness apps?", a: "Workouts, progress, and membership experiences. The work includes Program UX, Subscriptions, and Progress tracking." },
+      { q: "Who is Fitness apps for, and how long does it take?", a: "Fitness brands. Typical timeline: 12\u201324 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const mobileServices: ServiceItem[] = [
       "Admin tools",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach healthcare apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Healthcare apps?", a: "Careful UX for scheduling and patient communication with compliance guidance. The work includes Care journeys, Secure auth, and Admin tools." },
+      { q: "Who is Healthcare apps for, and how long does it take?", a: "Clinics and health startups. Typical timeline: 14\u201328 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -231,8 +231,8 @@ export const mobileServices: ServiceItem[] = [
       "Payments",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach education apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Education apps?", a: "Courses, lessons, and learner progress experiences. The work includes Curriculum UX, Progress, and Payments." },
+      { q: "Who is Education apps for, and how long does it take?", a: "Education companies. Typical timeline: 12\u201324 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const mobileServices: ServiceItem[] = [
       "Audit-friendly logs",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach finance apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Finance apps?", a: "Money-related UX with strong security and clarity. The work includes Secure auth, Transaction UX, and Audit-friendly logs." },
+      { q: "Who is Finance apps for, and how long does it take?", a: "Fintech and finance teams. Typical timeline: 14\u201328 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -267,8 +267,8 @@ export const mobileServices: ServiceItem[] = [
       "Agent tools",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach real estate apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Real estate apps?", a: "Listings, inquiries, and agent tools on mobile. The work includes Listing search, Lead routing, and Agent tools." },
+      { q: "Who is Real estate apps for, and how long does it take?", a: "Brokerages and proptech. Typical timeline: 12\u201324 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -285,8 +285,8 @@ export const mobileServices: ServiceItem[] = [
       "Realtime messaging",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach social apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Social apps?", a: "Feeds, profiles, and messaging foundations. The work includes Social graph basics, Moderation plan, and Realtime messaging." },
+      { q: "Who is Social apps for, and how long does it take?", a: "Social startups. Typical timeline: 16\u201330 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -303,8 +303,8 @@ export const mobileServices: ServiceItem[] = [
       "Billing",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach membership apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Membership apps?", a: "Member access, perks, and renewals. The work includes Member auth, Perks UX, and Billing." },
+      { q: "Who is Membership apps for, and how long does it take?", a: "Clubs and membership brands. Typical timeline: 10\u201320 weeks. Price: Starting at $10,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -321,8 +321,8 @@ export const mobileServices: ServiceItem[] = [
       "Admin console",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach internal business apps?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Internal business apps?", a: "Mobile tools for field teams and operations. The work includes Role-based access, Offline-friendly UX, and Admin console." },
+      { q: "Who is Internal business apps for, and how long does it take?", a: "Companies with field workflows. Typical timeline: 8\u201320 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

@@ -68,9 +68,8 @@ export function FreeReportSeoBody({
           What the free website SEO {isChecker ? "checker" : "report"} covers
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-          Powered by ShelfSEO’s {count}-tool SEO toolkit and live SEO API when
-          connected. You get a free full report — not a teaser that hides
-          problems.
+          The free report reads the public page and lists the problems it finds.
+          Speed numbers appear only when Google PageSpeed returns a live result.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {freeReportCluster.checks.map((item) => (

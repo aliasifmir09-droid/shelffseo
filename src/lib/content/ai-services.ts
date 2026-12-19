@@ -15,8 +15,8 @@ export const aiServices: ServiceItem[] = [
       "Handoff to humans",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai chatbot development?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI chatbot development?", a: "On-brand chatbots grounded in your approved content. The work includes Bot design, Knowledge grounding, and Handoff to humans." },
+      { q: "Who is AI chatbot development for, and how long does it take?", a: "Support and sales teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const aiServices: ServiceItem[] = [
       "Escalation paths",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai customer support?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI customer support?", a: "Support assistants that deflect repetitive tickets carefully. The work includes Intent map, Guardrails, and Escalation paths." },
+      { q: "Who is AI customer support for, and how long does it take?", a: "Support orgs with high volume. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const aiServices: ServiceItem[] = [
       "Relevance tuning",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai website search?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI website search?", a: "Semantic search across docs and site content. The work includes Index setup, Search UX, and Relevance tuning." },
+      { q: "Who is AI website search for, and how long does it take?", a: "Content-heavy sites. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const aiServices: ServiceItem[] = [
       "CMS hooks",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai content workflows?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI content workflows?", a: "Assisted drafting workflows with human editorial control. The work includes Workflow design, Review gates, and CMS hooks." },
+      { q: "Who is AI content workflows for, and how long does it take?", a: "Marketing teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const aiServices: ServiceItem[] = [
       "Export integrations",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai document processing?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI document processing?", a: "Extract and classify information from documents. The work includes Pipeline design, Validation UX, and Export integrations." },
+      { q: "Who is AI document processing for, and how long does it take?", a: "Ops teams handling paperwork. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const aiServices: ServiceItem[] = [
       "Human review",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai lead qualification?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI lead qualification?", a: "Qualify inbound leads with structured questions and scoring. The work includes Qualification script, CRM sync, and Human review." },
+      { q: "Who is AI lead qualification for, and how long does it take?", a: "Sales teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -123,8 +123,8 @@ export const aiServices: ServiceItem[] = [
       "CRM notes",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai sales assistants?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI sales assistants?", a: "Assistants that prepare replies and next steps for reps. The work includes Playbook grounding, Assistant UX, and CRM notes." },
+      { q: "Who is AI sales assistants for, and how long does it take?", a: "Sales organizations. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -141,8 +141,8 @@ export const aiServices: ServiceItem[] = [
       "Monitoring",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai workflow automation?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI workflow automation?", a: "Automate repetitive multi-step work with oversight. The work includes Process map, Automations, and Monitoring." },
+      { q: "Who is AI workflow automation for, and how long does it take?", a: "Ops teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const aiServices: ServiceItem[] = [
       "Review flow",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai reporting?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI reporting?", a: "Narrative summaries of dashboards for busy stakeholders. The work includes Report templates, Data connections, and Review flow." },
+      { q: "Who is AI reporting for, and how long does it take?", a: "Leaders and analysts. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -177,8 +177,8 @@ export const aiServices: ServiceItem[] = [
       "Approval policy",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai agents?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI agents?", a: "Task-oriented agents with tool access and approval gates. The work includes Agent scope, Tooling, and Approval policy." },
+      { q: "Who is AI agents for, and how long does it take?", a: "Teams ready for assisted automation. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -195,8 +195,8 @@ export const aiServices: ServiceItem[] = [
       "Eval checks",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI integrations?", a: "Connect AI models to your CRM, CMS, and internal tools. The work includes Integration design, Secrets handling, and Eval checks." },
+      { q: "Who is AI integrations for, and how long does it take?", a: "Companies adopting AI safely. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const aiServices: ServiceItem[] = [
       "Citation UX",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach retrieval-augmented generation?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Retrieval-augmented generation?", a: "RAG systems that answer from your documents with citations. The work includes Corpus prep, RAG pipeline, and Citation UX." },
+      { q: "Who is Retrieval-augmented generation for, and how long does it take?", a: "Knowledge-heavy organizations. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -231,8 +231,8 @@ export const aiServices: ServiceItem[] = [
       "Feedback loop",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach knowledge-base assistants?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Knowledge-base assistants?", a: "Internal assistants for policies, SOPs, and product knowledge. The work includes KB ingest, Access control, and Feedback loop." },
+      { q: "Who is Knowledge-base assistants for, and how long does it take?", a: "Internal teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const aiServices: ServiceItem[] = [
       "Usage monitoring",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach openai integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for OpenAI integrations?", a: "Practical OpenAI integrations with logging and cost controls. The work includes API integration, Prompt/eval setup, and Usage monitoring." },
+      { q: "Who is OpenAI integrations for, and how long does it take?", a: "Product teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -267,8 +267,8 @@ export const aiServices: ServiceItem[] = [
       "Production hardening",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach internal ai tools?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Internal AI tools?", a: "Custom internal AI tools for your exact workflows. The work includes Discovery, Prototype, and Production hardening." },
+      { q: "Who is Internal AI tools for, and how long does it take?", a: "Companies with unique processes. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -285,8 +285,8 @@ export const aiServices: ServiceItem[] = [
       "Measurement",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai seo?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI SEO?", a: "Use AI carefully for research and drafts while humans approve publishable SEO work. The work includes Assisted workflows, Editorial gates, and Measurement." },
+      { q: "Who is AI SEO for, and how long does it take?", a: "SEO and content teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -321,8 +321,8 @@ export const aiServices: ServiceItem[] = [
       "Accuracy review",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach chatgpt visibility?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for ChatGPT visibility?", a: "Structured brand and product information for assistant retrieval accuracy. The work includes Fact grounding, Feed/FAQ prep, and Accuracy review." },
+      { q: "Who is ChatGPT visibility for, and how long does it take?", a: "Ecommerce and SaaS brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -339,8 +339,8 @@ export const aiServices: ServiceItem[] = [
       "Re-scan",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai overview visibility?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI Overview visibility?", a: "Content structure and entity clarity for AI Overview eligibility. The work includes Entity audit, Answer blocks, and Re-scan." },
+      { q: "Who is AI Overview visibility for, and how long does it take?", a: "Publishers and commercial sites. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -357,8 +357,8 @@ export const aiServices: ServiceItem[] = [
       "PDP clarity",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai product discovery?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI product discovery?", a: "Help products be understood by AI shopping and recommendation contexts. The work includes Attribute completeness, Feed readiness, and PDP clarity." },
+      { q: "Who is AI product discovery for, and how long does it take?", a: "Ecommerce brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -375,8 +375,8 @@ export const aiServices: ServiceItem[] = [
       "Re-scan report",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ai shopping readiness?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for AI shopping readiness?", a: "Storefront readiness for AI shopping experiences: schema, feeds, and accurate offers. The work includes Readiness audit, Fix plan, and Re-scan report." },
+      { q: "Who is AI shopping readiness for, and how long does it take?", a: "Online retailers. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

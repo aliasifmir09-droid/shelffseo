@@ -15,8 +15,8 @@ export const websiteServices: ServiceItem[] = [
       "Responsive specs",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach website design?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Website design?", a: "Visual and UX design for sites that feel premium, load quickly, and convert. The work includes Design system, Key page designs, and Responsive specs." },
+      { q: "Who is Website design for, and how long does it take?", a: "Brands launching or refreshing their presence. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 
@@ -34,8 +34,8 @@ export const websiteServices: ServiceItem[] = [
       "Local SEO basics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach business websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Business websites?", a: "Clear service websites for established companies that need credibility and leads. The work includes Service IA, Lead forms, and Local SEO basics." },
+      { q: "Who is Business websites for, and how long does it take?", a: "SMBs and mid-market firms. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -52,8 +52,8 @@ export const websiteServices: ServiceItem[] = [
       "Accessibility pass",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach corporate websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Corporate websites?", a: "Multi-section corporate sites with governance-friendly templates and brand systems. The work includes Component library, CMS structure, and Accessibility pass." },
+      { q: "Who is Corporate websites for, and how long does it take?", a: "Larger organizations. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -70,8 +70,8 @@ export const websiteServices: ServiceItem[] = [
       "Analytics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach startup websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Startup websites?", a: "Fast launch sites for fundraising, waitlists, and early customer acquisition. The work includes Positioning pages, Waitlist/lead capture, and Analytics." },
+      { q: "Who is Startup websites for, and how long does it take?", a: "Early-stage startups. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -88,8 +88,8 @@ export const websiteServices: ServiceItem[] = [
       "Speed optimization",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach landing pages?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Landing pages?", a: "Focused campaign pages built for a single conversion goal. The work includes Message hierarchy, Form UX, and Speed optimization." },
+      { q: "Who is Landing pages for, and how long does it take?", a: "Paid and lifecycle campaigns. Typical timeline: 2\u20136 weeks. Price: Starting at $750. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -106,8 +106,8 @@ export const websiteServices: ServiceItem[] = [
       "Thank-you flows",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach lead-generation websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Lead-generation websites?", a: "Multi-offer sites designed around audits, demos, bookings, and sales follow-up. The work includes Offer mapping, CRM-ready forms, and Thank-you flows." },
+      { q: "Who is Lead-generation websites for, and how long does it take?", a: "Service businesses. Typical timeline: 2\u20136 weeks. Price: Starting at $2,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -124,8 +124,8 @@ export const websiteServices: ServiceItem[] = [
       "Mobile CTA bar",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach service business websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Service business websites?", a: "Local service sites with clear offers, proof areas, and call/book CTAs. The work includes Service pages, GBP alignment, and Mobile CTA bar." },
+      { q: "Who is Service business websites for, and how long does it take?", a: "Home services and professional services. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -142,8 +142,8 @@ export const websiteServices: ServiceItem[] = [
       "Local SEO pages",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach restaurant websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Restaurant websites?", a: "Menus, locations, reservations, and mobile-first discovery for restaurants. The work includes Menu UX, Reservation path, and Local SEO pages." },
+      { q: "Who is Restaurant websites for, and how long does it take?", a: "Restaurants and hospitality groups. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -160,8 +160,8 @@ export const websiteServices: ServiceItem[] = [
       "IDX-ready structure",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach real estate websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Real estate websites?", a: "Listing-friendly sites for agents, brokerages, and property firms. The work includes Listing templates, Lead capture, and IDX-ready structure." },
+      { q: "Who is Real estate websites for, and how long does it take?", a: "Real estate teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -178,8 +178,8 @@ export const websiteServices: ServiceItem[] = [
       "Content structure",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach law firm websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Law firm websites?", a: "Practice-area sites with trust, compliance-minded claims, and intake forms. The work includes Practice pages, Intake forms, and Content structure." },
+      { q: "Who is Law firm websites for, and how long does it take?", a: "Law firms. Typical timeline: 2\u20136 weeks. Price: Starting at $2,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -196,8 +196,8 @@ export const websiteServices: ServiceItem[] = [
       "HIPAA-aware forms guidance",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach medical and dental websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Medical and dental websites?", a: "Clinic sites focused on appointments, services, and local search visibility. The work includes Service pages, Booking CTA, and HIPAA-aware forms guidance." },
+      { q: "Who is Medical and dental websites for, and how long does it take?", a: "Medical and dental practices. Typical timeline: 2\u20136 weeks. Price: Starting at $2,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -214,8 +214,8 @@ export const websiteServices: ServiceItem[] = [
       "Local pages",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach contractor websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Contractor websites?", a: "Project galleries, service areas, and estimate request flows for contractors. The work includes Gallery UX, Estimate forms, and Local pages." },
+      { q: "Who is Contractor websites for, and how long does it take?", a: "Trade contractors. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -232,8 +232,8 @@ export const websiteServices: ServiceItem[] = [
       "Case-style layouts",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach professional service websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Professional service websites?", a: "Consultants, accountants, and advisors who need authority and booked consultations. The work includes Service architecture, Booking CTA, and Case-style layouts." },
+      { q: "Who is Professional service websites for, and how long does it take?", a: "Professional services firms. Typical timeline: 2\u20136 weeks. Price: Starting at $1,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -250,8 +250,8 @@ export const websiteServices: ServiceItem[] = [
       "SEO templates",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ecommerce websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Ecommerce websites?", a: "Commerce-ready storefronts with product UX and conversion fundamentals. The work includes Catalog UX, Checkout path, and SEO templates." },
+      { q: "Who is Ecommerce websites for, and how long does it take?", a: "Retail brands. Typical timeline: 2\u20136 weeks. Price: Starting at $3,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -268,8 +268,8 @@ export const websiteServices: ServiceItem[] = [
       "Launch checklist",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach shopify websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Shopify websites?", a: "Custom Shopify themes and storefronts with reviewable theme changes. The work includes Theme build, App stack guidance, and Launch checklist." },
+      { q: "Who is Shopify websites for, and how long does it take?", a: "Shopify merchants. Typical timeline: 2\u20136 weeks. Price: Starting at $3,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -286,8 +286,8 @@ export const websiteServices: ServiceItem[] = [
       "Security basics",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach wordpress websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for WordPress websites?", a: "WordPress builds with clean editor experience and performance hygiene. The work includes Theme/block build, Plugin baseline, and Security basics." },
+      { q: "Who is WordPress websites for, and how long does it take?", a: "Teams preferring WordPress. Typical timeline: 2\u20136 weeks. Price: Starting at $2,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -304,8 +304,8 @@ export const websiteServices: ServiceItem[] = [
       "Editor training",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach webflow websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Webflow websites?", a: "Marketing sites in Webflow with CMS collections and designer handoff clarity. The work includes Webflow build, CMS setup, and Editor training." },
+      { q: "Who is Webflow websites for, and how long does it take?", a: "Marketing teams using Webflow. Typical timeline: 2\u20136 weeks. Price: Starting at $2,500. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -322,8 +322,8 @@ export const websiteServices: ServiceItem[] = [
       "Deploy pipeline",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach headless websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Headless websites?", a: "Headless frontends for brands that need speed, flexibility, and modern stacks. The work includes Frontend architecture, CMS/API wiring, and Deploy pipeline." },
+      { q: "Who is Headless websites for, and how long does it take?", a: "Product-led teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -340,8 +340,8 @@ export const websiteServices: ServiceItem[] = [
       "Member dashboard",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach membership websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Membership websites?", a: "Member login, gated content, and subscription billing experiences. The work includes Auth & gating, Billing hooks, and Member dashboard." },
+      { q: "Who is Membership websites for, and how long does it take?", a: "Communities and paid content brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -358,8 +358,8 @@ export const websiteServices: ServiceItem[] = [
       "Confirmation flows",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach booking websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Booking websites?", a: "Appointment and reservation flows that reduce phone tag. The work includes Booking UX, Calendar integration, and Confirmation flows." },
+      { q: "Who is Booking websites for, and how long does it take?", a: "Clinics, salons, and services. Typical timeline: 2\u20136 weeks. Price: Starting at $2,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -376,8 +376,8 @@ export const websiteServices: ServiceItem[] = [
       "Admin tools",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach directory websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Directory websites?", a: "Searchable directories with profiles, filters, and claim/edit workflows. The work includes Directory IA, Search/filter UX, and Admin tools." },
+      { q: "Who is Directory websites for, and how long does it take?", a: "Marketplace and association sites. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -394,8 +394,8 @@ export const websiteServices: ServiceItem[] = [
       "Payments plan",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach marketplace websites?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Marketplace websites?", a: "Two-sided marketplace foundations with listings, messaging, and payments readiness. The work includes Role-based UX, Listing flows, and Payments plan." },
+      { q: "Who is Marketplace websites for, and how long does it take?", a: "Marketplace founders. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -412,8 +412,8 @@ export const websiteServices: ServiceItem[] = [
       "Document/order views",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach customer portals?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Customer portals?", a: "Logged-in experiences for orders, documents, support, and account management. The work includes Portal IA, Auth, and Document/order views." },
+      { q: "Who is Customer portals for, and how long does it take?", a: "Companies with repeat customers. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -430,8 +430,8 @@ export const websiteServices: ServiceItem[] = [
       "Role permissions",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach dashboard applications?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Dashboard applications?", a: "Operational dashboards for metrics, workflows, and team collaboration. The work includes Data model, Dashboard UI, and Role permissions." },
+      { q: "Who is Dashboard applications for, and how long does it take?", a: "Ops and product teams. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -448,8 +448,8 @@ export const websiteServices: ServiceItem[] = [
       "Re-measure",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach website speed optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Website speed optimization?", a: "Template-level performance work for LCP, JS weight, and media delivery. The work includes Perf audit, Template fixes, and Re-measure." },
+      { q: "Who is Website speed optimization for, and how long does it take?", a: "Sites losing conversions to slow loads. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -466,8 +466,8 @@ export const websiteServices: ServiceItem[] = [
       "Retest",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach website accessibility?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Website accessibility?", a: "Practical accessibility improvements toward WCAG-minded experiences. The work includes A11y audit, Remediation, and Retest." },
+      { q: "Who is Website accessibility for, and how long does it take?", a: "Organizations with compliance needs. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -484,8 +484,8 @@ export const websiteServices: ServiceItem[] = [
       "Monitoring",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach website security?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Website security?", a: "Hardening, updates, and secure form/handling practices for public sites. The work includes Security baseline, Update plan, and Monitoring." },
+      { q: "Who is Website security for, and how long does it take?", a: "Business sites handling leads or accounts. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -502,8 +502,8 @@ export const websiteServices: ServiceItem[] = [
       "Monthly summary",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach website maintenance?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Website maintenance?", a: "Monthly care plans for updates, content, backups, and small improvements. The work includes Updates & backups, Content edits, and Monthly summary." },
+      { q: "Who is Website maintenance for, and how long does it take?", a: "Companies without in-house web ops. Typical timeline: 2\u20136 weeks. Price: Starting at $150\u2013$1,000/mo. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

@@ -30,11 +30,20 @@ export function pageMetadata({
       url,
       siteName: "ShelfSEO",
       type: "website" as const,
+      images: [
+        {
+          url: absoluteUrl("/brand/icon-512.png"),
+          width: 512,
+          height: 512,
+          alt: "ShelfSEO",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image" as const,
       title,
       description,
+      images: [absoluteUrl("/brand/icon-512.png")],
     },
     robots: noIndex
       ? { index: false, follow: false }

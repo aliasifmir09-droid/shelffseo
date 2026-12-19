@@ -15,8 +15,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Monthly summary",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach website maintenance?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Website maintenance?", a: "Updates, small changes, and uptime-minded care for business sites. The work includes Updates, Content edits, and Monthly summary." },
+      { q: "Who is Website maintenance for, and how long does it take?", a: "Companies without full-time web staff. Typical timeline: Monthly. Price: Starting at $150\u2013$1,000/mo. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Reporting",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach seo maintenance?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for SEO maintenance?", a: "Ongoing SEO monitoring and improvements after launch sprints. The work includes Monitoring, Fixes, and Reporting." },
+      { q: "Who is SEO maintenance for, and how long does it take?", a: "Sites that need continuous SEO care. Typical timeline: Monthly. Price: Starting at $750\u2013$2,500+/mo. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Incident guidance",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach security updates?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Security updates?", a: "Patching and hardening cadence for public digital properties. The work includes Patch plan, Review, and Incident guidance." },
+      { q: "Who is Security updates for, and how long does it take?", a: "Business sites and apps. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Uptime checks",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach hosting support?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Hosting support?", a: "Hosting guidance, environment help, and deploy support. The work includes Environment care, Deploy help, and Uptime checks." },
+      { q: "Who is Hosting support for, and how long does it take?", a: "Teams needing reliable hosting ops. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Documentation",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach backup management?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Backup management?", a: "Backup routines and restore drills for critical sites and apps. The work includes Backup setup, Restore test, and Documentation." },
+      { q: "Who is Backup management for, and how long does it take?", a: "Companies protecting business data. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Fix list",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach speed monitoring?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Speed monitoring?", a: "Ongoing performance monitoring with fix recommendations. The work includes Monitoring, Alerts, and Fix list." },
+      { q: "Who is Speed monitoring for, and how long does it take?", a: "Conversion-sensitive sites. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -123,8 +123,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Monthly review",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach analytics monitoring?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Analytics monitoring?", a: "Tracking health checks so decisions use trustworthy data. The work includes Tracking QA, Anomaly notes, and Monthly review." },
+      { q: "Who is Analytics monitoring for, and how long does it take?", a: "Growth and leadership teams. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -141,8 +141,8 @@ export const maintenanceServices: ServiceItem[] = [
       "QA",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach content updates?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Content updates?", a: "Scheduled content and page updates executed by ShelfSEO. The work includes Update queue, Publishing, and QA." },
+      { q: "Who is Content updates for, and how long does it take?", a: "Marketing teams needing production help. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Results notes",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach conversion optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Conversion optimization?", a: "Monthly CRO improvements on priority funnels. The work includes Hypothesis backlog, Implemented changes, and Results notes." },
+      { q: "Who is Conversion optimization for, and how long does it take?", a: "Sites with steady traffic. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -177,8 +177,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Next actions",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach monthly reporting?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Monthly reporting?", a: "Clear monthly reports for SEO, web, and product work. The work includes KPI report, Narrative, and Next actions." },
+      { q: "Who is Monthly reporting for, and how long does it take?", a: "Stakeholders needing visibility. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -195,8 +195,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Store updates",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach app maintenance?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for App maintenance?", a: "Store updates, OS compatibility, and bugfix releases. The work includes Release care, Bug fixes, and Store updates." },
+      { q: "Who is App maintenance for, and how long does it take?", a: "Companies with live mobile apps. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Small enhancements",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach software support?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Software support?", a: "Support retainers for custom software in production. The work includes Support SLA, Bug triage, and Small enhancements." },
+      { q: "Who is Software support for, and how long does it take?", a: "Teams running ShelfSEO-built software. Typical timeline: Monthly. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -231,8 +231,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Release",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach feature development?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Feature development?", a: "Roadmapped feature development after MVP launch. The work includes Scope tickets, Build, and Release." },
+      { q: "Who is Feature development for, and how long does it take?", a: "Product teams iterating. Typical timeline: Ongoing. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const maintenanceServices: ServiceItem[] = [
       "Postmortem notes",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach emergency fixes?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Emergency fixes?", a: "Priority response for critical site or app outages and breakages. The work includes Triage, Hotfix, and Postmortem notes." },
+      { q: "Who is Emergency fixes for, and how long does it take?", a: "Businesses needing a safety net. Typical timeline: As needed. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

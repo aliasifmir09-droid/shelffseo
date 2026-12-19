@@ -15,8 +15,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Launch QA",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach shopify stores?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Shopify stores?", a: "New Shopify storefronts with product UX, payments, and launch readiness. The work includes Theme storefront, Checkout setup, and Launch QA." },
+      { q: "Who is Shopify stores for, and how long does it take?", a: "Brands launching on Shopify. Typical timeline: 2\u20136 weeks. Price: Starting at $3,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -33,8 +33,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Ops integrations",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach shopify plus?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Shopify Plus?", a: "Plus-oriented architecture for higher volume and more complex operations. The work includes Plus theme architecture, Checkout extensibility plan, and Ops integrations." },
+      { q: "Who is Shopify Plus for, and how long does it take?", a: "Scaling Shopify brands. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Performance baseline",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach woocommerce?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for WooCommerce?", a: "WordPress commerce builds with catalog, payments, and shipping foundations. The work includes Store build, Payment/shipping, and Performance baseline." },
+      { q: "Who is WooCommerce for, and how long does it take?", a: "Merchants preferring WordPress. Typical timeline: 2\u20136 weeks. Price: Starting at $3,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -69,8 +69,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Migration SEO",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ecommerce redesign?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Ecommerce redesign?", a: "Store redesign focused on finding products faster and converting more checkouts. The work includes UX audit, Template redesign, and Migration SEO." },
+      { q: "Who is Ecommerce redesign for, and how long does it take?", a: "Stores with outdated UX. Typical timeline: 2\u20136 weeks. Price: Starting at $5,000. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -87,8 +87,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Schema coverage",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach product page optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Product page optimization?", a: "PDP clarity, media, trust, and schema improvements that lift add-to-cart. The work includes PDP template fixes, Trust modules, and Schema coverage." },
+      { q: "Who is Product page optimization for, and how long does it take?", a: "Catalogs with traffic but weak PDP conversion. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -105,8 +105,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Indexation rules",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach collection page optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Collection page optimization?", a: "Collection merchandising, filters, and SEO-safe faceting. The work includes Collection UX, Filter guidance, and Indexation rules." },
+      { q: "Who is Collection page optimization for, and how long does it take?", a: "Stores with large catalogs. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -123,8 +123,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Validation",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach product schema?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Product schema?", a: "Offer/Product structured data for rich results and shopping eligibility. The work includes Schema audit, Implementation, and Validation." },
+      { q: "Who is Product schema for, and how long does it take?", a: "Stores missing valid product markup. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -141,8 +141,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Feed checklist",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach merchant center setup?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Merchant Center setup?", a: "Merchant Center readiness, diagnostics triage, and feed alignment. The work includes Account setup guidance, Diagnostic triage, and Feed checklist." },
+      { q: "Who is Merchant Center setup for, and how long does it take?", a: "Brands advertising or listing products. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -159,8 +159,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Monitoring plan",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach product feed optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Product feed optimization?", a: "Title, attribute, and availability hygiene for shopping feeds. The work includes Feed audit, Attribute fixes, and Monitoring plan." },
+      { q: "Who is Product feed optimization for, and how long does it take?", a: "Merchants with feed disapprovals. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -177,8 +177,8 @@ export const ecommerceServices: ServiceItem[] = [
       "A/B-ready changes",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach checkout optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Checkout optimization?", a: "Reduce friction in cart and checkout without risky dark patterns. The work includes Checkout review, Friction fixes, and A/B-ready changes." },
+      { q: "Who is Checkout optimization for, and how long does it take?", a: "Stores with high abandonment. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -195,8 +195,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Implemented tests",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach ecommerce conversion rate optimization?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Ecommerce conversion rate optimization?", a: "Experiment-minded CRO across PLP, PDP, cart, and checkout. The work includes Funnel metrics, Hypothesis backlog, and Implemented tests." },
+      { q: "Who is Ecommerce conversion rate optimization for, and how long does it take?", a: "Growth teams optimizing revenue per visitor. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -213,8 +213,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Account portal",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach subscription stores?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Subscription stores?", a: "Subscription UX, billing messaging, and retention-minded account flows. The work includes Subscription UX, Billing copy, and Account portal." },
+      { q: "Who is Subscription stores for, and how long does it take?", a: "Brands selling subscriptions. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -231,8 +231,8 @@ export const ecommerceServices: ServiceItem[] = [
       "QA checklist",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach marketplace integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Marketplace integrations?", a: "Connect storefront inventory and orders with marketplace channels. The work includes Integration plan, Sync rules, and QA checklist." },
+      { q: "Who is Marketplace integrations for, and how long does it take?", a: "Multi-channel retailers. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -249,8 +249,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Exception alerts",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach inventory integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Inventory integrations?", a: "Inventory sync patterns that prevent oversells and stale availability. The work includes Inventory map, Sync design, and Exception alerts." },
+      { q: "Who is Inventory integrations for, and how long does it take?", a: "Ops-heavy merchants. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -267,8 +267,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Failure handling",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach payment integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Payment integrations?", a: "Payment provider setup and checkout payment UX. The work includes Provider setup, Checkout QA, and Failure handling." },
+      { q: "Who is Payment integrations for, and how long does it take?", a: "Stores adding or changing processors. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -285,8 +285,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Carrier wiring",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach shipping integrations?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Shipping integrations?", a: "Rates, labels, and delivery promises that match operations. The work includes Rate setup, Promise messaging, and Carrier wiring." },
+      { q: "Who is Shipping integrations for, and how long does it take?", a: "Merchants with complex shipping. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
   {
@@ -303,8 +303,8 @@ export const ecommerceServices: ServiceItem[] = [
       "Self-serve flows",
     ],
     faqs: [
-      { q: "How does ShelfSEO approach customer account portals?", a: "We start with discovery, define a fixed scope, then execute with human approval before anything goes live." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "What does ShelfSEO deliver for Customer account portals?", a: "Order history, returns entry, and self-serve account experiences. The work includes Account IA, Order views, and Self-serve flows." },
+      { q: "Who is Customer account portals for, and how long does it take?", a: "Stores reducing support load. Typical timeline: 2\u20136 weeks. Price: Custom quote. ShelfSEO is based in Jackson Heights, New York, and works with businesses in New York and across the United States." },
     ],
   },
 ];

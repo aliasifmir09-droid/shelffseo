@@ -48,5 +48,5 @@ export function presenceSameAs(): string[] {
 
 export const presenceLaunchNote =
   presenceSameAs().length === 0
-    ? "Google Business Profile and social profiles launching soon — run a free SEO report or request a call-back meanwhile."
+    ? "Call (917) 460-5550 or request a call-back. ShelfSEO is at 37-68 74th St, Jackson Heights, NY 11372."
     : "Find ShelfSEO on Google and social — then run a free SEO report or call for a Fix Sprint.";

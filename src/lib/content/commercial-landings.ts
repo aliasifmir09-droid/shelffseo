@@ -91,7 +91,7 @@ export const commercialLandings: CommercialLanding[] = [
   {
     path: "/hire-seo-agency",
     title: "Hire an SEO Agency · Nationwide from NYC · ShelfSEO",
-    headline: "Hire an SEO agency that ships fixes—NYC proof, nationwide scale",
+    headline: "Hire an SEO agency that ships fixes for New York and U.S. businesses",
     description:
       "Hire ShelfSEO when you want prioritized SEO work with clear reporting. Nationwide SEO company based in NYC: free report, Fix Sprints, local and national retainers — websites only when the site blocks rankings.",
     eyebrow: "Hire SEO agency · NYC HQ · nationwide",

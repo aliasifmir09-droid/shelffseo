@@ -192,7 +192,7 @@ export const freeReportCluster = {
     },
   ],
 
-  reportIntro: `ShelfSEO’s free full SEO report shows website problems in plain English — powered by our ${count}-tool toolkit and live SEO API when connected. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
+  reportIntro: `ShelfSEO’s free full SEO report reads the public page and lists the problems in plain English. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
 
   checkerIntro: `Use ShelfSEO’s free SEO checker to run a website SEO audit online. Paste any public URL, get a free full problem report, then call ${companyContact.phone} so we can fix what the checker finds with websites and SEO.`,
 
@@ -218,7 +218,7 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "What does the free website SEO report check?",
-    a: `On-page SEO, technical signals, schema gaps, mobile and performance cues, local relevance cues, and AI search readiness — backed by ShelfSEO’s ${count}-tool toolkit and live SEO API when connected.`,
+    a: "The free report reads the public page for title, headings, index signals, schema, and visible copy. Speed numbers appear only when Google PageSpeed returns a live measurement.",
   },
   {
     q: "Is this a free SEO checker for any website?",
@@ -250,7 +250,7 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "Is there a limit to how many free reports I can run?",
-    a: "Use the free report for your own site and key pages. Fair-use rate limits protect the live SEO API. If you need multi-location or ongoing audits, call us for a service plan.",
+    a: "Use the free report for your own site and key pages. One free check is allowed every 30 days. If you need multi-location or ongoing audits, call us for a service plan.",
   },
   {
     q: "Where is ShelfSEO based?",

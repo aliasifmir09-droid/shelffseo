@@ -42,7 +42,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-[#8BA3C4]">
-        © 2026 ShelfSEO · Sample mode until live API secrets
+        © 2026 ShelfSEO. Jackson Heights, New York. All rights reserved.
       </div>
     </footer>
   );

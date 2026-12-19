@@ -47,7 +47,7 @@ export const company = {
   googleBusinessProfileNote:
     "Google Business Profile should use HQ address 37-68 74th St, Jackson Heights, NY 11372 and phone (917) 460-5550.",
   trustPoints: [
-    "SEO agency first — NYC proof, then nationwide scale",
+    "SEO for New York and U.S. businesses",
     "Free digital SEO report before you buy a retainer",
     "Detected → Verified: ship fixes and prove what improved",
     "National + priority-metro programs from NYC HQ",

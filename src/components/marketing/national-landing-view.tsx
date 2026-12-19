@@ -126,7 +126,7 @@ export function NationalLandingView({
         note={`Nationwide SEO agency based in NYC.${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
         showBuildCue={showBuildCue || isWebsitePath}
         primaryCta={{ href: page.ctaHref, label: page.ctaLabel }}
-        secondaryCta={{ href: "/free-seo-report", label: "Free SEO report" }}
+        secondaryCta={{ href: "/free-seo-checker", label: "Free SEO checker" }}
       />
       {showGeo ? <GeoServiceBand active={active} compact /> : null}
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.1fr_0.9fr]">
