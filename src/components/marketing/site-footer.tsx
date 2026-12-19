@@ -67,26 +67,24 @@ export function SiteFooter() {
                 Presence
               </p>
               <p className="mt-1 text-xs text-white/40">{presenceLaunchNote}</p>
-              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                {presenceLinks.map((link) =>
-                  link.href ? (
-                    <li key={link.id}>
-                      <a
-                        className="inline-flex min-h-11 items-center text-sm text-white/70 hover:text-white"
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ) : (
-                    <li key={link.id} className="inline-flex min-h-11 items-center text-sm text-white/35">
-                      {link.label} · soon
-                    </li>
-                  ),
-                )}
-              </ul>
+              {presenceLinks.some((link) => link.href) ? (
+                <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                  {presenceLinks
+                    .filter((link) => link.href)
+                    .map((link) => (
+                      <li key={link.id}>
+                        <a
+                          className="inline-flex min-h-11 items-center text-sm text-white/70 hover:text-white"
+                          href={link.href ?? undefined}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              ) : null}
             </div>
           </div>
         </div>
