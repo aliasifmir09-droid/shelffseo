@@ -109,13 +109,9 @@ export function SiteHeader() {
         )}
       >
         <div className="ss-container flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <BrandLogo size="sm" tone="dark" className="sm:hidden" />
-            <BrandLogo size="md" tone="dark" className="hidden sm:inline-flex" />
-            <span className="ss-dev-status hidden lg:inline-flex" aria-hidden>
-              <span className="ss-dev-status-dot" />
-              build · online
-            </span>
+          <div className="flex shrink-0 items-center">
+            <BrandLogo size="sm" tone="dark" className="shrink-0 sm:hidden" />
+            <BrandLogo size="md" tone="dark" className="hidden shrink-0 sm:inline-flex" />
           </div>
 
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
@@ -123,7 +119,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-white/65 hover:bg-white/5 hover:text-white"
+                className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium text-white/65 hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -158,7 +154,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href={headerCtas.secondary.href}
-                className="rounded-md border border-white/15 bg-white/5 px-3 py-2 text-[13px] font-semibold text-white hover:bg-white/10"
+                className="whitespace-nowrap rounded-md border border-white/15 bg-white/5 px-3 py-2 text-[13px] font-semibold text-white hover:bg-white/10"
               >
                 {headerCtas.secondary.label}
               </Link>

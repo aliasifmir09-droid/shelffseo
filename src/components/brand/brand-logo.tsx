@@ -228,7 +228,7 @@ export function BrandLogo({
 }: Props) {
   const s = sizes[size];
   const content = (
-    <span className={cn("ss-brand-logo inline-flex min-w-0 items-center", s.gap, className)}>
+    <span className={cn("ss-brand-logo inline-flex shrink-0 items-center", s.gap, className)}>
       <BrandMark size={s.mark} tone={tone} />
       {!markOnly ? <BrandWordmark tone={tone} size={size} /> : null}
     </span>
@@ -239,7 +239,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      className="group inline-flex min-w-0 max-w-full items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-blue)]/40"
+      className="group inline-flex shrink-0 items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[var(--ss-blue)]/40"
       aria-label="ShelfSEO home"
     >
       {content}
