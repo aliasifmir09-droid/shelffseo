@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { startFreeSeoReport, withWebsiteProtocol } from "@/lib/free-report/start";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 
 const steps = [
   { n: "01", title: "Paste your website", detail: "Any public URL" },
-  { n: "02", title: "Get the free report", detail: "Score + problems" },
+  { n: "02", title: "Log in with your email", detail: "One report, one website" },
   { n: "03", title: "Call us to fix it", detail: "We ship the fixes" },
 ];
 
@@ -33,13 +34,11 @@ export function SiteCheckBand({
   const router = useRouter();
   const [url, setUrl] = useState("");
 
-  function runCheck() {
-    const trimmed = url.trim();
-    if (!trimmed) return;
-    const withProtocol = /^https?:\/\//i.test(trimmed)
-      ? trimmed
-      : `https://${trimmed}`;
-    router.push(`/free-seo-report?url=${encodeURIComponent(withProtocol)}&scan=1`);
+  async function runCheck() {
+    const nextUrl = withWebsiteProtocol(url);
+    if (!nextUrl) return;
+    const next = await startFreeSeoReport(nextUrl);
+    router.push(next);
   }
 
   return (
@@ -105,7 +104,7 @@ export function SiteCheckBand({
               SS / FREE-REPORT-SCANNER
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">
-              Instant · ungated · honest
+              Login · one email · one report
             </p>
           </div>
 

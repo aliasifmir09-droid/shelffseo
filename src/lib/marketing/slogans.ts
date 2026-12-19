@@ -5,13 +5,13 @@
 export const freeReportSlogans = {
   hero: "Free SEO report — see what’s wrong on your website",
   support:
-    "Paste your website link. One free check every 30 days. For another scan, buy a package or contact ShelfSEO.",
-  chip: "1 free check · 30-day lock",
+    "Log in with your email, paste one website, and get one free SEO report. Another scan needs a package or a call.",
+  chip: "1 free report · 1 email · 1 website",
   ctaPrimary: "Run free report",
   ctaCall: "Call us to fix it",
   ctaContact: "Request a call-back",
   vsSoftware:
-    "One free problem report every 30 days. Packages or a call unlock the next scan and the fixes.",
+    "One free problem report per email, for one website. Packages or a call unlock the next scan and the fixes.",
   market:
     "Customers see every problem for free once. Solutions and extra checks come from ShelfSEO packages.",
 } as const;

@@ -6,9 +6,11 @@ import {
   createOAuthState,
   googleAuthConfigured,
 } from "@/lib/auth/google";
+import { LOGIN_NEXT_COOKIE, safeLoginNext } from "@/lib/auth/login-next";
 
 export async function GET(request: Request) {
   const origin = appOrigin(request.url);
+  const next = safeLoginNext(new URL(request.url).searchParams.get("next"));
   if (!googleAuthConfigured()) {
     return NextResponse.redirect(
       `${origin}/login?error=google_config`,
@@ -35,5 +37,16 @@ export async function GET(request: Request) {
     path: "/",
     maxAge: 60 * 15,
   });
+  if (next) {
+    response.cookies.set({
+      name: LOGIN_NEXT_COOKIE,
+      value: next,
+      httpOnly: true,
+      sameSite: "lax",
+      secure,
+      path: "/",
+      maxAge: 60 * 15,
+    });
+  }
   return response;
 }

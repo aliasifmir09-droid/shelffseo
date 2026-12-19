@@ -3,7 +3,7 @@ import { sql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/auth/customer";
 
 export const FREE_CHECK_LOCK_DAYS = 30;
-const LOCK_MS = FREE_CHECK_LOCK_DAYS * 24 * 60 * 60 * 1000;
+const ONE_TIME_UNTIL = "9999-12-31T00:00:00.000Z";
 
 function hashIp(ip: string) {
   return createHash("sha256").update(`free-check:${ip}`).digest("hex");
@@ -12,33 +12,38 @@ function hashIp(ip: string) {
 export async function isFreeCheckLocked(input: {
   email?: string;
   ip?: string;
-}): Promise<{ locked: boolean; until: string | null }> {
+}): Promise<{ locked: boolean; until: string | null; hostname: string | null }> {
   const email = input.email ? normalizeEmail(input.email) : "";
   const ipHash = input.ip ? hashIp(input.ip) : "";
-  if (!email && !ipHash) return { locked: false, until: null };
+  if (!email && !ipHash) return { locked: false, until: null, hostname: null };
 
   try {
-    const rows = await sql<{ locked_until: string | Date }>(
-      `select locked_until from free_check_locks
-       where locked_until > now()
-         and (
-           ($1 <> '' and lower(email) = lower($1))
-           or ($2 <> '' and ip_hash = $2)
-         )
-       order by locked_until desc
-       limit 1`,
-      [email, ipHash],
-    );
+    const rows = email
+      ? await sql<{ locked_until: string | Date; hostname: string | null }>(
+          `select locked_until, hostname from free_check_locks
+           where lower(email) = lower($1)
+           order by locked_until desc
+           limit 1`,
+          [email],
+        )
+      : await sql<{ locked_until: string | Date; hostname: string | null }>(
+          `select locked_until, hostname from free_check_locks
+           where locked_until > now()
+             and ip_hash = $1
+           order by locked_until desc
+           limit 1`,
+          [ipHash],
+        );
     const row = rows[0];
-    if (!row) return { locked: false, until: null };
+    if (!row) return { locked: false, until: null, hostname: null };
     const until =
       row.locked_until instanceof Date
         ? row.locked_until.toISOString()
         : new Date(row.locked_until).toISOString();
-    return { locked: true, until };
+    return { locked: true, until, hostname: row.hostname || null };
   } catch {
-    // Store unavailable — fall back to cookie/IP memory quota only.
-    return { locked: false, until: null };
+    // Store unavailable — fall back to the signed-in email check only.
+    return { locked: false, until: null, hostname: null };
   }
 }
 
@@ -51,7 +56,7 @@ export async function lockFreeCheck(input: {
   const ipHash = input.ip ? hashIp(input.ip) : "";
   if (!email && !ipHash) return;
 
-  const until = new Date(Date.now() + LOCK_MS).toISOString();
+  const until = ONE_TIME_UNTIL;
   try {
     await sql(
       `insert into free_check_locks (id, email, ip_hash, hostname, locked_until)

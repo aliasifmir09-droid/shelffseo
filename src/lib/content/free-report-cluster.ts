@@ -210,7 +210,7 @@ export const freeReportCluster = {
 export const expandedFreeReportFaqs = [
   {
     q: "Is the SEO report really free and full?",
-    a: "Yes. Paste your URL and get a free full report of website problems — SEO score, errors, warnings, and notices. No signup is required to see the problems.",
+    a: "Yes. Log in with your email, paste one website, and get one free full report of website problems — SEO score, errors, warnings, and notices.",
   },
   {
     q: "How do I get the solution after the free report?",
@@ -250,7 +250,7 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "Is there a limit to how many free reports I can run?",
-    a: "Use the free report for your own site and key pages. One free check is allowed every 30 days. If you need multi-location or ongoing audits, call us for a service plan.",
+    a: "One email gets one free report, one time, for one website. If you need another scan, multi-location audits, or ongoing work, call us for a service plan.",
   },
   {
     q: "Where is ShelfSEO based?",

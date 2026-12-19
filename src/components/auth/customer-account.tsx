@@ -390,7 +390,7 @@ export function CustomerAccount() {
         setLocked(true);
         setAnalyzeMsg(
           data.error ||
-            "Free check locked for 30 days. Buy a package or contact us.",
+            "This email already used its one free report. Buy a package or contact us.",
         );
         return;
       }
@@ -713,16 +713,13 @@ export function CustomerAccount() {
               </p>
               <h1>Run a free check and keep it on this board</h1>
               <p>
-                One free SEO report every 30 days. The score, issues, and
-                previous scans stay here after you log in.
+                One free SEO report for one website. The score, issues, and
+                that report stay here after you log in.
               </p>
               {locked ? (
                 <p className="ss-dash-error">
-                  Free check is locked
-                  {lockedUntil
-                    ? ` until ${new Date(lockedUntil).toLocaleDateString()}`
-                    : " for 30 days"}
-                  . <Link href="/pricing">See packages</Link> or{" "}
+                  This email already used its one free report.{" "}
+                  <Link href="/pricing">See packages</Link> or{" "}
                   <Link href="/contact">contact ShelfSEO</Link>.
                 </p>
               ) : (
@@ -922,7 +919,7 @@ export function CustomerAccount() {
                   <Metric
                     label="Past reports"
                     value={String(stats.reports)}
-                    hint={locked ? "30-day lock on" : "Free check ready"}
+                    hint={locked ? "Free report used" : "Free check ready"}
                     tone="neutral"
                   />
                 </section>
@@ -1094,7 +1091,7 @@ export function CustomerAccount() {
                 <section className="ss-dash-panel" aria-label="Previous reports">
                   <div className="ss-dash-panel-head">
                     <h2>Report history</h2>
-                    <span>Saved after login · still visible during the 30-day lock</span>
+                    <span>Saved after login · stays on this board</span>
                   </div>
                   {reports.length > 0 ? (
                     <ul className="ss-dash-issue-rows">
@@ -1237,7 +1234,7 @@ export function CustomerAccount() {
                     ) : (
                       <p className="ss-dash-muted">
                         {locked
-                          ? `Free check locked${lockedUntil ? ` until ${new Date(lockedUntil).toLocaleDateString()}` : " for 30 days"}. Buy a package or contact ShelfSEO for another scan. Past reports stay open.`
+                          ? "This email already used its one free report. Buy a package or contact ShelfSEO for another scan. The saved report stays open."
                           : "Run one free scan from the top bar. After that, another check needs a package or Contact."}
                       </p>
                     )}
@@ -1414,7 +1411,6 @@ function SeverityBars({ issues }: { issues: OpsIssue[] }) {
 function SettingsView({
   email,
   locked,
-  lockedUntil,
   onLogout,
 }: {
   email: string | null;
@@ -1437,7 +1433,7 @@ function SettingsView({
           <dt>Free check</dt>
           <dd>
             {locked
-              ? `Locked until ${lockedUntil ? new Date(lockedUntil).toLocaleDateString() : "30 days pass"}`
+              ? "One free report used"
               : "1 free report available"}
           </dd>
         </div>

@@ -27,7 +27,8 @@ export async function GET() {
       lock: {
         locked: lock.locked,
         until: lock.until,
-        days: 30,
+        hostname: lock.hostname,
+        oneTime: true,
       },
     });
   } catch (error) {

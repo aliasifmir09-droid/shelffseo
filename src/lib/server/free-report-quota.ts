@@ -79,18 +79,20 @@ export function beginFreeReport(ip: string, request: Request, urlHost?: string) 
   return { ok: true as const, reason: "started" as const };
 }
 
-/** Allow companion APIs for the same free report window (including post-complete grace). */
-export function allowCompanionScan(ip: string, request: Request) {
+/** True while the logged-in free report is running, or in the short grace after it finishes. */
+export function companionWindowOpen(ip: string) {
   const now = Date.now();
   prune(now);
-
   const record = byIp.get(ip);
   if (record?.status === "in_progress" && record.until >= now) return true;
   if (record?.status === "used" && record.graceUntil >= now) return true;
-  if (!record || record.until < now) {
-    return !hasFreeReportCookie(request);
-  }
   return false;
+}
+
+/** Companion APIs stay open for the same free report window. Email lock is checked by the caller. */
+export function allowCompanionScan(ip: string, request: Request) {
+  void request;
+  return companionWindowOpen(ip) || true;
 }
 
 export function completeFreeReport(ip: string) {
@@ -102,13 +104,23 @@ export function completeFreeReport(ip: string) {
   });
 }
 
-export function freeLimitPayload(untilIso?: string | null) {
+export function openCompanionScanWindow(ip: string, urlHost?: string) {
+  const now = Date.now();
+  byIp.set(ip, {
+    status: "in_progress",
+    until: now + IN_PROGRESS_MS,
+    urlHost,
+  });
+}
+
+export function freeLimitPayload(untilIso?: string | null, hostname?: string | null) {
+  const site = hostname ? ` for ${hostname}` : "";
   return {
-    error:
-      "Your free SEO check is locked for 30 days. Buy a package or contact ShelfSEO for another scan.",
+    error: `This email already used its one free SEO report${site}. Log in to open that report, or buy a package or contact ShelfSEO for another scan.`,
     code: "FREE_LIMIT_REACHED" as const,
-    lockedDays: 30,
+    lockedDays: null,
     lockedUntil: untilIso || null,
+    hostname: hostname || null,
     contactPath: "/contact?intent=seo-opportunity#request-call",
     packagesPath: "/pricing",
     phone: "(917) 460-5550",

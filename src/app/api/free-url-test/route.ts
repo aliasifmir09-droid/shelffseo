@@ -1,22 +1,20 @@
 import { NextResponse } from "next/server";
-import { isValidEmail, normalizeEmail } from "@/lib/auth/customer";
-import { saveCustomerReport } from "@/lib/auth/reports";
+import { readCustomerSession } from "@/lib/auth/customer";
+import { listCustomerReports, saveCustomerReport } from "@/lib/auth/reports";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
 import {
   fetchOnPageInstant,
   hasDataForSeoSecrets,
 } from "@/lib/server/dataforseo";
+import { loginRequiredResponse } from "@/lib/server/free-report-access";
 import {
   isFreeCheckLocked,
   lockFreeCheck,
 } from "@/lib/server/free-check-lock";
 import {
-  attachFreeReportUsedCookie,
-  beginFreeReport,
   completeFreeReport,
   freeLimitPayload,
-  freeLimitResponse,
-  getFreeReportQuota,
+  openCompanionScanWindow,
 } from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
@@ -27,6 +25,14 @@ import {
 import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
 
 const MAX_BODY_BYTES = 8_000;
+
+function hostOf(raw: string) {
+  try {
+    return new URL(raw).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
 
 async function finishReport(
   ip: string,
@@ -43,7 +49,7 @@ async function finishReport(
       detail: string;
     }>;
   },
-  email?: string,
+  email: string,
 ) {
   completeFreeReport(ip);
   await lockFreeCheck({
@@ -51,8 +57,8 @@ async function finishReport(
     ip,
     hostname: body.hostname || "",
   });
-  if (email && body.url) {
-    void saveCustomerReport({
+  if (body.url) {
+    await saveCustomerReport({
       email,
       website: String(body.url),
       score: typeof body.score === "number" ? body.score : null,
@@ -68,14 +74,12 @@ async function finishReport(
       })),
     }).catch(() => undefined);
   }
-  const response = NextResponse.json({
+  return NextResponse.json({
     ...body,
     freeReportRemaining: 0,
     freeLimitReached: true,
-    lockedDays: 30,
-    savedToEmail: Boolean(email),
+    savedToEmail: true,
   });
-  return attachFreeReportUsedCookie(response);
 }
 
 export async function POST(request: Request) {
@@ -90,23 +94,21 @@ export async function POST(request: Request) {
     );
   }
 
+  const session = await readCustomerSession().catch(() => null);
+  if (!session?.email) return loginRequiredResponse();
+  const email = session.email;
+
   const rawText = await request.text();
   if (rawText.length > MAX_BODY_BYTES) {
     return NextResponse.json({ error: "Request body too large." }, { status: 413 });
   }
 
   let rawUrl = "";
-  let email = "";
   try {
-    const body = JSON.parse(rawText || "{}") as { url?: string; email?: string };
+    const body = JSON.parse(rawText || "{}") as { url?: string };
     rawUrl = String(body?.url || "").trim();
-    email = normalizeEmail(String(body?.email || ""));
   } catch {
     return NextResponse.json({ error: "Expected JSON body with url." }, { status: 400 });
-  }
-
-  if (email && !isValidEmail(email)) {
-    return NextResponse.json({ error: "Invalid email." }, { status: 400 });
   }
 
   let parsedUrl: URL;
@@ -120,34 +122,29 @@ export async function POST(request: Request) {
     );
   }
 
-  const durable = await isFreeCheckLocked({ email: email || undefined, ip });
+  const durable = await isFreeCheckLocked({ email });
   if (durable.locked) {
-    return NextResponse.json(freeLimitPayload(durable.until), { status: 429 });
+    const requested = hostOf(parsedUrl.toString());
+    const saved = durable.hostname ? durable.hostname.replace(/^www\./, "") : "";
+    const payload = freeLimitPayload(durable.until, durable.hostname);
+    if (saved && requested && saved !== requested) {
+      payload.error = `This email already used its one free SEO report for ${durable.hostname}. Log in to open that report.`;
+    }
+    return NextResponse.json(payload, { status: 429 });
   }
 
   const normalizedUrl = parsedUrl.toString();
-  const started = beginFreeReport(ip, request, parsedUrl.hostname);
-  if (!started.ok) {
-    return freeLimitResponse();
-  }
+  openCompanionScanWindow(ip, parsedUrl.hostname);
 
   if (!hasDataForSeoSecrets()) {
     const live = await analyzeUrlLive(normalizedUrl);
-    return finishReport(
-      ip,
-      { ...live, cached: false },
-      email || undefined,
-    );
+    return finishReport(ip, { ...live, cached: false }, email);
   }
 
   const cacheKey = `free-onpage:${normalizedUrl}`;
   const cached = getCachedAudit<UrlTestResult>(cacheKey);
   if (cached) {
-    return finishReport(
-      ip,
-      { ...cached, cached: true, mode: "live" },
-      email || undefined,
-    );
+    return finishReport(ip, { ...cached, cached: true, mode: "live" }, email);
   }
 
   try {
@@ -208,7 +205,7 @@ export async function POST(request: Request) {
         hasStructuredData: Boolean(checks.has_micromarkup),
         apiCostUsd: live.costUsd,
       },
-      email || undefined,
+      email,
     );
   } catch {
     const live = await analyzeUrlLive(normalizedUrl);
@@ -219,23 +216,68 @@ export async function POST(request: Request) {
         cached: false,
         liveError: "DataForSEO was unavailable, so this report used a direct page crawl.",
       },
-      email || undefined,
+      email,
     );
   }
 }
 
-export async function GET(request: Request) {
-  const ip = clientIp(request);
-  const quota = getFreeReportQuota(ip, request);
-  const durable = await isFreeCheckLocked({ ip });
-  const used = !quota.allowed || durable.locked;
+export async function GET() {
+  const session = await readCustomerSession().catch(() => null);
+  if (!session?.email) {
+    return NextResponse.json({
+      ok: true,
+      loginRequired: true,
+      freeReportRemaining: 1,
+      freeLimitReached: false,
+      contactPath: "/contact?intent=seo-opportunity#request-call",
+      packagesPath: "/pricing",
+      phone: "(917) 460-5550",
+      hint: "Log in with one email to get one free SEO report for one website.",
+    });
+  }
+
+  const durable = await isFreeCheckLocked({ email: session.email });
+  let savedReport: UrlTestResult | null = null;
+  if (durable.locked) {
+    const reports = await listCustomerReports(session.email, 1).catch(() => []);
+    const latest = reports[0];
+    if (latest) {
+      savedReport = {
+        url: latest.website,
+        hostname: latest.hostname,
+        source: "live-crawl",
+        score: latest.score ?? 0,
+        mode: latest.mode === "demo" ? "demo" : "live",
+        summary: latest.summary || `Saved SEO report for ${latest.hostname}.`,
+        issues: latest.issues.map((issue) => ({
+          id: issue.id,
+          severity:
+            issue.severity === "critical" ||
+            issue.severity === "high" ||
+            issue.severity === "medium" ||
+            issue.severity === "pass"
+              ? issue.severity
+              : "medium",
+          title: issue.title,
+          detail: issue.detail,
+        })),
+        nextSteps: latest.details.nextSteps || [
+          "Open this report anytime from your dashboard.",
+        ],
+        estimatedCostCents: 0,
+      };
+    }
+  }
 
   return NextResponse.json({
     ok: true,
-    freeReportRemaining: used ? 0 : 1,
-    freeLimitReached: used,
-    lockedDays: 30,
+    loginRequired: false,
+    email: session.email,
+    freeReportRemaining: durable.locked ? 0 : 1,
+    freeLimitReached: durable.locked,
     lockedUntil: durable.until,
+    hostname: durable.hostname,
+    savedReport,
     contactPath: "/contact?intent=seo-opportunity#request-call",
     packagesPath: "/pricing",
     phone: "(917) 460-5550",
@@ -246,6 +288,8 @@ export async function GET(request: Request) {
       process.env.PAGESPEED_API_KEY?.trim() ||
         process.env.GOOGLE_PSI_API_KEY?.trim(),
     ),
-    hint: "One free SEO report every 30 days. Log in to see past data. Another check needs a package or Contact.",
+    hint: durable.locked
+      ? "This email already used its one free SEO report. Open the saved report, or buy a package or contact ShelfSEO for another scan."
+      : "One email gets one free SEO report for one website.",
   });
 }

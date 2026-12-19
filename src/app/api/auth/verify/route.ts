@@ -5,6 +5,7 @@ import {
   createCustomerSession,
 } from "@/lib/auth/customer";
 import { appOrigin } from "@/lib/auth/customer";
+import { loginNextFromCookie } from "@/lib/auth/login-next";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -22,7 +23,8 @@ export async function GET(request: Request) {
       return NextResponse.redirect(fail);
     }
     const session = await createCustomerSession(email);
-    const response = NextResponse.redirect(`${origin}/account`);
+    const next = loginNextFromCookie(request.headers.get("cookie")) || "/account";
+    const response = NextResponse.redirect(`${origin}${next}`);
     return attachCustomerSession(response, session.raw, session.expires);
   } catch (error) {
     console.error(

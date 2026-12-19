@@ -6,6 +6,7 @@ import {
   isValidEmail,
   normalizeEmail,
 } from "@/lib/auth/customer";
+import { safeLoginNext } from "@/lib/auth/login-next";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { email?: string; password?: string };
+  let body: { email?: string; password?: string; next?: string };
   try {
     body = (await request.json()) as typeof body;
   } catch {
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
     const session = await createCustomerSession(email);
     const response = NextResponse.json({
       ok: true,
-      redirect: "/account",
+      redirect: safeLoginNext(body.next) || "/account",
     });
     return attachCustomerSession(response, session.raw, session.expires);
   } catch (error) {

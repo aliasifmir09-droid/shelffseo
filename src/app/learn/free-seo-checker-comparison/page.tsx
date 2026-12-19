@@ -38,7 +38,7 @@ export default function FreeSeoCheckerComparisonPage() {
                 ["Category scores (6 areas)", "Modern tools yes", "Yes"],
                 ["What’s already working", "Often", "Yes"],
                 ["Fix-these-first queue", "Often", "Yes"],
-                ["Full problem text free", "Often gated", "Yes — no signup"],
+                ["Full problem text free", "Often gated", "Yes — after email login"],
                 ["Download PDF report", "Often PDF", "Yes — free PDF download"],
                 [
                   "AI feed readiness (UCP/ACP, /llms.txt, feed attrs)",

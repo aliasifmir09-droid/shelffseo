@@ -10,6 +10,7 @@ import {
   exchangeGoogleCode,
   verifyOAuthState,
 } from "@/lib/auth/google";
+import { LOGIN_NEXT_COOKIE, loginNextFromCookie } from "@/lib/auth/login-next";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -51,7 +52,16 @@ export async function GET(request: Request) {
       name: profile.name,
     });
     const session = await createCustomerSession(email);
-    const response = NextResponse.redirect(`${origin}/account`);
+    const next = loginNextFromCookie(cookieHeader) || "/account";
+    const response = NextResponse.redirect(`${origin}${next}`);
+    response.cookies.set({
+      name: LOGIN_NEXT_COOKIE,
+      value: "",
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 0,
+    });
     response.cookies.set({
       name: GOOGLE_STATE_COOKIE,
       value: "",

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,7 @@ import {
 } from "@/components/url-test/compare-unlock-panel";
 import { ScanResultsPanel } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
+import { loginPathForReport, withWebsiteProtocol } from "@/lib/free-report/start";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import { sampleAgenticFeedReport } from "@/lib/agentic/feed-validator";
@@ -29,7 +30,7 @@ const HOW_STEPS = [
   {
     n: "1",
     t: "Paste your website",
-    d: "One free report per visitor — no signup.",
+    d: "Log in with your email. One report, one website.",
   },
   {
     n: "2",
@@ -48,9 +49,13 @@ type LimitInfo = {
   freeReportRemaining: number;
   contactPath: string;
   phone: string;
+  loginRequired?: boolean;
+  hostname?: string | null;
+  savedReport?: UrlTestResult | null;
 };
 
 export function FreeUrlTest() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const DEMO_URL = "https://www.petalswift.com/";
   const rawParamUrl = searchParams.get("url");
@@ -117,6 +122,9 @@ export function FreeUrlTest() {
       contactPath?: string;
       phone?: string;
     } | null;
+    if (err?.code === "LOGIN_REQUIRED" || res.status === 401) {
+      router.push(loginPathForReport(url || initialUrl || ""));
+    }
     if (err?.code === "FREE_LIMIT_REACHED" || res.status === 429) {
       if (err?.code === "FREE_LIMIT_REACHED") {
         markLimitReached(err);
@@ -132,9 +140,10 @@ export function FreeUrlTest() {
     liveEvidence?.mode === "demo";
 
   function runFreeScan(nextUrl = url) {
+    nextUrl = withWebsiteProtocol(nextUrl);
     if (freeLimitReached) {
       setError(
-        "Free check locked for 30 days. Buy a package or contact ShelfSEO — or log in to see your past report.",
+        "This email already used its one free report. Open the saved report, or buy a package or contact ShelfSEO.",
       );
       return;
     }
@@ -144,21 +153,16 @@ export function FreeUrlTest() {
     setMerchantFeed(null);
     startTransition(async () => {
       try {
-        let email = "";
-        try {
-          const me = await fetch("/api/auth/me", { cache: "no-store" });
-          const meData = (await me.json()) as {
-            authenticated?: boolean;
-            email?: string;
-          };
-          if (meData.authenticated && meData.email) email = meData.email;
-        } catch {
-          /* guest scan */
+        const me = await fetch("/api/auth/me", { cache: "no-store" });
+        const meData = (await me.json()) as { authenticated?: boolean };
+        if (!meData.authenticated) {
+          router.push(loginPathForReport(nextUrl));
+          return;
         }
         const res = await fetch("/api/free-url-test", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: nextUrl, email: email || undefined }),
+          body: JSON.stringify({ url: nextUrl }),
         });
         if (!res.ok) {
           const err = await readApiError(res);
@@ -236,13 +240,6 @@ export function FreeUrlTest() {
     /* Competitor compare stays email-gated — see runCompetitorCompare */
   }
 
-  function withProtocol(raw: string) {
-    const trimmed = raw.trim();
-    if (!trimmed) return "";
-    if (/^https?:\/\//i.test(trimmed)) return trimmed;
-    return `https://${trimmed}`;
-  }
-
   function runCompetitorCompare(rivalRaw = compareUrl) {
     markLimitReached();
     setError(
@@ -261,7 +258,16 @@ export function FreeUrlTest() {
         const status = (await res.json()) as LimitInfo;
         if (cancelled) return;
         setLimitInfo(status);
-        if (status.freeLimitReached) return;
+        if (status.loginRequired) {
+          if (autoScan && initialUrl) {
+            router.push(loginPathForReport(initialUrl));
+          }
+          return;
+        }
+        if (status.freeLimitReached) {
+          if (status.savedReport) setResult(status.savedReport);
+          return;
+        }
         if (autoScan) runFreeScan(initialUrl);
       } catch {
         if (!cancelled && autoScan) runFreeScan(initialUrl);
@@ -329,11 +335,13 @@ export function FreeUrlTest() {
             Free limit reached
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Free check locked for 30 days
+            One free report already used
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70">
-            You already used your free SEO report. The next check opens after 30
-            days — or sooner if you buy a package or contact ShelfSEO.
+            This email already used its one free SEO report
+            {limitInfo?.hostname ? ` for ${limitInfo.hostname}` : ""}. Open the
+            saved report on your dashboard, or buy a package or contact ShelfSEO
+            for another scan.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
@@ -355,10 +363,10 @@ export function FreeUrlTest() {
               Call {contactPhone}
             </a>
             <Link
-              href="/login"
+              href="/account"
               className="inline-flex min-h-12 items-center justify-center px-3 text-sm font-semibold text-[#93C5FD]"
             >
-              Log in to see past report →
+              Open saved report →
             </Link>
           </div>
           <p className="mt-4 text-xs text-white/50">
@@ -366,7 +374,7 @@ export function FreeUrlTest() {
             <Link href="/sample-report" className="font-semibold text-[#93C5FD]">
               sample report
             </Link>{" "}
-            anytime — live free scans resume after you work with us.
+            anytime. Another live scan needs a package or a call.
           </p>
         </div>
       </div>
@@ -457,6 +465,17 @@ export function FreeUrlTest() {
                 Type your website above, then tap Run free report.
               </p>
             ) : null}
+            {limitInfo?.loginRequired ? (
+              <p className="text-sm text-white/70">
+                Log in with your email to get this report. One email gets one free report for one website.{" "}
+                <Link
+                  href={loginPathForReport(url || initialUrl)}
+                  className="font-semibold text-[#93C5FD]"
+                >
+                  Log in
+                </Link>
+              </p>
+            ) : null}
           </div>
 
           <button
@@ -540,18 +559,18 @@ export function FreeUrlTest() {
       {hasResults && freeLimitReached ? (
         <div className="rounded-xl border border-[var(--ss-border)] bg-white p-4 sm:p-5">
           <p className="text-sm font-semibold text-[var(--ss-ink)]">
-            Free check locked for 30 days
+            One free report used
           </p>
           <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
-            This was your free report. Log in with the same email to see it again.
-            For another scan within 30 days, buy a package or contact ShelfSEO.
+            This email already used its one free report for one website. Open it
+            again from your dashboard. Another scan needs a package or a call.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
-              href="/login"
+              href="/account"
               className="inline-flex min-h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
             >
-              Log in to past report
+              Open saved report
             </Link>
             <Link
               href="/pricing"

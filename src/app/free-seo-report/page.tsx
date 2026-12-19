@@ -11,8 +11,8 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-report",
-  title: "Free SEO Report — Full Website Problem Report (No Signup)",
-  description: `Free full SEO report for any website. Paste your URL for SEO score, errors, warnings, notices, on-page, technical, schema, and AI readiness. See every problem free — call ShelfSEO at ${companyContact.phone} for the solution. NYC & nationwide.`,
+  title: "Free SEO Report — Log in and analyze one website",
+  description: `Log in with one email and get one free SEO report for one website. Paste your URL for SEO score, errors, warnings, notices, on-page, technical, schema, and AI readiness. Call ShelfSEO at ${companyContact.phone} for the solution. NYC & nationwide.`,
 });
 
 export default function FreeSeoReportPage() {
@@ -33,7 +33,7 @@ export default function FreeSeoReportPage() {
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white">
         <div className="ss-container py-8 sm:py-10">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
-            Free SEO report · 1 per visitor · then contact us
+            Free SEO report · 1 email · 1 website · then contact us
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
             {freeReportSlogans.hero}

@@ -231,7 +231,7 @@ export function mapPassedChecks(input: {
     {
       id: "report-complete",
       title: "Full problem list unlocked",
-      detail: "No signup wall on the free full report — call us for the solution.",
+      detail: "This free report is saved to your email — call us for the solution.",
     },
   ];
 

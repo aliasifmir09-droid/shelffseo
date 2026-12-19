@@ -114,7 +114,7 @@ export async function POST(request: Request) {
     if (body.rescan || (!issues.length && score == null)) {
       const locked = await isFreeCheckLocked({ email });
       if (locked.locked) {
-        return NextResponse.json(freeLimitPayload(locked.until), {
+        return NextResponse.json(freeLimitPayload(locked.until, locked.hostname), {
           status: 429,
         });
       }

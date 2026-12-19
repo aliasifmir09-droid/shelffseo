@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
-import {
-  allowCompanionScan,
-  freeLimitResponse,
-} from "@/lib/server/free-report-quota";
+import { refuseCompanionWithoutReport } from "@/lib/server/free-report-access";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import {
@@ -30,9 +27,8 @@ export async function POST(request: Request) {
       { status: 429 },
     );
   }
-  if (!allowCompanionScan(ip, request)) {
-    return freeLimitResponse();
-  }
+  const blockedReport = await refuseCompanionWithoutReport(ip);
+  if (blockedReport) return blockedReport;
 
   const rawText = await request.text();
   if (rawText.length > MAX_BODY_BYTES) {

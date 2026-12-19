@@ -20,7 +20,7 @@ export const platformLinks: NavLink[] = [
   {
     href: "/free-url-test",
     label: "Free URL test",
-    blurb: "One low-friction scan before signup",
+    blurb: "Log in, paste one website, get one free report",
   },
   {
     href: "/projects",

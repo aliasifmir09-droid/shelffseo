@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { safeLoginNext } from "@/lib/auth/login-next";
 
 type Mode = "signin" | "signup";
 
@@ -21,6 +22,8 @@ export function CustomerLogin() {
   const router = useRouter();
   const params = useSearchParams();
   const errorParam = params.get("error");
+  const nextPath = safeLoginNext(params.get("next"));
+  const reportLogin = Boolean(nextPath?.startsWith("/free-seo-report"));
 
   const [mode, setMode] = useState<Mode>("signup");
   const [email, setEmail] = useState("");
@@ -45,7 +48,9 @@ export function CustomerLogin() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          mode === "signup" ? { email, password, name } : { email, password },
+          mode === "signup"
+            ? { email, password, name, next: nextPath || undefined }
+            : { email, password, next: nextPath || undefined },
         ),
       });
       const data = (await res.json()) as {
@@ -80,10 +85,19 @@ export function CustomerLogin() {
         <p className="ss-login-kicker">Live SEO board</p>
         <h1>{mode === "signup" ? "Create your account" : "Welcome back"}</h1>
         <p className="ss-login-copy">
-          Open your SEO board, run the free check, and keep every past report.
+          {reportLogin
+            ? "Log in with your email to open your free SEO report. One email gets one report for one website."
+            : "Open your SEO board, run the free check, and keep every past report."}
         </p>
 
-        <a className="ss-login-google" href="/api/auth/google">
+        <a
+          className="ss-login-google"
+          href={
+            nextPath
+              ? `/api/auth/google?next=${encodeURIComponent(nextPath)}`
+              : "/api/auth/google"
+          }
+        >
           <GoogleMark />
           Continue with Gmail
         </a>

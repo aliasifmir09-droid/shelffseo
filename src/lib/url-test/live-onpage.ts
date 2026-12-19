@@ -239,7 +239,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     nextSteps: [
       "Fix critical and high issues first: status, indexability, title, H1, and schema.",
       "Ask ShelfSEO to implement the fixes if you want them done for you.",
-      "Log in to reopen this report. A new free scan unlocks after 30 days.",
+      "Log in to reopen this report. Each email gets one free report for one website.",
     ],
     estimatedCostCents: 0,
     pagePreview: buildPagePreview({
