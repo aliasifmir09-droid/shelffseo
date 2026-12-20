@@ -55,12 +55,12 @@ export function FrontSeoSearch() {
             placeholder="yourbusiness.com"
             inputMode="url"
             autoComplete="url"
-            className="!h-14 flex-1 rounded-xl border-white/20 bg-white px-4 text-base text-[var(--ss-near-black)] placeholder:text-slate-400 md:text-lg"
+            className="!h-14 w-full rounded-xl border-white/20 bg-white px-4 text-base text-[var(--ss-near-black)] placeholder:text-slate-400 sm:flex-1 md:text-lg"
           />
           <Button
             type="submit"
             disabled={pending}
-            className="h-14 rounded-xl bg-white px-6 text-base font-semibold text-[var(--ss-near-black)] hover:bg-white/90"
+            className="!h-14 w-full rounded-xl bg-white px-6 text-base font-semibold text-[var(--ss-near-black)] hover:bg-white/90 sm:w-auto"
           >
             {pending ? "Opening…" : "Get SEO analysis"}
           </Button>
