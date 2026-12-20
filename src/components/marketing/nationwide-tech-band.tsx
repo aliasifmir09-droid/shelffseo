@@ -48,7 +48,7 @@ export function NationwideTechBand() {
             <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
               <span className="sm:hidden">Clear process. Real results.</span>
               <span className="hidden sm:inline">
-                Top-tier SEO technology — built to produce measurable results.
+                Find the issue, fix it, and show what changed.
               </span>
             </h2>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/70 sm:text-base sm:text-white/65">
@@ -63,7 +63,7 @@ export function NationwideTechBand() {
           </div>
           <div className="flex flex-wrap gap-2">
             <span className="ss-tech-live-badge">
-              <i /> Systems live
+              <i /> NYC team
             </span>
             <Link
               href="/how-we-rank-nationwide"

@@ -13,7 +13,7 @@ type HeroMachineStatusProps = {
  */
 export function HeroMachineStatus({ label, lines, slogan }: HeroMachineStatusProps) {
   const statusLines = useMemo(
-    () => (lines.length ? lines : ["DETECTED → VERIFIED"]),
+    () => (lines.length ? lines : ["SEO, websites, and apps"]),
     [lines],
   );
   const [lineIndex, setLineIndex] = useState(0);
@@ -71,7 +71,7 @@ export function HeroMachineStatus({ label, lines, slogan }: HeroMachineStatusPro
       <div className="ss-hero-machine-bar">
         <span className="ss-hero-machine-dot" />
         <span className="ss-hero-machine-label">{label}</span>
-        <span className="ss-hero-machine-meta">NYC · USA · LIVE</span>
+        <span className="ss-hero-machine-meta">NYC · Nationwide</span>
       </div>
       <div className="ss-hero-machine-slogan" title={slogan}>
         {slogan}

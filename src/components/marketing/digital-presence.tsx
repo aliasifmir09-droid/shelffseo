@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 
 const telemetry = [
-  "Finding what blocks your visibility",
-  "Mapping pages to customer searches",
-  "Checking Google + AI answer surfaces",
-  "Preparing approved fixes to ship",
-  "Verifying what improved after launch",
-  "Nationwide delivery systems online",
-  "Focused on leads, calls, and sales",
+  "Free SEO report after login",
+  "Websites from $1,000",
+  "Apps from $8,000",
+  "SEO fixes, then a recheck",
+  "Jackson Heights, New York",
+  "SEO, websites, and apps across the U.S.",
+  "Calls, leads, and sales",
 ];
 
 /**
@@ -92,8 +92,7 @@ export function DigitalPresence() {
         <aside className="ss-digital-dock" aria-live="polite">
           <div className="ss-digital-dock-head">
             <span className="ss-digital-dock-dot" />
-            <span>Systems live</span>
-            <span className="ss-digital-dock-pct">{progress}%</span>
+            <span>ShelfSEO</span>
           </div>
           <p className="ss-digital-dock-line">{line}</p>
         </aside>

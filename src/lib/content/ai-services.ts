@@ -304,7 +304,7 @@ export const aiServices: ServiceItem[] = [
     ],
     faqs: [
       { q: "Is AI search visibility your main offer?", a: "No. ShelfSEO is an SEO company. This is an optional add-on after audits, Fix Sprints, and ranking work." },
-      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States and worldwide." },
+      { q: "Do you work with businesses outside NYC?", a: "Yes. We are NYC-based and serve clients across the United States." },
     ],
   },
   {

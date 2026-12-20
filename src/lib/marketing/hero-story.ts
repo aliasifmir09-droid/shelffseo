@@ -73,13 +73,11 @@ export function detectHeroStoryKind(pathname: string): HeroStoryKind {
   ) {
     return "ai";
   }
-  if (
-    path.includes("contact") ||
-    path.includes("hire") ||
-    path.includes("audit") ||
-    path.includes("free-seo")
-  ) {
+  if (path.includes("contact") || path.includes("hire")) {
     return "contact";
+  }
+  if (path.includes("audit") || path.includes("free-seo")) {
+    return "seo";
   }
   if (path.includes("portfolio") || path.includes("case-stud") || path.includes("work")) {
     return "proof";
@@ -92,92 +90,92 @@ const STORIES: Record<HeroStoryKind, Omit<HeroStory, "ghost">> = {
   seo: {
     kind: "seo",
     code: "SEO.01",
-    chapter: "RANK SIGNAL",
-    agent: "SEO + AI AGENT",
-    beat: "Crawl → map intent → fix → verify",
+    chapter: "SEO",
+    agent: "SEO services",
+    beat: "Find the issue, fix it, recheck",
     mechanic: "scan",
     index: "001 / 009",
-    ctaHint: "OPEN SEO PATH",
+    ctaHint: "See SEO services",
   },
   websites: {
     kind: "websites",
     code: "WEB.02",
-    chapter: "BUILD + SHIP",
-    agent: "WEBSITE BUILD AGENT",
-    beat: "Structure → design → launch → rank",
+    chapter: "Websites",
+    agent: "Website development",
+    beat: "Plan, design, launch, and rank",
     mechanic: "blueprint",
     index: "002 / 009",
-    ctaHint: "OPEN BUILD PATH",
+    ctaHint: "See website packages",
   },
   apps: {
     kind: "apps",
     code: "APP.03",
-    chapter: "PRODUCT MVP",
-    agent: "APP BUILD AGENT",
-    beat: "Scope → build → ship → own",
+    chapter: "Apps",
+    agent: "App development",
+    beat: "Scope, build, launch, and hand off",
     mechanic: "pulse",
     index: "003 / 009",
-    ctaHint: "OPEN APP PATH",
+    ctaHint: "See app development",
   },
   local: {
     kind: "local",
     code: "LOC.04",
-    chapter: "MAPS + LOCAL",
-    agent: "LOCAL SEO AGENT",
-    beat: "GBP → pages → reviews → calls",
+    chapter: "Local SEO",
+    agent: "Local search",
+    beat: "Listings, pages, reviews, and calls",
     mechanic: "radar",
     index: "004 / 009",
-    ctaHint: "OPEN LOCAL PATH",
+    ctaHint: "See local SEO",
   },
   national: {
     kind: "national",
     code: "USA.05",
-    chapter: "NATIONWIDE",
-    agent: "NATIONAL SEO AGENT",
-    beat: "Markets → hubs → spokes → scale",
+    chapter: "Nationwide",
+    agent: "Nationwide SEO",
+    beat: "Markets, service pages, and coverage",
     mechanic: "grid",
     index: "005 / 009",
-    ctaHint: "OPEN NATIONAL PATH",
+    ctaHint: "See nationwide SEO",
   },
   ai: {
     kind: "ai",
     code: "AI.06",
-    chapter: "ANSWER REACH",
-    agent: "AI VISIBILITY AGENT",
-    beat: "Entity → citations → mentions",
+    chapter: "AI search",
+    agent: "AI search visibility",
+    beat: "Brand facts, pages, and mentions",
     mechanic: "stream",
     index: "006 / 009",
-    ctaHint: "OPEN AI PATH",
+    ctaHint: "See AI search",
   },
   contact: {
     kind: "contact",
     code: "IN.07",
-    chapter: "CALL REQUEST",
-    agent: "INTAKE AGENT",
-    beat: "Brief → route → call back",
+    chapter: "Contact",
+    agent: "Request a call",
+    beat: "Tell us the goal and we call back",
     mechanic: "signal",
     index: "007 / 009",
-    ctaHint: "REQUEST CALL",
+    ctaHint: "Request a call",
   },
   proof: {
     kind: "proof",
     code: "PR.08",
-    chapter: "LIVE WORK",
-    agent: "PROOF AGENT",
-    beat: "Project → outcome → verify",
+    chapter: "Live work",
+    agent: "Client projects",
+    beat: "Open the real project sites",
     mechanic: "frame",
     index: "008 / 009",
-    ctaHint: "OPEN PROOF",
+    ctaHint: "See live work",
   },
   default: {
     kind: "default",
     code: "SS.00",
-    chapter: "SHELFSEO",
-    agent: "SEO + AI AGENT",
-    beat: "Detect → build → verify",
+    chapter: "ShelfSEO",
+    agent: "SEO, websites, and apps",
+    beat: "Find, fix, and recheck",
     mechanic: "scan",
     index: "000 / 009",
-    ctaHint: "OPEN PATH",
+    ctaHint: "See services",
   },
 };
 

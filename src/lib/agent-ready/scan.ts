@@ -225,21 +225,29 @@ export function applyLiveMicromarkup(
 export async function scanAgentReady(
   rawUrl: string,
 ): Promise<AgentReadinessReport> {
-  const demo = scanAgentReadyDemo(rawUrl);
+  const parsed = isValidHttpUrl(rawUrl);
+  if (!parsed) return scanAgentReadyDemo(rawUrl);
+
+  const { isFictionalOrDemoHost } = await import("@/lib/server/safe-origin-fetch");
+  if (isFictionalOrDemoHost(parsed.hostname)) {
+    return scanAgentReadyDemo(parsed.toString());
+  }
+
+  const { scanAgentReadyLive } = await import("@/lib/agent-ready/scan-live");
+  let report = await scanAgentReadyLive(parsed.toString());
 
   try {
     const { hasDataForSeoSecrets, fetchOnPageInstant } = await import(
       "@/lib/server/dataforseo"
     );
-    if (!hasDataForSeoSecrets()) return demo;
-
-    const parsed = isValidHttpUrl(rawUrl);
-    if (!parsed) return demo;
+    if (!hasDataForSeoSecrets()) return report;
 
     const live = await fetchOnPageInstant(parsed.toString());
     const hasMarkup = Boolean(live.item.checks?.has_micromarkup);
-    return applyLiveMicromarkup(demo, hasMarkup);
+    report = applyLiveMicromarkup(report, hasMarkup);
   } catch {
-    return demo;
+    return report;
   }
+
+  return report;
 }

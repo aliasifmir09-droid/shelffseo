@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   }
 
   const normalizedUrl = parsedUrl.toString();
-  const cacheKey = `agent-ready-v3:${normalizedUrl}`;
+  const cacheKey = `agent-ready-v4:${normalizedUrl}`;
   const cached = getCachedAudit<AgentReadinessReport>(cacheKey);
   if (cached) {
     return NextResponse.json({ ...cached, cached: true });
@@ -71,6 +71,6 @@ export async function GET() {
   return NextResponse.json({
     ok: true,
     version: "1.0",
-    hint: "POST { url } → { url, mode, agentReadinessScore, protocolTargets, agentCanBuy, checks[], patches[] }. Demo by default; live micromarkup when DataForSEO secrets are set.",
+    hint: "POST { url } → { url, mode, agentReadinessScore, protocolTargets, agentCanBuy, checks[], patches[] }. Public URLs are fetched live. Demo mode is only for sample hosts.",
   });
 }

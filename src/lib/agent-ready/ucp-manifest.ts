@@ -77,6 +77,8 @@ export function scanUcpManifest(input: {
   hostname: string;
   originHint: string;
   profile: UcpProfileCandidate | null;
+  live?: boolean;
+  httpStatus?: number | null;
 }): UcpManifestScanResult {
   const profile = input.profile || emptyUcpCandidate();
   const present = Boolean(profile.ucp && typeof profile.ucp === "object");
@@ -92,7 +94,9 @@ export function scanUcpManifest(input: {
       status: "fail",
       severity: "high",
       summary: "Missing /.well-known/ucp discovery manifest.",
-      evidence: `GET https://${input.hostname}/.well-known/ucp returned 404 or empty body (sample mode).`,
+      evidence: input.live
+        ? `GET https://${input.hostname}/.well-known/ucp returned ${input.httpStatus ?? "no response"} or an empty body.`
+        : `GET https://${input.hostname}/.well-known/ucp returned 404 or empty body (sample mode).`,
       recommendedFix:
         "Create public/.well-known/ucp declaring shopping capabilities and endpoints.",
     });

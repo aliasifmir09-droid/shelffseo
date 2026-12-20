@@ -10,7 +10,7 @@ const intents = [
   "ChatGPT / Perplexity / Gemini",
   "live production proof",
   "qualified leads + sales",
-  "top-tier tech stack",
+  "SEO, websites, and apps",
 ];
 
 /**

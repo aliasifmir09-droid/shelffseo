@@ -14,10 +14,10 @@ import {
 type Phase = "idle" | "booting" | "live";
 
 const bootLines = [
-  "CRAWLING SEO SIGNALS…",
-  "READING AI ANSWER SURFACES…",
-  "MAPPING KEYWORDS → PAGES…",
-  "SEO + AI AGENT READY",
+  "Checking search signals…",
+  "Reading page structure…",
+  "Mapping services to pages…",
+  "Ready",
 ];
 
 const glassCards = [
@@ -28,12 +28,11 @@ const glassCards = [
 ];
 
 const hudTicker = [
-  "Nationwide crawl · index coverage",
-  "AI citations · ChatGPT / Perplexity",
-  "Schema · entity clarity online",
-  "Detected → Verified SEO path",
-  "Core Web Vitals · ship + re-scan",
-  "U.S. market hubs · NYC systems",
+  "SEO for New York and U.S. businesses",
+  "Websites from $1,000",
+  "Apps from $8,000",
+  "Free report after login",
+  "Jackson Heights office",
 ];
 
 const seoAiChips = [
@@ -41,8 +40,8 @@ const seoAiChips = [
   { label: "Jackson Heights HQ", side: "right", top: "28%" },
   { label: "Google + AI search", side: "left", top: "52%" },
   { label: "Verified live fixes", side: "right", top: "58%" },
-  { label: "Free SEO report", side: "left", top: "72%" },
-  { label: "Published offers", side: "right", top: "76%" },
+  { label: "Free SEO report", side: "left", top: "64%" },
+  { label: "Published offers", side: "right", top: "68%" },
 ];
 
 const liveSites = [
@@ -97,7 +96,6 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
   const [progress, setProgress] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [tickerIndex, setTickerIndex] = useState(0);
-  const [clock, setClock] = useState("--:--:--");
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -182,30 +180,12 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
     return () => window.clearInterval(tick);
   }, [phase, reducedMotion]);
 
-  useEffect(() => {
-    const format = () => {
-      const now = new Date();
-      setClock(
-        now.toLocaleTimeString("en-US", {
-          hour12: false,
-          timeZone: "America/New_York",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        }),
-      );
-    };
-    format();
-    const tick = window.setInterval(format, 1000);
-    return () => window.clearInterval(tick);
-  }, []);
-
   return (
     <section
       ref={stageRef}
       onPointerMove={onPointerMove}
       className={`ss-observatory relative isolate overflow-hidden text-white ${phase}`}
-      aria-label="ShelfSEO visibility agent"
+      aria-label="ShelfSEO"
     >
       <div className="ss-obs-grid absolute inset-0" aria-hidden />
       <div className="ss-obs-grid ss-obs-grid-fine absolute inset-0" aria-hidden />
@@ -230,32 +210,32 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         : null}
       <div className="ss-obs-stream ss-obs-stream-left absolute bottom-16 left-3 hidden font-mono text-[9px] leading-4 text-[#60A5FA]/40 sm:block" aria-hidden>
         {[
-          "SEO · title / H1 aligned",
-          "SEO · crawl budget OK",
-          "SEO · indexable: true",
-          "SEO · internal links +12",
-          "SEO · Core Web Vitals",
-          "SEO · sitemap synced",
-          "SEO · redirects verified",
-          "SEO · canonical clean",
-          "SEO · local NAP match",
-          "SEO · Fix Sprint queued",
+          "SEO · titles and headings",
+          "SEO · crawl and index",
+          "SEO · page structure",
+          "SEO · internal links",
+          "SEO · page speed",
+          "SEO · sitemap",
+          "SEO · redirects",
+          "SEO · canonical tags",
+          "SEO · local listings",
+          "SEO · fix and recheck",
         ].map((line) => (
           <p key={line}>{line}</p>
         ))}
       </div>
       <div className="ss-obs-stream ss-obs-stream-right absolute bottom-16 right-3 hidden font-mono text-[9px] leading-4 text-[#2DD4BF]/35 sm:block" aria-hidden>
         {[
-          "AI · brand entity clear",
-          "AI · service facts structured",
-          "AI · citation candidates",
-          "AI · answer readiness 64",
-          "AI · FAQ / schema ready",
-          "AI · Perplexity surface",
-          "AI · ChatGPT surface",
-          "AI · Gemini surface",
-          "AI · mention monitor on",
-          "AI · no placement promises",
+          "Search · brand facts",
+          "Search · service pages",
+          "Search · clear answers",
+          "Search · FAQ and schema",
+          "Search · Google results",
+          "Search · AI answers",
+          "Sites · websites from $1,000",
+          "Apps · from $8,000",
+          "Office · Jackson Heights",
+          "Offer · no ranking promises",
         ].map((line) => (
           <p key={line}>{line}</p>
         ))}
@@ -287,19 +267,19 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
       {/* HUD corners */}
       <div className="ss-obs-hud-desktop pointer-events-none absolute left-5 top-5 z-20 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:left-8 sm:top-6 md:block">
-        <p className="text-[#93C5FD]/80">ShelfSEO · Nationwide SEO + AI Agent</p>
-        <p className="mt-1 text-white/30">NYC HQ · U.S. DELIVERY · BUILD 2.1</p>
-        <p className="mt-1 text-white/25">SYS/{clock} ET · TOP-TIER STACK</p>
+        <p className="text-[#93C5FD]/80">ShelfSEO · New York</p>
+        <p className="mt-1 text-white/30">Jackson Heights office</p>
+        <p className="mt-1 text-white/25">SEO, websites, and apps</p>
       </div>
       <div className="ss-obs-hud-desktop pointer-events-none absolute right-5 top-5 z-20 hidden max-w-[280px] text-right font-mono text-[10px] uppercase tracking-[0.16em] text-white/40 sm:right-8 sm:top-6 md:block">
         <p className="inline-flex items-center justify-end gap-2">
           <span className="ss-obs-live-dot h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-          <span className="text-[#22C55E]/90">Systems live · results mode</span>
+          <span className="text-[#22C55E]/90">Serving U.S. businesses</span>
         </p>
         <p className="ss-obs-ticker mt-1 truncate text-white/35">
-          {phase === "live" ? hudTicker[tickerIndex] : "Detected → Verified"}
+          {phase === "live" ? hudTicker[tickerIndex] : "Free SEO report"}
         </p>
-        <p className="mt-1 text-white/25">GOOGLE + AI · NATIONWIDE</p>
+        <p className="mt-1 text-white/25">Google and AI search</p>
       </div>
 
       <div className="ss-container relative z-10 flex min-h-0 flex-col justify-center py-8 sm:min-h-[min(92vh,820px)] sm:py-16">
@@ -443,7 +423,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               type="button"
               onClick={start}
               className={`ss-obs-core group relative z-10 ${phase !== "idle" ? "is-active" : ""} ${phase === "live" ? "is-live" : ""}`}
-              aria-label={phase === "idle" ? "Start visibility agent" : "Visibility agent active"}
+              aria-label={phase === "idle" ? "Show live project sites" : "Live project sites"}
               disabled={phase !== "idle"}
             >
               <span className="ss-obs-core-ring" aria-hidden />
@@ -459,7 +439,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                     <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
                       Press to start
                     </span>
-                    <span className="mt-2 text-sm font-semibold tracking-tight">Start agent</span>
+                    <span className="mt-2 text-sm font-semibold tracking-tight">Show live work</span>
                   </>
                 ) : phase === "booting" ? (
                   <>
@@ -483,10 +463,10 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
                 ) : (
                   <>
                     <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-[#22C55E] sm:inline">
-                      Systems online
+                      Live projects
                     </span>
                     <span className="text-sm font-semibold sm:hidden">We can help</span>
-                    <span className="mt-1 hidden text-sm font-semibold sm:inline">Visibility core</span>
+                    <span className="mt-1 hidden text-sm font-semibold sm:inline">ShelfSEO</span>
                   </>
                 )}
               </span>
@@ -547,7 +527,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               <span className="rounded border border-white/25 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.12em] text-white/70">
                 ↵
               </span>
-              Start visibility agent
+              Show live work
             </button>
           ) : phase === "live" ? (
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">
@@ -579,7 +559,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
       </div>
 
       <div className="ss-obs-hud-desktop pointer-events-none absolute inset-x-0 bottom-3 z-20 hidden justify-between px-4 font-mono text-[9px] uppercase tracking-[0.14em] text-white/25 sm:px-6 md:flex">
-        <span>SS / VISIBILITY-OBSERVATORY</span>
+        <span>ShelfSEO</span>
         <span>JACKSON HEIGHTS · NEW YORK</span>
       </div>
     </section>

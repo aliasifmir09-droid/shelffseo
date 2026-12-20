@@ -1,103 +1,84 @@
-/** Build per-page machine typing lines from the route + page slogan. */
+/** Build per-page service lines from the route + page slogan. */
 
 import { detectHeroStoryKind, type HeroStoryKind } from "@/lib/marketing/hero-story";
 
 function cleanSlogan(text: string, max = 56): string {
   const one = text.replace(/\s+/g, " ").trim();
-  if (one.length <= max) return one.toUpperCase();
-  return `${one.slice(0, max - 1).trim().toUpperCase()}…`;
+  if (one.length <= max) return one;
+  return `${one.slice(0, max - 1).trim()}…`;
 }
 
 const PACKS: Record<HeroStoryKind, { label: string; lines: string[] }> = {
   apps: {
-    label: "ShelfSEO · App build agent",
+    label: "ShelfSEO · App development",
     lines: [
-      "SCOPING MVP FLOWS…",
-      "MAPPING SCREENS → API…",
-      "CHECKING STORE REQUIREMENTS…",
-      "PLANNING OWNERSHIP HANDOFF…",
-      "READY · BUILD APP",
+      "Scope the product and screens",
+      "Build the app and handoff",
+      "Apps from $8,000",
     ],
   },
   websites: {
-    label: "ShelfSEO · Website build agent",
+    label: "ShelfSEO · Website development",
     lines: [
-      "DESIGNING SEO-READY IA…",
-      "MAPPING PAGES → CONVERSION…",
-      "CHECKING MOBILE CTAS…",
-      "PREPARING LAUNCH QA…",
-      "READY · SHIP WEBSITE",
+      "Plan pages for search and calls",
+      "Design, launch, and recheck",
+      "Websites from $1,000",
     ],
   },
   local: {
-    label: "ShelfSEO · Local SEO agent",
+    label: "ShelfSEO · Local SEO",
     lines: [
-      "ALIGNING GBP + NAP…",
-      "MAPPING LOCAL INTENT…",
-      "CHECKING MAPS SIGNALS…",
-      "VERIFYING SERVICE PAGES…",
-      "READY · LOCAL GROWTH",
+      "Align listings and service pages",
+      "Help nearby customers find you",
+      "Jackson Heights office",
     ],
   },
   national: {
-    label: "ShelfSEO · National SEO agent",
+    label: "ShelfSEO · Nationwide SEO",
     lines: [
-      "MAPPING U.S. MARKETS…",
-      "PRIORITIZING LONG-TAIL INTENT…",
-      "LINKING HUB → SPOKE PAGES…",
-      "VERIFYING NATIONAL COVERAGE…",
-      "READY · RANK NATIONWIDE",
+      "Map services to U.S. markets",
+      "Build pages for each priority search",
+      "One New York team",
     ],
   },
   ai: {
-    label: "ShelfSEO · AI visibility agent",
+    label: "ShelfSEO · AI search",
     lines: [
-      "READING AI ANSWER SURFACES…",
-      "CHECKING BRAND ENTITY…",
-      "MAPPING CITATION PATHS…",
-      "VERIFYING AI MENTIONS…",
-      "READY · AI REACH",
+      "Publish clear brand and service facts",
+      "Prepare pages for AI answers",
+      "No placement promises",
     ],
   },
   contact: {
-    label: "ShelfSEO · Intake agent",
+    label: "ShelfSEO · Contact",
     lines: [
-      "READING YOUR REQUEST…",
-      "PRIORITIZING NEXT STEPS…",
-      "PREPARING CALL-BACK BRIEF…",
-      "ROUTING TO SPECIALIST…",
-      "READY · WE'LL CALL YOU",
+      "Tell us the website and the goal",
+      "We call back within one business day",
+      "Jackson Heights, New York",
     ],
   },
   proof: {
-    label: "ShelfSEO · Proof agent",
+    label: "ShelfSEO · Live work",
     lines: [
-      "LOADING LIVE PROJECTS…",
-      "MATCHING OUTCOMES → GOALS…",
-      "VERIFYING SHIPPED WORK…",
-      "READY · SEE THE PROOF",
+      "Open the real project sites",
+      "See shipped websites and SEO work",
+      "Ask for a similar plan",
     ],
   },
   seo: {
-    label: "ShelfSEO · SEO + AI agent",
+    label: "ShelfSEO · SEO",
     lines: [
-      "CRAWLING SEO SIGNALS…",
-      "SEARCHING KEYWORDS…",
-      "ANALYZING PAGES…",
-      "READING AI ANSWER SURFACES…",
-      "MAPPING INTENT → PAGES…",
-      "DETECTED → VERIFIED",
+      "Check titles, pages, and speed",
+      "Fix what is blocking search",
+      "Recheck after the work ships",
     ],
   },
   default: {
-    label: "ShelfSEO · SEO + AI agent",
+    label: "ShelfSEO",
     lines: [
-      "CRAWLING SEO SIGNALS…",
-      "SEARCHING KEYWORDS…",
-      "ANALYZING PAGES…",
-      "READING AI ANSWER SURFACES…",
-      "MAPPING INTENT → PAGES…",
-      "DETECTED → VERIFIED",
+      "SEO, websites, and apps",
+      "Based in Jackson Heights, NYC",
+      "Serving businesses across the U.S.",
     ],
   },
 };
@@ -119,15 +100,12 @@ export function heroMachineConfig(
 ): HeroMachineConfig {
   const pack = categoryPack(pathname);
   const sloganSource = (eyebrow || headline || "").trim();
-  const slogan = sloganSource ? cleanSlogan(sloganSource) : "SHELFSEO · NYC · NATIONWIDE";
+  const slogan = sloganSource
+    ? cleanSlogan(sloganSource)
+    : "ShelfSEO · New York · Nationwide";
 
-  const lines = [
-    slogan,
-    ...pack.lines,
-    slogan.startsWith("READY") ? slogan : `READY · ${slogan.slice(0, 40)}`,
-  ];
+  const lines = [slogan, ...pack.lines];
 
-  // De-dupe while keeping order
   const seen = new Set<string>();
   const unique = lines.filter((line) => {
     if (seen.has(line)) return false;

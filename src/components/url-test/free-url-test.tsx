@@ -14,10 +14,8 @@ import { companyContact } from "@/lib/content/company-contact";
 import { loginPathForReport, withWebsiteProtocol } from "@/lib/free-report/start";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
-import { sampleAgenticFeedReport } from "@/lib/agentic/feed-validator";
 import { buildAiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { UrlTestResult } from "@/lib/url-test/analyze";
-import { applyLiveEvidenceToFeed } from "@/lib/url-test/live-evidence-shared";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import type { MerchantFeedReport } from "@/lib/url-test/merchant-feed";
 import {
@@ -137,7 +135,8 @@ export function FreeUrlTest() {
     result?.mode === "demo" ||
     result?.source === "sample" ||
     agentReady?.mode === "demo" ||
-    liveEvidence?.mode === "demo";
+    liveEvidence?.mode === "demo" ||
+    merchantFeed?.mode === "demo";
 
   function runFreeScan(nextUrl = url) {
     nextUrl = withWebsiteProtocol(nextUrl);
@@ -284,15 +283,7 @@ export function FreeUrlTest() {
   const hasResults = Boolean(
     result || agentReady || liveEvidence || merchantFeed,
   );
-  const baseFeed = hasResults
-    ? sampleAgenticFeedReport(
-        agentReady?.url || result?.url || liveEvidence?.url || url,
-      )
-    : null;
-  const feedReport =
-    baseFeed && liveEvidence
-      ? applyLiveEvidenceToFeed(baseFeed, liveEvidence)
-      : baseFeed;
+  const feedReport = null;
   const aiFeed = buildAiFeedSummary({
     agentReady,
     feed: feedReport,

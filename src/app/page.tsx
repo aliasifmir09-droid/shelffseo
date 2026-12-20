@@ -201,8 +201,8 @@ export default function HomePage() {
                     }}
                   >
                     <div className="ss-work-hud absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.14em] text-white/55 sm:left-6 sm:top-6">
-                      <p>SS / LIVE FRAME</p>
-                      <p className="mt-1 text-[#86EFAC]">Detected → Verified</p>
+                      <p>Live project</p>
+                      <p className="mt-1 text-[#86EFAC]">Open the real site</p>
                     </div>
                     <div className="absolute inset-5 overflow-hidden rounded-xl border border-white/20 bg-[#070B14] shadow-2xl sm:inset-7">
                       <div className="ss-work-scan" aria-hidden />

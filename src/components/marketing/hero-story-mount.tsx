@@ -11,16 +11,6 @@ type HostState = {
   story: HeroStory;
 };
 
-function formatClock() {
-  return new Date().toLocaleTimeString("en-US", {
-    hour12: false,
-    timeZone: "America/New_York",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
-}
-
 function staggerHeadline(hero: HTMLElement) {
   const h1 = hero.querySelector<HTMLElement>("h1");
   if (!h1 || h1.dataset.ssLetters === "1") return;
@@ -97,27 +87,25 @@ function StoryBack({ story }: { story: HeroStory }) {
 
 function StoryFront({
   story,
-  clock,
   cursor,
 }: {
   story: HeroStory;
-  clock: string;
   cursor: { x: number; y: number; on: boolean };
 }) {
   return (
     <>
       <div className="ss-story-hud" aria-hidden>
         <div className="ss-story-hud-left">
-          <span>{story.code}</span>
+          <span>ShelfSEO</span>
           <span>{story.chapter}</span>
-          <span>SYS/{clock} ET</span>
+          <span>Jackson Heights, NYC</span>
         </div>
-        <div className="ss-story-hud-center">{story.index}</div>
+        <div className="ss-story-hud-center">U.S. businesses</div>
         <div className="ss-story-hud-right">
           <span className="ss-story-hud-live">
             <i /> {story.agent}
           </span>
-          <span>AVAILABLE WORLDWIDE</span>
+          <span>Nationwide United States</span>
           <span>{story.beat}</span>
         </div>
       </div>
@@ -144,15 +132,8 @@ function StoryFront({
 export function HeroStoryMount() {
   const pathname = usePathname();
   const [hosts, setHosts] = useState<HostState[]>([]);
-  const [clock, setClock] = useState("--:--:--");
   const [cursor, setCursor] = useState({ x: 0, y: 0, on: false });
   const [hint, setHint] = useState("OPEN PATH");
-
-  useEffect(() => {
-    setClock(formatClock());
-    const tick = window.setInterval(() => setClock(formatClock()), 1000);
-    return () => window.clearInterval(tick);
-  }, []);
 
   useEffect(() => {
     if (!pathname || pathname === "/") {
@@ -248,7 +229,6 @@ export function HeroStoryMount() {
           {createPortal(
             <StoryFront
               story={{ ...host.story, ctaHint: hint }}
-              clock={clock}
               cursor={cursor}
             />,
             host.front,

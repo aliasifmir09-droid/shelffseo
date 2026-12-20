@@ -20,8 +20,9 @@ export function pageMetadata({
   noIndex?: boolean;
 }) {
   const url = absoluteUrl(path);
+  const documentTitle = /shelf\s*seo/i.test(title) ? { absolute: title } : title;
   return {
-    title,
+    title: documentTitle,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -74,7 +75,7 @@ export function organizationJsonLd() {
       logo: absoluteUrl("/brand/icon-512.png"),
       url: SITE_HOST,
       slogan:
-        "Nationwide SEO company from NYC — New York proof, U.S. scale. Not digital shelf optimization.",
+        "Nationwide SEO, website, and app company based in New York City. Not digital shelf optimization.",
     },
     email: "hello@shelfseo.com",
     telephone: "+19174605550",

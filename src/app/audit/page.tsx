@@ -15,15 +15,15 @@ export const metadata: Metadata = pageMetadata({
 const steps = [
   {
     title: "1. Enter your URL",
-    detail: "We run an automated public-page check — no login required.",
+    detail: "Log in with your email. One email gets one free report.",
   },
   {
-    title: "2. See top findings",
+    title: "2. See the problems",
     detail: "The scan reads the public page and lists the problems found on that URL.",
   },
   {
-    title: "3. Unlock the full report",
-    detail: "Share contact details. A specialist follows up within one business day.",
+    title: "3. Call us to fix it",
+    detail: "A specialist follows up within one business day if you request a call.",
   },
 ];
 
@@ -52,9 +52,9 @@ export default function AuditPage() {
             See the top three problems affecting your website visibility
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Free automated initial findings in about a minute from ShelfSEO — an SEO company in NYC.
-            Unlock the complete report after you share contact details — then we follow up with
-            audit, Website Starter, SEO Fix Sprint, or monthly options.
+            Log in with your email for one free SEO report on one website. ShelfSEO is an SEO
+            company in NYC. After the report, we can follow up with an audit, Website Starter, SEO
+            Fix Sprint, or monthly options.
           </p>
           <p className="mt-4 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
             Need SEO in NYC after the check?{" "}
@@ -89,13 +89,13 @@ export default function AuditPage() {
           <div className="rounded-xl border border-[var(--ss-border)] bg-white p-6">
             <h2 className="text-lg font-semibold tracking-tight">What the free result includes</h2>
             <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
-              <li>• Three prioritized visibility problems</li>
-              <li>• Plain-language impact notes</li>
-              <li>• Suggested next step (fix, starter website, or paid audit)</li>
+              <li>• A score and the problems found on that website</li>
+              <li>• Plain-language notes on titles, pages, and speed signals</li>
+              <li>• A next step: fix, starter website, or paid audit</li>
             </ul>
             <p className="mt-4 text-sm text-[var(--ss-ink-soft)]">
-              The free check is automated. A person reviews unlock requests and paid audits before
-              recommendations become a scoped proposal.
+              The free report is automated and saved to your account. A specialist reviews paid
+              audits before recommendations become a scoped proposal.
             </p>
           </div>
           <div className="rounded-xl border border-[var(--ss-border)] bg-white p-6">
@@ -112,8 +112,8 @@ export default function AuditPage() {
               <div>
                 <p className="font-semibold text-[var(--ss-teal)]">Free check</p>
                 <p className="mt-2 text-white/75">
-                  Top findings + unlock path. Good for deciding whether to fix, rebuild, or go
-                  deeper.
+                  One logged-in report for one website. Good for deciding whether to fix, rebuild,
+                  or go deeper.
                 </p>
               </div>
               <div>

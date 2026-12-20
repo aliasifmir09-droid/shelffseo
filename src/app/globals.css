@@ -177,6 +177,7 @@
   }
 
   .ss-story-ghost {
+    display: none;
     position: absolute;
     left: 50%;
     top: 38%;
@@ -401,6 +402,7 @@
   }
 
   .ss-story-stage {
+    display: none;
     position: absolute;
     right: 4%;
     top: 28%;
@@ -602,9 +604,12 @@
 
   .ss-page-hero-eyebrow,
   .ss-page-hero .ss-eyebrow {
+    display: block;
+    margin: 0 0 0.85rem;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.16em;
+    line-height: 1.4;
     text-transform: uppercase;
     color: rgba(147, 197, 253, 0.75);
   }
@@ -1229,7 +1234,8 @@
     transform: translateY(28px) scale(0.988);
   }
 
-  .ss-page-hero .ss-reveal-visible {
+  .ss-page-hero .ss-reveal-visible,
+  .ss-page-hero .ss-reveal.ss-reveal-pop.ss-reveal-visible {
     transform: translateY(0) scale(1);
   }
 
@@ -1553,6 +1559,7 @@
   }
 
   .ss-seoai-chips {
+    display: none;
     opacity: 0;
     transition: opacity 500ms ease;
   }
