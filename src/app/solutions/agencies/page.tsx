@@ -14,9 +14,25 @@ export default function AgenciesSolutionPage() {
     <MarketingPage
       eyebrow="Solutions · Agencies"
       title="White-label SEO reports agencies can show in a sales call"
-      description="ShelfSEO gives agencies prospect pitch links, white-label findings, and a before-and-after view of a client site. The report is built to be shown to the client."
+      description="ShelfSEO gives agencies a white-label SEO report they can show under their own name. The report covers what the crawl found, what to fix, and what comes next. It is a client-facing report, not a separate reseller dashboard."
       primaryCta={{ href: "/prospect-pitch", label: "Open prospect pitch" }}
     >
+      <div className="mb-8 max-w-3xl space-y-4 text-sm leading-relaxed text-[#4A5B73]">
+        <p>
+          Agencies use this when a prospect asks for an SEO audit before a sales call. You share a
+          before-and-after view of the client website, with the findings written so a business owner
+          can follow them.
+        </p>
+        <p>
+          Each client website stays in its own project. The report can carry the agency name on the
+          findings, the fixes already shipped, and the work that still needs a decision. Logo and
+          outbound email for agency accounts are set up with ShelfSEO before those accounts go live.
+        </p>
+        <p>
+          This is for agencies that need a white-label SEO report and a sales pitch. It is not a
+          promise of rankings, and it does not replace the agency’s own client relationship.
+        </p>
+      </div>
       <ul className="grid gap-4 sm:grid-cols-2">
         {[
           {

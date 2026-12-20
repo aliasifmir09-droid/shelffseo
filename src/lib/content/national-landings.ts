@@ -16,10 +16,10 @@ export type NationalLanding = {
 export const nationalLandings: NationalLanding[] = [
   {
     path: "/national-seo",
-    title: "Nationwide SEO company from New York",
-    headline: "Nationwide SEO company for brands competing across the United States",
+    title: "National SEO company from New York",
+    headline: "National SEO company for brands competing across the United States",
     description:
-      "Nationwide SEO company based in New York City. National keyword plans, Fix Sprints, multi-location SEO, and AI search visibility for U.S. brands.",
+      "National SEO company based in New York City. National keyword plans, Fix Sprints, multi-location SEO, and AI search visibility for U.S. brands.",
     bullets: [
       "National keyword and topic architecture by market",
       "Technical SEO and Fix Sprints that ship",
@@ -591,10 +591,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/los-angeles",
-    title: "Los Angeles SEO Company",
-    headline: "Los Angeles SEO for local businesses and nearby search",
+    title: "Los Angeles SEO services",
+    headline: "Los Angeles SEO services for metro and neighborhood search",
     description:
-      "Los Angeles SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Los Angeles: Metro + neighborhood modifiers; high category competition and mobile conversion pressure. Typical fit: Healthcare, Entertainment-adjacent services, Home services, Ecommerce. We handle audits, technical fixes, and local pages for Los Angeles businesses.",
+      "Los Angeles SEO services from ShelfSEO in New York. Local pages, technical fixes, and mobile calls for Los Angeles businesses.",
     bullets: [
       "Local and category SEO for Los Angeles",
       "Technical SEO and Fix Sprints that ship",
@@ -619,10 +619,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/chicago",
-    title: "Chicago SEO Company",
-    headline: "Chicago SEO for local businesses and nearby search",
+    title: "Chicago SEO services",
+    headline: "Chicago SEO services for neighborhood and suburb search",
     description:
-      "Chicago SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Chicago: Neighborhood and suburb modifiers matter; Loop vs neighborhood intent splits. Typical fit: Law, Healthcare, B2B, Home services. We handle audits, technical fixes, and local pages for Chicago businesses.",
+      "Chicago SEO services from ShelfSEO in New York. Neighborhood pages, technical fixes, and local search for Chicago businesses.",
     bullets: [
       "Local and category SEO for Chicago",
       "Technical SEO and Fix Sprints that ship",
@@ -647,10 +647,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/houston",
-    title: "Houston SEO Company",
-    headline: "Houston SEO for local businesses and nearby search",
+    title: "Houston SEO services",
+    headline: "Houston SEO services for a wide metro and its suburbs",
     description:
-      "Houston SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Houston: Large metro with strong service-area searches and multi-suburb coverage needs. Typical fit: Energy/B2B, Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Houston businesses.",
+      "Houston SEO services from ShelfSEO in New York. Service-area pages, technical fixes, and suburb search for Houston businesses.",
     bullets: [
       "Local and category SEO for Houston",
       "Technical SEO and Fix Sprints that ship",
@@ -675,10 +675,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/phoenix",
-    title: "Phoenix SEO Company",
-    headline: "Phoenix SEO for local businesses and nearby search",
+    title: "Phoenix SEO services",
+    headline: "Phoenix SEO services for local services across the metro",
     description:
-      "Phoenix SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Phoenix: Fast-growing metro with strong local services demand and seasonal search swings. Typical fit: Home services, Healthcare, Real estate, Local retail. We handle audits, technical fixes, and local pages for Phoenix businesses.",
+      "Phoenix SEO services from ShelfSEO in New York. Local pages, technical fixes, and seasonal search for Phoenix businesses.",
     bullets: [
       "Local and category SEO for Phoenix",
       "Technical SEO and Fix Sprints that ship",
@@ -703,10 +703,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/philadelphia",
-    title: "Philadelphia SEO Company",
-    headline: "Philadelphia SEO for local businesses and nearby search",
+    title: "Philadelphia SEO services",
+    headline: "Philadelphia SEO services for city and suburb searches",
     description:
-      "Philadelphia SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Philadelphia: City + suburb intent; professional services and healthcare are competitive. Typical fit: Law, Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Philadelphia businesses.",
+      "Philadelphia SEO services from ShelfSEO in New York. City and suburb pages, technical fixes, and local search for Philadelphia businesses.",
     bullets: [
       "Local and category SEO for Philadelphia",
       "Technical SEO and Fix Sprints that ship",
@@ -731,10 +731,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-antonio",
-    title: "San Antonio SEO Company",
-    headline: "San Antonio SEO for local businesses and nearby search",
+    title: "San Antonio SEO services",
+    headline: "San Antonio SEO services for local and healthcare searches",
     description:
-      "San Antonio SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Antonio: Local service and healthcare demand with bilingual opportunity scoped carefully. Typical fit: Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for San Antonio businesses.",
+      "San Antonio SEO services from ShelfSEO in New York. Local pages, technical fixes, and careful bilingual scope for San Antonio businesses.",
     bullets: [
       "Local and category SEO for San Antonio",
       "Technical SEO and Fix Sprints that ship",
@@ -759,10 +759,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-diego",
-    title: "San Diego SEO Company",
-    headline: "San Diego SEO for local businesses and nearby search",
+    title: "San Diego SEO services",
+    headline: "San Diego SEO services for resident and neighborhood search",
     description:
-      "San Diego SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Diego: Tourism + resident mix; coastal neighborhood modifiers matter. Typical fit: Healthcare, Hospitality-adjacent, Home services, Professional services. We handle audits, technical fixes, and local pages for San Diego businesses.",
+      "San Diego SEO services from ShelfSEO in New York. Neighborhood pages, technical fixes, and local search for San Diego businesses.",
     bullets: [
       "Local and category SEO for San Diego",
       "Technical SEO and Fix Sprints that ship",
@@ -787,10 +787,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/dallas",
-    title: "Dallas SEO Company",
-    headline: "Dallas SEO for local businesses and nearby search",
+    title: "Dallas SEO services",
+    headline: "Dallas SEO services for Dallas-Fort Worth service areas",
     description:
-      "Dallas SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Dallas: DFW sprawl requires service-area architecture beyond a single city page. Typical fit: Healthcare, B2B, Home services, Professional services. We handle audits, technical fixes, and local pages for Dallas businesses.",
+      "Dallas SEO services from ShelfSEO in New York. DFW service-area pages, technical fixes, and local search for Dallas businesses.",
     bullets: [
       "Local and category SEO for Dallas",
       "Technical SEO and Fix Sprints that ship",
@@ -815,10 +815,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-jose",
-    title: "San Jose SEO Company",
-    headline: "San Jose SEO for local businesses and nearby search",
+    title: "San Jose SEO services",
+    headline: "San Jose SEO services for commercial and local searches",
     description:
-      "San Jose SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Jose: Tech-heavy market; SaaS and professional services compete on commercial intent. Typical fit: SaaS, Professional services, Healthcare, B2B. We handle audits, technical fixes, and local pages for San Jose businesses.",
+      "San Jose SEO services from ShelfSEO in New York. Commercial pages, technical fixes, and local search for San Jose businesses.",
     bullets: [
       "Local and category SEO for San Jose",
       "Technical SEO and Fix Sprints that ship",
@@ -843,10 +843,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/austin",
-    title: "Austin SEO Company",
-    headline: "Austin SEO for local businesses and nearby search",
+    title: "Austin SEO services",
+    headline: "Austin SEO services for startups and local businesses",
     description:
-      "Austin SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Austin: Startup and local services mix; buyers expect modern mobile UX. Typical fit: SaaS/startups, Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Austin businesses.",
+      "Austin SEO services from ShelfSEO in New York. Service pages, technical fixes, and mobile search for Austin businesses.",
     bullets: [
       "Local and category SEO for Austin",
       "Technical SEO and Fix Sprints that ship",
@@ -871,10 +871,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/jacksonville",
-    title: "Jacksonville SEO Company",
-    headline: "Jacksonville SEO for local businesses and nearby search",
+    title: "Jacksonville SEO services",
+    headline: "Jacksonville SEO services for home services and clinics",
     description:
-      "Jacksonville SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Jacksonville: Coastal metro with strong home services and healthcare local intent. Typical fit: Home services, Healthcare, Professional services. We handle audits, technical fixes, and local pages for Jacksonville businesses.",
+      "Jacksonville SEO services from ShelfSEO in New York. Local pages, technical fixes, and Maps search for Jacksonville businesses.",
     bullets: [
       "Local and category SEO for Jacksonville",
       "Technical SEO and Fix Sprints that ship",
@@ -899,10 +899,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/san-francisco",
-    title: "San Francisco SEO Company",
-    headline: "San Francisco SEO for local businesses and nearby search",
+    title: "San Francisco SEO services",
+    headline: "San Francisco SEO services for a high-competition market",
     description:
-      "San Francisco SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in San Francisco: High competition and sophisticated buyers; technical trust signals matter. Typical fit: SaaS, Professional services, Healthcare, B2B. We handle audits, technical fixes, and local pages for San Francisco businesses.",
+      "San Francisco SEO services from ShelfSEO in New York. Technical fixes, clear service pages, and local search for San Francisco businesses.",
     bullets: [
       "Local and category SEO for San Francisco",
       "Technical SEO and Fix Sprints that ship",
@@ -927,10 +927,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/columbus",
-    title: "Columbus SEO Company",
-    headline: "Columbus SEO for local businesses and nearby search",
+    title: "Columbus SEO services",
+    headline: "Columbus SEO services for healthcare and local searches",
     description:
-      "Columbus SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Columbus: Midwest hub with healthcare, education-adjacent, and local services demand. Typical fit: Healthcare, Home services, B2B, Education-adjacent. We handle audits, technical fixes, and local pages for Columbus businesses.",
+      "Columbus SEO services from ShelfSEO in New York. Local pages, technical fixes, and nearby search for Columbus businesses.",
     bullets: [
       "Local and category SEO for Columbus",
       "Technical SEO and Fix Sprints that ship",
@@ -955,10 +955,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/indianapolis",
-    title: "Indianapolis SEO Company",
-    headline: "Indianapolis SEO for local businesses and nearby search",
+    title: "Indianapolis SEO services",
+    headline: "Indianapolis SEO services for city and suburb queries",
     description:
-      "Indianapolis SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Indianapolis: Local services and healthcare compete on city + suburb queries. Typical fit: Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Indianapolis businesses.",
+      "Indianapolis SEO services from ShelfSEO in New York. City and suburb pages, technical fixes, and local search for Indianapolis businesses.",
     bullets: [
       "Local and category SEO for Indianapolis",
       "Technical SEO and Fix Sprints that ship",
@@ -983,10 +983,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/charlotte",
-    title: "Charlotte SEO Company",
-    headline: "Charlotte SEO for local businesses and nearby search",
+    title: "Charlotte SEO services",
+    headline: "Charlotte SEO services for professional and local firms",
     description:
-      "Charlotte SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Charlotte: Banking/professional services plus strong local contractor demand. Typical fit: Financial services, Home services, Healthcare, Professional services. We handle audits, technical fixes, and local pages for Charlotte businesses.",
+      "Charlotte SEO services from ShelfSEO in New York. Service pages, technical fixes, and local search for Charlotte businesses.",
     bullets: [
       "Local and category SEO for Charlotte",
       "Technical SEO and Fix Sprints that ship",
@@ -1011,10 +1011,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/seattle",
-    title: "Seattle SEO Company",
-    headline: "Seattle SEO for local businesses and nearby search",
+    title: "Seattle SEO services",
+    headline: "Seattle SEO services for technical and local search",
     description:
-      "Seattle SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Seattle: Tech + local services; content quality and technical SEO are differentiating. Typical fit: SaaS, Healthcare, Home services, B2B. We handle audits, technical fixes, and local pages for Seattle businesses.",
+      "Seattle SEO services from ShelfSEO in New York. Technical SEO, service pages, and local search for Seattle businesses.",
     bullets: [
       "Local and category SEO for Seattle",
       "Technical SEO and Fix Sprints that ship",
@@ -1039,10 +1039,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/denver",
-    title: "Denver SEO Company",
-    headline: "Denver SEO for local businesses and nearby search",
+    title: "Denver SEO services",
+    headline: "Denver SEO services for Front Range service areas",
     description:
-      "Denver SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Denver: Front Range coverage often needs multi-city service pages. Typical fit: Home services, Healthcare, B2B, Outdoor/consumer brands. We handle audits, technical fixes, and local pages for Denver businesses.",
+      "Denver SEO services from ShelfSEO in New York. Multi-city pages, technical fixes, and local search for Denver businesses.",
     bullets: [
       "Local and category SEO for Denver",
       "Technical SEO and Fix Sprints that ship",
@@ -1067,10 +1067,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/washington-dc",
-    title: "Washington DC SEO Company",
-    headline: "Washington DC SEO for local businesses and nearby search",
+    title: "Washington DC SEO services",
+    headline: "Washington DC SEO services for DC, Maryland, and Virginia",
     description:
-      "Washington DC SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Washington, D.C.: Associations, professional services, and multi-state metro demand (DC/MD/VA). Typical fit: Associations, Professional services, Healthcare, B2B. We handle audits, technical fixes, and local pages for Washington DC businesses.",
+      "Washington DC SEO services from ShelfSEO in New York. DC, Maryland, and Virginia search pages and technical fixes for local organizations.",
     bullets: [
       "Local and category SEO for Washington, D.C.",
       "Technical SEO and Fix Sprints that ship",
@@ -1095,10 +1095,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/nashville",
-    title: "Nashville SEO Company",
-    headline: "Nashville SEO for local businesses and nearby search",
+    title: "Nashville SEO services",
+    headline: "Nashville SEO services for healthcare and local demand",
     description:
-      "Nashville SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Nashville: Healthcare, hospitality-adjacent, and local services growth market. Typical fit: Healthcare, Hospitality-adjacent, Home services, Professional services. We handle audits, technical fixes, and local pages for Nashville businesses.",
+      "Nashville SEO services from ShelfSEO in New York. Local pages, technical fixes, and nearby search for Nashville businesses.",
     bullets: [
       "Local and category SEO for Nashville",
       "Technical SEO and Fix Sprints that ship",
@@ -1123,10 +1123,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/boston",
-    title: "Boston SEO Company",
-    headline: "Boston SEO for local businesses and nearby search",
+    title: "Boston SEO services",
+    headline: "Boston SEO services for healthcare and professional firms",
     description:
-      "Boston SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Boston: Research-heavy buyers; healthcare and education-adjacent categories are competitive. Typical fit: Healthcare, SaaS, Professional services, Education-adjacent. We handle audits, technical fixes, and local pages for Boston businesses.",
+      "Boston SEO services from ShelfSEO in New York. Practice pages, technical fixes, and local search for Boston businesses.",
     bullets: [
       "Local and category SEO for Boston",
       "Technical SEO and Fix Sprints that ship",
@@ -1151,10 +1151,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/miami",
-    title: "Miami SEO Company",
-    headline: "Miami SEO for local businesses and nearby search",
+    title: "Miami SEO services",
+    headline: "Miami SEO services for residents and local customers",
     description:
-      "Miami SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Miami: Resident + visitor intent mix; mobile speed and trust signals are critical. Typical fit: Healthcare, Real estate, Professional services, Hospitality-adjacent. We handle audits, technical fixes, and local pages for Miami businesses.",
+      "Miami SEO services from ShelfSEO in New York. Mobile pages, technical fixes, and local search for Miami businesses.",
     bullets: [
       "Local and category SEO for Miami",
       "Technical SEO and Fix Sprints that ship",
@@ -1179,10 +1179,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/atlanta",
-    title: "Atlanta SEO Company",
-    headline: "Atlanta SEO for local businesses and nearby search",
+    title: "Atlanta SEO services",
+    headline: "Atlanta SEO services for multi-county service areas",
     description:
-      "Atlanta SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Atlanta: Large metro with strong multi-county service-area needs. Typical fit: Healthcare, Law, Home services, Professional services. We handle audits, technical fixes, and local pages for Atlanta businesses.",
+      "Atlanta SEO services from ShelfSEO in New York. Service-area pages, technical fixes, and local search for Atlanta businesses.",
     bullets: [
       "Local and category SEO for Atlanta",
       "Technical SEO and Fix Sprints that ship",
@@ -1207,10 +1207,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/minneapolis",
-    title: "Minneapolis SEO Company",
-    headline: "Minneapolis SEO for local businesses and nearby search",
+    title: "Minneapolis SEO services",
+    headline: "Minneapolis SEO services for the Twin Cities market",
     description:
-      "Minneapolis SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Minneapolis: Twin Cities coverage often needs Minneapolis + St. Paul architecture. Typical fit: Healthcare, B2B, Home services, Professional services. We handle audits, technical fixes, and local pages for Minneapolis businesses.",
+      "Minneapolis SEO services from ShelfSEO in New York. Minneapolis and St. Paul pages, technical fixes, and local search.",
     bullets: [
       "Local and category SEO for Minneapolis",
       "Technical SEO and Fix Sprints that ship",
@@ -1235,10 +1235,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/detroit",
-    title: "Detroit SEO Company",
-    headline: "Detroit SEO for local businesses and nearby search",
+    title: "Detroit SEO services",
+    headline: "Detroit SEO services for metro and suburb searches",
     description:
-      "Detroit SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Detroit: Metro + suburb intent; automotive-adjacent B2B and local services mix. Typical fit: Professional services, Healthcare, B2B, Home services. We handle audits, technical fixes, and local pages for Detroit businesses.",
+      "Detroit SEO services from ShelfSEO in New York. Metro and suburb pages, technical fixes, and local search for Detroit businesses.",
     bullets: [
       "Local and category SEO for Detroit",
       "Technical SEO and Fix Sprints that ship",
@@ -1263,10 +1263,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/tampa",
-    title: "Tampa SEO Company",
-    headline: "Tampa SEO for local businesses and nearby search",
+    title: "Tampa SEO services",
+    headline: "Tampa SEO services for Tampa and St. Petersburg search",
     description:
-      "Tampa SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Tampa: Tampa Bay coverage often needs Tampa + St. Pete service pages. Typical fit: Healthcare, Home services, Professional services. We handle audits, technical fixes, and local pages for Tampa businesses.",
+      "Tampa SEO services from ShelfSEO in New York. Tampa Bay pages, technical fixes, and local search for Tampa businesses.",
     bullets: [
       "Local and category SEO for Tampa",
       "Technical SEO and Fix Sprints that ship",
@@ -1291,10 +1291,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/orlando",
-    title: "Orlando SEO Company",
-    headline: "Orlando SEO for local businesses and nearby search",
+    title: "Orlando SEO services",
+    headline: "Orlando SEO services for residents and local services",
     description:
-      "Orlando SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Orlando: Tourism + resident demand; local services and healthcare compete heavily. Typical fit: Healthcare, Home services, Hospitality-adjacent, Professional services. We handle audits, technical fixes, and local pages for Orlando businesses.",
+      "Orlando SEO services from ShelfSEO in New York. Local pages, technical fixes, and nearby search for Orlando businesses.",
     bullets: [
       "Local and category SEO for Orlando",
       "Technical SEO and Fix Sprints that ship",
@@ -1319,10 +1319,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/las-vegas",
-    title: "Las Vegas SEO Company",
-    headline: "Las Vegas SEO for local businesses and nearby search",
+    title: "Las Vegas SEO services",
+    headline: "Las Vegas SEO services for local customers on mobile",
     description:
-      "Las Vegas SEO from ShelfSEO in Jackson Heights, New York. Local search behavior in Las Vegas: Hospitality-adjacent plus strong local services; mobile CTAs matter. Typical fit: Healthcare, Home services, Hospitality-adjacent, Professional services. We handle audits, technical fixes, and local pages for Las Vegas businesses.",
+      "Las Vegas SEO services from ShelfSEO in New York. Mobile calls, technical fixes, and local search for Las Vegas businesses.",
     bullets: [
       "Local and category SEO for Las Vegas",
       "Technical SEO and Fix Sprints that ship",

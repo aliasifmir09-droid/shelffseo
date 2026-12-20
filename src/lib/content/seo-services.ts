@@ -39,9 +39,10 @@ export const seoServices: ServiceItem[] = [
   },
   {
     slug: "local-seo",
-    name: "Local SEO",
-    title: "Local SEO \u2014 ShelfSEO",
-    description: "Maps visibility, GBP foundations, location pages, and citation hygiene for service-area businesses.",
+    name: "Local SEO services",
+    title: "Local SEO services for Maps and nearby search",
+    description:
+      "Local SEO services for Maps visibility, Google Business Profile, location pages, and citation checks for service-area businesses.",
     whoFor: "Local and multi-location businesses.",
     timeline: "2\u20136 weeks",
     startingPrice: "Starting at $750\u2013$2,000",

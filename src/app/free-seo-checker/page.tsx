@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
-  title: "Free SEO checker for one website",
+  title: "Free SEO checker online",
   description: `Free SEO checker online. Log in with one email and get one free website SEO report — score, errors, warnings, notices. Call ${companyContact.phone} for ShelfSEO to fix it.`,
 });
 

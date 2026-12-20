@@ -15,10 +15,10 @@ export type NycLanding = {
 export const nycLandings: NycLanding[] = [
   {
     path: "/nyc-seo-agency",
-    title: "NYC SEO Agency — Beat New York Competition | ShelfSEO",
-    headline: "NYC SEO agency built to beat New York competition",
+    title: "NYC SEO services and NYC SEO agency | ShelfSEO",
+    headline: "NYC SEO services from an NYC SEO agency",
     description:
-      "NYC SEO, website, and app company in Jackson Heights. Log in for one free report, then Fix Sprints, websites from $1,000, and apps from $8,000.",
+      "NYC SEO services from ShelfSEO in Jackson Heights. Log in for one free report, then Fix Sprints, websites from $1,000, and apps from $8,000.",
     audience:
       "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that need to beat other NYC SEO agencies and directory noise for page-one visibility.",
     behavior:

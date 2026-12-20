@@ -49,7 +49,7 @@ export default function AuditPage() {
         </div>
           <p className="ss-eyebrow">Free website and SEO check · NYC SEO company</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            See the top three problems affecting your website visibility
+            Free SEO audit of the problems on your website
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             Log in with your email for one free SEO report on one website. ShelfSEO is an SEO
