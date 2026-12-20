@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/team",
-  title: "Team and delivery model",
+  title: "ShelfSEO team and delivery roles",
   description:
-    "ShelfSEO is an NYC-based team serving businesses nationwide. Honest delivery roles until named founder bios are published.",
+    "ShelfSEO works from Jackson Heights, New York. SEO, website, and reporting roles deliver work for businesses across the United States.",
 });
 
 const roles = [
@@ -42,17 +42,27 @@ export default function TeamPage() {
             NYC headquarters · nationwide delivery
           </h1>
           <p className="mt-5 text-lg text-[var(--ss-ink-soft)]">{company.tagline}</p>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+            <p>
+              <strong className="text-[var(--ss-ink)]">Vision. </strong>
+              {company.vision}
+            </p>
+            <p>
+              <strong className="text-[var(--ss-ink)]">Mission. </strong>
+              {company.mission}
+            </p>
+          </div>
           <div className="mt-6 rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-5 text-sm text-[var(--ss-ink-soft)]">
-            <p className="font-semibold text-[var(--ss-ink)]">Delivery model</p>
+            <p className="font-semibold text-[var(--ss-ink)]">Who does the work</p>
             <p className="mt-2">
-              ShelfSEO is operated from New York with a lean core team. Specialized website,
-              development, and SEO work may involve vetted subcontractors under confidentiality
-              expectations — disclosed when required by the engagement. We do not invent staff
-              photos or fictional employee bios.
+              ShelfSEO is operated from Jackson Heights, New York, with a lean core team. SEO,
+              website, and application work is delivered by the roles below. Specialized work may
+              use vetted subcontractors, and that is disclosed when the engagement requires it.
             </p>
             <p className="mt-3">
-              Named founder and leadership profiles with photos will be published here when ready.
-              Until then, contact the operating team directly for sales and delivery questions.
+              This page does not list invented employee names, photos, or a headcount. Named
+              leadership profiles will be added when they are ready. For sales and delivery
+              questions, contact the team directly.
             </p>
           </div>
           <div className="mt-6 space-y-1 text-sm text-[var(--ss-ink-soft)]">

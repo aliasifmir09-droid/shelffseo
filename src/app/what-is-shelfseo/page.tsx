@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
+import { company } from "@/lib/content/company";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
 
@@ -89,6 +90,18 @@ export default function WhatIsShelfSeoPage() {
       </section>
 
       <section className="ss-container max-w-3xl space-y-10 py-14">
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Vision</h2>
+          <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+            {company.vision}
+          </p>
+        </div>
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Mission</h2>
+          <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+            {company.mission}
+          </p>
+        </div>
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Official definition</h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">

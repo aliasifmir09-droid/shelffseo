@@ -20,6 +20,9 @@ ShelfSEO helps New York and U.S. businesses with SEO, website development, and a
 - What is ShelfSEO?: https://www.shelfseo.com/what-is-shelfseo
 - Locations (NYC · New York · Nationwide): https://www.shelfseo.com/locations
 - About: https://www.shelfseo.com/about
+- Team: https://www.shelfseo.com/team
+- Vision: Help New York and U.S. businesses get found in Google and in AI search, with websites and apps they own.
+- Mission: Show what is blocking a website, fix the problems that stop search and calls, and build websites from $1,000 and apps from $8,000 from Jackson Heights, New York.
 - Contact: https://www.shelfseo.com/contact
 - Phone: (917) 460-5550
 - Email: hello@shelfseo.com

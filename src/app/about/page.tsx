@@ -54,6 +54,21 @@ export default function AboutPage() {
             Read the official definition →
           </Link>
         </p>
+        <h2 className="mt-10 text-2xl font-semibold tracking-tight">Vision</h2>
+        <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">{company.vision}</p>
+        <h2 className="mt-10 text-2xl font-semibold tracking-tight">Mission</h2>
+        <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">{company.mission}</p>
+        <h2 className="mt-10 text-2xl font-semibold tracking-tight">Company</h2>
+        <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+          Shelf SEO Inc operates ShelfSEO from 37-68 74th St, Jackson Heights, NY 11372. Phone{" "}
+          {companyContact.phone}. Email {companyContact.email}. The team page describes the delivery
+          roles. Named leadership profiles are published only when they are ready.
+        </p>
+        <p className="mt-3 text-base leading-relaxed text-[var(--ss-ink-soft)]">
+          <Link href="/team" className="font-medium text-[var(--ss-blue)]">
+            See the team and delivery roles →
+          </Link>
+        </p>
         <h2 className="mt-10 text-2xl font-semibold tracking-tight">What we do</h2>
         <p className="mt-4 text-base leading-relaxed text-[var(--ss-ink-soft)]">
           {company.differentiation}

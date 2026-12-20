@@ -29,6 +29,9 @@ export function SiteFooter() {
           <p className="mt-3 text-sm font-medium text-white/85">
             SEO, websites, and apps for New York and U.S. businesses
           </p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
+            Mission: {company.mission}
+          </p>
           <div className="mt-5 space-y-1 text-sm text-white/55">
             <p>
               <a

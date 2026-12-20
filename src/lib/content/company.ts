@@ -12,6 +12,10 @@ export const company = {
     "ShelfSEO is a nationwide SEO, website, and application company based in New York City. We help New York and U.S. businesses with audits, Fix Sprints, website development, and custom apps.",
   footerMessage:
     "ShelfSEO is headquartered in Jackson Heights, Queens. We provide SEO, website development, and application development for New York and U.S. businesses.",
+  vision:
+    "Help New York and U.S. businesses get found in Google and in AI search, with websites and apps they own.",
+  mission:
+    "Show what is blocking a website, fix the problems that stop search and calls, and build websites from $1,000 and apps from $8,000 from Jackson Heights, New York.",
   supporting:
     "Start with a free SEO report, a website from $1,000, or an application from $8,000.",
   heroHeadline:

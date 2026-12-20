@@ -9,8 +9,9 @@ export function MarketingFooter() {
         <div>
           <BrandLogo tone="dark" size="md" />
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#8BA3C4]">
-            Find what blocks Google, AI answers, and agentic shopping — then
-            ship reviewable Shopify/GitHub fixes with Auto-approve OFF.
+            ShelfSEO is an SEO, website, and app company in Jackson Heights, New York.
+            Mission: show what is blocking a website, fix the problems that stop search
+            and calls, and build websites from $1,000 and apps from $8,000.
           </p>
           <a
             href="https://www.shelfseo.com"
