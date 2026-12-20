@@ -48,6 +48,13 @@ export function ToolsDirectory({
       <p className="mt-2 text-sm text-[var(--ss-ink-soft)]" aria-live="polite">
         {visible.length} of {tools.length} tools
       </p>
+      <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
+        Sample previews are open to everyone.{" "}
+        <Link href="/tools/subscribe" className="font-semibold text-[var(--ss-blue)]">
+          Subscribe
+        </Link>{" "}
+        to show results for your website and save them to your account.
+      </p>
 
       <nav
         className="mt-4 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"

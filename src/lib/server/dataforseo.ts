@@ -2,6 +2,42 @@ export function hasDataForSeoSecrets(): boolean {
   return Boolean(process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD);
 }
 
+export async function postDataForSeo<T>(
+  path: string,
+  task: Record<string, unknown>,
+): Promise<{ result: T | null; costUsd: number; statusMessage: string }> {
+  const response = await fetch(`https://api.dataforseo.com/v3/${path}`, {
+    method: "POST",
+    headers: {
+      Authorization: getDataForSeoAuthHeader(),
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify([task]),
+  });
+  if (!response.ok) {
+    return {
+      result: null,
+      costUsd: 0,
+      statusMessage: `DataForSEO request failed (${response.status})`,
+    };
+  }
+  const json = (await response.json()) as {
+    tasks?: Array<{
+      cost?: number;
+      status_code?: number;
+      status_message?: string;
+      result?: T[] | null;
+    }>;
+  };
+  const taskResult = json.tasks?.[0];
+  const ok = taskResult?.status_code === 20000;
+  return {
+    result: ok ? (taskResult?.result?.[0] ?? null) : null,
+    costUsd: taskResult?.cost ?? 0,
+    statusMessage: taskResult?.status_message || (ok ? "Ok" : "No result"),
+  };
+}
+
 export function getDataForSeoAuthHeader(): string {
   const login = process.env.DATAFORSEO_LOGIN;
   const password = process.env.DATAFORSEO_PASSWORD;

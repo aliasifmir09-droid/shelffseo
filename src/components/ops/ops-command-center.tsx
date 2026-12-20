@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { OpsToolSubscriptions } from "@/components/ops/ops-tool-subscriptions";
 import type { OpsCase, OpsIssue, OpsStatus } from "@/lib/ops/types";
 import { OPS_STATUSES } from "@/lib/ops/types";
 
@@ -324,6 +325,8 @@ export function OpsCommandCenter() {
       </div>
 
       {loadError ? <p className="ss-ops-error ss-ops-inline-error">{loadError}</p> : null}
+
+      <OpsToolSubscriptions />
 
       <div className="ss-ops-grid">
         <aside className="ss-ops-rail" aria-label="Cases">

@@ -11,9 +11,11 @@ import { cn } from "@/lib/utils";
 export function ToolWorkspace({
   tool,
   initialPayload,
+  clientSite,
 }: {
   tool: ShelfSeoTool;
   initialPayload: ToolPayload;
+  clientSite?: string;
 }) {
   const [payload, setPayload] = useState(initialPayload);
   const [error, setError] = useState<string | null>(null);
@@ -50,7 +52,9 @@ export function ToolWorkspace({
               ← All tools
             </Link>
             <p className="mt-1 text-sm text-[#6B7C94]">
-              Sample / live refresh · suite equivalent: {tool.suiteEquivalent}
+              {clientSite
+                ? `Results for ${clientSite}`
+                : `Sample preview · subscribe to see results for your website`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -58,7 +62,11 @@ export function ToolWorkspace({
               variant="outline"
               className="border-[#D7E0EE] font-mono text-[10px] text-[#008CA3]"
             >
-              {payload.source === "sample" ? "sample data" : "DataForSEO"}
+              {payload.source === "sample"
+                ? "sample data"
+                : payload.source === "live-crawl"
+                  ? "live page"
+                  : "DataForSEO"}
             </Badge>
             <Button
               size="sm"

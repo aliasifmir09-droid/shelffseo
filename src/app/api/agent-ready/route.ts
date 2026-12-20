@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { readCustomerSession } from "@/lib/auth/customer";
+import { readToolSubscription } from "@/lib/tools/subscription";
 import { scanAgentReady } from "@/lib/agent-ready/scan";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
 import { refuseCompanionWithoutReport } from "@/lib/server/free-report-access";
@@ -25,8 +27,14 @@ export async function POST(request: Request) {
       { status: 429 },
     );
   }
-  const blockedReport = await refuseCompanionWithoutReport(ip);
-  if (blockedReport) return blockedReport;
+  const session = await readCustomerSession().catch(() => null);
+  const subscription = session?.email
+    ? await readToolSubscription(session.email).catch(() => null)
+    : null;
+  if (subscription?.status !== "active") {
+    const blockedReport = await refuseCompanionWithoutReport(ip);
+    if (blockedReport) return blockedReport;
+  }
 
   const rawText = await request.text();
   if (rawText.length > MAX_BODY_BYTES) {

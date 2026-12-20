@@ -9,7 +9,7 @@ export type ToolTable = {
 
 export type ToolPayload = {
   slug: string;
-  source: "sample" | "dataforseo";
+  source: "sample" | "dataforseo" | "live-crawl";
   title: string;
   subtitle: string;
   metrics: { label: string; value: string; hint?: string }[];

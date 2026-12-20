@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { io } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AppShell } from "@/components/site/app-shell";
@@ -11,9 +12,16 @@ import { DiffPusherTool } from "@/components/tools/diff-pusher-tool";
 import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool";
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
+import { readCustomerSession } from "@/lib/auth/customer";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
+import { runClientTool } from "@/lib/tools/run-client-tool";
 import { buildToolPayload } from "@/lib/tools/sample-data";
+import {
+  readToolResult,
+  readToolSubscription,
+  saveToolResult,
+} from "@/lib/tools/subscription";
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
@@ -41,6 +49,7 @@ async function ToolPageBody({
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ site?: string }>;
 }) {
+  await io();
   const { slug } = await params;
   const { site } = await searchParams;
   const customerSite = String(site || "").trim();
@@ -72,6 +81,37 @@ async function ToolPageBody({
     body = <ToolWorkspace tool={tool} initialPayload={payload} />;
   }
 
+  const session = await readCustomerSession().catch(() => null);
+  const subscription = session?.email
+    ? await readToolSubscription(session.email).catch(() => null)
+    : null;
+  if (subscription?.status === "active" && session?.email) {
+    const saved = await readToolResult(session.email, slug).catch(() => null);
+    const clientPayload =
+      saved && saved.subtitle.includes(subscription.hostname)
+        ? saved
+        : await runClientTool(slug, subscription.website).catch(() => null);
+    if (clientPayload) {
+      if (clientPayload !== saved) {
+        await saveToolResult(session.email, subscription.website, clientPayload).catch(() => undefined);
+      }
+      body = (
+        <>
+          <ToolWorkspace tool={tool} initialPayload={clientPayload} clientSite={subscription.website} />
+          {slug === "agent-readiness" ||
+          slug === "agentic-feed-validator" ||
+          slug === "llms-txt-generator" ||
+          slug === "diff-pusher" ||
+          slug === "ai-engine-matrix" ||
+          slug === "funnel-stage-visibility" ||
+          slug === "agency-win-digest" ? (
+            <div className="mt-6">{body}</div>
+          ) : null}
+        </>
+      );
+    }
+  }
+
   return (
     <AppShell
       eyebrow={`Digital tool · ≈ ${tool.suiteEquivalent}`}
@@ -81,9 +121,15 @@ async function ToolPageBody({
         <Link href="/tools" className="text-sm font-semibold text-[var(--ss-blue)]">
           All tools
         </Link>
-        {customerSite ? (
+        {subscription?.status === "active" ? (
+          <span className="ml-3 text-sm text-[#4A5B73]">Results for {subscription.hostname}</span>
+        ) : customerSite ? (
           <span className="ml-3 text-sm text-[#4A5B73]">Site: {customerSite}</span>
-        ) : null}
+        ) : (
+          <Link href="/tools/subscribe" className="ml-3 text-sm font-semibold text-[var(--ss-blue)]">
+            Subscribe to see results for your website
+          </Link>
+        )}
       </p>
       <p className="mb-5 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>
       {body}

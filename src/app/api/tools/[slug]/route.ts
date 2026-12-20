@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
+import { readCustomerSession } from "@/lib/auth/customer";
 import { clientIp } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
+import { runClientTool } from "@/lib/tools/run-client-tool";
 import { runTool } from "@/lib/tools/run-tool";
+import {
+  readToolSubscription,
+  saveToolResult,
+} from "@/lib/tools/subscription";
 
 function refuseCrossSiteWrite(request: Request): NextResponse | null {
   const site = request.headers.get("sec-fetch-site");
@@ -27,10 +33,23 @@ function refuseToolBurst(request: Request): NextResponse | null {
   return null;
 }
 
+async function clientResult(slug: string) {
+  const session = await readCustomerSession().catch(() => null);
+  if (!session?.email) return null;
+  const subscription = await readToolSubscription(session.email);
+  if (!subscription || subscription.status !== "active") return null;
+  const payload = await runClientTool(slug, subscription.website);
+  if (!payload) return null;
+  await saveToolResult(session.email, subscription.website, payload);
+  return payload;
+}
+
 export async function GET(request: Request, context: RouteContext) {
   const limited = refuseToolBurst(request);
   if (limited) return limited;
   const { slug } = await context.params;
+  const live = await clientResult(slug);
+  if (live) return NextResponse.json(live);
   const payload = await runTool(slug);
   if (!payload) {
     return NextResponse.json({ error: "Unknown tool" }, { status: 404 });
@@ -45,6 +64,13 @@ export async function POST(request: Request, context: RouteContext) {
   if (limited) return limited;
 
   const { slug } = await context.params;
+  const live = await clientResult(slug);
+  if (live) {
+    return NextResponse.json({
+      ...live,
+      refreshedAt: new Date().toISOString(),
+    });
+  }
   const payload = await runTool(slug);
   if (!payload) {
     return NextResponse.json({ error: "Unknown tool" }, { status: 404 });
