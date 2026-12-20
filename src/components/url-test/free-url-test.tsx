@@ -138,8 +138,20 @@ export function FreeUrlTest() {
     liveEvidence?.mode === "demo" ||
     merchantFeed?.mode === "demo";
 
-  function runFreeScan(nextUrl = url) {
+  async function runFreeScan(nextUrl = url) {
     nextUrl = withWebsiteProtocol(nextUrl);
+    if (!nextUrl) return;
+    try {
+      const me = await fetch("/api/auth/me", { cache: "no-store" });
+      const meData = (await me.json()) as { authenticated?: boolean };
+      if (!meData.authenticated) {
+        router.push(loginPathForReport(nextUrl));
+        return;
+      }
+    } catch {
+      router.push(loginPathForReport(nextUrl));
+      return;
+    }
     if (freeLimitReached) {
       setError(
         "This email already used its one free report. Open the saved report, or buy a package or contact ShelfSEO.",
@@ -152,12 +164,6 @@ export function FreeUrlTest() {
     setMerchantFeed(null);
     startTransition(async () => {
       try {
-        const me = await fetch("/api/auth/me", { cache: "no-store" });
-        const meData = (await me.json()) as { authenticated?: boolean };
-        if (!meData.authenticated) {
-          router.push(loginPathForReport(nextUrl));
-          return;
-        }
         const res = await fetch("/api/free-url-test", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -280,9 +286,10 @@ export function FreeUrlTest() {
 
   const busy =
     isPending || agentPending || livePending || comparePending || feedPending;
-  const hasResults = Boolean(
-    result || agentReady || liveEvidence || merchantFeed,
-  );
+  const reportUnlocked = Boolean(limitInfo && !limitInfo.loginRequired);
+  const hasResults =
+    reportUnlocked &&
+    Boolean(result || agentReady || liveEvidence || merchantFeed);
   const feedReport = null;
   const aiFeed = buildAiFeedSummary({
     agentReady,
@@ -449,11 +456,15 @@ export function FreeUrlTest() {
                 ? "Scanning your site…"
                 : freeLimitReached
                   ? "Free limit used — contact us"
-                  : freeReportSlogans.ctaPrimary}
+                  : limitInfo?.loginRequired
+                    ? "Log in to get the report"
+                    : freeReportSlogans.ctaPrimary}
             </Button>
             {!url.trim() && !busy && !freeLimitReached ? (
               <p className="text-xs text-white/50">
-                Type your website above, then tap Run free report.
+                {limitInfo?.loginRequired
+                  ? "Enter your website, then log in. The report stays hidden until you log in."
+                  : "Type your website above, then tap Run free report."}
               </p>
             ) : null}
             {limitInfo?.loginRequired ? (

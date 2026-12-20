@@ -11,6 +11,7 @@ import { DiffPusherTool } from "@/components/tools/diff-pusher-tool";
 import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool";
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
+import { readCustomerSession } from "@/lib/auth/customer";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
 import { buildToolPayload } from "@/lib/tools/sample-data";
@@ -46,6 +47,14 @@ async function ToolPageBody({
   const customerSite = String(site || "").trim();
   const tool = getTool(slug);
   if (!tool) notFound();
+
+  const session = await readCustomerSession().catch(() => null);
+  if (!session?.email) {
+    const next = customerSite
+      ? `/tools/${slug}?site=${encodeURIComponent(customerSite)}`
+      : `/tools/${slug}`;
+    redirect(`/login?next=${encodeURIComponent(next)}`);
+  }
 
   if (slug === "prospect-pitch") {
     redirect("/prospect-pitch");

@@ -92,7 +92,7 @@ export function FreeReportSeoBody({
             <strong className="font-semibold text-[var(--ss-ink)]">
               Paste your URL
             </strong>{" "}
-            into the form above — no account required for the problem list.
+            after you log in with your email. One email gets one free report for one website.
           </li>
           <li>
             <strong className="font-semibold text-[var(--ss-ink)]">
