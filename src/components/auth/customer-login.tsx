@@ -15,7 +15,7 @@ const ERROR_COPY: Record<string, string> = {
   google_state: "Google sign-in expired. Tap Continue with Google again.",
   google_failed: "Google sign-in failed. Use an email code instead.",
   google_config:
-    "Google login is not connected on this host yet. Use an email code for now.",
+    "Google sign-in is not available yet. Use the email code.",
 };
 
 export function CustomerLogin() {
@@ -242,7 +242,7 @@ export function CustomerLogin() {
             </a>
             {googleReady ? null : (
               <p className="ss-login-note">
-                Google login needs the Google client on this host. The email code still works.
+                Google sign-in is not available yet. Use the email code.
               </p>
             )}
 
