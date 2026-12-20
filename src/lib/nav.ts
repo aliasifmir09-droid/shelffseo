@@ -8,7 +8,7 @@ export const primaryNav: NavItem[] = [
   { href: "/seo", label: "SEO", description: "Audits, local, national, AI visibility" },
   { href: "/nyc-seo-agency", label: "SEO in NYC", description: "NYC SEO company & agency" },
   { href: "/national-seo", label: "Nationwide", description: "National SEO company from NYC" },
-  { href: "/tools", label: "Tools", description: "SEO toolkit and free report" },
+  { href: "/tools", label: "Tools", description: "Every SEO tool, ready to open" },
   { href: "/websites", label: "Websites", description: "Website development from $1,000" },
   { href: "/mobile-app-development", label: "Apps", description: "Mobile apps and custom software" },
   { href: "/portfolio", label: "Work", description: "Portfolio and case studies" },

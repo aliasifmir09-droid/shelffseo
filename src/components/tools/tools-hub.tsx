@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { AppShell } from "@/components/site/app-shell";
+import { ToolsDirectory } from "@/components/tools/tools-directory";
 import {
   LAUNCH_COMPETITIVE_MOAT,
   SUITE_TOOLKIT_SCOPE,
@@ -15,10 +15,23 @@ function ToolsHubBody() {
 
   return (
     <>
-      <p className="max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-        {count} customer tools spanning {SUITE_TOOLKIT_SCOPE}. Track visibility, fix gaps, and grow
-        across Google and AI search — then ship reviewable fixes. The free report reads the live
-        page. Rank, keyword, and backlink tools show sample data until the ranking API is connected.
+      <ToolsDirectory tools={tools} categories={toolCategories} />
+
+      <div className="mt-12 flex flex-wrap gap-2 text-xs">
+        <span className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 font-semibold text-[var(--ss-teal)]">
+          {geoCount} AI / GEO tools
+        </span>
+        <span className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 font-semibold text-[var(--ss-teal)]">
+          {tools.filter((t) => t.category === "agentic").length} agentic commerce
+        </span>
+        <span className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 font-semibold text-[var(--ss-ink-soft)]">
+          {count} tools total
+        </span>
+      </div>
+
+      <p className="mt-6 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
+        {count} customer tools spanning {SUITE_TOOLKIT_SCOPE}. The free report reads the live page
+        after you log in.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
@@ -54,59 +67,6 @@ function ToolsHubBody() {
           </article>
         ))}
       </div>
-
-      <div className="mt-6 flex flex-wrap gap-2 text-xs">
-        <span className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 font-semibold text-[var(--ss-teal)]">
-          {geoCount} AI / GEO tools
-        </span>
-        <span className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 font-semibold text-[var(--ss-teal)]">
-          {tools.filter((t) => t.category === "agentic").length} agentic commerce
-        </span>
-        <span className="rounded-md border border-[var(--ss-border)] bg-white px-2.5 py-1 font-semibold text-[var(--ss-ink-soft)]">
-          {count} tools total
-        </span>
-      </div>
-
-      <div className="mt-12 space-y-12">
-        {toolCategories.map((category) => {
-          const items = tools.filter((t) => t.category === category.id);
-          return (
-            <section key={category.id} id={category.id}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-2xl font-semibold tracking-tight text-[var(--ss-ink)]">
-                  {category.title}
-                </h2>
-                <span className="font-mono text-[11px] text-[var(--ss-ink-soft)]">
-                  {items.length} tools
-                </span>
-              </div>
-              <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{category.blurb}</p>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {items.map((tool) => (
-                  <li key={tool.slug}>
-                    <Link
-                      href={`/tools/${tool.slug}`}
-                      className="ss-card block p-4 transition-colors hover:border-[var(--ss-blue)]"
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold tracking-tight text-[var(--ss-ink)]">
-                          {tool.name}
-                        </span>
-                        <Badge variant="outline" className="font-mono text-[10px]">
-                          ≈ {tool.suiteEquivalent}
-                        </Badge>
-                      </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-                        {tool.summary}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
     </>
   );
 }
@@ -116,14 +76,8 @@ export function ToolsHub({ embedded = false }: { embedded?: boolean }) {
 
   if (embedded) {
     return (
-      <div className="ss-container py-14">
-        <p className="ss-eyebrow">SEO toolkit</p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-tight">
-          {count} SEO tools · free report for your site
-        </h2>
-        <div className="mt-6">
-          <ToolsHubBody />
-        </div>
+      <div className="ss-container py-6">
+        <ToolsHubBody />
       </div>
     );
   }

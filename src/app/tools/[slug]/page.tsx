@@ -11,7 +11,6 @@ import { DiffPusherTool } from "@/components/tools/diff-pusher-tool";
 import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool";
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import { readCustomerSession } from "@/lib/auth/customer";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
 import { buildToolPayload } from "@/lib/tools/sample-data";
@@ -48,14 +47,6 @@ async function ToolPageBody({
   const tool = getTool(slug);
   if (!tool) notFound();
 
-  const session = await readCustomerSession().catch(() => null);
-  if (!session?.email) {
-    const next = customerSite
-      ? `/tools/${slug}?site=${encodeURIComponent(customerSite)}`
-      : `/tools/${slug}`;
-    redirect(`/login?next=${encodeURIComponent(next)}`);
-  }
-
   if (slug === "prospect-pitch") {
     redirect("/prospect-pitch");
   }
@@ -87,8 +78,8 @@ async function ToolPageBody({
       title={tool.name}
     >
       <p className="mb-3">
-        <Link href="/account" className="text-sm font-semibold text-[var(--ss-blue)]">
-          Back to dashboard
+        <Link href="/tools" className="text-sm font-semibold text-[var(--ss-blue)]">
+          All tools
         </Link>
         {customerSite ? (
           <span className="ml-3 text-sm text-[#4A5B73]">Site: {customerSite}</span>

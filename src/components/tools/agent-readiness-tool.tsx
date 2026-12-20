@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import {
   MerchantReadinessView,
   type ReadinessFinding,
@@ -27,10 +27,12 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
   const [findings, setFindings] = useState<ReadinessFinding[]>([]);
   const [showDevChecklist, setShowDevChecklist] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loginHref, setLoginHref] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   function runScan(nextUrl = url) {
     setError(null);
+    setLoginHref(null);
     startTransition(async () => {
       try {
         const res = await fetch("/api/agent-ready", {
@@ -41,7 +43,15 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
         if (!res.ok) {
           const err = (await res.json().catch(() => null)) as {
             error?: string;
+            code?: string;
+            loginPath?: string;
           } | null;
+          if (res.status === 401 || err?.code === "LOGIN_REQUIRED") {
+            setLoginHref(
+              `${err?.loginPath || "/login"}?next=${encodeURIComponent("/tools/agent-readiness")}`,
+            );
+            throw new Error("Log in to run a live scan of this store.");
+          }
           throw new Error(err?.error || `Scan failed (${res.status})`);
         }
         const data = (await res.json()) as AgentReadinessReport;
@@ -70,12 +80,6 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
     }
     router.push("/workspace?from=agent-ready");
   }
-
-  useEffect(() => {
-    const handle = window.setTimeout(() => runScan(DEFAULT_URL), 0);
-    return () => window.clearTimeout(handle);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const checklist = report ? reportToChecklistProps(report) : null;
 
@@ -141,9 +145,16 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
         </div>
 
         {error ? (
-          <p className="rounded-md border border-[#D7E0EE] bg-white px-3 py-2 text-sm text-[#0B1220]">
-            {error}
-          </p>
+          <div className="rounded-md border border-[#D7E0EE] bg-white px-3 py-2 text-sm text-[#0B1220]">
+            <p>{error}</p>
+            {loginHref ? (
+              <p className="mt-2">
+                <Link href={loginHref} className="font-semibold text-[#008CA3] hover:underline">
+                  Log in to run this scan
+                </Link>
+              </p>
+            ) : null}
+          </div>
         ) : null}
 
         {report && findings.length > 0 ? (
@@ -154,11 +165,11 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
             findings={findings}
             onOpenDeveloperDiff={openPatch}
           />
-        ) : (
+        ) : error ? null : (
           <p className="text-sm text-[#4A5B73]">
             {isPending
               ? "Checking how ready your store is for search & AI shopping…"
-              : "Enter a storefront URL to scan."}
+              : "Check a storefront URL, then open the findings."}
           </p>
         )}
 

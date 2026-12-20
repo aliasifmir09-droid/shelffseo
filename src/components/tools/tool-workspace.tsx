@@ -28,7 +28,10 @@ export function ToolWorkspace({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({}),
         });
-        if (!res.ok) throw new Error(`Refresh failed (${res.status})`);
+        if (!res.ok) {
+          const err = (await res.json().catch(() => null)) as { error?: string } | null;
+          throw new Error(err?.error || `Refresh failed (${res.status})`);
+        }
         setPayload((await res.json()) as ToolPayload);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Refresh failed");

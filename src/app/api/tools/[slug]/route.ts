@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { loginRequiredResponse, readReportEmail } from "@/lib/server/free-report-access";
+import { clientIp } from "@/lib/server/http-guard";
+import { checkRateLimit } from "@/lib/server/rate-limit";
 import { runTool } from "@/lib/tools/run-tool";
 
 function refuseCrossSiteWrite(request: Request): NextResponse | null {
@@ -15,8 +16,20 @@ function refuseCrossSiteWrite(request: Request): NextResponse | null {
 
 type RouteContext = { params: Promise<{ slug: string }> };
 
-export async function GET(_request: Request, context: RouteContext) {
-  if (!(await readReportEmail())) return loginRequiredResponse();
+function refuseToolBurst(request: Request): NextResponse | null {
+  const ip = clientIp(request);
+  if (!checkRateLimit(`tools:${ip}`, 40, 15 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: "Too many tool refreshes. Try again shortly." },
+      { status: 429 },
+    );
+  }
+  return null;
+}
+
+export async function GET(request: Request, context: RouteContext) {
+  const limited = refuseToolBurst(request);
+  if (limited) return limited;
   const { slug } = await context.params;
   const payload = await runTool(slug);
   if (!payload) {
@@ -28,7 +41,8 @@ export async function GET(_request: Request, context: RouteContext) {
 export async function POST(request: Request, context: RouteContext) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
-  if (!(await readReportEmail())) return loginRequiredResponse();
+  const limited = refuseToolBurst(request);
+  if (limited) return limited;
 
   const { slug } = await context.params;
   const payload = await runTool(slug);

@@ -33,6 +33,7 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
+- `/tools` — every SEO tool. Click a card to open and use that tool. Rank and keyword figures stay labeled as sample until the ranking API is connected. The free website report still asks for login.
 - `/login` — customer login (Google or a 6-digit email code, no password)
 - `/account` — customer dashboard: free check, digital SEO report, issue queue, past reports
 - `/ops` — internal Ops VX command center (key-gated). Auto-ingests contacts from `/api/leads`, stores full lead details, auto-scans websites when present, and tracks Detected → Verified.
