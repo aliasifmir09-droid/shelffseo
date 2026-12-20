@@ -6,6 +6,7 @@ export type NavItem = {
 
 export const primaryNav: NavItem[] = [
   { href: "/seo", label: "SEO", description: "Audits, local, national, AI visibility" },
+  { href: "/growth", label: "Growth", description: "Connect a website, fix mistakes, watch the changes" },
   { href: "/nyc-seo-agency", label: "SEO in NYC", description: "NYC SEO company & agency" },
   { href: "/national-seo", label: "Nationwide", description: "National SEO company from NYC" },
   { href: "/tools", label: "Tools", description: "Every SEO tool, ready to open" },

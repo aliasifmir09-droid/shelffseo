@@ -61,6 +61,13 @@ export const company = {
   ],
   primaryServices: [
     {
+      name: "Automatic SEO growth",
+      summary:
+        "Connect the website. ShelfSEO finds the mistakes, writes the fix, and watches later scans so the change stays.",
+      href: "/growth",
+      cta: "Connect a website",
+    },
+    {
       name: "National SEO",
       summary: "Organic growth programs for brands competing across U.S. markets.",
       href: "/national-seo",

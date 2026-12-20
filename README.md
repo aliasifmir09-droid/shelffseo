@@ -26,6 +26,7 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - `/` — nationwide homepage with Local / Nationwide / Corporate paths
 - `/contact` — Website & SEO form + Corporate growth form
 - `/audit` — free website/SEO check with report lead gate
+- `/growth` — connect a website, find SEO mistakes, write the fix, and watch later scans
 - `/seo-fix-sprint` — fixed-scope SEO remediation
 - `/websites/starter` — $1,000 U.S. Website and SEO Growth Starter
 - `/usa-seo-services`, `/national-seo`, `/ecommerce-seo`, `/saas-seo`, `/b2b-seo`, `/multi-location-seo`

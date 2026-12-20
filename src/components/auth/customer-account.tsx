@@ -634,6 +634,9 @@ export function CustomerAccount() {
               {scanning ? "Scanning…" : locked ? "Locked" : "Analyze"}
             </button>
           </form>
+          <Link href="/growth" className="text-sm font-semibold text-[var(--ss-blue)]">
+            Growth watch
+          </Link>
           <div className="ss-dash-user">
             <span>{email}</span>
             <button type="button" onClick={() => void logout()}>

@@ -121,12 +121,12 @@ export function SiteHeader() {
             <BrandLogo size="md" tone="dark" className="hidden shrink-0 sm:inline-flex" />
           </div>
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
+          <nav className="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label="Primary">
             {primaryNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-md px-2.5 py-1.5 text-[13px] font-medium text-white/65 hover:bg-white/5 hover:text-white"
+                className="whitespace-nowrap rounded-md px-1.5 py-1.5 text-[13px] font-medium text-white/65 hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </Link>
@@ -155,7 +155,7 @@ export function SiteHeader() {
               </Link>
               <Link
                 href={headerCtas.tertiary.href}
-                className="rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white"
+                className="hidden rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white 2xl:inline"
               >
                 {headerCtas.tertiary.label}
               </Link>
