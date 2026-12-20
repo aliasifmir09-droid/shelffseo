@@ -50,7 +50,8 @@ export default function SampleReportPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
             This page uses invented data for a fictional account named Sample Retail Co. It is not
-            a customer workspace and does not contain live client information.
+            a customer workspace and does not contain live client information. A real report needs an
+            email login. One email gets one free report for one website.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

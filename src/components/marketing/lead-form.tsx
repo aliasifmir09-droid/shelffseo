@@ -109,7 +109,7 @@ export function LeadForm({
         }
       } catch {
         setStatus("error");
-        setMessage("Something went wrong. Email hello@shelfseo.com to continue.");
+        setMessage("Something went wrong. Call (917) 460-5550 or email hello@shelfseo.com to continue.");
       }
     });
   }

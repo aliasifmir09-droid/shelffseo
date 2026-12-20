@@ -554,9 +554,20 @@ export function FreeUrlTest() {
       ) : null}
 
       {error ? (
-        <p className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">
-          {error}
-        </p>
+        <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">
+          <p>{error}</p>
+          <p className="mt-2">
+            Call{" "}
+            <a href={companyContact.phoneHref} className="font-semibold underline">
+              {companyContact.phone}
+            </a>{" "}
+            or{" "}
+            <Link href="/contact?intent=seo-opportunity#request-call" className="font-semibold underline">
+              request a call-back
+            </Link>
+            .
+          </p>
+        </div>
       ) : null}
 
       {hasResults && freeLimitReached ? (

@@ -16,10 +16,10 @@ export type NationalLanding = {
 export const nationalLandings: NationalLanding[] = [
   {
     path: "/national-seo",
-    title: "Nationwide SEO Company · National SEO Agency from NYC",
+    title: "Nationwide SEO company from New York",
     headline: "Nationwide SEO company for brands competing across the United States",
     description:
-      "ShelfSEO is a nationwide SEO company based in New York City. We help U.S. brands compete in organic search with national keyword architecture, Fix Sprints, multi-location SEO, and AI search visibility from Jackson Heights.",
+      "Nationwide SEO company based in New York City. National keyword plans, Fix Sprints, multi-location SEO, and AI search visibility for U.S. brands.",
     bullets: [
       "National keyword and topic architecture by market",
       "Technical SEO and Fix Sprints that ship",
@@ -130,7 +130,8 @@ export const nationalLandings: NationalLanding[] = [
     path: "/ai-search-visibility",
     title: "AI search visibility",
     headline: "Maximize AI search reach for U.S. brands",
-    description: "ShelfSEO is an SEO company that grows classic rankings and AI answer visibility. Track mentions and citations across Google AI, ChatGPT, Gemini, Perplexity, and more — then improve the pages that earn reach.",
+    description:
+      "Grow Google rankings and AI answer visibility. ShelfSEO checks mentions and citations, then improves the pages that earn that reach.",
     bullets: ["AI mention and citation baselines", "Content and entity gaps that also lift SEO", "Technical readiness for AI answers", "Competitor AI visibility", "Reporting in the ShelfSEO dashboard"],
     localContext: "AI search visibility sits with national and local SEO so brands maximize total search reach — not one channel alone.",
     pricing: "Included in growth retainers; standalone AI visibility programs available for brands that need max AI reach.",

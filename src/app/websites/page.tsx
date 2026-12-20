@@ -18,9 +18,9 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/websites",
-  title: "Nationwide website development — SEO-ready sites from $1,000",
+  title: "Website development from $1,000",
   description:
-    "ShelfSEO is a nationwide website development company based in NYC. Starter from $1,000, Growth and Corporate packages, ecommerce and custom builds — SEO foundations, clear ownership, U.S. delivery.",
+    "Nationwide website development from NYC. SEO-ready Starter sites from $1,000, plus Growth, ecommerce, and custom builds with clear ownership.",
 });
 
 export default function WebsitesPage() {

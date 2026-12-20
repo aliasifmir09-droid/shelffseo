@@ -12,7 +12,8 @@ import { pageMetadata } from "@/lib/seo/site";
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-report",
   title: "Free SEO Report — Log in and analyze one website",
-  description: `Log in with one email and get one free SEO report for one website. Paste your URL for SEO score, errors, warnings, notices, on-page, technical, schema, and AI readiness. Call ShelfSEO at ${companyContact.phone} for the solution. NYC & nationwide.`,
+  description:
+    "Log in with one email for one free SEO report on one website. See the score and problem list, then call ShelfSEO for the fixes.",
 });
 
 export default function FreeSeoReportPage() {
@@ -70,10 +71,29 @@ export default function FreeSeoReportPage() {
         </div>
       </section>
       <section id="site-checker" className="ss-container scroll-mt-24 py-8 sm:py-12">
+        <noscript>
+          <div className="ss-card mb-5 p-5 text-sm text-[var(--ss-ink)]">
+            <p className="font-semibold">The free report needs JavaScript and an email login.</p>
+            <p className="mt-2 text-[var(--ss-ink-soft)]">
+              One email gets one free report for one website. Call{" "}
+              <a href={companyContact.phoneHref} className="font-semibold text-[var(--ss-blue)]">
+                {companyContact.phone}
+              </a>{" "}
+              or{" "}
+              <Link href="/contact?intent=seo-opportunity#request-call" className="font-semibold text-[var(--ss-blue)]">
+                request a call-back
+              </Link>
+              .
+            </p>
+          </div>
+        </noscript>
         <Suspense
           fallback={
             <div className="ss-card p-8 text-sm text-[var(--ss-ink-soft)]">
-              Loading free SEO report…
+              <p>Loading free SEO report…</p>
+              <p className="mt-2">
+                If this stays here, call {companyContact.phone} or request a call-back.
+              </p>
             </div>
           }
         >

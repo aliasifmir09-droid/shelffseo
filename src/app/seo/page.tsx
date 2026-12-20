@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/seo",
-  title: "SEO services — NYC, New York & nationwide SEO company",
+  title: "SEO services for NYC and nationwide",
   description:
-    "ShelfSEO is an SEO company in NYC. Audits, Fix Sprints, local and national SEO, AI search visibility, and SEO-first websites for businesses in New York and nationwide.",
+    "NYC SEO company for audits, Fix Sprints, local and national SEO, and AI search visibility. Serving New York and businesses nationwide.",
 });
 
 const geoPillars = [

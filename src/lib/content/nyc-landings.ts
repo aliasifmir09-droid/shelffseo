@@ -18,7 +18,7 @@ export const nycLandings: NycLanding[] = [
     title: "NYC SEO Agency — Beat New York Competition | ShelfSEO",
     headline: "NYC SEO agency built to beat New York competition",
     description:
-      "ShelfSEO is an SEO, website development, and application company in New York City (Jackson Heights, Queens). We help NYC and New York businesses with free reports, Fix Sprints, borough SEO, websites from $1,000, and apps from $8,000.",
+      "NYC SEO, website, and app company in Jackson Heights. Log in for one free report, then Fix Sprints, websites from $1,000, and apps from $8,000.",
     audience:
       "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that need to beat other NYC SEO agencies and directory noise for page-one visibility.",
     behavior:

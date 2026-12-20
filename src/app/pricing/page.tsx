@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/pricing",
-  title: "Pricing — SEO, Website Starter from $1,000, and monthly growth",
+  title: "Pricing for SEO, websites, and apps",
   description:
     "ShelfSEO pricing for SEO audits, websites from $1,000, applications from $8,000, and monthly SEO maintenance.",
 });

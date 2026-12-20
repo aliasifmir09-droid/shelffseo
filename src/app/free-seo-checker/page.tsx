@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
-  title: "Free SEO Checker Online — Website SEO Audit & Full Report",
+  title: "Free SEO checker for one website",
   description: `Free SEO checker online. Log in with one email and get one free website SEO report — score, errors, warnings, notices. Call ${companyContact.phone} for ShelfSEO to fix it.`,
 });
 
@@ -41,10 +41,20 @@ export default function FreeSeoCheckerPage() {
         }}
       />
       <section id="site-checker" className="ss-container scroll-mt-24 py-10 sm:py-14">
+        <noscript>
+          <div className="ss-card mb-5 p-5 text-sm text-[var(--ss-ink)]">
+            <p className="font-semibold">The free checker needs JavaScript and an email login.</p>
+            <p className="mt-2 text-[var(--ss-ink-soft)]">
+              One email gets one free report for one website. Call {companyContact.phone} or request a
+              call-back from the contact page.
+            </p>
+          </div>
+        </noscript>
         <Suspense
           fallback={
             <div className="ss-card p-8 text-sm text-[var(--ss-ink-soft)]">
-              Loading free SEO checker…
+              <p>Loading free SEO checker…</p>
+              <p className="mt-2">If this stays here, call {companyContact.phone}.</p>
             </div>
           }
         >

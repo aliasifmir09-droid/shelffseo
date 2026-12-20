@@ -62,25 +62,25 @@ export function CookieConsent() {
 
   return (
     <div
-      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-3 pb-[max(4.75rem,calc(env(safe-area-inset-bottom)+4rem))] sm:p-6 sm:pb-6"
+      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-2 pb-[max(5.25rem,calc(env(safe-area-inset-bottom)+4.6rem))] sm:p-3 sm:pb-3"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-modal="false"
     >
-      <div className="mx-auto max-h-[min(62svh,520px)] max-w-3xl overflow-y-auto rounded-2xl border border-[var(--ss-border)] bg-white shadow-[0_20px_60px_rgba(11,18,32,0.18)] sm:max-h-[min(85svh,640px)]">
-        <div className="border-b border-[var(--ss-border)] bg-[var(--ss-navy)] px-4 py-3 text-white sm:px-6 sm:py-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
-            Privacy choices
-          </p>
-          <h2 id="cookie-consent-title" className="mt-1 text-base font-semibold tracking-tight sm:text-lg">
-            We use cookies carefully
+      <div className="mx-auto max-h-[min(48svh,420px)] max-w-4xl overflow-y-auto rounded-xl border border-[var(--ss-border)] bg-white shadow-[0_12px_32px_rgba(11,18,32,0.16)]">
+        <div
+          className={
+            prefsOpen
+              ? "space-y-2 px-3 py-2 sm:px-4 sm:py-3"
+              : "space-y-2 px-3 py-2 sm:flex sm:items-center sm:gap-4 sm:space-y-0 sm:px-4 sm:py-2.5"
+          }
+        >
+          <div className="min-w-0 sm:flex-1">
+          <h2 id="cookie-consent-title" className="sr-only">
+            Cookie choices
           </h2>
-        </div>
-
-        <div className="space-y-3 px-4 py-3 sm:space-y-4 sm:px-6 sm:py-5">
-          <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-            Essential cookies keep the site working. Optional analytics and marketing stay off until
-            you allow them.{" "}
+          <p className="text-xs leading-snug text-[var(--ss-ink-soft)] sm:text-sm">
+            Optional cookies stay off until you allow them.{" "}
             <Link href="/cookies" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
               Cookie policy
             </Link>
@@ -88,11 +88,53 @@ export function CookieConsent() {
             <Link href="/privacy" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
               Privacy
             </Link>
-            .
           </p>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                acceptAllConsent();
+                setOpen(false);
+                setPrefsOpen(false);
+              }}
+              className="min-h-10 rounded-md bg-[var(--ss-blue)] px-3 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+            >
+              Accept all
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                rejectNonEssentialConsent();
+                setOpen(false);
+                setPrefsOpen(false);
+              }}
+              className="min-h-10 rounded-md border border-[var(--ss-border)] bg-white px-3 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+            >
+              Reject non-essential
+            </button>
+            {prefsOpen ? (
+              <button
+                type="button"
+                onClick={savePrefs}
+                className="min-h-10 rounded-md border border-[var(--ss-navy)] bg-[var(--ss-navy)] px-3 text-sm font-semibold text-white"
+              >
+                Save preferences
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPrefsOpen(true)}
+                className="min-h-10 rounded-md px-2 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+              >
+                Manage preferences
+              </button>
+            )}
+          </div>
 
           {prefsOpen ? (
-            <div className="space-y-3 rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-4">
+            <div className="w-full space-y-3 rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] p-3">
               <label className="flex items-start justify-between gap-4 text-sm">
                 <span>
                   <span className="font-semibold text-[var(--ss-ink)]">Essential</span>
@@ -134,48 +176,6 @@ export function CookieConsent() {
               </label>
             </div>
           ) : null}
-
-          <div className="grid gap-2 sm:flex sm:flex-wrap sm:items-center">
-            <button
-              type="button"
-              onClick={() => {
-                acceptAllConsent();
-                setOpen(false);
-                setPrefsOpen(false);
-              }}
-              className="h-12 rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)] sm:h-auto sm:py-2.5"
-            >
-              Accept all
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                rejectNonEssentialConsent();
-                setOpen(false);
-                setPrefsOpen(false);
-              }}
-              className="h-12 rounded-md border border-[var(--ss-border)] bg-white px-4 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)] sm:h-auto sm:py-2.5"
-            >
-              Reject non-essential
-            </button>
-            {prefsOpen ? (
-              <button
-                type="button"
-                onClick={savePrefs}
-                className="h-12 rounded-md border border-[var(--ss-navy)] bg-[var(--ss-navy)] px-4 text-sm font-semibold text-white sm:h-auto sm:py-2.5"
-              >
-                Save preferences
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPrefsOpen(true)}
-                className="h-12 rounded-md px-4 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)] sm:h-auto sm:py-2.5"
-              >
-                Manage preferences
-              </button>
-            )}
-          </div>
         </div>
       </div>
     </div>

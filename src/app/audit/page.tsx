@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/audit",
   title: "Free SEO audit & website check — NYC SEO company",
   description:
-    "Paste your website URL for a free SEO problem scan from ShelfSEO, an NYC SEO company — score, issues, and clear next steps. Paid audits start at $99–$249.",
+    "Log in with your email for one free SEO report on one website. ShelfSEO checks the public page and lists the problems found.",
 });
 
 const steps = [
