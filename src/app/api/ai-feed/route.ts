@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const cacheKey = `ai-feed-v1:${parsed.toString()}|${feedUrl || "-"}`;
+  const cacheKey = `ai-feed-v2:${parsed.toString()}|${feedUrl || "-"}`;
   const cached = getCachedAudit<MerchantFeedReport>(cacheKey);
   if (cached) {
     return NextResponse.json({ ...cached, cached: true });

@@ -394,7 +394,9 @@ export function combinedScanScore(input: {
   if (input.liveEvidence?.performance.performanceScore != null) {
     parts.push(input.liveEvidence.performance.performanceScore);
   }
-  if (input.merchantFeed) parts.push(input.merchantFeed.score);
+  if (input.merchantFeed && input.merchantFeed.format !== "none") {
+    parts.push(input.merchantFeed.score);
+  }
   if (!parts.length) return 0;
   return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
 }

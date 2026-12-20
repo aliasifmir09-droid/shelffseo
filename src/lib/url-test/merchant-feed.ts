@@ -407,7 +407,7 @@ export async function collectMerchantFeed(input: {
   const feedUrl = input.feedUrl?.trim() || null;
   if (!feedUrl) {
     return {
-      mode: "demo",
+      mode: "live",
       feedUrl: null,
       format: "none",
       productCount: 0,

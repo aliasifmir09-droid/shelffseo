@@ -136,7 +136,7 @@ export function FreeUrlTest() {
     result?.source === "sample" ||
     agentReady?.mode === "demo" ||
     liveEvidence?.mode === "demo" ||
-    merchantFeed?.mode === "demo";
+    (merchantFeed?.mode === "demo" && merchantFeed.format !== "none");
 
   async function runFreeScan(nextUrl = url) {
     nextUrl = withWebsiteProtocol(nextUrl);
