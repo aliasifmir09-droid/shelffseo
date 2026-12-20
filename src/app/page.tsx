@@ -11,7 +11,6 @@ import { ProofStrip } from "@/components/marketing/proof-strip";
 import { BuyerPaths } from "@/components/marketing/buyer-paths";
 import { NationwideTechBand } from "@/components/marketing/nationwide-tech-band";
 import { DigitalPresence } from "@/components/marketing/digital-presence";
-import { FrontSeoSearch } from "@/components/marketing/front-seo-search";
 import { MethodSequencer } from "@/components/marketing/method-sequencer";
 import { MobileActionBar } from "@/components/marketing/mobile-action-bar";
 import { company } from "@/lib/content/company";
@@ -85,7 +84,6 @@ export default function HomePage() {
   return (
     <MarketingShell>
       <div className="ss-mobile-home">
-      <FrontSeoSearch />
       <DigitalPresence />
       <MobileActionBar />
 

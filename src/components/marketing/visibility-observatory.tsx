@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { FrontSeoSearch } from "@/components/marketing/front-seo-search";
 import {
   useCallback,
   useEffect,
@@ -301,7 +302,8 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
         <p className="mt-1 text-white/25">GOOGLE + AI · NATIONWIDE</p>
       </div>
 
-      <div className="ss-container relative z-10 flex min-h-0 flex-col justify-center py-12 sm:min-h-[min(92vh,820px)] sm:py-24">
+      <div className="ss-container relative z-10 flex min-h-0 flex-col justify-center py-8 sm:min-h-[min(92vh,820px)] sm:py-16">
+        <FrontSeoSearch />
         <div className="mx-auto max-w-3xl text-center">
           <div className="ss-dual-pills mx-auto flex flex-wrap items-center justify-center gap-2">
             <span className="ss-dual-pill ss-dual-pill-seo">SEO agency</span>
