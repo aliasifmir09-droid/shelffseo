@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { loginRequiredResponse, readReportEmail } from "@/lib/server/free-report-access";
 import { runTool } from "@/lib/tools/run-tool";
 
 function refuseCrossSiteWrite(request: Request): NextResponse | null {
@@ -15,6 +16,7 @@ function refuseCrossSiteWrite(request: Request): NextResponse | null {
 type RouteContext = { params: Promise<{ slug: string }> };
 
 export async function GET(_request: Request, context: RouteContext) {
+  if (!(await readReportEmail())) return loginRequiredResponse();
   const { slug } = await context.params;
   const payload = await runTool(slug);
   if (!payload) {
@@ -26,6 +28,7 @@ export async function GET(_request: Request, context: RouteContext) {
 export async function POST(request: Request, context: RouteContext) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
+  if (!(await readReportEmail())) return loginRequiredResponse();
 
   const { slug } = await context.params;
   const payload = await runTool(slug);

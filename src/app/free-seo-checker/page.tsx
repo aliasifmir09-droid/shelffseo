@@ -33,7 +33,7 @@ export default function FreeSeoCheckerPage() {
       <PageHero
         eyebrow="Free SEO checker · website SEO audit online"
         title="Free SEO checker — full website problem report"
-        description={`Check any website for free. ${freeReportSlogans.support}`}
+        description={freeReportSlogans.support}
         primaryCta={{ href: "#site-checker", label: "Run free SEO checker" }}
         secondaryCta={{
           href: companyContact.phoneHref,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { compileRankDiff } from "@/lib/rankdiff/compile";
+import { loginRequiredResponse, readReportEmail } from "@/lib/server/free-report-access";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 
@@ -8,6 +9,7 @@ const MAX_BODY_BYTES = 8_000;
 export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
+  if (!(await readReportEmail())) return loginRequiredResponse();
 
   const ip = clientIp(request);
   if (!checkRateLimit(`compile:${ip}`, 3)) {

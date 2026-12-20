@@ -286,6 +286,7 @@ export function FreeUrlTest() {
 
   const busy =
     isPending || agentPending || livePending || comparePending || feedPending;
+  const guest = limitInfo == null || Boolean(limitInfo.loginRequired);
   const reportUnlocked = Boolean(limitInfo && !limitInfo.loginRequired);
   const hasResults =
     reportUnlocked &&
@@ -456,18 +457,18 @@ export function FreeUrlTest() {
                 ? "Scanning your site…"
                 : freeLimitReached
                   ? "Free limit used — contact us"
-                  : limitInfo?.loginRequired
+                  : guest
                     ? "Log in to get the report"
                     : freeReportSlogans.ctaPrimary}
             </Button>
             {!url.trim() && !busy && !freeLimitReached ? (
               <p className="text-xs text-white/50">
-                {limitInfo?.loginRequired
+                {guest
                   ? "Enter your website, then log in. The report stays hidden until you log in."
                   : "Type your website above, then tap Run free report."}
               </p>
             ) : null}
-            {limitInfo?.loginRequired ? (
+            {guest ? (
               <p className="text-sm text-white/70">
                 Log in with your email to get this report. One email gets one free report for one website.{" "}
                 <Link
