@@ -131,7 +131,7 @@ export function CustomerLogin() {
         window.setTimeout(() => {
           setShake(false);
           inputs.current[0]?.focus();
-        }, 450);
+        }, 560);
         return;
       }
       setFirstTime(Boolean(data.firstTime));
@@ -228,7 +228,7 @@ export function CustomerLogin() {
         </p>
 
         {step === "start" ? (
-          <>
+          <div className="ss-login-step">
             <a
               className="ss-login-google"
               href={
@@ -261,15 +261,24 @@ export function CustomerLogin() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@email.com"
               />
-              <button type="submit" disabled={pending}>
+              <button
+                type="submit"
+                className={pending ? "is-sending" : undefined}
+                disabled={pending}
+              >
                 {pending ? "Sending code…" : "Send code"}
               </button>
             </form>
-          </>
+          </div>
         ) : null}
 
         {step === "code" || step === "checking" ? (
           <div className="ss-otp-panel">
+            {step === "code" ? (
+              <div className={`ss-otp-mail${error ? " is-error" : ""}`} aria-hidden>
+                <span />
+              </div>
+            ) : null}
             <div
               className={`ss-otp-boxes${shake ? " is-shake" : ""}${error ? " is-error" : ""}${step === "checking" ? " is-checking" : ""}`}
             >
@@ -279,7 +288,8 @@ export function CustomerLogin() {
                   ref={(node) => {
                     inputs.current[index] = node;
                   }}
-                  className="ss-otp-box"
+                  className={`ss-otp-box${digit ? " is-filled" : ""}`}
+                  style={{ ["--i" as string]: index }}
                   inputMode="numeric"
                   autoComplete={index === 0 ? "one-time-code" : "off"}
                   aria-label={`Digit ${index + 1}`}
@@ -326,7 +336,8 @@ export function CustomerLogin() {
         {step === "verified" || step === "welcome" ? (
           <div className="ss-otp-success">
             <div className="ss-otp-badge" aria-hidden>
-              ✓
+              <span className="ss-otp-burst" />
+              <span className="ss-otp-check">✓</span>
             </div>
             {step === "welcome" ? (
               <button
