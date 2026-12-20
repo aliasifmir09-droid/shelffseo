@@ -104,7 +104,7 @@ export async function upsertGoogleAccount(input: {
         [input.name.trim(), bySub.id],
       );
     }
-    return { email };
+    return { email, created: false };
   }
 
   const byEmail = await findAccountByEmail(email);
@@ -117,7 +117,7 @@ export async function upsertGoogleAccount(input: {
        where id = $3`,
       [input.googleSub, input.name?.trim() || "", byEmail.id],
     );
-    return { email };
+    return { email, created: false };
   }
 
   const id = `acct_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
@@ -126,5 +126,18 @@ export async function upsertGoogleAccount(input: {
      values ($1, $2, $3, $4)`,
     [id, email, input.googleSub, input.name?.trim() || null],
   );
-  return { email };
+  return { email, created: true };
+}
+
+export async function ensureEmailAccount(email: string) {
+  const normalized = normalizeEmail(email);
+  const existing = await findAccountByEmail(normalized);
+  if (existing) return { email: normalized, created: false };
+  const id = `acct_${randomUUID().replace(/-/g, "").slice(0, 16)}`;
+  await sql(
+    `insert into customer_accounts (id, email)
+     values ($1, $2)`,
+    [id, normalized],
+  );
+  return { email: normalized, created: true };
 }

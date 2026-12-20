@@ -1439,7 +1439,7 @@ function SettingsView({
         </div>
         <div>
           <dt>Sign-in</dt>
-          <dd>Email and password</dd>
+          <dd>Google or email code</dd>
         </div>
         <div>
           <dt>Past reports</dt>

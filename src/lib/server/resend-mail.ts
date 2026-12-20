@@ -178,6 +178,102 @@ export async function sendLeadConfirmation(
   }
 }
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** Six-digit login code. First-time inboxes get a welcome. */
+export async function sendLoginOtpEmail(input: {
+  email: string;
+  code: string;
+  firstTime: boolean;
+}): Promise<{ mode: "live" | "sample"; error?: string }> {
+  const localOnly =
+    process.env.NODE_ENV !== "production" && process.env.VERCEL !== "1";
+  if (!hasResendSecrets()) {
+    if (localOnly) {
+      console.info("[auth:otp:dev]", { email: input.email, code: input.code });
+    }
+    return { mode: "sample" };
+  }
+
+  const code = input.code.replace(/\D/g, "").slice(0, 6);
+  const welcome = input.firstTime
+    ? "Welcome to ShelfSEO. Your account is ready. Use this code to open your dashboard."
+    : "Use this code to sign in. No password is needed.";
+  const subject = input.firstTime
+    ? "Welcome to ShelfSEO — your login code"
+    : "Your ShelfSEO login code";
+  const safeEmail = escapeHtml(input.email);
+
+  try {
+    const { Resend } = await import("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
+      from: fromAddress(),
+      to: [input.email],
+      subject,
+      text: [
+        input.firstTime ? "Welcome to ShelfSEO." : "Sign in to ShelfSEO.",
+        "",
+        welcome,
+        "",
+        `Your login code: ${code}`,
+        "",
+        "This code expires in 10 minutes. If you did not request it, ignore this email.",
+        "",
+        "ShelfSEO · Jackson Heights, NY · (917) 460-5550",
+      ].join("\n"),
+      html: `
+        <div style="margin:0;padding:0;background:#07111f;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#07111f;">
+            <tr>
+              <td align="center" style="padding:36px 16px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#0b1a2e;border:1px solid rgba(125,211,252,0.22);border-radius:20px;">
+                  <tr>
+                    <td style="padding:32px 28px 28px;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;color:#e8eef8;">
+                      <p style="margin:0 0 18px;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#7dd3fc;">ShelfSEO</p>
+                      <h1 style="margin:0 0 12px;font-size:30px;line-height:1.2;color:#f8fbff;">${
+                        input.firstTime ? "Welcome to ShelfSEO" : "Your login code"
+                      }</h1>
+                      <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#c5d4e8;">${welcome}</p>
+                      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#071422;border:1px solid rgba(125,211,252,0.28);border-radius:16px;">
+                        <tr>
+                          <td align="center" style="padding:22px 12px;">
+                            <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#7dd3fc;">Login code</p>
+                            <p style="margin:0;font-size:36px;letter-spacing:0.32em;font-weight:700;color:#ffffff;">${code}</p>
+                          </td>
+                        </tr>
+                      </table>
+                      <p style="margin:18px 0 0;font-size:14px;line-height:1.55;color:#9fb0c7;">Sent to ${safeEmail}. This code expires in 10 minutes. If you did not ask for it, you can ignore this email.</p>
+                      <p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#7f93ad;">ShelfSEO · 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550</p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `,
+    });
+    if (result.error) {
+      console.error("[auth:otp:error]", result.error);
+      return { mode: "sample", error: result.error.message };
+    }
+    return { mode: "live" };
+  } catch (err) {
+    console.error("[auth:otp:exception]", err);
+    return {
+      mode: "sample",
+      error: err instanceof Error ? err.message : "Resend send failed",
+    };
+  }
+}
+
 /** One-tap customer login link. */
 export async function sendCustomerLoginLink(input: {
   email: string;

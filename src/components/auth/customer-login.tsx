@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { safeLoginNext } from "@/lib/auth/login-next";
 
-type Mode = "signin" | "signup";
+type Step = "start" | "code" | "checking" | "verified" | "welcome";
 
 const ERROR_COPY: Record<string, string> = {
-  invalid: "Use Gmail or your password to open the dashboard.",
+  invalid: "Use Google or an email code to open the dashboard.",
   store: "Login is not ready on this host yet.",
-  google_denied: "Gmail sign-in was cancelled. Try again or create an account.",
-  google_state: "Gmail sign-in expired. Tap Continue with Gmail again.",
-  google_failed: "Gmail sign-in failed. Create an account with email instead.",
+  google_denied: "Google sign-in was cancelled. Try again or use an email code.",
+  google_state: "Google sign-in expired. Tap Continue with Google again.",
+  google_failed: "Google sign-in failed. Use an email code instead.",
   google_config:
-    "Gmail login needs a Google client on this host. Create an account with email for now.",
+    "Google login is not connected on this host yet. Use an email code for now.",
 };
 
 export function CustomerLogin() {
@@ -24,12 +24,17 @@ export function CustomerLogin() {
   const errorParam = params.get("error");
   const nextPath = safeLoginNext(params.get("next"));
   const reportLogin = Boolean(nextPath?.startsWith("/free-seo-report"));
+  const welcomeParam = params.get("welcome") === "1";
 
-  const [mode, setMode] = useState<Mode>("signup");
+  const [step, setStep] = useState<Step>(welcomeParam ? "welcome" : "start");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [pending, setPending] = useState(false);
+  const [googleReady, setGoogleReady] = useState(true);
+  const [firstTime, setFirstTime] = useState(welcomeParam);
+  const [seconds, setSeconds] = useState(0);
+  const [shake, setShake] = useState(false);
+  const [redirectTo, setRedirectTo] = useState(nextPath || "/account");
   const [error, setError] = useState(
     errorParam && ERROR_COPY[errorParam]
       ? ERROR_COPY[errorParam]
@@ -37,38 +42,162 @@ export function CustomerLogin() {
         ? "Sign-in did not complete. Try again."
         : "",
   );
+  const inputs = useRef<Array<HTMLInputElement | null>>([]);
 
-  async function onPasswordSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  useEffect(() => {
+    fetch("/api/auth/providers")
+      .then((res) => res.json())
+      .then((data: { google?: boolean }) => setGoogleReady(Boolean(data.google)))
+      .catch(() => setGoogleReady(false));
+  }, []);
+
+  useEffect(() => {
+    if (!welcomeParam) return;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data: { authenticated?: boolean }) => {
+        if (!data.authenticated) {
+          setStep("start");
+          setFirstTime(false);
+        }
+      })
+      .catch(() => {
+        setStep("start");
+        setFirstTime(false);
+      });
+  }, [welcomeParam]);
+
+  useEffect(() => {
+    if (seconds <= 0) return;
+    const timer = window.setTimeout(() => setSeconds((value) => value - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [seconds]);
+
+  async function sendCode(e?: React.FormEvent) {
+    e?.preventDefault();
     setPending(true);
     setError("");
     try {
-      const path = mode === "signup" ? "/api/auth/register" : "/api/auth/password";
-      const res = await fetch(path, {
+      const res = await fetch("/api/auth/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          mode === "signup"
-            ? { email, password, name, next: nextPath || undefined }
-            : { email, password, next: nextPath || undefined },
-        ),
+        body: JSON.stringify({ email }),
       });
       const data = (await res.json()) as {
         error?: string;
-        redirect?: string;
+        firstTime?: boolean;
+        retryAfter?: number;
       };
       if (!res.ok) {
-        setError(data.error || "Could not sign in.");
+        setError(data.error || "Could not send the code.");
+        if (data.retryAfter) setSeconds(data.retryAfter);
         return;
       }
-      router.push(data.redirect || "/account");
-      router.refresh();
+      setFirstTime(Boolean(data.firstTime));
+      setDigits(["", "", "", "", "", ""]);
+      setStep("code");
+      setSeconds(data.retryAfter || 30);
+      window.setTimeout(() => inputs.current[0]?.focus(), 50);
     } catch {
       setError("Network error. Try again.");
     } finally {
       setPending(false);
     }
   }
+
+  async function verifyCode(code: string) {
+    setStep("checking");
+    setError("");
+    try {
+      const res = await fetch("/api/auth/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          code,
+          next: nextPath || undefined,
+        }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        firstTime?: boolean;
+        redirect?: string;
+      };
+      if (!res.ok) {
+        setShake(true);
+        setError(data.error || "That code isn't right.");
+        setDigits(["", "", "", "", "", ""]);
+        setStep("code");
+        window.setTimeout(() => {
+          setShake(false);
+          inputs.current[0]?.focus();
+        }, 450);
+        return;
+      }
+      setFirstTime(Boolean(data.firstTime));
+      setRedirectTo(data.redirect || "/account");
+      setStep(data.firstTime ? "welcome" : "verified");
+      router.refresh();
+      if (!data.firstTime) {
+        window.setTimeout(() => {
+          router.push(data.redirect || "/account");
+        }, 900);
+      }
+    } catch {
+      setError("Network error. Try again.");
+      setStep("code");
+    }
+  }
+
+  function applyDigits(next: string[]) {
+    setDigits(next);
+    const code = next.join("");
+    if (code.length === 6 && next.every(Boolean)) {
+      void verifyCode(code);
+    }
+  }
+
+  function onDigit(index: number, value: string) {
+    const clean = value.replace(/\D/g, "");
+    if (clean.length > 1) {
+      const chars = clean.slice(0, 6).split("");
+      const next = ["", "", "", "", "", ""];
+      chars.forEach((char, i) => {
+        next[i] = char;
+      });
+      applyDigits(next);
+      inputs.current[Math.min(chars.length, 5)]?.focus();
+      return;
+    }
+    const next = [...digits];
+    next[index] = clean.slice(-1);
+    applyDigits(next);
+    if (clean && index < 5) inputs.current[index + 1]?.focus();
+  }
+
+  function onKey(index: number, key: string) {
+    if (key === "Backspace" && !digits[index] && index > 0) {
+      const next = [...digits];
+      next[index - 1] = "";
+      setDigits(next);
+      inputs.current[index - 1]?.focus();
+    }
+  }
+
+  const title =
+    step === "welcome"
+      ? firstTime
+        ? "Welcome to ShelfSEO"
+        : "You're verified"
+      : step === "verified"
+        ? "You're verified"
+        : step === "checking"
+          ? "Checking your code"
+          : step === "code"
+            ? error
+              ? "Let's try again"
+              : "Check your email"
+            : "Log in";
 
   return (
     <div className="ss-login-shell">
@@ -82,130 +211,140 @@ export function CustomerLogin() {
       <div className="ss-login-card">
         <span className="ss-login-frame" aria-hidden />
         <BrandLogo href="/" size="sm" tone="dark" />
-        <p className="ss-login-kicker">Live SEO board</p>
-        <h1>{mode === "signup" ? "Create your account" : "Welcome back"}</h1>
+        <p className="ss-login-kicker">
+          {step === "start" ? "No password" : "Email code"}
+        </p>
+        <h1>{title}</h1>
         <p className="ss-login-copy">
-          {reportLogin
-            ? "Log in with your email to open your free SEO report. One email gets one report for one website."
-            : "Open your SEO board, run the free check, and keep every past report."}
+          {step === "start"
+            ? reportLogin
+              ? "Continue with Google, or get a code by email. One email gets one free report for one website."
+              : "Continue with Google, or we send a 6-digit code to your email."
+            : step === "code" || step === "checking"
+              ? `Enter the code sent to ${email}.`
+              : step === "welcome"
+                ? "Your dashboard is ready. Past reports stay here after you log in."
+                : "Your email is confirmed."}
         </p>
 
-        <a
-          className="ss-login-google"
-          href={
-            nextPath
-              ? `/api/auth/google?next=${encodeURIComponent(nextPath)}`
-              : "/api/auth/google"
-          }
-        >
-          <GoogleMark />
-          Continue with Gmail
-        </a>
+        {step === "start" ? (
+          <>
+            <a
+              className="ss-login-google"
+              href={
+                nextPath
+                  ? `/api/auth/google?next=${encodeURIComponent(nextPath)}`
+                  : "/api/auth/google"
+              }
+            >
+              <GoogleMark />
+              Continue with Google
+            </a>
+            {googleReady ? null : (
+              <p className="ss-login-note">
+                Google login needs the Google client on this host. The email code still works.
+              </p>
+            )}
 
-        <div className="ss-login-divider" role="separator">
-          <span>or email</span>
-        </div>
+            <div className="ss-login-divider" role="separator">
+              <span>or email code</span>
+            </div>
 
-        <div className="ss-login-tabs" role="tablist" aria-label="Account">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "signup"}
-            className={mode === "signup" ? "is-active" : undefined}
-            onClick={() => {
-              setMode("signup");
-              setError("");
-            }}
-          >
-            Create account
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={mode === "signin"}
-            className={mode === "signin" ? "is-active" : undefined}
-            onClick={() => {
-              setMode("signin");
-              setError("");
-            }}
-          >
-            Sign in
-          </button>
-        </div>
-
-        <form onSubmit={onPasswordSubmit} className="ss-login-form">
-          {mode === "signup" ? (
-            <>
-              <label htmlFor="customer-name">Name</label>
+            <form onSubmit={sendCode} className="ss-login-form">
+              <label htmlFor="customer-email-otp">Email</label>
               <input
-                id="customer-name"
-                type="text"
-                autoComplete="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
+                id="customer-email-otp"
+                type="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@email.com"
               />
-            </>
-          ) : null}
-          <label htmlFor="customer-email-pw">Email</label>
-          <input
-            id="customer-email-pw"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@gmail.com"
-          />
-          <label htmlFor="customer-password">Password</label>
-          <input
-            id="customer-password"
-            type="password"
-            autoComplete={mode === "signup" ? "new-password" : "current-password"}
-            required
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 8 characters"
-          />
-          <button type="submit" disabled={pending}>
-            {pending
-              ? mode === "signup"
-                ? "Creating…"
-                : "Signing in…"
-              : mode === "signup"
-                ? "Create account"
-                : "Sign in"}
-          </button>
-        </form>
+              <button type="submit" disabled={pending}>
+                {pending ? "Sending code…" : "Send code"}
+              </button>
+            </form>
+          </>
+        ) : null}
+
+        {step === "code" || step === "checking" ? (
+          <div className="ss-otp-panel">
+            <div
+              className={`ss-otp-boxes${shake ? " is-shake" : ""}${error ? " is-error" : ""}${step === "checking" ? " is-checking" : ""}`}
+            >
+              {digits.map((digit, index) => (
+                <input
+                  key={index}
+                  ref={(node) => {
+                    inputs.current[index] = node;
+                  }}
+                  className="ss-otp-box"
+                  inputMode="numeric"
+                  autoComplete={index === 0 ? "one-time-code" : "off"}
+                  aria-label={`Digit ${index + 1}`}
+                  maxLength={6}
+                  value={digit}
+                  disabled={step === "checking"}
+                  onChange={(e) => onDigit(index, e.target.value)}
+                  onKeyDown={(e) => onKey(index, e.key)}
+                />
+              ))}
+            </div>
+            {step === "checking" ? (
+              <div className="ss-otp-spinner" aria-hidden>
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="ss-login-switch"
+                disabled={seconds > 0 || pending}
+                onClick={() => void sendCode()}
+              >
+                {seconds > 0 ? `Resend code in ${seconds}s` : "Resend code"}
+              </button>
+            )}
+            <button
+              type="button"
+              className="ss-login-switch"
+              onClick={() => {
+                setStep("start");
+                setError("");
+              }}
+            >
+              Use a different email
+            </button>
+          </div>
+        ) : null}
+
+        {step === "verified" || step === "welcome" ? (
+          <div className="ss-otp-success">
+            <div className="ss-otp-badge" aria-hidden>
+              ✓
+            </div>
+            {step === "welcome" ? (
+              <button
+                type="button"
+                className="ss-otp-continue"
+                onClick={() => router.push(redirectTo)}
+              >
+                {nextPath?.startsWith("/free-seo-report")
+                  ? "Open my free report"
+                  : "Open my dashboard"}
+              </button>
+            ) : null}
+          </div>
+        ) : null}
 
         {error ? <p className="ss-login-error">{error}</p> : null}
 
         <p className="ss-login-foot">
-          {mode === "signup" ? (
-            <>
-              Already have an account?{" "}
-              <button
-                type="button"
-                className="ss-login-switch"
-                onClick={() => setMode("signin")}
-              >
-                Sign in
-              </button>
-            </>
-          ) : (
-            <>
-              New here?{" "}
-              <button
-                type="button"
-                className="ss-login-switch"
-                onClick={() => setMode("signup")}
-              >
-                Create account
-              </button>
-            </>
-          )}
-          {" · "}
           <Link href="/free-seo-report">Free SEO report</Link>
         </p>
       </div>

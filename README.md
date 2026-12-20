@@ -33,7 +33,7 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
-- `/login` — customer login (Gmail or create account)
+- `/login` — customer login (Google or a 6-digit email code, no password)
 - `/account` — customer dashboard: free check, digital SEO report, issue queue, past reports
 - `/ops` — internal Ops VX command center (key-gated). Auto-ingests contacts from `/api/leads`, stores full lead details, auto-scans websites when present, and tracks Detected → Verified.
 - Private app routes (`/pages`, `/dashboard`, `/workspace`, …) redirect to `/sample-report`
@@ -42,10 +42,10 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 
 Customers open `/login` and can:
 
-1. **Continue with Gmail** — needs `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
-2. **Create account / Sign in** — email + password (min 8 characters)
+1. **Continue with Google** — needs `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
+2. **Send code** — a 6-digit code goes to the email. First-time addresses get a welcome email. The code expires in 10 minutes.
 
-After sign-in they land on `/account`. From the dashboard they can run one free SEO check every 30 days, then review the digital report, issue queue, and past scans.
+There is no password. After sign-in they land on `/account`. Locally, with `RESEND_API_KEY` unset, the code is printed in the dev server log as `[auth:otp:dev]`. Production email login needs Resend.
 
 **Google setup (Vercel live site):** create an OAuth Client ID in [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) (type: Web application). Authorized redirect URIs:
 
@@ -83,7 +83,7 @@ Bind these app secrets (Apps → App Secrets). Do not paste keys into chat.
 | `GOOGLE_CLIENT_ID` | Google Cloud OAuth client ID (Continue with Google) |
 | `GOOGLE_CLIENT_SECRET` | Google Cloud OAuth client secret |
 
-Until these are set, forms still work and return `mode: "sample"`. Ops unlock needs `OPS_DASHBOARD_KEY` in production. Email/password login works without Google; Google button activates once those two secrets are set.
+Until these are set, forms still work and return `mode: "sample"`. Ops unlock needs `OPS_DASHBOARD_KEY` in production. Email-code login works locally without Google; the Google button activates once those two secrets are set. Production email codes need `RESEND_API_KEY`.
 
 ## Live free reports (Vercel)
 

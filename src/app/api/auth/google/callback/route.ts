@@ -46,14 +46,17 @@ export async function GET(request: Request) {
       code,
       requestUrl: request.url,
     });
-    const { email } = await upsertGoogleAccount({
+    const { email, created } = await upsertGoogleAccount({
       email: profile.email,
       googleSub: profile.sub,
       name: profile.name,
     });
     const session = await createCustomerSession(email);
     const next = loginNextFromCookie(cookieHeader) || "/account";
-    const response = NextResponse.redirect(`${origin}${next}`);
+    const welcome = created
+      ? `${origin}/login?welcome=1&next=${encodeURIComponent(next)}`
+      : `${origin}${next}`;
+    const response = NextResponse.redirect(welcome);
     response.cookies.set({
       name: LOGIN_NEXT_COOKIE,
       value: "",
