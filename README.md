@@ -51,6 +51,8 @@ Customers open `/login` and can:
 
 There is no password. After sign-in they land on `/account`. Locally, with `RESEND_API_KEY` unset, the code is printed in the dev server log as `[auth:otp:dev]`. Production email login needs Resend.
 
+Five wrong login codes for the same email block that email for 30 minutes, and a new code cannot be sent until the block ends. Ten wrong tries from the same network block that network for 30 minutes. A correct login clears the count. The ops unlock key uses the same block after five wrong keys.
+
 **Google setup (Vercel live site):** create an OAuth Client ID in [Google Cloud Console → Credentials](https://console.cloud.google.com/apis/credentials) (type: Web application). Authorized redirect URIs:
 
 - `https://www.shelfseo.com/api/auth/google/callback`

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { assertLoginOpen } from "@/lib/auth/login-lock";
 import {
   appOrigin,
   createLoginToken,
@@ -34,6 +35,13 @@ export async function POST(request: Request) {
       { error: "Enter a valid email address." },
       { status: 400 },
     );
+  }
+  const open = await assertLoginOpen([
+    { scope: "login-email", key: email },
+    { scope: "login-ip", key: ip },
+  ]);
+  if (open.locked) {
+    return NextResponse.json({ error: open.error }, { status: 429 });
   }
 
   try {

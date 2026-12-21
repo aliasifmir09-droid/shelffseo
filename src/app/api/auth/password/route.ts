@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { authenticatePassword } from "@/lib/auth/accounts";
 import {
+  assertLoginOpen,
+  clearLoginFailures,
+  LOGIN_IP_LOCK_AFTER,
+  loginLockError,
+  recordLoginFailures,
+} from "@/lib/auth/login-lock";
+import {
   attachCustomerSession,
   createCustomerSession,
   isValidEmail,
@@ -39,11 +46,26 @@ export async function POST(request: Request) {
     );
   }
 
+  const lockChecks = [
+    { scope: "login-email", key: email },
+    { scope: "login-ip", key: ip, maxFailures: LOGIN_IP_LOCK_AFTER },
+  ];
+
   try {
+    const open = await assertLoginOpen(lockChecks);
+    if (open.locked) {
+      return NextResponse.json({ error: open.error }, { status: 429 });
+    }
     const auth = await authenticatePassword(email, password);
     if (!auth.ok) {
-      return NextResponse.json({ error: auth.error }, { status: 401 });
+      const lockedUntil = await recordLoginFailures(lockChecks);
+      return NextResponse.json(
+        { error: lockedUntil ? loginLockError(lockedUntil) : auth.error },
+        { status: lockedUntil ? 429 : 401 },
+      );
     }
+    await clearLoginFailures("login-email", email);
+    await clearLoginFailures("login-ip", ip);
     const session = await createCustomerSession(email);
     const response = NextResponse.json({
       ok: true,

@@ -7,6 +7,13 @@ import {
   normalizeEmail,
 } from "@/lib/auth/customer";
 import { safeLoginNext } from "@/lib/auth/login-next";
+import {
+  assertLoginOpen,
+  clearLoginFailures,
+  LOGIN_IP_LOCK_AFTER,
+  loginLockError,
+  recordLoginFailures,
+} from "@/lib/auth/login-lock";
 import { consumeLoginOtp, isFirstTimeEmail } from "@/lib/auth/otp";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
@@ -39,12 +46,27 @@ export async function POST(request: Request) {
     );
   }
 
+  const lockChecks = [
+    { scope: "login-email", key: email },
+    { scope: "login-ip", key: ip, maxFailures: LOGIN_IP_LOCK_AFTER },
+  ];
+
   try {
+    const open = await assertLoginOpen(lockChecks);
+    if (open.locked) {
+      return NextResponse.json({ error: open.error }, { status: 429 });
+    }
     const firstTime = await isFirstTimeEmail(email);
     const checked = await consumeLoginOtp(email, code);
     if (!checked.ok) {
-      return NextResponse.json({ error: checked.error }, { status: 401 });
+      const lockedUntil = await recordLoginFailures(lockChecks);
+      return NextResponse.json(
+        { error: lockedUntil ? loginLockError(lockedUntil) : checked.error },
+        { status: lockedUntil ? 429 : 401 },
+      );
     }
+    await clearLoginFailures("login-email", email);
+    await clearLoginFailures("login-ip", ip);
     await ensureEmailAccount(email);
     const session = await createCustomerSession(email);
     const next = safeLoginNext(body.next) || "/account";

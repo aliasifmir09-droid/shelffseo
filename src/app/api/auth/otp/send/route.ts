@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isValidEmail, normalizeEmail } from "@/lib/auth/customer";
+import { assertLoginOpen } from "@/lib/auth/login-lock";
 import { isFirstTimeEmail, issueLoginOtp } from "@/lib/auth/otp";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
@@ -30,6 +31,13 @@ export async function POST(request: Request) {
       { error: "Enter a valid email address." },
       { status: 400 },
     );
+  }
+  const open = await assertLoginOpen([
+    { scope: "login-email", key: email },
+    { scope: "login-ip", key: ip },
+  ]);
+  if (open.locked) {
+    return NextResponse.json({ error: open.error }, { status: 429 });
   }
   if (!checkRateLimit(`auth-otp-email:${email}`, 5, 15 * 60 * 1000)) {
     return NextResponse.json(
