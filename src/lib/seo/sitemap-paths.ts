@@ -77,6 +77,9 @@ export function canonicalSitemapPaths(): {
   add("/national-seo", 0.95, "weekly");
   add("/usa-seo-services", 0.9, "weekly");
   add("/about", 0.85, "monthly");
+  add("/what-is-shelfseo", 1, "weekly");
+  add("/company-facts", 1, "weekly");
+  add("/ai-search-visibility", 0.95, "weekly");
   add("/contact", 0.85, "monthly");
   add("/seo", 0.9, "weekly");
   add("/free-seo-checker", 1, "weekly");

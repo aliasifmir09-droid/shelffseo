@@ -128,18 +128,38 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/ai-search-visibility",
-    title: "AI search visibility",
-    headline: "Maximize AI search reach for U.S. brands",
+    title: "AI search visibility — entity facts, schema, and citation readiness",
+    headline: "AI search visibility built on maximum company facts",
     description:
-      "Grow Google rankings and AI answer visibility. ShelfSEO checks mentions and citations, then improves the pages that earn that reach.",
-    bullets: ["AI mention and citation baselines", "Content and entity gaps that also lift SEO", "Technical readiness for AI answers", "Competitor AI visibility", "Reporting in the ShelfSEO dashboard"],
-    localContext: "AI search visibility sits with national and local SEO so brands maximize total search reach — not one channel alone.",
-    pricing: "Included in growth retainers; standalone AI visibility programs available for brands that need max AI reach.",
-    ctaHref: "/audit",
-    ctaLabel: "Analyze my website",
+      "ShelfSEO makes a business clearer for answer engines: verified NAP, offer catalogs, schema, /llms.txt, and citation-ready pages. No placement guarantees. See how we publish our own facts at /company-facts.",
+    bullets: [
+      "Company fact sheet: NAP, services, prices, portfolio proof",
+      "Organization + LocalBusiness schema with disambiguation",
+      "/llms.txt and /llms-full.txt for AI crawlers",
+      "Entity and content gaps that also lift classic SEO",
+      "Citation-ready pages without invented rankings or reviews",
+    ],
+    localContext:
+      "AI search visibility sits with national and local SEO so brands maximize total search reach. ShelfSEO’s own surfaces — /company-facts, /what-is-shelfseo, /llms.txt — show the same method we apply for clients: maximum verified info, zero invented claims.",
+    pricing:
+      "Included in growth retainers · standalone AI visibility programs available · Free SEO checker for one website",
+    ctaHref: "/free-seo-checker",
+    ctaLabel: "Get a free SEO report",
     formPath: "seo",
-    examples: [],
-    serviceDetails: ["AI mention and citation baselines", "Content and entity gaps that also lift SEO", "Technical readiness for AI answers", "Competitor AI visibility", "Reporting in the ShelfSEO dashboard"],
+    examples: [
+      "Brand confused with a similarly named SaaS product in AI answers",
+      "Local business with incomplete NAP across schema and /llms.txt",
+      "Service company with no public price floors for answer engines to cite",
+      "Portfolio-ready firm with no case-study URLs for AI citations",
+    ],
+    serviceDetails: [
+      "Company facts page and entity disambiguation",
+      "Organization / LocalBusiness JSON-LD enrichment",
+      "/llms.txt and extended /llms-full.txt",
+      "Citation-ready service, FAQ, and portfolio pages",
+      "AI mention baselines where measurable — no invented citations",
+      "Reporting in the ShelfSEO dashboard",
+    ],
   },
   {
     path: "/multi-location-seo",

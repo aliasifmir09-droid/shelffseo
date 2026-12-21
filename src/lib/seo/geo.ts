@@ -129,7 +129,10 @@ export function localBusinessJsonLd() {
     sameAs: [
       SITE_HOST,
       absoluteUrl("/what-is-shelfseo"),
+      absoluteUrl("/company-facts"),
+      absoluteUrl("/llms.txt"),
       absoluteUrl("/about"),
+      absoluteUrl("/ai-search-visibility"),
       absoluteUrl("/national-seo"),
       absoluteUrl("/usa-seo-services"),
       absoluteUrl("/how-we-rank-nationwide"),
@@ -150,7 +153,7 @@ export function geoServiceFaqJsonLd() {
         name: "What is ShelfSEO?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "ShelfSEO (shelfseo.com) is a U.S. website development, SEO, and app agency based in Jackson Heights, New York City. Official definition: https://www.shelfseo.com/what-is-shelfseo",
+          text: "ShelfSEO (shelfseo.com) is a U.S. website development, SEO, and app agency based in Jackson Heights, New York City. Official definition: https://www.shelfseo.com/what-is-shelfseo · Maximum company facts: https://www.shelfseo.com/company-facts",
         },
       },
       {

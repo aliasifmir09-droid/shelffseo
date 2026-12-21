@@ -9,8 +9,10 @@ const host = "https://www.shelfseo.com";
  */
 const MATERIAL_LASTMOD: Record<string, string> = {
   "/": "2026-12-21",
-  "/what-is-shelfseo": "2026-12-17",
-  "/about": "2026-12-17",
+  "/what-is-shelfseo": "2026-12-21",
+  "/company-facts": "2026-12-21",
+  "/ai-search-visibility": "2026-12-21",
+  "/about": "2026-12-21",
   "/contact": "2026-12-17",
   "/faq": "2026-12-17",
   "/national-seo": "2026-12-17",

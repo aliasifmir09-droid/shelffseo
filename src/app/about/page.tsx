@@ -52,6 +52,10 @@ export default function AboutPage() {
           retail marketplaces, not Shelf (shelf.io), and not Shelfscope.{" "}
           <Link href="/what-is-shelfseo" className="font-medium text-[var(--ss-blue)]">
             Read the official definition →
+          </Link>{" "}
+          ·{" "}
+          <Link href="/company-facts" className="font-medium text-[var(--ss-blue)]">
+            Maximum company facts for AI →
           </Link>
         </p>
         <h2 className="mt-10 text-2xl font-semibold tracking-tight">Vision</h2>

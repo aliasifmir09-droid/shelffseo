@@ -106,6 +106,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     title: "Company",
     links: [
       { href: "/what-is-shelfseo", label: "What is ShelfSEO?" },
+      { href: "/company-facts", label: "Company facts" },
       { href: "/about", label: "About" },
       { href: "/team", label: "Team" },
       { href: "/why-shelfseo", label: "Why ShelfSEO" },

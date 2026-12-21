@@ -1,3 +1,4 @@
+import { companyFacts } from "@/lib/content/company-facts";
 import { presenceSameAs } from "@/lib/content/presence";
 
 /** Canonical public host — matches production redirect to www. */
@@ -53,12 +54,13 @@ export function pageMetadata({
 }
 
 export function organizationJsonLd() {
+  const f = companyFacts;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE_HOST}/#organization`,
-    name: "ShelfSEO",
-    legalName: "Shelf SEO Inc",
+    name: f.brandName,
+    legalName: f.legalName,
     alternateName: [
       "Shelf SEO",
       "Shelf SEO Inc",
@@ -71,31 +73,31 @@ export function organizationJsonLd() {
     image: absoluteUrl("/brand/icon-512.png"),
     brand: {
       "@type": "Brand",
-      name: "ShelfSEO",
+      name: f.brandName,
       logo: absoluteUrl("/brand/icon-512.png"),
       url: SITE_HOST,
       slogan:
         "Nationwide SEO, website, and app company based in New York City. Not digital shelf optimization.",
     },
-    email: "hello@shelfseo.com",
-    telephone: "+19174605550",
+    email: f.nap.email,
+    telephone: f.nap.phoneE164,
     foundingLocation: {
       "@type": "Place",
       name: "Jackson Heights, Queens, New York City",
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "37-68 74th St",
-      addressLocality: "Jackson Heights",
-      addressRegion: "NY",
-      postalCode: "11372",
-      addressCountry: "US",
+      streetAddress: f.nap.streetAddress,
+      addressLocality: f.nap.addressLocality,
+      addressRegion: f.nap.addressRegion,
+      postalCode: f.nap.postalCode,
+      addressCountry: f.nap.addressCountry,
     },
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+19174605550",
-        email: "hello@shelfseo.com",
+        telephone: f.nap.phoneE164,
+        email: f.nap.email,
         contactType: "sales",
         areaServed: "US",
         availableLanguage: ["English"],
@@ -103,6 +105,7 @@ export function organizationJsonLd() {
     ],
     areaServed: [
       { "@type": "City", name: "New York City" },
+      { "@type": "City", name: "Jackson Heights" },
       { "@type": "State", name: "New York" },
       { "@type": "Country", name: "United States" },
     ],
@@ -116,31 +119,59 @@ export function organizationJsonLd() {
       "SEO agency New York",
       "local SEO",
       "AI search visibility",
+      "company facts for AI answer engines",
       "free SEO report",
       "free SEO checker",
       "free website SEO audit",
       "website SEO test",
       "website development",
       "mobile app development",
+      ...f.industries,
     ],
-    description:
-      "ShelfSEO is a nationwide SEO, website development, and application company based in New York City (Jackson Heights, Queens). Official site: https://www.shelfseo.com. Mission: show what is blocking a website, fix the problems that stop search and calls, and build websites from $1,000 and apps from $8,000. Vision: help New York and U.S. businesses get found in Google and in AI search, with websites and apps they own. ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550 · hello@shelfseo.com.",
+    description: `${f.oneLine} Mission: ${f.mission} Vision: ${f.vision} ShelfSEO is not digital shelf optimization (DSO), not shelf.io, and not Shelfscope. Headquarters: ${f.nap.addressLine} · ${f.nap.phone} · ${f.nap.email}. Maximum facts: ${f.factsUrl}.`,
     disambiguatingDescription:
       "ShelfSEO (shelfseo.com) provides SEO, website development, and application development. It is not digital shelf optimization for retail marketplaces, not Shelf (shelf.io), and not Shelfscope.",
     slogan:
       "Nationwide SEO company from NYC — Google rankings and AI search visibility for U.S. businesses.",
+    makesOffer: f.services.map((service) => ({
+      "@type": "Offer",
+      name: service.name,
+      description: `${service.summary} Price: ${service.price}.`,
+      url: absoluteUrl(service.href),
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        description: service.price,
+        priceCurrency: "USD",
+      },
+    })),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "ShelfSEO services",
+      itemListElement: f.services.map((service, index) => ({
+        "@type": "OfferCatalog",
+        name: service.name,
+        position: index + 1,
+        url: absoluteUrl(service.href),
+      })),
+    },
     sameAs: [
       SITE_HOST,
       absoluteUrl("/what-is-shelfseo"),
+      absoluteUrl("/company-facts"),
+      absoluteUrl("/llms.txt"),
+      absoluteUrl("/llms-full.txt"),
       absoluteUrl("/about"),
+      absoluteUrl("/ai-search-visibility"),
       absoluteUrl("/national-seo"),
       absoluteUrl("/usa-seo-services"),
       absoluteUrl("/how-we-rank-nationwide"),
       absoluteUrl("/nyc-seo-agency"),
       absoluteUrl("/free-seo-checker"),
+      absoluteUrl("/portfolio"),
+      ...f.proof.projects.map((project) => project.url),
       ...presenceSameAs(),
     ],
-    mainEntityOfPage: absoluteUrl("/what-is-shelfseo"),
+    mainEntityOfPage: absoluteUrl("/company-facts"),
   };
 }
 

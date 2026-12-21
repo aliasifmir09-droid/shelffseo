@@ -162,16 +162,22 @@ export default function WhatIsShelfSeoPage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link
-              href="/portfolio"
+              href="/company-facts"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
+            >
+              Full company facts
+            </Link>
+            <Link
+              href="/portfolio"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               View portfolio
             </Link>
             <Link
-              href="/about"
+              href="/llms.txt"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              About ShelfSEO
+              llms.txt
             </Link>
             <Link
               href="/contact?intent=seo-opportunity#request-call"
