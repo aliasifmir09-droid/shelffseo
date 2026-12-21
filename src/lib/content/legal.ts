@@ -17,7 +17,7 @@ export const legalPages = {
     slug: "terms",
     title: "Terms of service",
     description:
-      "Shelf SEO Inc operates shelfseo.com. By using the site you agree to use it lawfully. Service engagements are governed by a written proposal or service agreement.",
+      "Shelf SEO Inc operates shelfseo.com. Use the site lawfully. Paid work follows a written proposal or service agreement.",
     body: "Shelf SEO Inc operates shelfseo.com. By using the site you agree to use it lawfully and understand that published content is informational. Service engagements are governed by a written proposal or service agreement. Website materials may change without notice.",
   },
   "cookies": {

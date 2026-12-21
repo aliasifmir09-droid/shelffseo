@@ -10,7 +10,8 @@ const page = getLanding("/mobile-app-development")!;
 export const metadata: Metadata = pageMetadata({
   path: page.path,
   title: page.title,
-  description: page.description,
+  description:
+    "ShelfSEO builds iPhone and Android apps for U.S. businesses from New York. App projects start at $8,000.",
 });
 
 export default function NationalLandingPage() {

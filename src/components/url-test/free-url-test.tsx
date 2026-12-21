@@ -27,18 +27,18 @@ import { mapPassedChecks } from "@/lib/url-test/report-categories";
 const HOW_STEPS = [
   {
     n: "1",
-    t: "Paste your website",
-    d: "Log in with your email. One report, one website.",
+    t: "Enter the website",
+    d: "One website for this free report.",
   },
   {
     n: "2",
-    t: "Get the free report",
-    d: "Score plus a clear list of problems.",
+    t: "Log in with your email",
+    d: "One email gets one free report.",
   },
   {
     n: "3",
-    t: "Call us to fix it",
-    d: `Limit used? Contact ShelfSEO — ${companyContact.phone}.`,
+    t: "Get the free report",
+    d: `Score and the problem list. Fixes start with a call to ${companyContact.phone}.`,
   },
 ];
 
@@ -382,25 +382,6 @@ export function FreeUrlTest() {
 
   return (
     <div className="space-y-5">
-      {!hasResults ? (
-        <div className="grid gap-3 sm:grid-cols-3">
-          {HOW_STEPS.map((step) => (
-            <div
-              key={step.n}
-              className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
-            >
-              <p className="font-mono text-[11px] font-bold text-[var(--ss-blue)]">
-                Step {step.n}
-              </p>
-              <p className="mt-1 text-sm font-semibold text-[var(--ss-ink)]">{step.t}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
-                {step.d}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-
       <div className="ss-free-scan-panel relative overflow-hidden rounded-2xl border border-[var(--ss-border)] bg-[var(--ss-near-black)] p-5 text-white shadow-[0_20px_50px_rgba(11,18,32,0.18)] sm:p-6">
         <div className="ss-scan-band-grid absolute inset-0 opacity-60" aria-hidden />
         <div className="ss-scan-band-scan absolute inset-0" aria-hidden />
@@ -413,23 +394,9 @@ export function FreeUrlTest() {
               <i aria-hidden /> {freeLimitReached ? "Free limit used" : "1 free report"}
             </p>
           </div>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            {freeReportSlogans.hero}
-          </h2>
-          <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-white/70">
-            {freeReportSlogans.support}
-          </p>
-
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-xs text-white/65 sm:flex sm:flex-wrap sm:gap-x-4">
-            <li>One free report</li>
-            <li>Score + problem list</li>
-            <li>Instant scan</li>
-            <li>Call {companyContact.phone} to fix</li>
-          </ul>
-
           <label
             htmlFor="shelfseo-free-url-test"
-            className="mt-5 block text-sm font-semibold text-white"
+            className="mt-4 block text-sm font-semibold text-white"
           >
             Your website URL
           </label>
@@ -461,11 +428,9 @@ export function FreeUrlTest() {
                     ? "Log in to get the report"
                     : freeReportSlogans.ctaPrimary}
             </Button>
-            {!url.trim() && !busy && !freeLimitReached ? (
+            {!url.trim() && !busy && !freeLimitReached && !guest ? (
               <p className="text-xs text-white/50">
-                {guest
-                  ? "Enter your website, then log in. The report stays hidden until you log in."
-                  : "Type your website above, then tap Run free report."}
+                Type your website above, then tap Run free report.
               </p>
             ) : null}
             {guest ? (
@@ -533,6 +498,25 @@ export function FreeUrlTest() {
           </p>
         </div>
       </div>
+
+      {!hasResults ? (
+        <div className="grid gap-3 sm:grid-cols-3">
+          {HOW_STEPS.map((step) => (
+            <div
+              key={step.n}
+              className="rounded-xl border border-[var(--ss-border)] bg-white p-4"
+            >
+              <p className="font-mono text-[11px] font-bold text-[var(--ss-blue)]">
+                Step {step.n}
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[var(--ss-ink)]">{step.t}</p>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--ss-ink-soft)]">
+                {step.d}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
       {!hasResults ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -47,6 +47,15 @@ export function CookieConsent() {
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
   }, []);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (open) root.dataset.cookieOpen = "true";
+    else delete root.dataset.cookieOpen;
+    return () => {
+      delete root.dataset.cookieOpen;
+    };
+  }, [open]);
+
   if (!ready || !open) return null;
 
   function savePrefs() {
@@ -62,12 +71,12 @@ export function CookieConsent() {
 
   return (
     <div
-      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-2 pb-[max(5.25rem,calc(env(safe-area-inset-bottom)+4.6rem))] sm:p-3 sm:pb-3"
+      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-2 pb-[max(5.6rem,calc(env(safe-area-inset-bottom)+5.1rem))] sm:p-2 sm:pb-2"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-modal="false"
     >
-      <div className="mx-auto max-h-[min(48svh,420px)] max-w-4xl overflow-y-auto rounded-xl border border-[var(--ss-border)] bg-white shadow-[0_12px_32px_rgba(11,18,32,0.16)]">
+      <div className="mx-auto max-h-[min(36svh,280px)] max-w-3xl overflow-y-auto rounded-lg border border-[var(--ss-border)] bg-white shadow-[0_8px_24px_rgba(11,18,32,0.14)]">
         <div
           className={
             prefsOpen
@@ -131,6 +140,15 @@ export function CookieConsent() {
                 Manage preferences
               </button>
             )}
+            {prefsOpen ? (
+              <button
+                type="button"
+                onClick={() => setPrefsOpen(false)}
+                className="min-h-10 rounded-md px-2 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+              >
+                Back
+              </button>
+            ) : null}
           </div>
 
           {prefsOpen ? (

@@ -3460,6 +3460,16 @@
     color: #fff;
   }
 
+  html[data-cookie-open="true"] body {
+    padding-bottom: 6.5rem;
+  }
+
+  @media (max-width: 767px) {
+    html[data-cookie-open="true"] body {
+      padding-bottom: 13rem;
+    }
+  }
+
   /* —— Mobile-friendly homepage actions + clarity —— */
   .ss-mobile-action-bar {
     display: none;

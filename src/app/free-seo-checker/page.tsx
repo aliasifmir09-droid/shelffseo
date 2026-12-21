@@ -5,7 +5,6 @@ import { PageHero } from "@/components/marketing/page-hero";
 import { FreeReportSeoBody } from "@/components/url-test/free-report-seo-body";
 import { FreeUrlTest } from "@/components/url-test/free-url-test";
 import { companyContact } from "@/lib/content/company-contact";
-import { freeReportSlogans } from "@/lib/marketing/slogans";
 import { freeReportFaqs, freeReportJsonLd } from "@/lib/seo/free-report";
 import { pageMetadata } from "@/lib/seo/site";
 
@@ -33,14 +32,9 @@ export default function FreeSeoCheckerPage() {
       <PageHero
         eyebrow="Free SEO checker · website SEO audit online"
         title="Free SEO checker — full website problem report"
-        description={freeReportSlogans.support}
-        primaryCta={{ href: "#site-checker", label: "Run free SEO checker" }}
-        secondaryCta={{
-          href: companyContact.phoneHref,
-          label: `Call ${companyContact.phone}`,
-        }}
+        description="Enter the website, then log in with your email. One email gets one free report for one website."
       />
-      <section id="site-checker" className="ss-container scroll-mt-24 py-10 sm:py-14">
+      <section id="site-checker" className="ss-container scroll-mt-24 py-5 sm:py-8">
         <noscript>
           <div className="ss-card mb-5 p-5 text-sm text-[var(--ss-ink)]">
             <p className="font-semibold">The free checker needs JavaScript and an email login.</p>
