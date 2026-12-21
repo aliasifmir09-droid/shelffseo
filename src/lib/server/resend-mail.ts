@@ -33,16 +33,52 @@ function fromAddress(): string {
   return `ShelfSEO <${configured}>`;
 }
 
-/** Inbox(es) that receive new leads — default both Gmail + hello@. */
+const GMAIL_INBOX = "shelfseo@gmail.com";
+
+/** Inbox(es) that receive new leads. Gmail is always included. */
 function notifyAddresses(): string[] {
   const configured =
     process.env.LEADS_NOTIFY_EMAIL ||
-    "shelfseo@gmail.com,hello@shelfseo.com";
+    `${GMAIL_INBOX},hello@shelfseo.com`;
   const list = configured
     .split(",")
     .map((e) => e.trim())
     .filter(Boolean);
-  return list.length > 0 ? list : ["shelfseo@gmail.com", "hello@shelfseo.com"];
+  if (!list.some((address) => address.toLowerCase() === GMAIL_INBOX)) {
+    list.unshift(GMAIL_INBOX);
+  }
+  return list;
+}
+
+/** Staff notice when a visitor uses an email or receives a free report. Never includes a login code. */
+export async function sendInboxNotice(input: {
+  subject: string;
+  lines: string[];
+}): Promise<void> {
+  const text = input.lines.filter(Boolean).join("\n");
+  if (!hasResendSecrets()) {
+    console.info("[inbox:sample]", {
+      subject: input.subject,
+      recipients: notifyAddresses().length,
+    });
+    return;
+  }
+  try {
+    const { Resend } = await import("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
+      from: fromAddress(),
+      to: notifyAddresses(),
+      subject: input.subject,
+      text,
+      html: `<div style="font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5;color:#0B1220"><h1 style="font-size:18px;margin:0 0 12px">${escapeHtml(input.subject)}</h1><pre style="white-space:pre-wrap;font-family:inherit;margin:0">${escapeHtml(text)}</pre></div>`,
+    });
+    if (result.error) {
+      console.error("[inbox:error]", result.error);
+    }
+  } catch (err) {
+    console.error("[inbox:exception]", err);
+  }
 }
 
 function formatLeadHtml(lead: LeadMailPayload): string {

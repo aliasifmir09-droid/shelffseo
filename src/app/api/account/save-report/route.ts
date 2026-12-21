@@ -8,6 +8,7 @@ import {
 } from "@/lib/server/free-check-lock";
 import { freeLimitPayload } from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
+import { sendInboxNotice } from "@/lib/server/resend-mail";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { analyzeUrl } from "@/lib/url-test/analyze";
 import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
@@ -185,6 +186,17 @@ export async function POST(request: Request) {
       summary,
       issues,
       details,
+    });
+
+    await sendInboxNotice({
+      subject: `SEO report · ${email} · ${parsed.hostname}`,
+      lines: [
+        "Someone used an email and received an SEO report.",
+        `Email: ${email}`,
+        `Website: ${website}`,
+        `Score: ${typeof score === "number" ? score : "—"}`,
+        `Summary: ${summary || "—"}`,
+      ],
     });
 
     return NextResponse.json({ ok: true, report });

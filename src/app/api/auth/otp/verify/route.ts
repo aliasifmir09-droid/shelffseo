@@ -17,6 +17,7 @@ import {
 import { consumeLoginOtp, isFirstTimeEmail } from "@/lib/auth/otp";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
+import { sendInboxNotice } from "@/lib/server/resend-mail";
 
 export async function POST(request: Request) {
   const blocked = refuseCrossSiteWrite(request);
@@ -69,6 +70,18 @@ export async function POST(request: Request) {
     await clearLoginFailures("login-ip", ip);
     await ensureEmailAccount(email);
     const session = await createCustomerSession(email);
+    await sendInboxNotice({
+      subject: firstTime
+        ? `New email signed in · ${email}`
+        : `Email signed in · ${email}`,
+      lines: [
+        firstTime
+          ? "A new email signed in to ShelfSEO."
+          : "A returning email signed in to ShelfSEO.",
+        `Email: ${email}`,
+        "Login code was not included in this notice.",
+      ],
+    });
     const next = safeLoginNext(body.next) || "/account";
     const response = NextResponse.json({
       ok: true,

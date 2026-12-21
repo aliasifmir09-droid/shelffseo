@@ -17,6 +17,7 @@ import {
   openCompanionScanWindow,
 } from "@/lib/server/free-report-quota";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
+import { sendInboxNotice } from "@/lib/server/resend-mail";
 import { VENDOR_RATE, checkRateLimit } from "@/lib/server/rate-limit";
 import {
   mapOnPageToUrlTestResult,
@@ -56,6 +57,17 @@ async function finishReport(
     email,
     ip,
     hostname: body.hostname || "",
+  });
+  await sendInboxNotice({
+    subject: `Free SEO report · ${email} · ${body.hostname || body.url || "website"}`,
+    lines: [
+      "Someone used an email and received a free SEO report.",
+      `Email: ${email}`,
+      `Website: ${body.url || "—"}`,
+      `Host: ${body.hostname || "—"}`,
+      `Score: ${typeof body.score === "number" ? body.score : "—"}`,
+      `Summary: ${body.summary || "—"}`,
+    ],
   });
   if (body.url) {
     await saveCustomerReport({
