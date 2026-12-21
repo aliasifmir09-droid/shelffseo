@@ -89,6 +89,8 @@ export function canonicalSitemapPaths(): {
   add("/learn/fix-seo-errors", 0.88, "weekly");
   add("/learn/free-website-seo-test", 0.88, "weekly");
   add("/learn/free-seo-checker-comparison", 0.88, "weekly");
+  add("/learn/google-people-first-content", 0.9, "monthly");
+  add("/learn/google-spam-policies", 0.9, "monthly");
   add("/audit", 0.9, "weekly");
   add("/tools", 0.9, "weekly");
   add("/sample-report", 0.75, "monthly");
