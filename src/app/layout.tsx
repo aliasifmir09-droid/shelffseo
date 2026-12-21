@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s · ShelfSEO",
   },
   description:
-    "ShelfSEO provides SEO, website development, and applications from New York City. Free SEO report, websites from $1,000, and apps from $8,000.",
+    "ShelfSEO provides SEO, website development, and applications from New York City. Free SEO checker, websites from $1,000, and apps from $8,000.",
   applicationName: "ShelfSEO",
   authors: [{ name: "ShelfSEO", url: "https://www.shelfseo.com" }],
   creator: "ShelfSEO",

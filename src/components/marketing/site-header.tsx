@@ -80,13 +80,6 @@ export function SiteHeader() {
               ))}
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 <Link
-                  href={headerCtas.secondary.href}
-                  onClick={() => setOpen(false)}
-                  className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
-                >
-                  {headerCtas.secondary.label}
-                </Link>
-                <Link
                   href="/websites/starter"
                   onClick={() => setOpen(false)}
                   className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
@@ -96,7 +89,7 @@ export function SiteHeader() {
                 <Link
                   href="/mobile-app-development"
                   onClick={() => setOpen(false)}
-                  className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white sm:col-span-2"
+                  className="flex h-12 items-center justify-center rounded-md border border-white/15 text-sm font-semibold text-white"
                 >
                   Apps from $8,000
                 </Link>
@@ -144,7 +137,7 @@ export function SiteHeader() {
               href={headerCtas.primary.href}
               className="hidden h-10 items-center rounded-md bg-white px-3 text-[13px] font-semibold text-[var(--ss-near-black)] hover:bg-white/90 sm:inline-flex lg:hidden"
             >
-              Report
+              Checker
             </Link>
             <div className="hidden items-center gap-2 lg:flex">
               <Link
@@ -155,15 +148,9 @@ export function SiteHeader() {
               </Link>
               <Link
                 href={headerCtas.tertiary.href}
-                className="hidden whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white 2xl:inline"
+                className="hidden whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white xl:inline"
               >
                 {headerCtas.tertiary.label}
-              </Link>
-              <Link
-                href={headerCtas.secondary.href}
-                className="whitespace-nowrap rounded-md border border-white/15 bg-white/5 px-3 py-2 text-[13px] font-semibold text-white hover:bg-white/10"
-              >
-                {headerCtas.secondary.label}
               </Link>
               <Link
                 href={headerCtas.primary.href}

@@ -140,7 +140,10 @@ export function FreeUrlTest() {
 
   async function runFreeScan(nextUrl = url) {
     nextUrl = withWebsiteProtocol(nextUrl);
-    if (!nextUrl) return;
+    if (!nextUrl) {
+      setError("Enter a website URL first.");
+      return;
+    }
     try {
       const me = await fetch("/api/auth/me", { cache: "no-store" });
       const meData = (await me.json()) as { authenticated?: boolean };
@@ -416,21 +419,23 @@ export function FreeUrlTest() {
               }}
             />
             <Button
-              className="ss-scan-cta min-h-12 rounded-xl bg-white px-5 text-sm font-semibold text-[var(--ss-near-black)] hover:bg-white/90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="ss-scan-cta min-h-12 rounded-xl !bg-white px-5 text-sm font-semibold !text-[var(--ss-near-black)] shadow-[0_0_0_1px_rgba(255,255,255,0.35)] hover:!bg-white/95 disabled:cursor-not-allowed disabled:!bg-white/75 disabled:!opacity-100"
               onClick={() => runFreeScan()}
-              disabled={busy || !url.trim() || freeLimitReached}
+              disabled={busy || freeLimitReached || (!guest && !url.trim())}
             >
               {busy
                 ? "Scanning your site…"
                 : freeLimitReached
                   ? "Free limit used — contact us"
                   : guest
-                    ? "Log in to get the report"
+                    ? "Log in for free check"
                     : freeReportSlogans.ctaPrimary}
             </Button>
-            {!url.trim() && !busy && !freeLimitReached && !guest ? (
+            {!url.trim() && !busy && !freeLimitReached ? (
               <p className="text-xs text-white/50">
-                Type your website above, then tap Run free report.
+                {guest
+                  ? "Type your website above, then log in for the free check."
+                  : "Type your website above, then run the free SEO checker."}
               </p>
             ) : null}
             {guest ? (

@@ -379,7 +379,7 @@ export function NationalLandingView({
                 </li>
                 <li>
                   <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
-                    Free SEO report
+                    Free SEO checker
                   </Link>
                 </li>
                 <li>
@@ -394,7 +394,7 @@ export function NationalLandingView({
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold tracking-tight">Start nationwide</h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            Free SEO report first — then a national call-back for market rollout.
+            Free SEO checker first — then a national call-back for market rollout.
             {hasLivePhone() ? (
               <>
                 {" "}

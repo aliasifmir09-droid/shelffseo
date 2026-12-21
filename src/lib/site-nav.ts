@@ -80,7 +80,6 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
       { href: "/features", label: "Features" },
       { href: "/tools", label: "All tools" },
       { href: "/methodology", label: "Methodology" },
-      { href: "/free-seo-checker", label: "Free SEO report" },
       { href: "/free-seo-checker", label: "Free SEO checker" },
       { href: "/queens-seo", label: "Queens SEO" },
       { href: "/pricing", label: "Pricing" },

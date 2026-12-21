@@ -3472,12 +3472,12 @@
   }
 
   html[data-cookie-open="true"] body {
-    padding-bottom: 6.5rem;
+    padding-bottom: 5.25rem;
   }
 
   @media (max-width: 767px) {
     html[data-cookie-open="true"] body {
-      padding-bottom: 15rem;
+      padding-bottom: 11.5rem;
     }
 
     .ss-cookie-consent {
@@ -3485,7 +3485,7 @@
     }
 
     body:has(.ss-mobile-action-bar) .ss-cookie-consent {
-      padding-bottom: max(8.6rem, calc(env(safe-area-inset-bottom, 0px) + 8.1rem));
+      padding-bottom: max(5.75rem, calc(env(safe-area-inset-bottom, 0px) + 5.25rem));
     }
   }
 

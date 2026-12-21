@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const telemetry = [
-  "Free SEO report after login",
+  "Free SEO checker after login",
   "Websites from $1,000",
   "Apps from $8,000",
   "SEO fixes, then a recheck",

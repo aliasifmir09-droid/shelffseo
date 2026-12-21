@@ -93,7 +93,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                 ? "View app packages"
                 : page.intent === "websites"
                   ? "Website from $1,000"
-                  : "Free SEO report"}
+                  : "Free SEO checker"}
             </Link>
           </div>
         </div>

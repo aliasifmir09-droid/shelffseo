@@ -22,7 +22,7 @@ const bootLines = [
 
 const glassCards = [
   { tab: "HQ", label: "Office", value: "Queens", note: "Jackson Heights" },
-  { tab: "START", label: "First step", value: "Free report", note: "Live page check" },
+  { tab: "START", label: "First step", value: "Free checker", note: "Live page check" },
   { tab: "FIX", label: "Repair sprint", value: "From $500", note: "Published price" },
   { tab: "WEB", label: "Website starter", value: "From $1,000", note: "Published price" },
 ];
@@ -31,7 +31,7 @@ const hudTicker = [
   "SEO for New York and U.S. businesses",
   "Websites from $1,000",
   "Apps from $8,000",
-  "Free report after login",
+  "Free checker after login",
   "Jackson Heights office",
 ];
 
@@ -40,7 +40,7 @@ const seoAiChips = [
   { label: "Jackson Heights HQ", side: "right", top: "28%" },
   { label: "Google + AI search", side: "left", top: "52%" },
   { label: "Verified live fixes", side: "right", top: "58%" },
-  { label: "Free SEO report", side: "left", top: "64%" },
+  { label: "Free SEO checker", side: "left", top: "64%" },
   { label: "Published offers", side: "right", top: "68%" },
 ];
 
@@ -277,7 +277,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           <span className="text-[#22C55E]/90">Serving U.S. businesses</span>
         </p>
         <p className="ss-obs-ticker mt-1 truncate text-white/35">
-          {phase === "live" ? hudTicker[tickerIndex] : "Free SEO report"}
+          {phase === "live" ? hudTicker[tickerIndex] : "Free SEO checker"}
         </p>
         <p className="mt-1 text-white/25">Google and AI search</p>
       </div>
@@ -315,7 +315,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               href="/free-seo-checker"
               className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Get my free SEO report
+              Open free SEO checker
             </Link>
             <a
               href="#live-proof"
@@ -324,7 +324,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               See live proof
             </a>
             <p className="text-xs text-white/50">
-              Free report next · then live project proof
+              Free checker next · then live project proof
             </p>
           </div>
 
@@ -540,7 +540,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
               href="/free-seo-checker"
               className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Free SEO report
+              Free SEO checker
             </Link>
             <Link
               href="/national-seo"

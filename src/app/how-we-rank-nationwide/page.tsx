@@ -193,7 +193,7 @@ export default function HowWeRankNationwidePage() {
               ["/multi-location-seo", "Multi-location SEO"],
               ["/nyc-seo-agency", "SEO in NYC"],
               ["/locations", "All locations"],
-              ["/free-seo-checker", "Free SEO report"],
+              ["/free-seo-checker", "Free SEO checker"],
               ["/google-business-profile-checklist", "GBP checklist"],
             ].map(([href, label]) => (
               <li key={href}>

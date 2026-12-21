@@ -128,7 +128,7 @@ export function ProofStrip() {
               href="/free-seo-checker"
               className="inline-flex min-h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
-              Free SEO report
+              Free SEO checker
             </Link>
             <Link
               href="/contact?intent=seo-opportunity#request-call"

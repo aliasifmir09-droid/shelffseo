@@ -96,7 +96,7 @@ export default function Page() {
               href="/free-seo-checker"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
-              Free SEO report
+              Free SEO checker
             </Link>
             <Link
               href="/audit"

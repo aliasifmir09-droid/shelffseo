@@ -76,19 +76,19 @@ export function CookieConsent() {
       aria-labelledby="cookie-consent-title"
       aria-modal="false"
     >
-      <div className="mx-auto max-h-[min(36svh,280px)] max-w-3xl overflow-y-auto rounded-lg border border-[var(--ss-border)] bg-white shadow-[0_8px_24px_rgba(11,18,32,0.14)]">
+      <div className="mx-auto max-h-[min(28svh,220px)] max-w-3xl overflow-y-auto rounded-lg border border-[var(--ss-border)] bg-white shadow-[0_8px_24px_rgba(11,18,32,0.14)]">
         <div
           className={
             prefsOpen
               ? "space-y-2 px-3 py-2 sm:px-4 sm:py-3"
-              : "space-y-2 px-3 py-2 sm:flex sm:items-center sm:gap-4 sm:space-y-0 sm:px-4 sm:py-2.5"
+              : "flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:gap-3 sm:px-4 sm:py-2"
           }
         >
           <div className="min-w-0 sm:flex-1">
           <h2 id="cookie-consent-title" className="sr-only">
             Cookie choices
           </h2>
-          <p className="text-xs leading-snug text-[var(--ss-ink-soft)] sm:text-sm">
+          <p className="text-[11px] leading-snug text-[var(--ss-ink-soft)] sm:text-sm">
             Optional cookies stay off until you allow them.{" "}
             <Link href="/cookies" className="font-medium text-[var(--ss-ink)] underline-offset-2 hover:underline">
               Cookie policy
@@ -100,7 +100,7 @@ export function CookieConsent() {
           </p>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => {
@@ -108,7 +108,7 @@ export function CookieConsent() {
                 setOpen(false);
                 setPrefsOpen(false);
               }}
-              className="min-h-10 rounded-md bg-[var(--ss-blue)] px-3 text-sm font-semibold text-white hover:bg-[var(--ss-blue-dark)]"
+              className="min-h-9 rounded-md bg-[var(--ss-blue)] px-2.5 text-xs font-semibold text-white hover:bg-[var(--ss-blue-dark)] sm:min-h-10 sm:px-3 sm:text-sm"
             >
               Accept all
             </button>
@@ -119,7 +119,7 @@ export function CookieConsent() {
                 setOpen(false);
                 setPrefsOpen(false);
               }}
-              className="min-h-10 rounded-md border border-[var(--ss-border)] bg-white px-3 text-sm font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)]"
+              className="min-h-9 rounded-md border border-[var(--ss-border)] bg-white px-2.5 text-xs font-semibold text-[var(--ss-ink)] hover:bg-[var(--ss-muted)] sm:min-h-10 sm:px-3 sm:text-sm"
             >
               Reject non-essential
             </button>
@@ -127,7 +127,7 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={savePrefs}
-                className="min-h-10 rounded-md border border-[var(--ss-navy)] bg-[var(--ss-navy)] px-3 text-sm font-semibold text-white"
+                className="min-h-9 rounded-md border border-[var(--ss-navy)] bg-[var(--ss-navy)] px-2.5 text-xs font-semibold text-white sm:min-h-10 sm:px-3 sm:text-sm"
               >
                 Save preferences
               </button>
@@ -135,16 +135,16 @@ export function CookieConsent() {
               <button
                 type="button"
                 onClick={() => setPrefsOpen(true)}
-                className="min-h-10 rounded-md px-2 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+                className="min-h-9 rounded-md px-1.5 text-xs font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)] sm:min-h-10 sm:px-2 sm:text-sm"
               >
-                Manage preferences
+                Preferences
               </button>
             )}
             {prefsOpen ? (
               <button
                 type="button"
                 onClick={() => setPrefsOpen(false)}
-                className="min-h-10 rounded-md px-2 text-sm font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)]"
+                className="min-h-9 rounded-md px-1.5 text-xs font-semibold text-[var(--ss-ink-soft)] hover:text-[var(--ss-ink)] sm:min-h-10 sm:px-2 sm:text-sm"
               >
                 Back
               </button>

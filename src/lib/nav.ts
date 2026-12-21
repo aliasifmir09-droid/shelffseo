@@ -60,7 +60,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
       { href: "/how-we-rank-nationwide", label: "How we rank nationwide" },
       { href: "/nyc-seo-agency", label: "SEO in NYC" },
       { href: "/seo/new-york", label: "New York SEO" },
-      { href: "/free-seo-checker", label: "Free SEO report" },
+      { href: "/free-seo-checker", label: "Free SEO checker" },
       { href: "/seo-fix-sprint", label: "SEO Fix Sprint" },
       { href: "/multi-location-seo", label: "Multi-location SEO" },
       { href: "/hire-seo-agency", label: "Hire SEO agency" },

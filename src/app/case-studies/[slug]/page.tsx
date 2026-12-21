@@ -171,7 +171,7 @@ export default async function CaseStudyPage({
             href="/free-seo-checker"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
-            Free SEO report
+            Free SEO checker
           </Link>
           <Link
             href="/case-studies"

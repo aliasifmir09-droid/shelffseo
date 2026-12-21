@@ -3,11 +3,11 @@
  * Keep mobile copy plain: what to do, what you get, what happens next.
  */
 export const freeReportSlogans = {
-  hero: "Free SEO report — see what’s wrong on your website",
+  hero: "Free SEO checker — see what’s wrong on your website",
   support:
-    "Log in with your email, paste one website, and get one free SEO report. Another scan needs a package or a call.",
-  chip: "1 free report · 1 email · 1 website",
-  ctaPrimary: "Run free report",
+    "Log in with your email, paste one website, and get one free SEO check. Another scan needs a package or a call.",
+  chip: "1 free check · 1 email · 1 website",
+  ctaPrimary: "Run free SEO checker",
   ctaCall: "Call us to fix it",
   ctaContact: "Request a call-back",
   vsSoftware:

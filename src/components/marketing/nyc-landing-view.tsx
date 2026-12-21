@@ -113,7 +113,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
             </li>
             <li>
               <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
-                Free SEO report
+                Free SEO checker
               </Link>
             </li>
             <li>

@@ -59,7 +59,7 @@ export function AuditIntake() {
           disabled={pending}
           className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
-          {pending ? "Opening…" : "Get my free report"}
+          {pending ? "Opening…" : "Open free SEO checker"}
         </button>
       </form>
     </div>

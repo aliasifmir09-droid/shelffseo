@@ -75,7 +75,7 @@ export function SiteCheckBand({
             <span className="ss-dual-pill ss-dual-pill-ai">Live page check</span>
           </div>
           <p className="ss-scan-live inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#86EFAC]">
-            <i aria-hidden /> Free report · one email, one website
+            <i aria-hidden /> Free checker · one email, one website
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export function SiteCheckBand({
         <div className="ss-scan-console mt-8 rounded-2xl border border-white/15 bg-[#070B14]/85 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.35)] backdrop-blur sm:p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
-              Free SEO report
+              Free SEO checker
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">
               Login · one email · one report
@@ -151,7 +151,7 @@ export function SiteCheckBand({
           </div>
 
           <p className="mt-4 text-sm text-white/55">
-            Free report of the problems. For the fix,{" "}
+            Free checker lists the problems. For the fix,{" "}
             <Link href="/contact?intent=seo-opportunity#request-call" className="font-semibold text-[#93C5FD]">
               request a call-back
             </Link>{" "}

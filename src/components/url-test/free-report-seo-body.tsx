@@ -302,7 +302,7 @@ export function FreeReportSeoBody({
             href="#site-checker"
             className="inline-flex h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
           >
-            Get free full report
+            Open free SEO checker
           </a>
           <a
             href={companyContact.phoneHref}
@@ -318,7 +318,7 @@ export function FreeReportSeoBody({
         className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--ss-ink-soft)]"
       >
         <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
-          Free SEO report
+          Free SEO checker
         </Link>
         <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
           Free SEO checker
