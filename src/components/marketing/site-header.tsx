@@ -65,7 +65,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className="flex h-12 items-center justify-center rounded-md bg-white text-sm font-semibold text-[var(--ss-near-black)]"
                 >
-                  Free report
+                  Free SEO checker
                 </Link>
               </div>
               {primaryNav.map((item) => (

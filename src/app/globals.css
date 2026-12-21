@@ -580,6 +580,17 @@
     .ss-page-hero.ss-story-hero { min-height: auto; }
   }
 
+  @media (max-width: 640px) {
+    .ss-story-hud-center,
+    .ss-story-hud-right {
+      display: none;
+    }
+
+    .ss-hero-machine-slot {
+      display: none;
+    }
+  }
+
   .ss-page-hero-grid {
     position: absolute;
     inset: 0;
@@ -3467,6 +3478,14 @@
   @media (max-width: 767px) {
     html[data-cookie-open="true"] body {
       padding-bottom: 15rem;
+    }
+
+    .ss-cookie-consent {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    body:has(.ss-mobile-action-bar) .ss-cookie-consent {
+      padding-bottom: max(8.6rem, calc(env(safe-area-inset-bottom, 0px) + 8.1rem));
     }
   }
 

@@ -32,7 +32,7 @@ export function CustomerLogin() {
   const [email, setEmail] = useState("");
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [pending, setPending] = useState(false);
-  const [googleReady, setGoogleReady] = useState(true);
+  const [googleReady, setGoogleReady] = useState(false);
   const [firstTime, setFirstTime] = useState(welcomeParam);
   const [seconds, setSeconds] = useState(0);
   const [shake, setShake] = useState(false);
@@ -220,8 +220,12 @@ export function CustomerLogin() {
         <p className="ss-login-copy">
           {step === "start"
             ? reportLogin
-              ? "Continue with Google, or get a code by email. One email gets one free report for one website."
-              : "Continue with Google, or we send a 6-digit code to your email."
+              ? googleReady
+                ? "Continue with Google, or get a code by email. One email gets one free report for one website."
+                : "Get a code by email. One email gets one free report for one website."
+              : googleReady
+                ? "Continue with Google, or we send a 6-digit code to your email."
+                : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
               ? `Enter the code sent to ${email}.`
               : step === "welcome"
@@ -231,26 +235,24 @@ export function CustomerLogin() {
 
         {step === "start" ? (
           <div className="ss-login-step">
-            <a
-              className="ss-login-google"
-              href={
-                nextPath
-                  ? `/api/auth/google?next=${encodeURIComponent(nextPath)}`
-                  : "/api/auth/google"
-              }
-            >
-              <GoogleMark />
-              Continue with Google
-            </a>
-            {googleReady ? null : (
-              <p className="ss-login-note">
-                Google sign-in is not available yet. Use the email code.
-              </p>
-            )}
-
-            <div className="ss-login-divider" role="separator">
-              <span>or email code</span>
-            </div>
+            {googleReady ? (
+              <>
+                <a
+                  className="ss-login-google"
+                  href={
+                    nextPath
+                      ? `/api/auth/google?next=${encodeURIComponent(nextPath)}`
+                      : "/api/auth/google"
+                  }
+                >
+                  <GoogleMark />
+                  Continue with Google
+                </a>
+                <div className="ss-login-divider" role="separator">
+                  <span>or email code</span>
+                </div>
+              </>
+            ) : null}
 
             <form onSubmit={sendCode} className="ss-login-form">
               <label htmlFor="customer-email-otp">Email</label>
@@ -359,7 +361,7 @@ export function CustomerLogin() {
         {error ? <p className="ss-login-error">{error}</p> : null}
 
         <p className="ss-login-foot">
-          <Link href="/free-seo-checker">Free SEO report</Link>
+          <Link href="/free-seo-checker">Free SEO checker</Link>
         </p>
       </div>
     </div>

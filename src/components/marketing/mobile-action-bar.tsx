@@ -14,7 +14,7 @@ export function MobileActionBar() {
         href="/free-seo-checker"
         className="ss-mobile-action-bar-btn ss-mobile-action-bar-report"
       >
-        Free report
+        Free checker
       </Link>
       <Link
         href="/nyc-seo-agency"
