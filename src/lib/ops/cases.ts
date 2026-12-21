@@ -78,6 +78,10 @@ export async function listOpsCases(limit = 80): Promise<OpsCase[]> {
   return rows.map(mapRow);
 }
 
+export function customerVisibleCase(opsCase: OpsCase): OpsCase {
+  return { ...opsCase, notes: "" };
+}
+
 export async function listOpsCasesByEmail(
   email: string,
   limit = 40,

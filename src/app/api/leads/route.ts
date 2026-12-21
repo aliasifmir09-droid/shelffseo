@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { saveCustomerReport } from "@/lib/auth/reports";
 import { autoScanOpsCase } from "@/lib/ops/auto-scan";
 import { createOpsCaseFromLead } from "@/lib/ops/cases";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
@@ -197,7 +196,6 @@ export async function POST(request: Request) {
     receivedAt: new Date().toISOString(),
   });
 
-  let opsCaseId: string | null = null;
   try {
     const opsCase = await createOpsCaseFromLead({
       intent: lead.intent,
@@ -214,37 +212,13 @@ export async function POST(request: Request) {
       timeline: lead.timeline,
       message: lead.message,
     });
-    opsCaseId = opsCase.id;
     if (opsCase.website.trim()) {
-      void autoScanOpsCase(opsCase.id, opsCase.website)
-        .then(async (scanned) => {
-          if (!scanned || !lead.email) return;
-          await saveCustomerReport({
-            email: lead.email,
-            website: scanned.website || opsCase.website,
-            score: scanned.score,
-            mode: scanned.scanMode,
-            source: "lead-auto-scan",
-            summary: `${scanned.issues.length} issues · status ${scanned.status}`,
-            issues: scanned.issues,
-            opsCaseId: scanned.id,
-          });
-        })
-        .catch((error) => {
-          console.error(
-            "[ops/auto-scan]",
-            error instanceof Error ? error.message : error,
-          );
-        });
-    } else if (lead.email) {
-      void saveCustomerReport({
-        email: lead.email,
-        website: lead.website || "",
-        source: "lead",
-        summary: lead.message || lead.service || "Contact request",
-        issues: [],
-        opsCaseId: opsCase.id,
-      }).catch(() => undefined);
+      void autoScanOpsCase(opsCase.id, opsCase.website).catch((error) => {
+        console.error(
+          "[ops/auto-scan]",
+          error instanceof Error ? error.message : error,
+        );
+      });
     }
   } catch (error) {
     console.error(
@@ -280,9 +254,7 @@ export async function POST(request: Request) {
           ? "Lead emailed to ShelfSEO. A specialist will follow up within one business day."
           : "Lead received. A specialist will follow up within one business day.",
     thankYouPath: "/thank-you",
-    emailId: mailed.id,
     emailConfigured: Boolean(process.env.RESEND_API_KEY),
-    opsCaseId,
   });
 }
 

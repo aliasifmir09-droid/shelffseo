@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
-import { listOpsCasesByEmail } from "@/lib/ops/cases";
+import { customerVisibleCase, listOpsCasesByEmail } from "@/lib/ops/cases";
 
 export async function GET() {
   const session = await readCustomerSession().catch(() => null);
@@ -12,7 +12,7 @@ export async function GET() {
   }
 
   try {
-    const cases = await listOpsCasesByEmail(session.email);
+    const cases = (await listOpsCasesByEmail(session.email)).map(customerVisibleCase);
     return NextResponse.json({
       ok: true,
       email: session.email,

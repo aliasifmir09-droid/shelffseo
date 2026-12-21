@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { listCustomerReports } from "@/lib/auth/reports";
-import { listOpsCasesByEmail } from "@/lib/ops/cases";
+import { customerVisibleCase, listOpsCasesByEmail } from "@/lib/ops/cases";
 import { isFreeCheckLocked } from "@/lib/server/free-check-lock";
 
 export async function GET() {
@@ -15,7 +15,7 @@ export async function GET() {
 
   try {
     const [cases, reports, lock] = await Promise.all([
-      listOpsCasesByEmail(session.email),
+      listOpsCasesByEmail(session.email).then((rows) => rows.map(customerVisibleCase)),
       listCustomerReports(session.email),
       isFreeCheckLocked({ email: session.email }),
     ]);

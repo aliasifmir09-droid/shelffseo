@@ -49,7 +49,7 @@ Customers open `/login` and can:
 1. **Continue with Google** — needs `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
 2. **Send code** — a 6-digit code goes to the email. First-time addresses get a welcome email. The code expires in 10 minutes.
 
-There is no password. After sign-in they land on `/account`. Locally, with `RESEND_API_KEY` unset, the code is printed in the dev server log as `[auth:otp:dev]`. Production email login needs Resend.
+There is no password. Password signup and password login are closed. After sign-in they land on `/account`. Locally, with `RESEND_API_KEY` unset, the code is printed in the dev server log as `[auth:otp:dev]`. Production email login needs Resend. A public contact form creates an ops case only. It does not write a report into that email’s customer account. Customer project lists do not include staff notes.
 
 Five wrong login codes for the same email block that email for 30 minutes, and a new code cannot be sent until the block ends. Ten wrong tries from the same network block that network for 30 minutes. A correct login clears the count. The ops unlock key uses the same block after five wrong keys.
 
