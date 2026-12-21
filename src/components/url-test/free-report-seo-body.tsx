@@ -15,8 +15,8 @@ export function FreeReportSeoBody({
   const count = toolCount();
   const isChecker = variant === "checker";
   const heading = isChecker
-    ? "Free SEO checker: full website problem report, then call for the fix"
-    : "Free full SEO report: every problem listed, solution by phone";
+    ? "Free SEO checker: problems on the URL you submit, then call for the fix"
+    : "Free SEO report: problems on the URL you submit, solution by phone";
   const intro = isChecker
     ? freeReportCluster.checkerIntro
     : freeReportCluster.reportIntro;
@@ -24,7 +24,7 @@ export function FreeReportSeoBody({
   return (
     <div className="ss-container space-y-16 py-14">
       <section className="max-w-3xl">
-        <p className="ss-eyebrow">Free full report · call for solution</p>
+        <p className="ss-eyebrow">Free URL report · call for solution</p>
         <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
           {heading}
         </h2>
@@ -200,7 +200,7 @@ export function FreeReportSeoBody({
           Industry SEO — run a free report, then get a fix plan
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-          Same free full report. Industry pages explain how we fix problems for
+          Same free URL check. Industry pages explain how we fix problems for
           your type of business.
         </p>
         <ul className="mt-5 flex flex-wrap gap-3 text-sm">
@@ -243,21 +243,15 @@ export function FreeReportSeoBody({
       {isChecker ? (
         <section className="max-w-3xl space-y-4">
           <h2 className="text-2xl font-semibold tracking-tight">
-            Free SEO checker vs free SEO report on ShelfSEO
+            What this free SEO checker covers
           </h2>
           <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-            Both give you a free full problem list. The{" "}
+            The{" "}
             <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
               free SEO checker
             </Link>{" "}
-            page is for people searching a checker or website SEO audit online.
-            The{" "}
-            <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
-              free SEO report
-            </Link>{" "}
-            page is the primary report landing. Same tool, same call-for-solution
-            path — different search intent covered so gaps do not send visitors
-            to other sites.
+            is the free report. It reads the public URL you submit and lists the
+            problems on that page. A paid audit goes deeper across the site.
           </p>
         </section>
       ) : (
@@ -266,12 +260,11 @@ export function FreeReportSeoBody({
             Looking for a free SEO checker instead?
           </h2>
           <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-            Same free full problem report lives on our{" "}
+            The free report is the{" "}
             <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
               free SEO checker
-            </Link>{" "}
-            page if that is the phrase you searched. Either way: see problems
-            free, call {companyContact.phone} for the solution.
+            </Link>
+            . It reads the public URL you submit. Call {companyContact.phone} for the solution.
           </p>
         </section>
       )}
@@ -324,7 +317,7 @@ export function FreeReportSeoBody({
         aria-label="Related ShelfSEO pages"
         className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--ss-ink-soft)]"
       >
-        <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+        <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
           Free SEO report
         </Link>
         <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">

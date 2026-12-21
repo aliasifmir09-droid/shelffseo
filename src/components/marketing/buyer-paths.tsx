@@ -18,7 +18,7 @@ const paths = [
   {
     title: "I need a free SEO report",
     body: "See the problems on your site first — then call for the Fix Sprint.",
-    href: "/free-seo-report",
+    href: "/free-seo-checker",
     cta: "Get a free SEO report",
     signal: "AUDIT",
   },

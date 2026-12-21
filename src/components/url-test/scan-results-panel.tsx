@@ -136,7 +136,7 @@ export function ScanResultsPanel({
 
   async function copyShareLink() {
     try {
-      const share = new URL("/free-seo-report", window.location.origin);
+      const share = new URL("/free-seo-checker", window.location.origin);
       share.searchParams.set("url", url);
       share.searchParams.set("scan", "1");
       if (compareUrl?.trim()) {

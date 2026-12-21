@@ -42,7 +42,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/free-url-test",
-        destination: "/free-seo-report",
+        destination: "/free-seo-checker",
+        permanent: true,
+      },
+      {
+        source: "/free-seo-report",
+        destination: "/free-seo-checker",
         permanent: true,
       },
       {

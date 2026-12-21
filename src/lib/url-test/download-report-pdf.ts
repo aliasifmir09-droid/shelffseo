@@ -335,7 +335,7 @@ export function downloadFreeReportPdf(input: {
     `Email: ${companyContact.email}`,
     `Address: ${companyContact.addressLine}`,
     "Free full report of the problems. Call us for website development and SEO fixes.",
-    "https://www.shelfseo.com/free-seo-report",
+    "https://www.shelfseo.com/free-seo-checker",
   ];
   for (const line of cta) {
     y = ensureSpace(doc, y, 5);

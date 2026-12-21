@@ -168,7 +168,7 @@ export default async function CaseStudyPage({
             Call me about a similar project
           </Link>
           <Link
-            href="/free-seo-report"
+            href="/free-seo-checker"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
             Free SEO report

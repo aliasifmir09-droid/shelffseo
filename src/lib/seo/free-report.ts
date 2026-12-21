@@ -40,7 +40,7 @@ export function freeReportJsonLd(input: {
         telephone: companyContact.phoneHref.replace("tel:", ""),
       },
       featureList: [
-        "Free full website SEO report",
+        "Free check of the submitted public URL",
         "SEO score out of 100",
         "Errors, warnings, and notices",
         "On-page and technical SEO checks",
@@ -51,9 +51,9 @@ export function freeReportJsonLd(input: {
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: "How to get a free full SEO report of your website problems",
+      name: "How to get a free SEO report of the URL you submit",
       description:
-        "Paste your website URL into ShelfSEO to receive a free full SEO report, then call ShelfSEO for the solution.",
+        "Paste a public website URL into ShelfSEO to receive a free report of the problems on that page, then call ShelfSEO for the solution.",
       step: [
         {
           "@type": "HowToStep",
@@ -62,8 +62,8 @@ export function freeReportJsonLd(input: {
         },
         {
           "@type": "HowToStep",
-          name: "Get your free full report",
-          text: "Review your SEO score plus errors, warnings, and notices that explain website problems.",
+          name: "Get your free report",
+          text: "Review your SEO score plus errors, warnings, and notices found on the submitted URL.",
         },
         {
           "@type": "HowToStep",

@@ -85,7 +85,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                   ? "/mobile-apps"
                   : page.intent === "websites"
                     ? "/websites/starter"
-                    : "/free-seo-report"
+                    : "/free-seo-checker"
               }
               className="ss-cta rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >

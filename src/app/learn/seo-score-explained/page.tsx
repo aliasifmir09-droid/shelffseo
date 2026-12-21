@@ -69,7 +69,7 @@ export default function SeoScoreExplainedPage() {
         </h2>
         <p className="text-base leading-relaxed text-[var(--ss-ink-soft)]">
           Run the{" "}
-          <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+          <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
             free full SEO report
           </Link>
           , read your score and issue list, then call {companyContact.phone}.

@@ -23,7 +23,9 @@ export function CustomerLogin() {
   const params = useSearchParams();
   const errorParam = params.get("error");
   const nextPath = safeLoginNext(params.get("next"));
-  const reportLogin = Boolean(nextPath?.startsWith("/free-seo-report"));
+  const reportLogin = Boolean(
+    nextPath?.startsWith("/free-seo-checker") || nextPath?.startsWith("/free-seo-report"),
+  );
   const welcomeParam = params.get("welcome") === "1";
 
   const [step, setStep] = useState<Step>(welcomeParam ? "welcome" : "start");
@@ -345,7 +347,8 @@ export function CustomerLogin() {
                 className="ss-otp-continue"
                 onClick={() => router.push(redirectTo)}
               >
-                {nextPath?.startsWith("/free-seo-report")
+                {nextPath?.startsWith("/free-seo-checker") ||
+                nextPath?.startsWith("/free-seo-report")
                   ? "Open my free report"
                   : "Open my dashboard"}
               </button>
@@ -356,7 +359,7 @@ export function CustomerLogin() {
         {error ? <p className="ss-login-error">{error}</p> : null}
 
         <p className="ss-login-foot">
-          <Link href="/free-seo-report">Free SEO report</Link>
+          <Link href="/free-seo-checker">Free SEO report</Link>
         </p>
       </div>
     </div>

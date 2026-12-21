@@ -378,7 +378,7 @@ export function NationalLandingView({
                   </Link>
                 </li>
                 <li>
-                  <Link href="/free-seo-report" className="font-medium text-[var(--ss-blue)]">
+                  <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
                     Free SEO report
                   </Link>
                 </li>
@@ -407,7 +407,7 @@ export function NationalLandingView({
             ) : null}
           </p>
           <Link
-            href="/free-seo-report"
+            href="/free-seo-checker"
             className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
           >
             Get a free SEO report

@@ -39,7 +39,7 @@ export const nycLandings: NycLanding[] = [
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Website development from $1,000 · apps from $8,000 · Monthly retainers after audit.",
     cta: "Get a free SEO report",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
   },
   {
     path: "/nyc-website-development",
@@ -65,7 +65,7 @@ export const nycLandings: NycLanding[] = [
     services: ["Practice and service page systems", "Technical remediation", "On-page SEO remediation", "Conversion-minded CTAs", "Monthly SEO options"],
     pricing: "Assessments and Fix Sprints first; retainers after priorities are clear.",
     cta: "Get a free SEO report",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
   },
   {
     path: "/brooklyn-seo",
@@ -78,7 +78,7 @@ export const nycLandings: NycLanding[] = [
     services: ["Neighborhood and service-area pages", "Google Business Profile support", "SEO Starter or redesign", "SEO Fix Sprint", "Monthly local growth"],
     pricing: "Local SEO $750–$2,000 · Fix Sprint $500–$1,500 · Website development from $1,000 · apps from $8,000.",
     cta: "Get a free SEO report",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
   },
   {
     path: "/queens-seo",

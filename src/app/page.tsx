@@ -463,12 +463,6 @@ export default function HomePage() {
               <span className="hidden sm:inline">Get a 15-minute SEO opportunity call</span>
             </Link>
             <Link
-              href="/free-seo-report"
-              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
-            >
-              Free SEO report
-            </Link>
-            <Link
               href="/free-seo-checker"
               className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
@@ -479,6 +473,18 @@ export default function HomePage() {
               className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
               Queens SEO
+            </Link>
+            <Link
+              href="/seo/new-york"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              New York SEO
+            </Link>
+            <Link
+              href="/seo-company-nyc"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              NYC SEO company
             </Link>
             <Link
               href="/nyc-seo-agency"

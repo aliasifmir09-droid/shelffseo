@@ -137,7 +137,7 @@ export function organizationJsonLd() {
       absoluteUrl("/usa-seo-services"),
       absoluteUrl("/how-we-rank-nationwide"),
       absoluteUrl("/nyc-seo-agency"),
-      absoluteUrl("/free-seo-report"),
+      absoluteUrl("/free-seo-checker"),
       ...presenceSameAs(),
     ],
     mainEntityOfPage: absoluteUrl("/what-is-shelfseo"),

@@ -126,7 +126,7 @@ export const commercialLandings: CommercialLanding[] = [
         a: "No honest agency can. We guarantee clear prioritization, shipped work, and re-measurement—not fabricated #1 promises.",
       },
     ],
-    related: ["/national-seo", "/usa-seo-services", "/how-we-rank-nationwide", "/nyc-seo-agency", "/free-seo-report"],
+    related: ["/national-seo", "/usa-seo-services", "/how-we-rank-nationwide", "/nyc-seo-agency", "/free-seo-checker"],
     intent: "seo",
   },
   {
@@ -692,7 +692,7 @@ export const commercialLandings: CommercialLanding[] = [
         a: "It is a fast evidence-based scan. Deeper manual audit work can follow on a call.",
       },
     ],
-    related: ["/free-seo-report", "/seo-fix-sprint", "/hire-seo-agency"],
+    related: ["/free-seo-checker", "/seo-fix-sprint", "/hire-seo-agency"],
     intent: "seo",
   },
   {
@@ -723,7 +723,7 @@ export const commercialLandings: CommercialLanding[] = [
         a: "It depends on competition and site health. We set expectations on the kickoff call after seeing your report.",
       },
     ],
-    related: ["/hire-seo-agency", "/national-seo", "/free-seo-report"],
+    related: ["/hire-seo-agency", "/national-seo", "/free-seo-checker"],
     intent: "seo",
   },
   {

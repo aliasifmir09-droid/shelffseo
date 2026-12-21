@@ -312,7 +312,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           {/* Mobile: one dominant CTA + one secondary */}
           <div className="mx-auto mt-6 flex w-full max-w-md flex-col gap-3 sm:hidden">
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Get my free SEO report
@@ -331,7 +331,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           {/* Desktop: path chooser */}
           <div className="mx-auto mt-6 hidden w-full max-w-3xl gap-2 sm:grid sm:grid-cols-3">
             {[
-              { href: "/free-seo-report", label: "I need SEO" },
+              { href: "/free-seo-checker", label: "I need SEO" },
               { href: "/websites", label: "I need a website" },
               { href: "/mobile-app-development", label: "I need an app" },
             ].map((path) => (
@@ -537,7 +537,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
 
           <div className="flex w-full max-w-xl flex-row flex-wrap justify-center gap-3">
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="ss-cta ss-cta-solid inline-flex min-h-12 items-center justify-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Free SEO report

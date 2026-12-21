@@ -93,7 +93,7 @@ export default function Page() {
               Connect a website
             </Link>
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               Free SEO report

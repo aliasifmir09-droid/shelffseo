@@ -139,7 +139,7 @@ export default function WebsiteAppAgencyComparePage() {
           </Link>{" "}
           and the{" "}
           <Link
-            href="/free-seo-report"
+            href="/free-seo-checker"
             className="font-semibold text-[var(--ss-blue)]"
           >
             free SEO report

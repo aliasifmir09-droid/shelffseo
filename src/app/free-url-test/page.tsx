@@ -1,6 +1,6 @@
 import { permanentRedirect } from "next/navigation";
 
-/** Consolidate ranking signals on /free-seo-report. The site redirect keeps the website query. */
+/** Consolidate ranking signals on /free-seo-checker. The site redirect keeps the website query. */
 export default function FreeUrlTestRedirectPage() {
-  permanentRedirect("/free-seo-report");
+  permanentRedirect("/free-seo-checker");
 }

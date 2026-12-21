@@ -29,7 +29,7 @@ export default function FreeWebsiteSeoTestPage() {
           <li>Have your phone ready — the report ends with a call path for solutions.</li>
           <li>
             Open the{" "}
-            <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+            <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
               free SEO report
             </Link>{" "}
             or{" "}

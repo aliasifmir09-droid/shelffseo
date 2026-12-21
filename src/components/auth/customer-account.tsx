@@ -739,7 +739,7 @@ export function CustomerAccount() {
                 </form>
               )}
               <div className="ss-dash-hero-links">
-                <Link href="/free-seo-report">Open full free report</Link>
+                <Link href="/free-seo-checker">Open full free report</Link>
                 <Link href="/pricing">Packages</Link>
                 <Link href="/contact">Start a project</Link>
               </div>

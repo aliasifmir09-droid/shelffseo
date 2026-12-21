@@ -82,7 +82,7 @@ export default function FreeSeoCheckerComparisonPage() {
             fix the website and run SEO when you call
           </strong>
           . Start at the{" "}
-          <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+          <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
             free SEO report
           </Link>{" "}
           or{" "}

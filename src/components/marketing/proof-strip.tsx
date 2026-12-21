@@ -125,7 +125,7 @@ export function ProofStrip() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="inline-flex min-h-11 items-center rounded-md bg-white px-4 text-sm font-semibold text-[var(--ss-near-black)]"
             >
               Free SEO report

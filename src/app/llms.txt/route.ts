@@ -39,8 +39,7 @@ ShelfSEO helps New York and U.S. businesses with SEO, website development, and a
 - Local SEO: https://www.shelfseo.com/seo/local-seo
 - Google Business Profile checklist: https://www.shelfseo.com/google-business-profile-checklist
 - AI search visibility: https://www.shelfseo.com/ai-search-visibility
-- Free SEO report (primary): https://www.shelfseo.com/free-seo-report
-- Free SEO checker: https://www.shelfseo.com/free-seo-checker
+- Free SEO checker (primary): https://www.shelfseo.com/free-seo-checker
 - SEO toolkit (90+ tools): https://www.shelfseo.com/tools
 - Call for solution: (917) 460-5550
 - Sample report: https://www.shelfseo.com/sample-report

@@ -115,7 +115,7 @@ export function LlmsTxtTool({ tool }: { tool: ShelfSeoTool }) {
             Push as GitHub PR
           </Link>
           <Link
-            href="/free-seo-report"
+            href="/free-seo-checker"
             className={cn(
               buttonVariants({ size: "sm", variant: "outline" }),
               "rounded-md",

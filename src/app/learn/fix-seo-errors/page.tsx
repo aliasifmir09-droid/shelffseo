@@ -38,7 +38,7 @@ export default function FixSeoErrorsPage() {
           </li>
           <li>
             <strong className="text-[var(--ss-ink)]">Re-scan</strong> — Run the{" "}
-            <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+            <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
               free SEO report
             </Link>{" "}
             again after major fixes to confirm movement.

@@ -3,7 +3,7 @@
 export const highIntentPages = [
   {
     rank: 1,
-    path: "/free-seo-report",
+    path: "/free-seo-checker",
     title: "Free full SEO report of website problems",
     intent: "High-volume commercial tool",
     dealValue: "Very high",

@@ -35,7 +35,7 @@ export function LearnArticle({
         eyebrow={eyebrow}
         title={title}
         description={description}
-        primaryCta={{ href: "/free-seo-report", label: "Get free full report" }}
+        primaryCta={{ href: "/free-seo-checker", label: "Get free full report" }}
         secondaryCta={{
           href: companyContact.phoneHref,
           label: `Call ${companyContact.phone}`,
@@ -63,7 +63,7 @@ export function LearnArticle({
         </section>
         <section className="flex flex-wrap gap-3">
           <Link
-            href="/free-seo-report"
+            href="/free-seo-checker"
             className="inline-flex h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
           >
             Free SEO report

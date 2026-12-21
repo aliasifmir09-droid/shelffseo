@@ -7,7 +7,7 @@ export function withWebsiteProtocol(raw: string) {
 
 export function freeReportPath(rawUrl: string) {
   const url = withWebsiteProtocol(rawUrl);
-  return `/free-seo-report?url=${encodeURIComponent(url)}&scan=1`;
+  return `/free-seo-checker?url=${encodeURIComponent(url)}&scan=1`;
 }
 
 export function loginPathForReport(rawUrl: string) {

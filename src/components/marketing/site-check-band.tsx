@@ -156,7 +156,7 @@ export function SiteCheckBand({
               request a call-back
             </Link>{" "}
             or{" "}
-            <Link href="/free-seo-report" className="font-semibold text-[#93C5FD]">
+            <Link href="/free-seo-checker" className="font-semibold text-[#93C5FD]">
               open the full scanner
             </Link>
             .

@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AuditIntake } from "@/components/dashboard/audit-intake";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { SiteCheckBand } from "@/components/marketing/site-check-band";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/audit",
-  title: "Free SEO audit & website check — NYC SEO company",
+  title: "SEO audit options — free URL check and paid audit",
   description:
-    "Log in with your email for one free SEO report on one website. ShelfSEO checks the public page and lists the problems found.",
+    "Start with the free SEO checker for one URL, or request a paid ShelfSEO audit from $99 with a specialist review and a fix plan.",
 });
 
 const steps = [
   {
-    title: "1. Enter your URL",
-    detail: "Log in with your email. One email gets one free report.",
+    title: "1. Open the free checker",
+    detail: "Submit one public URL and log in with your email. One email gets one free report.",
   },
   {
-    title: "2. See the problems",
-    detail: "The scan reads the public page and lists the problems found on that URL.",
+    title: "2. See the problems on that URL",
+    detail: "The free check reads the public page you submit and lists the problems found on that URL.",
   },
   {
-    title: "3. Call us to fix it",
-    detail: "A specialist follows up within one business day if you request a call.",
+    title: "3. Go deeper if you need to",
+    detail: "A paid audit starts at $99 and adds a specialist review and a fix plan.",
   },
 ];
 
@@ -39,7 +37,6 @@ const checked = [
 export default function AuditPage() {
   return (
     <MarketingShell>
-      <SiteCheckBand id="instant-site-check" />
       <section className="ss-page-hero">
         <div className="ss-container py-14">
         <div className="ss-dual-pills mb-5 flex flex-wrap gap-2">
@@ -47,15 +44,28 @@ export default function AuditPage() {
           <span className="font-mono text-[10px] text-white/35">×</span>
           <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
         </div>
-          <p className="ss-eyebrow">Free website and SEO check · NYC SEO company</p>
+          <p className="ss-eyebrow">SEO audit · free check or paid review</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Free SEO audit of the problems on your website
+            Choose a free URL check or a paid SEO audit
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            Log in with your email for one free SEO report on one website. ShelfSEO is an SEO
-            company in NYC. After the report, we can follow up with an audit, Website Starter, SEO
-            Fix Sprint, or monthly options.
+            The free checker reads the public URL you submit. A paid audit starts at $99 and adds a
+            specialist review, a prioritized backlog, and fixed-price repair options.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/free-seo-checker"
+              className="inline-flex min-h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
+            >
+              Open the free SEO checker
+            </Link>
+            <Link
+              href="/seo/seo-audit"
+              className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+            >
+              Paid SEO audit
+            </Link>
+          </div>
           <p className="mt-4 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
             Need SEO in NYC after the check?{" "}
             <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-ink)]">
@@ -82,9 +92,6 @@ export default function AuditPage() {
       </section>
 
       <section className="ss-container grid gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr]">
-        <div>
-          <AuditIntake />
-        </div>
         <div className="space-y-6">
           <div className="rounded-xl border border-[var(--ss-border)] bg-white p-6">
             <h2 className="text-lg font-semibold tracking-tight">What the free result includes</h2>
@@ -133,10 +140,10 @@ export default function AuditPage() {
           </div>
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="inline-flex text-sm font-semibold text-[var(--ss-blue)]"
             >
-              Free full SEO report →
+              Free SEO checker →
             </Link>
             <Link
               href="/nyc-seo-agency"

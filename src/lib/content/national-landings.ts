@@ -31,7 +31,7 @@ export const nationalLandings: NationalLanding[] = [
       "Nationwide SEO still needs prioritization by market, intent, and capacity. Programs cover New York and other U.S. metros, including Los Angeles, Chicago, Texas, and Florida. Method: /how-we-rank-nationwide. USA hub: /usa-seo-services. Hire path: /hire-seo-agency.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · National assessments then monthly retainers by market scope · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: [
@@ -108,7 +108,7 @@ export const nationalLandings: NationalLanding[] = [
       "USA SEO services = national head terms + priority metros + AI reach. We are a nationwide SEO company based in NYC — not a Manhattan-only shop. Start with a free report, then a national assessment or Fix Sprint. City pages under /seo/{city} support metro intent; /how-we-rank-nationwide explains the method.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · National retainers after market map",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: [
@@ -158,7 +158,7 @@ export const nationalLandings: NationalLanding[] = [
       "Thin duplicate location pages lose. We standardize templates, ship the highest-ROI metros first, then expand. Pairs with /national-seo and city pages under /seo/{city}.",
     pricing:
       "Free SEO report · Fix Sprint for template blockers · Retainers by footprint and publishing capacity",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: [
@@ -573,7 +573,7 @@ export const nationalLandings: NationalLanding[] = [
       "Local search behavior in New York: dense borough and neighborhood competition; mobile compare-and-call behavior is extreme. Typical fit: Healthcare, Law, Finance, Real estate, Home services. HQ: 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550.",
     pricing:
       "Free SEO report · SEO Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: [
@@ -605,7 +605,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Los Angeles: Metro + neighborhood modifiers; high category competition and mobile conversion pressure. Typical fit: Healthcare, Entertainment-adjacent services, Home services, Ecommerce.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Westside dental practice missing treatment pages", "Valley contractor with slow mobile CTAs", "LA ecommerce brand with weak collection SEO"],
@@ -633,7 +633,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Chicago: Neighborhood and suburb modifiers matter; Loop vs neighborhood intent splits. Typical fit: Law, Healthcare, B2B, Home services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Loop law firm with disconnected attorney bios", "North Side clinic with buried booking CTAs", "B2B manufacturer with weak commercial pages"],
@@ -661,7 +661,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Houston: Large metro with strong service-area searches and multi-suburb coverage needs. Typical fit: Energy/B2B, Healthcare, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Energy-adjacent B2B site with thin solution pages", "Medical practice missing location clarity", "Contractor covering multiple suburbs from one homepage"],
@@ -689,7 +689,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Phoenix: Fast-growing metro with strong local services demand and seasonal search swings. Typical fit: Home services, Healthcare, Real estate, Local retail.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["HVAC company with thin city pages", "Dental group expanding across East Valley", "Real estate team with weak neighborhood content"],
@@ -717,7 +717,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Philadelphia: City + suburb intent; professional services and healthcare are competitive. Typical fit: Law, Healthcare, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Center City law firm with brochure pages", "Regional healthcare group with inconsistent NAP", "Contractor missing Philly neighborhood pages"],
@@ -745,7 +745,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in San Antonio: Local service and healthcare demand with bilingual opportunity scoped carefully. Typical fit: Healthcare, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Clinic with slow mobile booking", "Contractor ranking for brand only", "Professional firm with outdated site"],
@@ -773,7 +773,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in San Diego: Tourism + resident mix; coastal neighborhood modifiers matter. Typical fit: Healthcare, Hospitality-adjacent, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Clinic competing on neighborhood keywords", "Home services firm with thin service-area pages", "Hospitality-adjacent brand with weak local pack"],
@@ -801,7 +801,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Dallas: DFW sprawl requires service-area architecture beyond a single city page. Typical fit: Healthcare, B2B, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Multi-location clinic across Dallas-Fort Worth", "B2B firm with national ambitions from DFW HQ", "Contractor covering many suburbs from one URL"],
@@ -829,7 +829,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in San Jose: Tech-heavy market; SaaS and professional services compete on commercial intent. Typical fit: SaaS, Professional services, Healthcare, B2B.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["SaaS company with weak comparison pages", "Professional services firm with outdated site", "Local clinic near Silicon Valley with thin service pages"],
@@ -857,7 +857,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Austin: Startup and local services mix; buyers expect modern mobile UX. Typical fit: SaaS/startups, Healthcare, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Startup marketing site with vague positioning", "Dental practice with weak Maps presence", "Contractor with no estimate form"],
@@ -885,7 +885,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Jacksonville: Coastal metro with strong home services and healthcare local intent. Typical fit: Home services, Healthcare, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Contractor missing city+service pages", "Clinic with buried phone CTA", "Professional firm with thin content"],
@@ -913,7 +913,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in San Francisco: High competition and sophisticated buyers; technical trust signals matter. Typical fit: SaaS, Professional services, Healthcare, B2B.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["SaaS company missing bottom-funnel pages", "Professional firm with slow Core Web Vitals", "Healthcare practice with thin local landing pages"],
@@ -941,7 +941,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Columbus: Midwest hub with healthcare, education-adjacent, and local services demand. Typical fit: Healthcare, Home services, B2B, Education-adjacent.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Clinic with weak service IA", "Contractor covering suburbs thinly", "B2B firm with brochure homepage"],
@@ -969,7 +969,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Indianapolis: Local services and healthcare compete on city + suburb queries. Typical fit: Healthcare, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Medical practice with no dedicated service pages", "Home services firm with weak GBP hygiene", "Professional firm with outdated design"],
@@ -997,7 +997,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Charlotte: Banking/professional services plus strong local contractor demand. Typical fit: Financial services, Home services, Healthcare, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Financial services firm with generic pages", "Contractor missing neighborhood pages", "Clinic with slow mobile booking"],
@@ -1025,7 +1025,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Seattle: Tech + local services; content quality and technical SEO are differentiating. Typical fit: SaaS, Healthcare, Home services, B2B.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["SaaS company with docs/blog disconnect", "Clinic competing on neighborhood keywords", "Contractor with thin service-area coverage"],
@@ -1053,7 +1053,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Denver: Front Range coverage often needs multi-city service pages. Typical fit: Home services, Healthcare, B2B, Outdoor/consumer brands.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Home services company covering Front Range thinly", "Clinic with weak reviews placement", "B2B firm with national keyword ambitions"],
@@ -1078,10 +1078,10 @@ export const nationalLandings: NationalLanding[] = [
       "Monthly SEO with Detected → Verified reporting",
       "Website development from $1,000 and apps from $8,000",
     ],
-    localContext: "Local search behavior in Washington, D.C.: Associations, professional services, and multi-state metro demand (DC/MD/VA). Typical fit: Associations, Professional services, Healthcare, B2B.",
+    localContext: "ShelfSEO serves Washington, D.C. businesses remotely from its New York headquarters. There is no D.C. office and no published D.C. client result. Search demand often covers associations, professional services, and the wider DC, Maryland, and Virginia metro. Typical fit: associations, professional services, healthcare, and B2B.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Association site with weak topic clusters", "Professional firm with outdated practice pages", "Healthcare group with inconsistent location templates"],
@@ -1109,7 +1109,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Nashville: Healthcare, hospitality-adjacent, and local services growth market. Typical fit: Healthcare, Hospitality-adjacent, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Clinic with thin treatment pages", "Hospitality-adjacent brand with weak local SEO", "Contractor with homepage-only SEO"],
@@ -1137,7 +1137,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Boston: Research-heavy buyers; healthcare and education-adjacent categories are competitive. Typical fit: Healthcare, SaaS, Professional services, Education-adjacent.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Healthcare practice with PDF-heavy pages", "Cambridge SaaS company with weak commercial SEO", "Professional firm with thin practice architecture"],
@@ -1165,7 +1165,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Miami: Resident + visitor intent mix; mobile speed and trust signals are critical. Typical fit: Healthcare, Real estate, Professional services, Hospitality-adjacent.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Brickell firm missing high-intent local queries", "Clinic with strong reviews but thin service content", "Hospitality-adjacent brand competing on tourist keywords"],
@@ -1193,7 +1193,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Atlanta: Large metro with strong multi-county service-area needs. Typical fit: Healthcare, Law, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Multi-location clinic across metro Atlanta", "Law firm with thin practice pages", "Contractor covering many counties from one page"],
@@ -1221,7 +1221,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Minneapolis: Twin Cities coverage often needs Minneapolis + St. Paul architecture. Typical fit: Healthcare, B2B, Home services, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Healthcare group spanning Twin Cities", "B2B manufacturer with weak commercial pages", "Contractor with thin suburb pages"],
@@ -1246,10 +1246,10 @@ export const nationalLandings: NationalLanding[] = [
       "Monthly SEO with Detected → Verified reporting",
       "Website development from $1,000 and apps from $8,000",
     ],
-    localContext: "Local search behavior in Detroit: Metro + suburb intent; automotive-adjacent B2B and local services mix. Typical fit: Professional services, Healthcare, B2B, Home services.",
+    localContext: "ShelfSEO serves Detroit businesses remotely from its New York headquarters. There is no Detroit office and no published Detroit client result. Local search in Detroit often mixes metro and suburb intent, with automotive-adjacent B2B and local services. Typical fit: professional services, healthcare, B2B, and home services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Professional firm with outdated site", "Clinic with weak Maps presence", "B2B supplier with thin solution pages"],
@@ -1274,10 +1274,10 @@ export const nationalLandings: NationalLanding[] = [
       "Monthly SEO with Detected → Verified reporting",
       "Website development from $1,000 and apps from $8,000",
     ],
-    localContext: "Local search behavior in Tampa: Tampa Bay coverage often needs Tampa + St. Pete service pages. Typical fit: Healthcare, Home services, Professional services.",
+    localContext: "ShelfSEO serves Tampa businesses remotely from its New York headquarters. There is no Tampa office and no published Tampa client result. Tampa Bay coverage often needs separate Tampa and St. Petersburg service pages. Typical fit: healthcare, home services, and professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Dental group across Tampa Bay", "Contractor with thin city pages", "Professional firm with slow mobile UX"],
@@ -1305,7 +1305,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Orlando: Tourism + resident demand; local services and healthcare compete heavily. Typical fit: Healthcare, Home services, Hospitality-adjacent, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Clinic near tourist corridors with thin service pages", "Contractor missing neighborhood coverage", "Hospitality-adjacent brand with weak booking path"],
@@ -1333,7 +1333,7 @@ export const nationalLandings: NationalLanding[] = [
     localContext: "Local search behavior in Las Vegas: Hospitality-adjacent plus strong local services; mobile CTAs matter. Typical fit: Healthcare, Home services, Hospitality-adjacent, Professional services.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
-    ctaHref: "/free-seo-report",
+    ctaHref: "/free-seo-checker",
     ctaLabel: "Get a free SEO report",
     formPath: "seo",
     examples: ["Clinic with buried appointment CTA", "Contractor ranking for brand only", "Professional firm with thin service pages"],

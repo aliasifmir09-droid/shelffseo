@@ -36,13 +36,13 @@ export const guidePages: GuidePageContent[] = [
       },
     ],
     related: [
-      { href: "/free-seo-report", label: "Free SEO report" },
+      { href: "/free-seo-checker", label: "Free SEO report" },
       { href: "/nyc-seo-agency", label: "SEO in NYC" },
       { href: "/our-process", label: "Our process" },
       { href: "/contact#request-call", label: "Request a call-back" },
       { href: "/portfolio", label: "Portfolio" },
     ],
-    cta: { href: "/free-seo-report", label: "Get a free SEO report" },
+    cta: { href: "/free-seo-checker", label: "Get a free SEO report" },
     sections: [
       {
         heading: "What makes ShelfSEO different",

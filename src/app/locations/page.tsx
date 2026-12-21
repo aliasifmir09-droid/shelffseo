@@ -59,7 +59,7 @@ export default function LocationsPage() {
         title="Nationwide SEO from New York"
         description="ShelfSEO is a nationwide SEO company based in New York City. We help New York and U.S. businesses with Fix Sprints and Detected → Verified proof."
         note={`HQ ${companyContact.addressLine}${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
-        primaryCta={{ href: "/free-seo-report", label: "Get a free SEO report" }}
+        primaryCta={{ href: "/free-seo-checker", label: "Get a free SEO report" }}
         secondaryCta={{ href: "/national-seo", label: "Nationwide SEO" }}
       />
 

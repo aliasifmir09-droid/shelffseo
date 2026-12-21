@@ -114,10 +114,10 @@ export default function PricingPage() {
             Start my $1,000 website
           </Link>
           <Link
-            href="/audit"
+            href="/free-seo-checker"
             className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
           >
-            Get a free website and SEO review
+            Run the free SEO checker
           </Link>
           <Link
             href="/mobile-app-development"
@@ -126,6 +126,24 @@ export default function PricingPage() {
             Apps from $8,000
           </Link>
         </div>
+        <p className="mt-6 text-sm text-[var(--ss-ink-soft)]">
+          SEO pages closest to the current search demand:{" "}
+          <Link href="/seo/new-york" className="font-semibold text-[var(--ss-blue)]">
+            New York SEO
+          </Link>
+          {" · "}
+          <Link href="/seo-company-nyc" className="font-semibold text-[var(--ss-blue)]">
+            NYC SEO company
+          </Link>
+          {" · "}
+          <Link href="/nyc-seo-agency" className="font-semibold text-[var(--ss-blue)]">
+            NYC SEO agency
+          </Link>
+          {" · "}
+          <Link href="/national-seo" className="font-semibold text-[var(--ss-blue)]">
+            National SEO
+          </Link>
+        </p>
       </section>
     </MarketingShell>
   );

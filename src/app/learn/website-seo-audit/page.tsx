@@ -25,7 +25,7 @@ export default function WebsiteSeoAuditLearnPage() {
         </h2>
         <p className="text-base leading-relaxed text-[var(--ss-ink-soft)]">
           The{" "}
-          <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)] hover:underline">
+          <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
             free SEO report
           </Link>{" "}
           gives you a prioritized problem list for the URL you paste. A full

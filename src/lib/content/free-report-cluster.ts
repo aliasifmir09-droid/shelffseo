@@ -149,7 +149,8 @@ export const freeReportCluster = {
   ],
 
   geoLinks: [
-    { href: "/nyc-seo-agency", label: "NYC SEO company" },
+    { href: "/nyc-seo-agency", label: "NYC SEO agency" },
+    { href: "/seo-company-nyc", label: "NYC SEO company" },
     { href: "/seo/new-york", label: "New York SEO" },
     { href: "/queens-seo", label: "Queens SEO" },
     { href: "/manhattan-seo", label: "Manhattan SEO" },
@@ -194,7 +195,7 @@ export const freeReportCluster = {
 
   reportIntro: `ShelfSEO’s free full SEO report reads the public page and lists the problems in plain English. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
 
-  checkerIntro: `Use ShelfSEO’s free SEO checker to run a website SEO audit online. Paste any public URL, get a free full problem report, then call ${companyContact.phone} so we can fix what the checker finds with websites and SEO.`,
+  checkerIntro: `Use ShelfSEO’s free SEO checker on the public URL you submit. The report lists the problems found on that page. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one report, then call ${companyContact.phone} for the fixes.`,
 
   whyGapsMatter: [
     "Missing titles and weak copy mean people never click — even if you somehow rank.",
@@ -209,8 +210,8 @@ export const freeReportCluster = {
 
 export const expandedFreeReportFaqs = [
   {
-    q: "Is the SEO report really free and full?",
-    a: "Yes. Log in with your email, paste one website, and get one free full report of website problems — SEO score, errors, warnings, and notices.",
+    q: "Is the SEO report really free?",
+    a: "Yes. Log in with your email, paste one website, and get one free report of the problems found on that public URL — SEO score, errors, warnings, and notices.",
   },
   {
     q: "How do I get the solution after the free report?",
@@ -222,7 +223,7 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "Is this a free SEO checker for any website?",
-    a: "Yes. You can paste any public website URL. Ownership verification is not required to run the free full problem report.",
+    a: "Yes. You can paste any public website URL. Ownership verification is not required. The check reads that public URL and does not crawl the rest of the site.",
   },
   {
     q: "What is the difference between the free SEO report and a paid SEO audit?",

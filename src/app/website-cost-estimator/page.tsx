@@ -29,7 +29,7 @@ export default function WebsiteCostEstimatorPage() {
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
             Prefer a site health check first?{" "}
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="font-semibold text-[var(--ss-blue)]"
             >
               Free full SEO report

@@ -114,7 +114,7 @@ export default function ContactPage() {
               </p>
               <p>
                 Prefer a free self-serve check first?{" "}
-                <Link href="/free-seo-report" className="font-semibold text-[var(--ss-blue)]">
+                <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)]">
                   Run a free SEO report
                 </Link>
               </p>

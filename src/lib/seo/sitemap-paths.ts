@@ -79,8 +79,7 @@ export function canonicalSitemapPaths(): {
   add("/about", 0.85, "monthly");
   add("/contact", 0.85, "monthly");
   add("/seo", 0.9, "weekly");
-  add("/free-seo-report", 1, "weekly");
-  add("/free-seo-checker", 0.98, "weekly");
+  add("/free-seo-checker", 1, "weekly");
   add("/learn/free-seo-report", 0.9, "weekly");
   add("/learn/website-seo-audit", 0.88, "weekly");
   add("/learn/seo-score-explained", 0.88, "weekly");

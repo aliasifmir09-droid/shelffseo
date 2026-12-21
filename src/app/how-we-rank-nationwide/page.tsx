@@ -114,7 +114,7 @@ export default function HowWeRankNationwidePage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              href="/free-seo-report"
+              href="/free-seo-checker"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
             >
               Get a free SEO report
@@ -193,7 +193,7 @@ export default function HowWeRankNationwidePage() {
               ["/multi-location-seo", "Multi-location SEO"],
               ["/nyc-seo-agency", "SEO in NYC"],
               ["/locations", "All locations"],
-              ["/free-seo-report", "Free SEO report"],
+              ["/free-seo-checker", "Free SEO report"],
               ["/google-business-profile-checklist", "GBP checklist"],
             ].map(([href, label]) => (
               <li key={href}>

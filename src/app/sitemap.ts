@@ -8,7 +8,7 @@ const host = "https://www.shelfseo.com";
  * Paths missing from this map omit lastmod rather than faking freshness.
  */
 const MATERIAL_LASTMOD: Record<string, string> = {
-  "/": "2026-12-17",
+  "/": "2026-12-21",
   "/what-is-shelfseo": "2026-12-17",
   "/about": "2026-12-17",
   "/contact": "2026-12-17",
@@ -36,8 +36,12 @@ const MATERIAL_LASTMOD: Record<string, string> = {
   "/nationwide-app-development": "2026-12-17",
   "/usa-web-development": "2026-12-17",
   "/custom-web-app-development": "2026-12-17",
-  "/pricing": "2026-12-16",
-  "/free-seo-report": "2026-12-16",
+  "/pricing": "2026-12-21",
+  "/free-seo-checker": "2026-12-21",
+  "/audit": "2026-12-21",
+  "/seo/detroit": "2026-12-21",
+  "/seo/washington-dc": "2026-12-21",
+  "/seo/tampa": "2026-12-21",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

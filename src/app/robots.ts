@@ -8,7 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: [
         "/",
         "/audit",
-        "/free-seo-report",
         "/free-seo-checker",
         "/learn/free-seo-report",
         "/learn/website-seo-audit",

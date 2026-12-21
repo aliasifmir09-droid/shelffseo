@@ -230,7 +230,7 @@ export function ProjectCostEstimator() {
             Call {companyContact.phone}
           </a>
           <Link
-            href="/free-seo-report"
+            href="/free-seo-checker"
             className="inline-flex items-center text-sm font-semibold text-[var(--ss-blue)]"
           >
             Or get a free SEO report →
