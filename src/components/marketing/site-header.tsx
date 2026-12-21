@@ -115,13 +115,13 @@ export function SiteHeader() {
           open ? "xl:backdrop-blur-md" : "backdrop-blur-md",
         )}
       >
-        <div className="ss-container flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
+        <div className="mx-auto flex h-14 w-full max-w-[92rem] items-center justify-between gap-4 px-4 sm:h-16 sm:gap-6 sm:px-8">
           <div className="flex shrink-0 items-center">
             <BrandLogo size="sm" tone="dark" className="shrink-0 sm:hidden" />
             <BrandLogo size="md" tone="dark" className="hidden shrink-0 sm:inline-flex" />
           </div>
 
-          <nav className="hidden min-w-0 items-center gap-0.5 xl:flex" aria-label="Primary">
+          <nav className="hidden shrink-0 items-center gap-0.5 xl:flex" aria-label="Primary">
             {primaryNav.map((item) => (
               <Link
                 key={item.href}
@@ -149,13 +149,13 @@ export function SiteHeader() {
             <div className="hidden items-center gap-2 lg:flex">
               <Link
                 href={signedIn ? "/account" : headerCtas.login.href}
-                className="rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white"
+                className="whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white"
               >
                 {signedIn ? "Dashboard" : headerCtas.login.label}
               </Link>
               <Link
                 href={headerCtas.tertiary.href}
-                className="hidden rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white 2xl:inline"
+                className="hidden whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-medium text-white/65 hover:text-white 2xl:inline"
               >
                 {headerCtas.tertiary.label}
               </Link>
