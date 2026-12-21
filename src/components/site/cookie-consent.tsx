@@ -71,7 +71,7 @@ export function CookieConsent() {
 
   return (
     <div
-      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-2 pb-[max(5.6rem,calc(env(safe-area-inset-bottom)+5.1rem))] sm:p-2 sm:pb-2"
+      className="ss-cookie-consent fixed inset-x-0 bottom-0 z-[80] p-2 pb-[max(8.6rem,calc(env(safe-area-inset-bottom)+8.1rem))] sm:p-2 sm:pb-2"
       role="dialog"
       aria-labelledby="cookie-consent-title"
       aria-modal="false"

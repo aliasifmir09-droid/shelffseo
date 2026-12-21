@@ -3466,7 +3466,7 @@
 
   @media (max-width: 767px) {
     html[data-cookie-open="true"] body {
-      padding-bottom: 13rem;
+      padding-bottom: 15rem;
     }
   }
 
