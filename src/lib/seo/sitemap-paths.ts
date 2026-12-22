@@ -73,6 +73,7 @@ export function canonicalSitemapPaths(): {
   add("/locations", 0.95, "weekly");
   add("/nyc-seo-agency", 0.95, "weekly");
   add("/queens-seo", 0.9, "weekly");
+  add("/manhattan-seo", 0.9, "weekly");
   add("/seo/new-york", 0.95, "weekly");
   add("/national-seo", 0.95, "weekly");
   add("/usa-seo-services", 0.9, "weekly");

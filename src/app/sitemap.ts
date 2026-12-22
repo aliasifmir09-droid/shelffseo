@@ -44,6 +44,7 @@ const MATERIAL_LASTMOD: Record<string, string> = {
   "/learn/google-spam-policies": "2026-12-21",
   "/free-seo-checker": "2026-12-22",
   "/queens-seo": "2026-12-22",
+  "/manhattan-seo": "2026-12-22",
   "/audit": "2026-12-21",
   "/seo/detroit": "2026-12-21",
   "/seo/washington-dc": "2026-12-21",

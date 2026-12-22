@@ -56,15 +56,29 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/manhattan-seo",
-    title: "Manhattan SEO Agency — high-competition professional services",
-    headline: "Manhattan SEO agency for firms that must outrank dense Midtown competition",
-    description: "Technical SEO and practice/service architecture for Manhattan firms competing in dense commercial and local search — from an NYC SEO agency that ships Detected → Verified proof.",
-    audience: "Law, finance, real estate, healthcare, and professional services in Manhattan.",
-    behavior: "Manhattan queries often mix brand, practice, and neighborhood intent. Trust signals and conversion clarity separate winners from directory competitors.",
-    examples: ["Midtown law firm with attorney bios disconnected from practice SEO", "Financial services site with generic service pages", "Clinic near major transit hubs with slow mobile booking"],
-    services: ["Practice and service page systems", "Technical remediation", "On-page SEO remediation", "Conversion-minded CTAs", "Monthly SEO options"],
-    pricing: "Assessments and Fix Sprints first; retainers after priorities are clear.",
-    cta: "Get a free SEO report",
+    title: "Manhattan SEO — Midtown, Upper East Side, Tribeca",
+    headline: "Manhattan SEO for Midtown and nearby neighborhoods",
+    description:
+      "Manhattan SEO from ShelfSEO in Jackson Heights. Service pages, technical fixes, and a free checker for firms in Midtown, the Upper East Side, the Upper West Side, Tribeca, SoHo, and the Financial District.",
+    audience:
+      "Law, finance, real estate, healthcare, and professional firms in Manhattan, plus nearby high-intent areas such as Brooklyn Heights.",
+    behavior:
+      "Manhattan searches often name a neighborhood or a practice. A useful page says what the firm does, where it works, and how to call. ShelfSEO’s office is in Jackson Heights. We serve Manhattan businesses from that New York office.",
+    examples: [
+      "Midtown law firm whose attorney bios are not tied to the practice pages",
+      "Upper East Side clinic with a slow mobile booking path",
+      "Tribeca studio that ranks for its brand and not for the service",
+      "Financial District firm with one generic services page",
+    ],
+    services: [
+      "Practice and service pages for Manhattan searches",
+      "Technical and on-page fixes",
+      "Clear call and consultation paths",
+      "SEO Fix Sprint",
+      "Monthly SEO after the first fixes are clear",
+    ],
+    pricing: "Free SEO checker first · Fix Sprint $500–$1,500 · Local SEO $750–$2,000.",
+    cta: "Check a Manhattan website free",
     ctaHref: "/free-seo-checker",
   },
   {

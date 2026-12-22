@@ -108,6 +108,68 @@ export function NycLandingView({ page }: { page: NycLanding }) {
               </p>
             </>
           ) : null}
+          {page.path === "/manhattan-seo" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Manhattan areas this page covers
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO does not keep a separate Manhattan storefront. The office
+                is {companyContact.addressLine}. Phone {companyContact.phone}.
+                These are the Manhattan and nearby areas where the search is
+                usually specific, so the page has to be specific too.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <span className="font-semibold text-[var(--ss-ink)]">Midtown.</span>{" "}
+                  Law, finance, and consulting firms. Searchers compare several
+                  firms, so practice pages and a clear consultation path matter.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <span className="font-semibold text-[var(--ss-ink)]">Upper East Side.</span>{" "}
+                  Medical, dental, and private practices. People search the
+                  neighborhood plus the specialty, then call from a phone.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <span className="font-semibold text-[var(--ss-ink)]">Upper West Side.</span>{" "}
+                  Professional and family services. Neighborhood wording on the
+                  service page has to match where the practice actually works.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <span className="font-semibold text-[var(--ss-ink)]">Tribeca and SoHo.</span>{" "}
+                  Studios, hospitality, design, and retail. Brand searches are
+                  common. Service searches need their own pages.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <span className="font-semibold text-[var(--ss-ink)]">Financial District.</span>{" "}
+                  B2B and finance. Many searches are commercial, not only a Maps
+                  lookup, so the service page has to explain the offer.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <span className="font-semibold text-[var(--ss-ink)]">Brooklyn Heights.</span>{" "}
+                  A nearby high-intent area across the river. Neighborhood and
+                  professional searches belong with{" "}
+                  <Link href="/brooklyn-seo" className="font-medium text-[var(--ss-blue)]">
+                    Brooklyn SEO
+                  </Link>
+                  , not a copied Manhattan paragraph.
+                </li>
+              </ul>
+              <p className="mt-4 text-sm">
+                <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
+                  Open the free SEO checker
+                </Link>
+                {" · "}
+                <Link href="/manhattan-website-design" className="font-medium text-[var(--ss-blue)]">
+                  Manhattan website design
+                </Link>
+                {" · "}
+                <Link href="/queens-seo" className="font-medium text-[var(--ss-blue)]">
+                  Queens SEO
+                </Link>
+              </p>
+            </>
+          ) : null}
           {page.path === "/nyc-seo-agency" ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">

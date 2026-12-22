@@ -475,6 +475,12 @@ export default function HomePage() {
               Queens SEO
             </Link>
             <Link
+              href="/manhattan-seo"
+              className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Manhattan SEO
+            </Link>
+            <Link
               href="/seo/new-york"
               className="ss-cta inline-flex min-h-12 items-center justify-center rounded-md border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white hover:bg-white/10"
             >
