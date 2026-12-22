@@ -121,38 +121,44 @@ export function NycLandingView({ page }: { page: NycLanding }) {
               </p>
               <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  <span className="font-semibold text-[var(--ss-ink)]">Midtown.</span>{" "}
-                  Law, finance, and consulting firms. Searchers compare several
-                  firms, so practice pages and a clear consultation path matter.
+                  <Link href="/midtown-seo" className="font-semibold text-[var(--ss-blue)]">Midtown SEO</Link>
+                  {" — "}law, finance, and consulting firms people compare before they call.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  <span className="font-semibold text-[var(--ss-ink)]">Upper East Side.</span>{" "}
-                  Medical, dental, and private practices. People search the
-                  neighborhood plus the specialty, then call from a phone.
+                  <Link href="/upper-east-side-seo" className="font-semibold text-[var(--ss-blue)]">Upper East Side SEO</Link>
+                  {" — "}practices people search by neighborhood and specialty, then call.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  <span className="font-semibold text-[var(--ss-ink)]">Upper West Side.</span>{" "}
-                  Professional and family services. Neighborhood wording on the
-                  service page has to match where the practice actually works.
+                  <Link href="/upper-west-side-seo" className="font-semibold text-[var(--ss-blue)]">Upper West Side SEO</Link>
+                  {" — "}neighborhood searches for practices and family services.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  <span className="font-semibold text-[var(--ss-ink)]">Tribeca and SoHo.</span>{" "}
-                  Studios, hospitality, design, and retail. Brand searches are
-                  common. Service searches need their own pages.
+                  <Link href="/tribeca-seo" className="font-semibold text-[var(--ss-blue)]">Tribeca SEO</Link>
+                  {" — "}studios and firms whose brand is known and whose service is not.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  <span className="font-semibold text-[var(--ss-ink)]">Financial District.</span>{" "}
-                  B2B and finance. Many searches are commercial, not only a Maps
-                  lookup, so the service page has to explain the offer.
+                  <Link href="/soho-seo" className="font-semibold text-[var(--ss-blue)]">SoHo SEO</Link>
+                  {" — "}retail, studios, and hospitality searches that lead to a visit.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  <span className="font-semibold text-[var(--ss-ink)]">Brooklyn Heights.</span>{" "}
-                  A nearby high-intent area across the river. Neighborhood and
-                  professional searches belong with{" "}
+                  <Link href="/chelsea-seo" className="font-semibold text-[var(--ss-blue)]">Chelsea SEO</Link>
+                  {" — "}galleries, studios, clinics, and neighborhood services.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/west-village-seo" className="font-semibold text-[var(--ss-blue)]">West Village SEO</Link>
+                  {" — "}nearby searches for practices, shops, and local services.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/financial-district-seo" className="font-semibold text-[var(--ss-blue)]">Financial District SEO</Link>
+                  {" — "}finance and B2B searches that need the offer explained.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/brooklyn-heights-seo" className="font-semibold text-[var(--ss-blue)]">Brooklyn Heights SEO</Link>
+                  {" — "}a Brooklyn neighborhood, linked with{" "}
                   <Link href="/brooklyn-seo" className="font-medium text-[var(--ss-blue)]">
                     Brooklyn SEO
                   </Link>
-                  , not a copied Manhattan paragraph.
+                  .
                 </li>
               </ul>
               <p className="mt-4 text-sm">
@@ -166,6 +172,23 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                 {" · "}
                 <Link href="/queens-seo" className="font-medium text-[var(--ss-blue)]">
                   Queens SEO
+                </Link>
+              </p>
+            </>
+          ) : null}
+          {page.path === "/brooklyn-seo" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Brooklyn Heights
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                Brooklyn Heights searches often name the neighborhood and a
+                profession. That page stays with Brooklyn SEO. It is not a
+                Manhattan neighborhood page.
+              </p>
+              <p className="mt-4 text-sm">
+                <Link href="/brooklyn-heights-seo" className="font-medium text-[var(--ss-blue)]">
+                  Brooklyn Heights SEO
                 </Link>
               </p>
             </>
