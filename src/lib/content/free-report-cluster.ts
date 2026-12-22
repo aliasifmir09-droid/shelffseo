@@ -195,7 +195,7 @@ export const freeReportCluster = {
 
   reportIntro: `ShelfSEO’s free full SEO report reads the public page and lists the problems in plain English. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
 
-  checkerIntro: `Use ShelfSEO’s free SEO checker on the public URL you submit. The report lists the problems found on that page. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one report, then call ${companyContact.phone} for the fixes.`,
+  checkerIntro: `This free SEO checker reads one public URL and lists the problems on that page: missing or weak titles, headings, index blockers, and other on-page issues. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
 
   whyGapsMatter: [
     "Missing titles and weak copy mean people never click — even if you somehow rank.",

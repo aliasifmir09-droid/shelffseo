@@ -82,14 +82,14 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/queens-seo",
-    title: "Queens SEO Company — Jackson Heights HQ",
-    headline: "Queens SEO company — Jackson Heights HQ for local ranking",
+    title: "Queens SEO — Jackson Heights office",
+    headline: "Queens SEO from our Jackson Heights office",
     description:
-      "ShelfSEO is an SEO agency headquartered in Jackson Heights, Queens. We help Queens and NYC businesses outrank local competitors with local SEO, Google Business Profile alignment, Fix Sprints, and AI search visibility.",
+      "Queens SEO from ShelfSEO at 37-68 74th St, Jackson Heights. Local pages, Google Business Profile alignment, and Fix Sprints for Queens businesses. Start with a free SEO checker.",
     audience:
-      "Queens clinics, law firms, contractors, restaurants, real estate, and multi-location brands that need neighborhood + borough visibility.",
+      "Queens clinics, law firms, contractors, restaurants, real estate offices, and shops that need to be found for Queens and neighborhood searches.",
     behavior:
-      "Queens searchers use neighborhood and borough modifiers heavily. Consistent NAP at Jackson Heights HQ, clear service pages, and mobile CTAs win over thin citywide copy.",
+      "People searching Queens SEO often add a neighborhood, such as Jackson Heights, Astoria, or Flushing. The useful page names the service area, keeps the same address and phone as the Google Business Profile, and gives a clear way to call.",
     examples: [
       "Jackson Heights practice with weak Google Business Profile categories",
       "Astoria contractor ranking for brand only",
@@ -103,8 +103,8 @@ export const nycLandings: NycLanding[] = [
       "Monthly local growth with Detected → Verified reporting",
     ],
     pricing: "Starter from $1,000 · Local SEO $750–$2,000 · Fix Sprint $500–$1,500.",
-    cta: "Get a free local SEO review",
-    ctaHref: "/audit",
+    cta: "Check a Queens website free",
+    ctaHref: "/free-seo-checker",
   },
   {
     path: "/nyc-local-seo",

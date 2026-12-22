@@ -75,6 +75,39 @@ export function NycLandingView({ page }: { page: NycLanding }) {
           </ul>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing approach</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
+          {page.path === "/queens-seo" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Queens SEO from this office
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO works from {companyContact.addressLine}. Phone{" "}
+                {companyContact.phone}. Email {companyContact.email}. Queens SEO
+                here means the pages, Maps details, and site fixes a Queens
+                business needs so a nearby searcher can find the company and call.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Same name, address, and phone on the site and on Google Business Profile.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Service pages that say which Queens neighborhoods the business actually serves.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  A free check of one public URL before any paid local SEO work.
+                </li>
+              </ul>
+              <p className="mt-4 text-sm">
+                <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
+                  Open the free SEO checker
+                </Link>
+                {" · "}
+                <Link href="/google-business-profile-checklist" className="font-medium text-[var(--ss-blue)]">
+                  Google Business Profile checklist
+                </Link>
+              </p>
+            </>
+          ) : null}
           {page.path === "/nyc-seo-agency" ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">

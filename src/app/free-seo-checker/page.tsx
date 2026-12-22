@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
   title: "Free SEO checker online",
   description:
-    "Free SEO checker for the URL you submit. Log in with one email for one report. Speed numbers appear only when PageSpeed returns a live result.",
+    "Free SEO checker for one public website. See the problems on that URL, including title, headings, and index issues. One email gets one free report.",
 });
 
 export default function FreeSeoCheckerPage() {
@@ -36,13 +36,16 @@ export default function FreeSeoCheckerPage() {
             Free SEO checker · 1 email · 1 website
           </p>
           <h1 className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight sm:text-4xl">
-            Free SEO checker for the URL you submit
+            Free SEO checker online
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            This check reads the public page at that URL and lists the problems it finds. Enter the
-            website, then log in with your email. One email gets one free report for one website.
+            Paste one public website. This SEO checker reads that URL and lists the problems it
+            finds. Log in with your email. One email gets one free report for one website.
           </p>
           <nav aria-label="Related SEO pages" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+            <Link href="/queens-seo" className="text-[#5EEAD4]">
+              Queens SEO
+            </Link>
             <Link href="/seo/new-york" className="text-[#5EEAD4]">
               New York SEO
             </Link>
@@ -82,14 +85,9 @@ export default function FreeSeoCheckerPage() {
           <FreeUrlTest />
         </Suspense>
       </section>
-      <details className="border-t border-[var(--ss-border)]">
-        <summary className="ss-container cursor-pointer list-none py-6 text-sm font-semibold text-[var(--ss-ink)] marker:content-none [&::-webkit-details-marker]:hidden">
-          <span className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-4">
-            About this free checker · FAQ & how it works
-          </span>
-        </summary>
+      <div className="border-t border-[var(--ss-border)]">
         <FreeReportSeoBody variant="checker" />
-      </details>
+      </div>
     </MarketingShell>
   );
 }
