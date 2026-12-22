@@ -43,6 +43,23 @@ export default function NationalLandingPage() {
           <ul className="mt-5 space-y-2">{page.examples.map((b) => <li key={b} className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3 text-sm text-[var(--ss-ink-soft)]">{b}</li>)}</ul>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Search behavior and market context</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.localContext}</p>
+          <p className="mt-4 text-sm">
+            <Link href="/nyc-app-development" className="font-medium text-[var(--ss-blue)]">
+              NYC app developer
+            </Link>
+            {" · "}
+            <Link href="/hire-app-developer" className="font-medium text-[var(--ss-blue)]">
+              Hire an app developer
+            </Link>
+            {" · "}
+            <Link href="/mobile-apps" className="font-medium text-[var(--ss-blue)]">
+              App packages
+            </Link>
+            {" · "}
+            <Link href="/websites" className="font-medium text-[var(--ss-blue)]">
+              Website developer
+            </Link>
+          </p>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{page.pricing}</p>
         </div>

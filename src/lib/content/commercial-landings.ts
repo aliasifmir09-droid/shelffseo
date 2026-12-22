@@ -55,7 +55,7 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/website-design-nyc",
-    title: "Website design NYC · SEO-ready sites",
+    title: "Website design NYC — SEO-ready sites from $1,000",
     headline: "Website design in NYC for businesses that need leads",
     description:
       "NYC website design from ShelfSEO in Jackson Heights. We build fast, SEO-ready sites for local businesses, professional firms, and brands selling across New York and the U.S.",
@@ -334,7 +334,7 @@ export const commercialLandings: CommercialLanding[] = [
     faqs: [
       {
         q: "Are you based in Manhattan?",
-        a: "HQ is Jackson Heights, Queens—with Manhattan and NYC-wide clients served remotely and by appointment.",
+        a: "No. The office is 37-68 74th St, Jackson Heights, NY 11372. We design Manhattan websites from that New York office.",
       },
     ],
     related: ["/website-design-nyc", "/manhattan-seo", "/websites/growth"],
@@ -641,10 +641,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-web-developer",
-    title: "Hire a web developer USA · SEO-ready sites from $1,000",
-    headline: "Hire a web developer who ships SEO-ready sites nationwide",
+    title: "Hire a web developer — NYC team, sites from $1,000",
+    headline: "Hire a web developer in New York for an SEO-ready site",
     description:
-      "Hire a USA web developer for marketing sites, WordPress, Shopify, and custom Next.js — SEO baked in, packages from $1,000, clear scopes, and weekday call-backs from NYC.",
+      "Hire a web developer at ShelfSEO in Jackson Heights. Marketing sites, WordPress, Shopify, and custom builds from $1,000, with a written scope and a weekday call-back. You own the site.",
     eyebrow: "Hire web developer · NYC HQ · nationwide",
     bullets: [
       "Fixed-scope website packages from $1,000",
@@ -1214,10 +1214,10 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/hire-app-developer",
-    title: "Hire an app developer USA · MVP from $8,000",
-    headline: "Hire an app developer with published MVP floors from $8,000",
+    title: "Hire an app developer — NYC team, MVP from $8,000",
+    headline: "Hire an app developer in New York for a first working app",
     description:
-      "Hire a USA app developer for iOS, Android, and cross-platform MVPs — packages from $8,000, written scopes, store submission support, and website + SEO in the same company.",
+      "Hire an app developer at ShelfSEO in Jackson Heights. iPhone, Android, and cross-platform apps start at $8,000, with a written scope. You own the code and the store accounts.",
     eyebrow: "Hire app developer · NYC HQ · nationwide",
     bullets: [
       "MVP from $8,000–$15,000",
@@ -1308,6 +1308,52 @@ export const commercialLandings: CommercialLanding[] = [
       },
     ],
     related: ["/software-development", "/hire-app-developer", "/usa-app-development", "/websites"],
+    intent: "apps",
+  },
+  {
+    path: "/nyc-app-development",
+    title: "NYC app developer — iPhone and Android apps from $8,000",
+    headline: "NYC app developer for businesses that need a working first version",
+    description:
+      "ShelfSEO is an NYC app developer working from 37-68 74th St, Jackson Heights. iPhone, Android, and cross-platform apps start at $8,000. You own the code and the store accounts.",
+    eyebrow: "NYC app developer · Jackson Heights office",
+    bullets: [
+      "MVP from $8,000 for a first iPhone, Android, or cross-platform app",
+      "Written scope before the build starts",
+      "You own the repository and the App Store or Google Play accounts",
+      "A marketing website can ship beside the app, from $1,000",
+      "Office in Jackson Heights, serving New York City and the U.S.",
+    ],
+    context:
+      "An NYC buyer hiring an app developer needs the price floor, what the first version includes, and who owns the code. ShelfSEO builds booking, field, and commerce-lite apps. Public proof stays limited to live websites and software we can show, including Petshiwu. We do not invent App Store rankings or client apps.",
+    pricing: "MVP from $8,000 · larger apps scoped after a call. Websites from $1,000.",
+    examples: [
+      "An app quote with no written scope",
+      "A build where the client never receives the source code",
+      "An app with no website for people who search the business name",
+    ],
+    faqs: [
+      {
+        q: "Where is the ShelfSEO office?",
+        a: "37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550. We do not list a separate Manhattan app studio.",
+      },
+      {
+        q: "How much does an NYC app cost?",
+        a: "A first version starts at $8,000. Larger products are scoped after a call. The website, if you need one, starts at $1,000.",
+      },
+      {
+        q: "Do you publish App Store rankings?",
+        a: "No. We do not invent app rankings, downloads, or client results.",
+      },
+    ],
+    related: [
+      "/hire-app-developer",
+      "/mobile-app-development",
+      "/mobile-apps",
+      "/nyc-website-development",
+      "/custom-web-app-development",
+      "/contact",
+    ],
     intent: "apps",
   },
 ];

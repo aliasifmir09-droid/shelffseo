@@ -162,6 +162,7 @@ export const siteBlueprint: BlueprintPage[] = [
   { path: "/brooklyn-heights-seo", title: "Brooklyn Heights SEO", group: "locations", purpose: "Brooklyn Heights professional searches", priority: 0.8, wave: 1 },
   { path: "/brooklyn-seo", title: "Brooklyn SEO", group: "locations", purpose: "Brooklyn", priority: 0.75, wave: 3 },
   { path: "/nyc-website-development", title: "NYC website development", group: "locations", purpose: "NYC websites", priority: 0.8, wave: 2 },
+  { path: "/nyc-app-development", title: "NYC app developer", group: "development", purpose: "NYC app development", priority: 0.85, wave: 1 },
   { path: "/nyc-local-seo", title: "NYC local SEO", group: "locations", purpose: "NYC local", priority: 0.8, wave: 2 },
   { path: "/seo/new-york", title: "New York SEO", group: "locations", purpose: "NY metro SEO", priority: 0.8, wave: 2 },
 

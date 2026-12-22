@@ -45,7 +45,11 @@ const related = [
   { href: "/brooklyn-heights-seo", label: "Brooklyn Heights SEO" },
   { href: "/seo", label: "All SEO services" },
   { href: "/websites", label: "Website development" },
+  { href: "/nyc-website-development", label: "NYC website developer" },
+  { href: "/hire-web-developer", label: "Hire a web developer" },
   { href: "/mobile-app-development", label: "App development" },
+  { href: "/nyc-app-development", label: "NYC app developer" },
+  { href: "/hire-app-developer", label: "Hire an app developer" },
 ];
 
 export default function LocationsPage() {

@@ -18,9 +18,9 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/websites",
-  title: "Website development from $1,000",
+  title: "Website developer NYC — sites from $1,000",
   description:
-    "Nationwide website development from NYC. SEO-ready Starter sites from $1,000, plus Growth, ecommerce, and custom builds with clear ownership.",
+    "ShelfSEO is a website developer in New York City, working from Jackson Heights. SEO-ready Starter sites from $1,000, plus Growth, ecommerce, and custom builds. You own the site.",
 });
 
 export default function WebsitesPage() {
@@ -41,9 +41,9 @@ export default function WebsitesPage() {
         }}
       />
       <PageHero
-        eyebrow="Nationwide website development · NYC HQ · U.S. delivery"
-        title="SEO-ready websites for U.S. businesses that need more calls, leads, and sales"
-        description="ShelfSEO designs, builds, and launches websites that convert and get found — Starter from $1,000, Growth and Corporate packages, ecommerce and custom — with analytics, SEO foundations, and live nationwide portfolio proof. Jackson Heights HQ · (917) 460-5550."
+        eyebrow="Website developer · Jackson Heights office · U.S. delivery"
+        title="Website developer in NYC for businesses that need calls, leads, and sales"
+        description="ShelfSEO designs, builds, and launches websites from 37-68 74th St, Jackson Heights. Starter sites from $1,000, plus Growth, ecommerce, and custom builds, with analytics and SEO foundations. Live work includes Stevdan Prints, Petshiwu, Petalswift, and JetAeris. Phone (917) 460-5550."
         note={company.differentiation}
         showBuildCue
         primaryCta={{
@@ -111,6 +111,27 @@ export default function WebsitesPage() {
           ))}
         </div>
         <p className="mt-6 text-xs text-[var(--ss-ink-soft)]">{pricingNote}</p>
+        <p className="mt-4 text-sm">
+          <Link href="/nyc-website-development" className="font-medium text-[var(--ss-blue)]">
+            NYC website development
+          </Link>
+          {" · "}
+          <Link href="/hire-web-developer" className="font-medium text-[var(--ss-blue)]">
+            Hire a web developer
+          </Link>
+          {" · "}
+          <Link href="/queens-website-design" className="font-medium text-[var(--ss-blue)]">
+            Queens website design
+          </Link>
+          {" · "}
+          <Link href="/manhattan-website-design" className="font-medium text-[var(--ss-blue)]">
+            Manhattan website design
+          </Link>
+          {" · "}
+          <Link href="/nyc-app-development" className="font-medium text-[var(--ss-blue)]">
+            NYC app developer
+          </Link>
+        </p>
       </section>
 
       <WebsiteProcess />

@@ -242,10 +242,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/mobile-app-development",
-    title: "Nationwide mobile app development · iOS & Android",
-    headline: "Nationwide app development with published floors — MVP from $8,000",
+    title: "App developer — iPhone and Android apps from $8,000",
+    headline: "App developer for U.S. businesses, working from New York",
     description:
-      "ShelfSEO builds iPhone, Android, and cross-platform apps for U.S. businesses from our NYC headquarters — booking, field/ops, and commerce-lite products with written scopes, store submission support, and website + SEO in the same company.",
+      "ShelfSEO is an app developer in Jackson Heights, New York. iPhone, Android, and cross-platform apps start at $8,000, with a written scope. You own the code and the store accounts.",
     bullets: [
       "MVP from $8,000–$15,000 · Growth apps $15,000–$40,000 · Product builds from $40,000+",
       "Discovery → design → build → store submission",
@@ -275,7 +275,7 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/usa-website-development",
     title: "USA website development company for small business & ecommerce",
-    headline: "USA website development from a NYC team that ships and ranks",
+    headline: "USA website development from a New York team that ships the site",
     description:
       "Hire ShelfSEO for USA website development: small-business, ecommerce, and corporate sites with SEO at launch, packages from $1,000, and nationwide delivery from Jackson Heights, NY.",
     bullets: [

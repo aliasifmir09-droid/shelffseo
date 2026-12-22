@@ -120,6 +120,40 @@ export function NycLandingView({ page }: { page: NycLanding }) {
               </p>
             </>
           ) : null}
+          {page.path === "/nyc-website-development" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Hire the website developer
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO builds NYC websites from {companyContact.addressLine}.
+                A Starter site is up to 5 pages, from $1,000, with a contact
+                form, click-to-call, and basic on-page SEO. Live work includes
+                Stevdan Prints, Petshiwu, Petalswift, and JetAeris.
+              </p>
+              <p className="mt-4 text-sm">
+                <Link href="/websites" className="font-medium text-[var(--ss-blue)]">
+                  Website packages
+                </Link>
+                {" · "}
+                <Link href="/websites/starter" className="font-medium text-[var(--ss-blue)]">
+                  Starter from $1,000
+                </Link>
+                {" · "}
+                <Link href="/hire-web-developer" className="font-medium text-[var(--ss-blue)]">
+                  Hire a web developer
+                </Link>
+                {" · "}
+                <Link href="/queens-website-design" className="font-medium text-[var(--ss-blue)]">
+                  Queens website design
+                </Link>
+                {" · "}
+                <Link href="/nyc-app-development" className="font-medium text-[var(--ss-blue)]">
+                  NYC app developer
+                </Link>
+              </p>
+            </>
+          ) : null}
           {page.path === "/seo-for-nyc-law-firms" ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">

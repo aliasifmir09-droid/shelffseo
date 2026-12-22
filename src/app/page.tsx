@@ -483,6 +483,43 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-b border-[var(--ss-border)] bg-[var(--ss-bg)]">
+        <div className="ss-container py-14 sm:py-16">
+          <p className="ss-eyebrow">Websites and apps</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight">
+            Hire a website developer or an app developer
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+            Websites start at $1,000. Apps start at $8,000. ShelfSEO builds both
+            from 37-68 74th St, Jackson Heights, NY 11372.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-3 text-sm">
+            {[
+              ["/websites", "Website developer"],
+              ["/nyc-website-development", "NYC website developer"],
+              ["/hire-web-developer", "Hire a web developer"],
+              ["/websites/starter", "Website from $1,000"],
+              ["/website-design-nyc", "Website design NYC"],
+              ["/queens-website-design", "Queens website design"],
+              ["/manhattan-website-design", "Manhattan website design"],
+              ["/nyc-app-development", "NYC app developer"],
+              ["/hire-app-developer", "Hire an app developer"],
+              ["/mobile-app-development", "App developer"],
+              ["/mobile-apps", "App packages from $8,000"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-3 font-medium text-[var(--ss-blue)]"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section className="ss-hero-panel relative overflow-hidden text-white">
         <div className="ss-container relative flex flex-col gap-8 py-16 sm:py-24 lg:flex-row lg:items-end lg:justify-between">

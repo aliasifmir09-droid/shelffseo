@@ -20,9 +20,9 @@ import { pageMetadata, serviceJsonLd } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/mobile-apps",
-  title: "Nationwide mobile app development — MVP from $8,000",
+  title: "App development packages — MVP from $8,000",
   description:
-    "ShelfSEO builds iPhone, Android, and cross-platform apps for U.S. businesses — MVP from $8,000, clear packages, ownership, and website + SEO in the same company. NYC HQ · nationwide delivery.",
+    "Compare ShelfSEO app packages. A first iPhone, Android, or cross-platform app starts at $8,000. The NYC app developer page explains the New York offer.",
 });
 
 export default function Page() {

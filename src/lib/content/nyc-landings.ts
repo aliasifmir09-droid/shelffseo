@@ -43,11 +43,12 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/nyc-website-development",
-    title: "NYC website development",
-    headline: "SEO-first website development for New York businesses",
-    description: "Build or improve your NYC website so it can be discovered, trusted, and improved over time \u2014 with SEO foundations, conversion CTAs, and measurable reporting.",
+    title: "NYC website developer — sites from $1,000",
+    headline: "NYC website developer for businesses that need calls and leads",
+    description:
+      "ShelfSEO is an NYC website developer at 37-68 74th St, Jackson Heights. Starter sites from $1,000, with SEO foundations, a phone path, and pages Google can read.",
     audience: "Local professionals, clinics, contractors, startups, and growing NYC companies that need more than a pretty brochure site.",
-    behavior: "NYC buyers abandon slow or confusing mobile sites. ShelfSEO designs for calls, bookings, and consultations first, then connects SEO and conversion tracking.",
+    behavior: "NYC buyers leave slow or confusing mobile sites. The useful site shows the service, the area served, and a way to call. ShelfSEO builds that from the Jackson Heights office.",
     examples: ["Outdated Manhattan brochure site replaced with a conversion-led Growth Website", "Small practice launching a five-page SEO Starter Website", "B2B firm needing IA and SEO migration before redesign"],
     services: ["SEO Starter Website from $1,000", "Growth Website $2,500\u2013$5,000", "Corporate website scopes for larger teams", "SEO migration and redirects", "Analytics and Search Console setup path"],
     pricing: "Starter from $1,000 \u00b7 Growth from $2,500 \u00b7 Corporate from $10,000+ depending on scope.",
