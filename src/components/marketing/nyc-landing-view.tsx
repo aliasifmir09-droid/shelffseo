@@ -254,6 +254,10 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                   Manhattan website design
                 </Link>
                 {" · "}
+                <Link href="/midtown-website-design" className="font-medium text-[var(--ss-blue)]">
+                  Midtown website design
+                </Link>
+                {" · "}
                 <Link href="/queens-seo" className="font-medium text-[var(--ss-blue)]">
                   Queens SEO
                 </Link>

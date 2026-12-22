@@ -47,6 +47,15 @@ export default function CorporateServicePage() {
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Process</h2>
           <ol className="mt-5 space-y-2">{page.process.map((step, i) => <li key={step} className="text-sm text-[var(--ss-ink-soft)]"><span className="font-semibold text-[var(--ss-blue)]">{i + 1}.</span> {step}</li>)}</ol>
           <p className="mt-8 text-sm text-[var(--ss-ink-soft)]">Security controls and compliance requirements are reviewed during project discovery. We do not claim SOC 2, ISO, HIPAA, or PCI certification unless confirmed in writing.</p>
+          <p className="mt-4 text-sm">
+            <Link href="/manhattan-website-design" className="font-medium text-[var(--ss-blue)]">
+              Manhattan website design
+            </Link>
+            {" · "}
+            <Link href="/midtown-website-design" className="font-medium text-[var(--ss-blue)]">
+              Midtown website design
+            </Link>
+          </p>
         </div>
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Request a corporate assessment</h2>

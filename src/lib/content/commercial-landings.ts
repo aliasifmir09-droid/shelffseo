@@ -311,33 +311,37 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/manhattan-website-design",
-    title: "Manhattan website design",
-    headline: "Manhattan website design for firms that need credibility and leads",
+    title: "Manhattan website design — Midtown and nearby neighborhoods",
+    headline: "Manhattan website design for firms that need a clear site and a way to call",
     description:
-      "Website design for Manhattan businesses: professional structure, fast mobile experiences, and SEO foundations—delivered by ShelfSEO’s NYC team.",
-    eyebrow: "Manhattan website design · NYC team",
+      "Manhattan website design from ShelfSEO in Jackson Heights. Sites for Midtown, the Upper East Side, the Upper West Side, Tribeca, SoHo, Chelsea, the West Village, and the Financial District. Starter sites from $1,000.",
+    eyebrow: "Manhattan website design · Jackson Heights office",
     bullets: [
-      "Service and practice pages that match search intent",
-      "Trust blocks without fake awards",
+      "Service and practice pages that match what a Manhattan buyer searches",
       "Call and contact paths above the fold on mobile",
+      "The firm’s own address, not a made-up Manhattan office",
       "Technical SEO at launch",
-      "Optional local SEO after launch",
+      "Starter from $1,000 · Growth when the firm needs more pages",
     ],
     context:
-      "Manhattan buyers compare polish and clarity. Thin one-pagers underperform against structured sites with clear services and proof.",
-    pricing: "Starter from $1,000; professional firms often need Growth scope.",
+      "Manhattan website searches often name a neighborhood or a practice. A Midtown law firm, an Upper East Side clinic, and a SoHo shop do not need the same pages. ShelfSEO designs those sites from 37-68 74th St, Jackson Heights. We do not list a Manhattan storefront.",
+    pricing: "Starter from $1,000. Professional firms often need Growth scope. No ranking guarantee.",
     examples: [
-      "Law firm with PDF-only practice descriptions",
-      "Agency site with no case study URLs",
-      "Clinic burying booking below long essays",
+      "A Midtown law firm with PDF-only practice descriptions",
+      "An Upper East Side clinic that hides booking below a long essay",
+      "A SoHo shop whose mobile site never says what a visitor can buy",
     ],
     faqs: [
       {
         q: "Are you based in Manhattan?",
-        a: "No. The office is 37-68 74th St, Jackson Heights, NY 11372. We design Manhattan websites from that New York office.",
+        a: "No. The office is 37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550. We design Manhattan websites from that New York office.",
+      },
+      {
+        q: "Do you build a separate page for each Manhattan neighborhood?",
+        a: "Only when the page can say something true about that neighborhood and that business. A page that only swaps the neighborhood name is not useful.",
       },
     ],
-    related: ["/website-design-nyc", "/manhattan-seo", "/websites/growth"],
+    related: ["/manhattan-seo", "/manhattan-website-development", "/websites", "/website-design-nyc"],
     intent: "websites",
   },
   {
@@ -368,7 +372,7 @@ export const commercialLandings: CommercialLanding[] = [
         a: "Yes—when you actually serve them. We avoid doorway spam and write real service-area pages.",
       },
     ],
-    related: ["/brooklyn-seo", "/website-design-nyc", "/websites/starter"],
+    related: ["/brooklyn-seo", "/brooklyn-heights-website-design", "/website-design-nyc", "/websites/starter"],
     intent: "websites",
   },
   {
@@ -1355,6 +1359,312 @@ export const commercialLandings: CommercialLanding[] = [
       "/contact",
     ],
     intent: "apps",
+  },
+  {
+    path: "/midtown-website-design",
+    title: "Midtown website design for law, finance, and consulting firms",
+    headline: "Midtown website design for firms people compare before they call",
+    description:
+      "Midtown website design from ShelfSEO in Jackson Heights. Practice pages, a clear consultation path, and mobile contact for law, finance, and consulting firms. Sites from $1,000.",
+    eyebrow: "Midtown website design · Jackson Heights office",
+    bullets: [
+      "A page for each practice a Midtown buyer actually searches",
+      "Attorney or advisor bios that link to those practice pages",
+      "Phone and consultation form above the long firm history",
+      "No invented awards, rankings, or client logos",
+    ],
+    context:
+      "A Midtown buyer often opens several firm sites and compares them. The useful site names the practice, the kind of client, and the next step. A homepage that only says “trusted advisors” does not do that.",
+    pricing: "Starter from $1,000. Midtown firms with several practices often need Growth scope.",
+    examples: [
+      "A Midtown firm whose only service page is a list of practice names",
+      "A consulting site that repeats the same paragraph on every service",
+      "A finance office with no phone number on the mobile homepage",
+    ],
+    faqs: [
+      {
+        q: "Does ShelfSEO have a Midtown office?",
+        a: "No. ShelfSEO works from 37-68 74th St, Jackson Heights, NY 11372. We design Midtown websites from that office.",
+      },
+      {
+        q: "What should a Midtown firm put on the site first?",
+        a: "The practice pages buyers search, then a phone number and form that work on a phone.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/midtown-seo", "/financial-district-website-design", "/websites"],
+    intent: "websites",
+  },
+  {
+    path: "/upper-east-side-website-design",
+    title: "Upper East Side website design for practices",
+    headline: "Upper East Side website design for practices people call from a phone",
+    description:
+      "Upper East Side website design from ShelfSEO. Specialty pages, tap-to-call, and booking paths for medical, dental, and private practices. Sites from $1,000.",
+    eyebrow: "Upper East Side website design · Jackson Heights office",
+    bullets: [
+      "The specialty and the Upper East Side on the page a patient opens",
+      "A tap-to-call number that stays visible on mobile",
+      "Hours or a booking path in text, not only in an image",
+      "The same practice name, address, and phone used on Google Business Profile",
+    ],
+    context:
+      "Upper East Side patients often search the neighborhood and the specialty, then call. The website has to confirm both, and the call has to be easy on a phone.",
+    pricing: "Starter from $1,000. Practices with several specialties often need Growth scope.",
+    examples: [
+      "A clinic whose phone number appears only in the footer on mobile",
+      "A practice site that lists every Manhattan neighborhood the office does not serve",
+      "A specialty page with no booking or call path",
+    ],
+    faqs: [
+      {
+        q: "Is this the same as the Manhattan website page?",
+        a: "No. The Manhattan page covers the borough. This page is for Upper East Side practices whose patients search this neighborhood and then call.",
+      },
+      {
+        q: "Where is ShelfSEO located?",
+        a: "37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550. We do not list an Upper East Side office.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/upper-east-side-seo", "/upper-west-side-website-design", "/websites"],
+    intent: "websites",
+  },
+  {
+    path: "/upper-west-side-website-design",
+    title: "Upper West Side website design for practices and family services",
+    headline: "Upper West Side website design for neighborhood searches",
+    description:
+      "Upper West Side website design from ShelfSEO. Service pages that say the neighborhood a client searches, plus a clear call or visit path. Sites from $1,000.",
+    eyebrow: "Upper West Side website design · Jackson Heights office",
+    bullets: [
+      "The service and the Upper West Side, only if the business serves it",
+      "Directions or a service area written for a person",
+      "Mobile call and contact paths",
+      "Reviews only if they are real",
+    ],
+    context:
+      "Upper West Side clients often start with the neighborhood because they want someone nearby. The website should say the service and that the business serves the Upper West Side. It should not claim every block in Manhattan.",
+    pricing: "Starter from $1,000.",
+    examples: [
+      "A practice whose only location line is “New York, NY”",
+      "A family service with no neighborhood detail on the page",
+      "A site that uses the neighborhood name in the title and nowhere else",
+    ],
+    faqs: [
+      {
+        q: "Should the site use ShelfSEO’s address?",
+        a: "No. The client site should show the client’s own address. ShelfSEO’s office is in Jackson Heights.",
+      },
+      {
+        q: "Can you help if the office is not on the Upper West Side?",
+        a: "Yes. We design the site from Jackson Heights. The business address on the site stays the business address.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/upper-west-side-seo", "/upper-east-side-website-design", "/west-village-website-design"],
+    intent: "websites",
+  },
+  {
+    path: "/tribeca-website-design",
+    title: "Tribeca website design for studios and professional firms",
+    headline: "Tribeca website design when the brand is known and the service is not",
+    description:
+      "Tribeca website design from ShelfSEO. Service pages for studios, hospitality, design, and firms that already get brand searches. Sites from $1,000.",
+    eyebrow: "Tribeca website design · Jackson Heights office",
+    bullets: [
+      "A homepage that confirms the brand",
+      "Service pages that can stand without the brand name",
+      "The Tribeca location in plain text",
+      "Project notes only when the work is real",
+    ],
+    context:
+      "Tribeca searches split between the brand and the service. A person who knows the studio types the name. A new client types the service and the neighborhood. Those need different pages.",
+    pricing: "Starter from $1,000. Studios with several services often need Growth scope.",
+    examples: [
+      "A studio site that shows work and never names the service",
+      "A hospitality site with no page for the thing people book",
+      "A design firm portfolio with no service description",
+    ],
+    faqs: [
+      {
+        q: "Why separate Tribeca from the Manhattan website page?",
+        a: "Manhattan website design covers the borough. This page is for Tribeca businesses whose buyers search this neighborhood and a specific service.",
+      },
+      {
+        q: "Do you invent portfolio results?",
+        a: "No. Public proof stays limited to live work we can show.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/tribeca-seo", "/soho-website-design", "/financial-district-website-design"],
+    intent: "websites",
+  },
+  {
+    path: "/soho-website-design",
+    title: "SoHo website design for retail, studios, and hospitality",
+    headline: "SoHo website design for searches that lead to a visit",
+    description:
+      "SoHo website design from ShelfSEO. Pages for shops, showrooms, studios, and hospitality businesses that need a visitor to see the offer, the location, and how to book or call.",
+    eyebrow: "SoHo website design · Jackson Heights office",
+    bullets: [
+      "What a visitor can buy, book, or see, in plain language",
+      "SoHo location and hours in text",
+      "Mobile pages that load the offer and the contact path quickly",
+      "No copied neighborhood page with only the name changed",
+    ],
+    context:
+      "SoHo searches are often about a visit: a shop, a showroom, a table, a studio. The website needs the offer, the fact that the business is in SoHo, and how to visit, book, or call.",
+    pricing: "Starter from $1,000.",
+    examples: [
+      "A showroom whose site ranks for the brand and never names the product",
+      "A hospitality site where hours and the booking link are hard to find on a phone",
+      "A retail page copied from another neighborhood",
+    ],
+    faqs: [
+      {
+        q: "Is SoHo website design the same as Tribeca website design?",
+        a: "No. SoHo sites more often need to support a visit or a booking. Tribeca sites more often need to separate a known studio from the service.",
+      },
+      {
+        q: "Where do we start?",
+        a: "Tell us the page a customer would open, and whether the site needs a Starter build from $1,000 or a larger Growth scope.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/soho-seo", "/tribeca-website-design", "/chelsea-website-design"],
+    intent: "websites",
+  },
+  {
+    path: "/chelsea-website-design",
+    title: "Chelsea website design for galleries, studios, and local services",
+    headline: "Chelsea website design for galleries, studios, and neighborhood services",
+    description:
+      "Chelsea website design from ShelfSEO. Pages for galleries, studios, clinics, and local services that need the offer and the Chelsea location in text a visitor can read.",
+    eyebrow: "Chelsea website design · Jackson Heights office",
+    bullets: [
+      "The offer and Chelsea, in text",
+      "Visit, booking, or call details on mobile",
+      "Service pages that are not copies of a SoHo or Tribeca page",
+      "Images that support the offer, with the offer also written out",
+    ],
+    context:
+      "Chelsea searches often name the neighborhood because the customer plans to go there. The website should say what is offered and that the business is in Chelsea. Gallery and studio sites also need the work described, not only shown.",
+    pricing: "Starter from $1,000.",
+    examples: [
+      "A gallery whose pages show images and never name the service",
+      "A Chelsea clinic with the neighborhood only in the page title",
+      "A studio site that uses the same paragraph as another neighborhood",
+    ],
+    faqs: [
+      {
+        q: "Why does Chelsea need its own website page?",
+        a: "Chelsea searches name this neighborhood and an offer, often a gallery, studio, clinic, or local service. The website page has to answer that.",
+      },
+      {
+        q: "Does this page promise a ranking?",
+        a: "No. It explains the website work. Rankings are not guaranteed.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/chelsea-seo", "/soho-website-design", "/west-village-website-design"],
+    intent: "websites",
+  },
+  {
+    path: "/west-village-website-design",
+    title: "West Village website design for practices, shops, and local services",
+    headline: "West Village website design for nearby searches and a clear next step",
+    description:
+      "West Village website design from ShelfSEO. Neighborhood service pages for practices, shops, and local businesses whose clients search the West Village before they call.",
+    eyebrow: "West Village website design · Jackson Heights office",
+    bullets: [
+      "West Village and the service, if both are true",
+      "A call, booking, or visit path on mobile",
+      "The business address, not ShelfSEO’s Jackson Heights address, as the client location",
+      "Hours and contact details a person can read",
+    ],
+    context:
+      "West Village searches are local and specific. The client wants the service and a place they can reach. The website should confirm the neighborhood, the service, and the call or visit.",
+    pricing: "Starter from $1,000.",
+    examples: [
+      "A practice that says it serves New York and never says West Village",
+      "A shop whose mobile page hides hours and the phone number",
+      "A page that lists West Village only to catch the search",
+    ],
+    faqs: [
+      {
+        q: "Should the West Village site use ShelfSEO’s address?",
+        a: "No. ShelfSEO’s office is in Jackson Heights. A client site should show the client’s own address.",
+      },
+      {
+        q: "What is the first step?",
+        a: "Decide whether the business needs a new Starter site from $1,000 or a rebuild of the pages customers already open.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/west-village-seo", "/chelsea-website-design", "/upper-west-side-website-design"],
+    intent: "websites",
+  },
+  {
+    path: "/financial-district-website-design",
+    title: "Financial District website design for finance and B2B firms",
+    headline: "Financial District website design that explains the offer",
+    description:
+      "Financial District website design from ShelfSEO. Service pages for finance and B2B firms whose buyers need the offer explained, the firm identified, and a way to start a conversation.",
+    eyebrow: "Financial District website design · Jackson Heights office",
+    bullets: [
+      "The service, who it is for, and what the first conversation covers",
+      "The firm name and a real contact path",
+      "No invented rankings, assets, or client logos",
+      "Pages sales can send after a first call",
+    ],
+    context:
+      "A Financial District buyer often wants the offer explained before a meeting. A Maps listing helps a walk-in. It does not replace the service page.",
+    pricing: "Starter from $1,000. Firms with several offers often need Growth scope.",
+    examples: [
+      "A firm with one services page that never names the actual offer",
+      "A site that asks for a meeting before it says what the firm does",
+      "A Financial District office whose pages never mention the service a buyer searches",
+    ],
+    faqs: [
+      {
+        q: "Do Financial District firms need a local website page?",
+        a: "The firm still needs a site that explains the offer. The neighborhood belongs on the page when the office or the clients are actually there.",
+      },
+      {
+        q: "Where is ShelfSEO based?",
+        a: "37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550. We design Financial District websites from that office.",
+      },
+    ],
+    related: ["/manhattan-website-design", "/financial-district-seo", "/midtown-website-design", "/tribeca-website-design"],
+    intent: "websites",
+  },
+  {
+    path: "/brooklyn-heights-website-design",
+    title: "Brooklyn Heights website design for practices and professional services",
+    headline: "Brooklyn Heights website design for nearby professional searches",
+    description:
+      "Brooklyn Heights website design from ShelfSEO. Neighborhood pages for practices and professional services, linked to Brooklyn website design and kept separate from the Manhattan pages.",
+    eyebrow: "Brooklyn Heights website design · Jackson Heights office",
+    bullets: [
+      "Brooklyn Heights and the profession, if the business serves that area",
+      "The client’s own address and phone",
+      "A path from the Brooklyn website page, not a copied Manhattan paragraph",
+      "Mobile call and contact paths",
+    ],
+    context:
+      "Brooklyn Heights is not Manhattan. Searches here often name Brooklyn Heights or nearby Brooklyn, plus a profession. The website should say what the business does in this neighborhood.",
+    pricing: "Starter from $1,000.",
+    examples: [
+      "A Brooklyn Heights practice whose site only says Brooklyn",
+      "A professional office using Manhattan neighborhood copy",
+      "A site with no mobile call path",
+    ],
+    faqs: [
+      {
+        q: "Is Brooklyn Heights part of the Manhattan website pages?",
+        a: "No. It is in Brooklyn. This page links to Brooklyn website design. Manhattan neighborhood pages stay on the Manhattan side.",
+      },
+      {
+        q: "Where is ShelfSEO?",
+        a: "37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550. We design Brooklyn Heights websites from that office.",
+      },
+    ],
+    related: ["/brooklyn-website-design", "/brooklyn-heights-seo", "/manhattan-website-design", "/financial-district-website-design"],
+    intent: "websites",
   },
 ];
 

@@ -22,6 +22,28 @@ const relatedNames: Record<string, string> = {
   "/websites": "Website packages",
   "/custom-web-app-development": "Custom web app development",
   "/contact": "Contact",
+  "/manhattan-website-design": "Manhattan website design",
+  "/manhattan-website-development": "Manhattan website development",
+  "/website-design-nyc": "Website design NYC",
+  "/midtown-website-design": "Midtown website design",
+  "/midtown-seo": "Midtown SEO",
+  "/upper-east-side-website-design": "Upper East Side website design",
+  "/upper-east-side-seo": "Upper East Side SEO",
+  "/upper-west-side-website-design": "Upper West Side website design",
+  "/upper-west-side-seo": "Upper West Side SEO",
+  "/tribeca-website-design": "Tribeca website design",
+  "/tribeca-seo": "Tribeca SEO",
+  "/soho-website-design": "SoHo website design",
+  "/soho-seo": "SoHo SEO",
+  "/chelsea-website-design": "Chelsea website design",
+  "/chelsea-seo": "Chelsea SEO",
+  "/west-village-website-design": "West Village website design",
+  "/west-village-seo": "West Village SEO",
+  "/financial-district-website-design": "Financial District website design",
+  "/financial-district-seo": "Financial District SEO",
+  "/brooklyn-heights-website-design": "Brooklyn Heights website design",
+  "/brooklyn-heights-seo": "Brooklyn Heights SEO",
+  "/brooklyn-website-design": "Brooklyn website design",
   "/hire-seo-agency": "Hire an SEO agency",
   "/seo-fix-sprint": "SEO Fix Sprint",
   "/pricing": "Pricing",
@@ -151,6 +173,40 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
 
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Why this page exists</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.context}</p>
+          {page.path === "/manhattan-website-design" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                Manhattan and nearby website pages
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO does not keep a Manhattan storefront. The office is{" "}
+                {companyContact.addressLine}. These pages cover website searches
+                that name a neighborhood.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                {[
+                  ["/midtown-website-design", "Midtown website design"],
+                  ["/upper-east-side-website-design", "Upper East Side website design"],
+                  ["/upper-west-side-website-design", "Upper West Side website design"],
+                  ["/tribeca-website-design", "Tribeca website design"],
+                  ["/soho-website-design", "SoHo website design"],
+                  ["/chelsea-website-design", "Chelsea website design"],
+                  ["/west-village-website-design", "West Village website design"],
+                  ["/financial-district-website-design", "Financial District website design"],
+                  ["/brooklyn-heights-website-design", "Brooklyn Heights website design"],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="flex min-h-11 items-center rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 font-semibold text-[var(--ss-blue)]"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
 
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Patterns we see</h2>
           <ul className="mt-5 space-y-2">
