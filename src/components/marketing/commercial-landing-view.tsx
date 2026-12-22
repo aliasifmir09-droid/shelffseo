@@ -5,6 +5,33 @@ import type { CommercialLanding } from "@/lib/content/commercial-landings";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
 import { breadcrumbJsonLd } from "@/lib/seo/site";
 
+const relatedNames: Record<string, string> = {
+  "/nyc-seo-agency": "NYC SEO agency",
+  "/queens-seo": "Queens SEO",
+  "/manhattan-seo": "Manhattan SEO",
+  "/brooklyn-seo": "Brooklyn SEO",
+  "/seo-for-nyc-law-firms": "SEO for NYC law firms",
+  "/local-seo-nyc": "Local SEO NYC",
+  "/free-seo-checker": "Free SEO checker",
+  "/hire-seo-agency": "Hire an SEO agency",
+  "/seo-fix-sprint": "SEO Fix Sprint",
+  "/pricing": "Pricing",
+};
+
+function relatedLabel(href: string) {
+  if (relatedNames[href]) return relatedNames[href];
+  return href
+    .replace(/^\//, "")
+    .split("/")
+    .pop()!
+    .split("-")
+    .map((word) => {
+      if (["seo", "nyc", "usa", "ai"].includes(word)) return word.toUpperCase();
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(" ");
+}
+
 export function CommercialLandingView({ page }: { page: CommercialLanding }) {
   const jsonLd = [
     breadcrumbJsonLd([
@@ -146,7 +173,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
             {page.related.map((href) => (
               <li key={href}>
                 <Link href={href} className="font-medium text-[var(--ss-blue)]">
-                  {href.replace(/^\//, "").replace(/-/g, " ")}
+                  {relatedLabel(href)}
                 </Link>
               </li>
             ))}

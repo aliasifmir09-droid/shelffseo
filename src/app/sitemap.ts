@@ -8,7 +8,7 @@ const host = "https://www.shelfseo.com";
  * Paths missing from this map omit lastmod rather than faking freshness.
  */
 const MATERIAL_LASTMOD: Record<string, string> = {
-  "/": "2026-12-21",
+  "/": "2026-12-22",
   "/what-is-shelfseo": "2026-12-21",
   "/company-facts": "2026-12-21",
   "/ai-search-visibility": "2026-12-21",
@@ -56,7 +56,10 @@ const MATERIAL_LASTMOD: Record<string, string> = {
   "/west-village-seo": "2026-12-22",
   "/financial-district-seo": "2026-12-22",
   "/brooklyn-heights-seo": "2026-12-22",
-  "/audit": "2026-12-21",
+  "/seo-company-nyc": "2026-12-22",
+  "/seo-for-nyc-law-firms": "2026-12-22",
+  "/seo-for-law-firms": "2026-12-22",
+  "/audit": "2026-12-22",
   "/seo/detroit": "2026-12-21",
   "/seo/washington-dc": "2026-12-21",
   "/seo/tampa": "2026-12-21",

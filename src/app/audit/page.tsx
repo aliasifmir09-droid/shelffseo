@@ -49,8 +49,9 @@ export default function AuditPage() {
             Choose a free URL check or a paid SEO audit
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            The free checker reads the public URL you submit. A paid audit starts at $99 and adds a
-            specialist review, a prioritized backlog, and fixed-price repair options.
+            For an SEO check online, open the free SEO checker. It reads the public URL you submit.
+            A paid audit starts at $99 and adds a specialist review, a prioritized backlog, and
+            fixed-price repair options.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

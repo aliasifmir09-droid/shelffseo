@@ -339,8 +339,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/seo-for-law-firms",
     title: "SEO for law firms",
-    headline: "SEO for law firms that need qualified intake \u2014 not vanity rankings",
-    description: "Practice-area SEO, technical foundations, and conversion-minded pages for law firms across the U.S., with NYC delivery standards.",
+    headline: "SEO for law firms that need qualified intake",
+    description:
+      "Practice-area SEO, technical foundations, and conversion-minded pages for law firms across the U.S. New York firms can also use the NYC law firm page. Rankings are not guaranteed.",
     bullets: ["Practice-area architecture", "Local + practice intent", "Technical and on-page SEO", "Intake form and CTA clarity", "Monthly growth options"],
     localContext: "Law firm search is competitive and claim-sensitive. We prioritize clear practice pages, trust signals, and measurable intake paths.",
     pricing: "Growth/Custom websites and SEO retainers are common for multi-practice firms.",

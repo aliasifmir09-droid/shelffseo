@@ -154,6 +154,8 @@ export const freeReportCluster = {
     { href: "/seo/new-york", label: "New York SEO" },
     { href: "/queens-seo", label: "Queens SEO" },
     { href: "/manhattan-seo", label: "Manhattan SEO" },
+    { href: "/midtown-seo", label: "Midtown SEO" },
+    { href: "/seo-for-nyc-law-firms", label: "SEO for New York law firms" },
     { href: "/brooklyn-seo", label: "Brooklyn SEO" },
     { href: "/national-seo", label: "Nationwide SEO" },
     { href: "/usa-seo-services", label: "USA SEO services" },
@@ -195,7 +197,7 @@ export const freeReportCluster = {
 
   reportIntro: `ShelfSEO’s free full SEO report reads the public page and lists the problems in plain English. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
 
-  checkerIntro: `This free SEO checker reads one public URL and lists the problems on that page: missing or weak titles, headings, index blockers, and other on-page issues. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
+  checkerIntro: `Use this free SEO checker for an SEO check online. It reads one public URL and lists the problems on that page: missing or weak titles, headings, index blockers, and other on-page issues. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
 
   whyGapsMatter: [
     "Missing titles and weak copy mean people never click — even if you somehow rank.",

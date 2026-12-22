@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
   title: "Free SEO checker online",
   description:
-    "Free SEO checker for one public website. See the problems on that URL, including title, headings, and index issues. One email gets one free report.",
+    "SEO check online for one public website. This free SEO checker lists the problems on that URL, including title, headings, and index issues. One email gets one free report.",
 });
 
 export default function FreeSeoCheckerPage() {
@@ -39,8 +39,9 @@ export default function FreeSeoCheckerPage() {
             Free SEO checker online
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Paste one public website. This SEO checker reads that URL and lists the problems it
-            finds. Log in with your email. One email gets one free report for one website.
+            Use this page for an SEO check online. Paste one public website. The checker reads that
+            URL and lists the problems it finds. Log in with your email. One email gets one free
+            report for one website.
           </p>
           <nav aria-label="Related SEO pages" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
             <Link href="/queens-seo" className="text-[#5EEAD4]">

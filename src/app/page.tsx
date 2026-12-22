@@ -443,6 +443,46 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-b border-[var(--ss-border)] bg-white">
+        <div className="ss-container py-14 sm:py-16">
+          <p className="ss-eyebrow">New York neighborhoods</p>
+          <h2 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight">
+            SEO pages for the neighborhoods people actually search
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+            ShelfSEO works from 37-68 74th St, Jackson Heights, NY 11372. These pages
+            cover Queens, Manhattan, and Brooklyn Heights searches. Each page is
+            written for that area.
+          </p>
+          <ul className="mt-6 flex flex-wrap gap-3 text-sm">
+            {[
+              ["/jackson-heights-seo", "Jackson Heights SEO"],
+              ["/astoria-seo", "Astoria SEO"],
+              ["/long-island-city-seo", "Long Island City SEO"],
+              ["/midtown-seo", "Midtown SEO"],
+              ["/upper-east-side-seo", "Upper East Side SEO"],
+              ["/upper-west-side-seo", "Upper West Side SEO"],
+              ["/tribeca-seo", "Tribeca SEO"],
+              ["/soho-seo", "SoHo SEO"],
+              ["/chelsea-seo", "Chelsea SEO"],
+              ["/west-village-seo", "West Village SEO"],
+              ["/financial-district-seo", "Financial District SEO"],
+              ["/brooklyn-heights-seo", "Brooklyn Heights SEO"],
+              ["/seo-for-nyc-law-firms", "SEO for New York law firms"],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-3 font-medium text-[var(--ss-blue)]"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Final CTA */}
       <section className="ss-hero-panel relative overflow-hidden text-white">
         <div className="ss-container relative flex flex-col gap-8 py-16 sm:py-24 lg:flex-row lg:items-end lg:justify-between">

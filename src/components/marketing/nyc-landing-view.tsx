@@ -98,12 +98,62 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                 </li>
               </ul>
               <p className="mt-4 text-sm">
+                <Link href="/jackson-heights-seo" className="font-medium text-[var(--ss-blue)]">
+                  Jackson Heights SEO
+                </Link>
+                {" · "}
+                <Link href="/astoria-seo" className="font-medium text-[var(--ss-blue)]">
+                  Astoria SEO
+                </Link>
+                {" · "}
+                <Link href="/long-island-city-seo" className="font-medium text-[var(--ss-blue)]">
+                  Long Island City SEO
+                </Link>
+                {" · "}
                 <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
                   Open the free SEO checker
                 </Link>
                 {" · "}
                 <Link href="/google-business-profile-checklist" className="font-medium text-[var(--ss-blue)]">
                   Google Business Profile checklist
+                </Link>
+              </p>
+            </>
+          ) : null}
+          {page.path === "/seo-for-nyc-law-firms" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                New York law firm searches
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO is an SEO company for New York law firms, working from{" "}
+                {companyContact.addressLine}. A useful firm page names the
+                practice, the borough the firm serves, and the next step for a
+                client. We do not promise a ranking, and we do not invent case
+                results or reviews.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  One page per practice the firm actually handles.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  Attorney bios that link to those practice pages.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  A phone number and intake form that work on a phone.
+                </li>
+              </ul>
+              <p className="mt-4 text-sm">
+                <Link href="/midtown-seo" className="font-medium text-[var(--ss-blue)]">
+                  Midtown SEO
+                </Link>
+                {" · "}
+                <Link href="/seo-for-law-firms" className="font-medium text-[var(--ss-blue)]">
+                  SEO for law firms nationwide
+                </Link>
+                {" · "}
+                <Link href="/free-seo-checker" className="font-medium text-[var(--ss-blue)]">
+                  Free SEO checker
                 </Link>
               </p>
             </>
@@ -225,7 +275,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
               </Link>
             </li>
             <li>
-              <Link href="/nyc-seo-agency" className="font-medium text-[var(--ss-blue)]">
+              <Link href="/seo-company-nyc" className="font-medium text-[var(--ss-blue)]">
                 NYC SEO company
               </Link>
             </li>

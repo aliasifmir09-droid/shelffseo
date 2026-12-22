@@ -96,10 +96,10 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/queens-seo",
-    title: "Queens SEO — Jackson Heights office",
+    title: "Queens SEO company — Jackson Heights office",
     headline: "Queens SEO from our Jackson Heights office",
     description:
-      "Queens SEO from ShelfSEO at 37-68 74th St, Jackson Heights. Local pages, Google Business Profile alignment, and Fix Sprints for Queens businesses. Start with a free SEO checker.",
+      "Queens SEO company at 37-68 74th St, Jackson Heights, NY 11372. Local pages, Google Business Profile alignment, and Fix Sprints for Queens businesses. Start with a free SEO checker. Rankings are not guaranteed.",
     audience:
       "Queens clinics, law firms, contractors, restaurants, real estate offices, and shops that need to be found for Queens and neighborhood searches.",
     behavior:
@@ -149,16 +149,29 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/seo-for-nyc-law-firms",
-    title: "SEO for NYC law firms",
-    headline: "SEO for NYC law firms that need qualified intake",
-    description: "Practice-area SEO, technical foundations, and conversion-minded websites for New York law firms competing against directories and larger firms.",
-    audience: "Boutique and mid-size NYC law firms across practice areas.",
-    behavior: "Legal search in NYC is claim-sensitive and competitive. Clear practice pages and measurable intake paths matter more than vanity rankings.",
-    examples: ["Practice pages competing with directory sites", "Attorney bios disconnected from practice SEO", "Contact forms that do not capture matter type"],
-    services: ["Practice-area architecture", "Intake form UX", "Technical and on-page SEO", "Growth or Corporate website scopes", "Monthly SEO options"],
-    pricing: "Growth/Custom websites are common; SEO retainers scoped after audit.",
-    cta: "Request an NYC call-back",
-    ctaHref: "/contact#request-call",
+    title: "SEO company for New York law firms",
+    headline: "SEO for New York law firms that need qualified intake",
+    description:
+      "SEO for New York and NYC law firms from ShelfSEO in Jackson Heights. Practice-area pages, attorney bios that link to those pages, and a clear intake path. Rankings are not guaranteed.",
+    audience: "Boutique and mid-size law firms in New York City, including Manhattan, Queens, and Brooklyn practices.",
+    behavior:
+      "A lawyer search in New York often names the practice and the borough. The page has to say the practice, who the firm helps, and how to call. Directory sites already occupy many of those results, so the firm’s own practice pages have to be specific.",
+    examples: [
+      "Practice pages competing with directory sites",
+      "Attorney bios disconnected from practice SEO",
+      "Contact forms that do not capture matter type",
+      "A Manhattan firm whose pages never name the practice a client searches",
+    ],
+    services: [
+      "Practice-area pages for New York searches",
+      "Intake form and click-to-call on mobile",
+      "Technical and on-page SEO",
+      "Growth or Corporate website scopes",
+      "A free check of one public URL before paid work",
+    ],
+    pricing: "Free SEO checker first · Fix Sprint $500–$1,500 · Growth websites scoped after the check. No ranking guarantee.",
+    cta: "Check a law firm website free",
+    ctaHref: "/free-seo-checker",
   },
   {
     path: "/seo-for-nyc-medical-practices",
