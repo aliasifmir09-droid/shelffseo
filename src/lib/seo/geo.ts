@@ -118,14 +118,7 @@ export function localBusinessJsonLd() {
         availableLanguage: ["English"],
       },
     ],
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
+    openingHours: "Mo-Fr by appointment",
     sameAs: [
       SITE_HOST,
       absoluteUrl("/what-is-shelfseo"),

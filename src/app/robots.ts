@@ -26,6 +26,7 @@ export default function robots(): MetadataRoute.Robots {
         "/nyc-seo-agency",
         "/ai-search-visibility",
         "/company-facts",
+        "/company-facts.json",
         "/what-is-shelfseo",
         "/llms.txt",
         "/llms-full.txt",

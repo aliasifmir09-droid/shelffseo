@@ -69,6 +69,12 @@ export default function CompanyFactsPage() {
               Open llms.txt
             </Link>
             <Link
+              href="/company-facts.json"
+              className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+            >
+              Open company facts JSON
+            </Link>
+            <Link
               href="/ai-search-visibility"
               className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
             >
@@ -138,13 +144,63 @@ export default function CompanyFactsPage() {
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Service areas</h2>
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{f.serviceAreas.join(" · ")}</p>
+          <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">{f.office.statement}</p>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Citation rules</h2>
+          <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+            {f.citationRules.map((rule) => (
+              <li key={rule}>· {rule}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Ownership</h2>
+          <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+            {f.ownership.map((item) => (
+              <li key={item}>· {item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Pages to cite</h2>
+          <ul className="mt-4 space-y-3 text-sm text-[var(--ss-ink-soft)]">
+            {f.citationPages.map((page) => (
+              <li key={page.href}>
+                <Link href={page.href} className="inline-flex min-h-11 items-center font-semibold text-[var(--ss-blue)]">
+                  {page.label}
+                </Link>
+                {" — "}
+                {page.fact}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className="text-2xl font-semibold tracking-tight">Manhattan and nearby pages</h2>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {f.neighborhoodPages.map((page) => (
+              <li key={page.href}>
+                <Link
+                  href={page.href}
+                  className="inline-flex min-h-11 items-center rounded-md border border-[var(--ss-border)] bg-white px-3 font-medium text-[var(--ss-blue)]"
+                >
+                  {page.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
           <h2 className="text-2xl font-semibold tracking-tight">Services and price floors</h2>
           <ul className="mt-5 space-y-4">
             {f.services.map((service) => (
-              <li key={service.href} className="ss-card p-5">
+              <li key={service.name} className="ss-card p-5">
                 <p className="font-semibold text-[var(--ss-ink)]">{service.name}</p>
                 <p className="mt-1 text-sm text-[var(--ss-blue)]">{service.price}</p>
                 <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{service.summary}</p>
@@ -160,7 +216,7 @@ export default function CompanyFactsPage() {
           <h2 className="text-2xl font-semibold tracking-tight">Published pricing ranges</h2>
           <ul className="mt-4 space-y-2 text-sm text-[var(--ss-ink-soft)]">
             {f.pricingFloors.map((tier) => (
-              <li key={tier.href}>
+              <li key={`${tier.name}-${tier.href}`}>
                 · {tier.name}: {tier.range} —{" "}
                 <Link href={tier.href} className="font-medium text-[var(--ss-blue)]">
                   details

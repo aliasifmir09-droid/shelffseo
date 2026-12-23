@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { company } from "@/lib/content/company";
 import { companyContact, hasLivePhone } from "@/lib/content/company-contact";
+import { companyFacts } from "@/lib/content/company-facts";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,28 +13,7 @@ export const metadata: Metadata = pageMetadata({
     "ShelfSEO is an SEO, website development, and application company based in New York City. We build websites from $1,000 and apps from $8,000. Not digital shelf optimization (DSO), shelf.io, or Shelfscope.",
 });
 
-const faqs = [
-  {
-    q: "What is ShelfSEO?",
-    a: "ShelfSEO is the brand of Shelf SEO Inc. The office is at 37-68 74th St, Jackson Heights, NY 11372. We provide SEO, website development, and application development for New York and U.S. businesses.",
-  },
-  {
-    q: "Is ShelfSEO the same as digital shelf optimization (DSO)?",
-    a: "No. Digital shelf optimization usually means marketplace/retail product listing visibility (Amazon, Walmart, etc.). ShelfSEO is an SEO agency for company websites and organic search — not a marketplace listing optimizer.",
-  },
-  {
-    q: "Is ShelfSEO related to shelf.io or Shelfscope?",
-    a: "No. ShelfSEO (shelfseo.com) is a separate company. We are not Shelf (shelf.io) and not Shelfscope. Our official site is https://www.shelfseo.com.",
-  },
-  {
-    q: "Where is ShelfSEO located?",
-    a: "Shelf SEO Inc operates from 37-68 74th St, Jackson Heights, NY 11372. Phone: (917) 460-5550. Email: hello@shelfseo.com. We serve New York City, New York State, and businesses across the United States.",
-  },
-  {
-    q: "What does ShelfSEO sell?",
-    a: "SEO reports, Fix Sprints, local and national SEO, AI search visibility, websites from $1,000, and mobile apps and custom software from $8,000.",
-  },
-];
+const faqs = companyFacts.faqs;
 
 export default function WhatIsShelfSeoPage() {
   const jsonLd = [
@@ -178,6 +158,12 @@ export default function WhatIsShelfSeoPage() {
               className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
             >
               llms.txt
+            </Link>
+            <Link
+              href="/company-facts.json"
+              className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold"
+            >
+              Company facts JSON
             </Link>
             <Link
               href="/contact?intent=seo-opportunity#request-call"
