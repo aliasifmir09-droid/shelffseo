@@ -97,10 +97,10 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/queens-seo",
-    title: "Queens SEO company — Jackson Heights office",
-    headline: "Queens SEO from our Jackson Heights office",
+    title: "Queens SEO — Jackson Heights office",
+    headline: "Queens SEO from the Jackson Heights office",
     description:
-      "Queens SEO company at 37-68 74th St, Jackson Heights, NY 11372. Local pages, Google Business Profile alignment, and Fix Sprints for Queens businesses. Start with a free SEO checker. Rankings are not guaranteed.",
+      "Queens SEO from ShelfSEO at 37-68 74th St, Jackson Heights, NY 11372. Local pages, Google Business Profile alignment, and Fix Sprints for Queens businesses. Start with a free SEO checker. Rankings are not guaranteed.",
     audience:
       "Queens clinics, law firms, contractors, restaurants, real estate offices, and shops that need to be found for Queens and neighborhood searches.",
     behavior:
@@ -150,10 +150,10 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/seo-for-nyc-law-firms",
-    title: "SEO company for New York law firms",
-    headline: "SEO for New York law firms that need qualified intake",
+    title: "SEO company for lawyers in New York",
+    headline: "SEO company for lawyers in New York",
     description:
-      "SEO for New York and NYC law firms from ShelfSEO in Jackson Heights. Practice-area pages, attorney bios that link to those pages, and a clear intake path. Rankings are not guaranteed.",
+      "SEO company for lawyers in New York, working from ShelfSEO in Jackson Heights. Practice-area pages, attorney bios that link to those pages, and a clear intake path. Rankings are not guaranteed.",
     audience: "Boutique and mid-size law firms in New York City, including Manhattan, Queens, and Brooklyn practices.",
     behavior:
       "A lawyer search in New York often names the practice and the borough. The page has to say the practice, who the firm helps, and how to call. Directory sites already occupy many of those results, so the firm’s own practice pages have to be specific.",

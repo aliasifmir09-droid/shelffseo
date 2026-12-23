@@ -15,7 +15,7 @@ export function FreeReportSeoBody({
   const count = toolCount();
   const isChecker = variant === "checker";
   const heading = isChecker
-    ? "Free SEO checker: problems on the URL you submit, then call for the fix"
+    ? "SEO checker online: test one public URL, then call for the fix"
     : "Free SEO report: problems on the URL you submit, solution by phone";
   const intro = isChecker
     ? freeReportCluster.checkerIntro
@@ -243,7 +243,7 @@ export function FreeReportSeoBody({
       {isChecker ? (
         <section className="max-w-3xl space-y-4">
           <h2 className="text-2xl font-semibold tracking-tight">
-            What this free SEO checker covers
+            What this SEO checker online covers
           </h2>
           <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
             The{" "}

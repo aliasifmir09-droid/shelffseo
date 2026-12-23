@@ -43,7 +43,7 @@ export default function NationalLandingPage() {
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.localContext}</p>
           <p className="mt-4 text-sm">
             <Link href="/seo-for-nyc-law-firms" className="font-medium text-[var(--ss-blue)]">
-              SEO company for New York law firms
+              SEO company for lawyers in New York
             </Link>
           </p>
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Pricing</h2>

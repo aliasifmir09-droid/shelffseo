@@ -10,17 +10,17 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
-  title: "Free SEO checker online",
+  title: "SEO checker online — free SEO check of one website",
   description:
-    "SEO check online for one public website. This free SEO checker lists the problems on that URL, including title, headings, and index issues. One email gets one free report.",
+    "SEO checker online for one public website. Paste a URL, get an SEO check online, and see the title, heading, and index problems on that page. One email gets one free report.",
 });
 
 export default function FreeSeoCheckerPage() {
   const jsonLd = freeReportJsonLd({
     path: "/free-seo-checker",
-    name: "Free SEO Checker — ShelfSEO",
+    name: "SEO checker online — ShelfSEO",
     description:
-      "Free SEO checker for the public URL you submit. Log in with one email for one report, then call ShelfSEO for the fixes.",
+      "SEO checker online for the public URL you submit. Log in with one email for one report, then call ShelfSEO for the fixes.",
     faqs: freeReportFaqs,
   });
 
@@ -33,15 +33,15 @@ export default function FreeSeoCheckerPage() {
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white">
         <div className="ss-container py-5 sm:py-6">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
-            Free SEO checker · 1 email · 1 website
+            SEO checker online · 1 email · 1 website
           </p>
           <h1 className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight sm:text-4xl">
-            Free SEO checker online
+            SEO checker online
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Use this page for an SEO check online. Paste one public website. The checker reads that
-            URL and lists the problems it finds. Log in with your email. One email gets one free
-            report for one website.
+            Run an SEO check online on one public website. Paste the URL. The checker reads that
+            page and lists the problems it finds, including titles, headings, and index issues.
+            Log in with your email. One email gets one free report for one website.
           </p>
           <nav aria-label="Related SEO pages" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
             <Link href="/queens-seo" className="text-[#5EEAD4]">

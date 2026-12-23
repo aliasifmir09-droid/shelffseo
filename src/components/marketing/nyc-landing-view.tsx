@@ -81,11 +81,30 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                 Queens SEO from this office
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-                ShelfSEO works from {companyContact.addressLine}. Phone{" "}
-                {companyContact.phone}. Email {companyContact.email}. Queens SEO
-                here means the pages, Maps details, and site fixes a Queens
-                business needs so a nearby searcher can find the company and call.
+                ShelfSEO does Queens SEO from {companyContact.addressLine}. Phone{" "}
+                {companyContact.phone}. Email {companyContact.email}. A Queens
+                business needs pages, Maps details, and site fixes so a nearby
+                searcher can find the company and call. The first step is a free
+                check of one public URL.
               </p>
+              <div className="mt-5 space-y-4">
+                <div className="ss-card p-5">
+                  <h3 className="font-semibold text-[var(--ss-ink)]">Where is the Queens SEO office?</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                    {companyContact.addressLine}. Phone {companyContact.phone}.
+                    The same name, address, and phone should appear on the
+                    website and on Google Business Profile.
+                  </p>
+                </div>
+                <div className="ss-card p-5">
+                  <h3 className="font-semibold text-[var(--ss-ink)]">How does a Queens business start?</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                    Run the free SEO checker on one public URL. Then call if you
+                    want the local pages, Maps details, or site fixes done.
+                    Rankings are not guaranteed.
+                  </p>
+                </div>
+              </div>
               <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
                   Same name, address, and phone on the site and on Google Business Profile.
@@ -157,15 +176,38 @@ export function NycLandingView({ page }: { page: NycLanding }) {
           {page.path === "/seo-for-nyc-law-firms" ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">
-                New York law firm searches
+                SEO company for lawyers in New York
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-                ShelfSEO is an SEO company for New York law firms, working from{" "}
-                {companyContact.addressLine}. A useful firm page names the
-                practice, the borough the firm serves, and the next step for a
-                client. We do not promise a ranking, and we do not invent case
-                results or reviews.
+                ShelfSEO is an SEO company for lawyers in New York, working from{" "}
+                {companyContact.addressLine}. Phone {companyContact.phone}. A
+                useful firm page names the practice, the borough the firm
+                serves, and the next step for a client. We do not promise a
+                ranking, and we do not invent case results or reviews.
               </p>
+              <div className="mt-5 space-y-4">
+                <div className="ss-card p-5">
+                  <h3 className="font-semibold text-[var(--ss-ink)]">
+                    What should a New York lawyer look for in an SEO company?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                    Practice pages that match the searches clients actually use,
+                    attorney bios that link to those pages, and a phone or
+                    intake form that works on a phone. Ask for a written scope
+                    before paid work starts.
+                  </p>
+                </div>
+                <div className="ss-card p-5">
+                  <h3 className="font-semibold text-[var(--ss-ink)]">
+                    Do you guarantee rankings for law firm searches?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                    No. Directory sites already occupy many New York lawyer
+                    results. We fix the firm’s own pages and technical issues.
+                    Rankings depend on Google and on the competition.
+                  </p>
+                </div>
+              </div>
               <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
                   One page per practice the firm actually handles.

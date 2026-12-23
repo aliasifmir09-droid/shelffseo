@@ -197,7 +197,7 @@ export const freeReportCluster = {
 
   reportIntro: `ShelfSEO’s free full SEO report reads the public page and lists the problems in plain English. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
 
-  checkerIntro: `Use this free SEO checker for an SEO check online. It reads one public URL and lists the problems on that page: missing or weak titles, headings, index blockers, and other on-page issues. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
+  checkerIntro: `This SEO checker online reads one public URL and lists the problems on that page: missing or weak titles, headings, index blockers, and other on-page issues. Use it when you want to test a site for SEO before you pay for a larger audit. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
 
   whyGapsMatter: [
     "Missing titles and weak copy mean people never click — even if you somehow rank.",
@@ -211,6 +211,14 @@ export const freeReportCluster = {
 } as const;
 
 export const expandedFreeReportFaqs = [
+  {
+    q: "Can I run an SEO check online?",
+    a: "Yes. Paste one public website URL into the SEO checker online. The check reads that page and lists the problems it finds. One email gets one free report for one website.",
+  },
+  {
+    q: "Can I test a site for SEO before a paid audit?",
+    a: "Yes. The free check is a first look at one public URL. A paid audit goes deeper across the site, priorities, and a fix plan.",
+  },
   {
     q: "Is the SEO report really free?",
     a: "Yes. Log in with your email, paste one website, and get one free report of the problems found on that public URL — SEO score, errors, warnings, and notices.",

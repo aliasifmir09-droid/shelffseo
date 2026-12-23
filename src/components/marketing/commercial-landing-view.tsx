@@ -173,6 +173,39 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
 
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Why this page exists</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.context}</p>
+          {page.path === "/seo-company-nyc" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                SEO company NYC from this office
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO is an SEO company in NYC. The office is{" "}
+                {companyContact.addressLine}. Phone {companyContact.phone}.
+                Start with a free check of one public URL, then call if you want
+                the titles, pages, or technical fixes done.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)]">
+                    SEO checker online
+                  </Link>
+                  {" — "}one email, one free report, one website.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/queens-seo" className="font-semibold text-[var(--ss-blue)]">
+                    Queens SEO
+                  </Link>
+                  {" — "}the borough of the Jackson Heights office.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/seo-for-nyc-law-firms" className="font-semibold text-[var(--ss-blue)]">
+                    SEO company for lawyers in New York
+                  </Link>
+                  {" — "}practice pages and a clear intake path.
+                </li>
+              </ul>
+            </>
+          ) : null}
           {page.path === "/manhattan-website-design" ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">

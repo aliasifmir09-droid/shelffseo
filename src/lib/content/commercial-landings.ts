@@ -440,9 +440,9 @@ export const commercialLandings: CommercialLanding[] = [
   {
     path: "/seo-company-nyc",
     title: "SEO company NYC — Jackson Heights office",
-    headline: "SEO company in NYC, working from Jackson Heights",
+    headline: "SEO company NYC, working from Jackson Heights",
     description:
-      "ShelfSEO is an SEO company in New York City. The office is 37-68 74th St, Jackson Heights, NY 11372. We fix titles, pages, and technical issues for NYC businesses, then track the work. Rankings are not guaranteed.",
+      "ShelfSEO is an SEO company in NYC. The office is 37-68 74th St, Jackson Heights, NY 11372. We fix titles, pages, and technical issues for New York businesses, then track the work. Rankings are not guaranteed.",
     eyebrow: "SEO company NYC · Jackson Heights office",
     bullets: [
       "NYC service pages that name the borough or neighborhood the business actually serves",
@@ -452,7 +452,7 @@ export const commercialLandings: CommercialLanding[] = [
       "Jackson Heights headquarters for SEO, websites, and apps",
     ],
     context:
-      "People searching for an SEO company in NYC need a real office, a clear offer, and a way to start. ShelfSEO works from Jackson Heights and serves Manhattan, Queens, Brooklyn, and the rest of New York City. Borough pages cover Queens, Manhattan, and Brooklyn. Neighborhood pages cover places such as Midtown and Jackson Heights.",
+      "People searching for an SEO company in NYC need a real office, a clear offer, and a way to start. ShelfSEO works from Jackson Heights and serves Manhattan, Queens, Brooklyn, and the rest of New York City. The first step is a free SEO checker on one public URL. Borough pages cover Queens, Manhattan, and Brooklyn. Neighborhood pages cover places such as Midtown and Jackson Heights.",
     pricing: "Free SEO checker · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · websites from $1,000 · apps from $8,000. No ranking guarantee.",
     examples: [
       "An NYC site whose homepage never says the borough or the service",
@@ -475,6 +475,10 @@ export const commercialLandings: CommercialLanding[] = [
       {
         q: "How does an NYC business start?",
         a: "Run the free SEO checker on one public URL. One email gets one free report for one website. Then call (917) 460-5550 if you want the fixes.",
+      },
+      {
+        q: "Are you an SEO company in NYC?",
+        a: "Yes. ShelfSEO is an SEO company in NYC, working from 37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550. We serve Manhattan, Queens, Brooklyn, and the rest of New York City.",
       },
     ],
     related: [
