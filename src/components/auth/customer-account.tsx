@@ -203,6 +203,33 @@ function hostOf(raw: string) {
   }
 }
 
+function plainReportIssue(issue: OpsIssue) {
+  const title = issue.title.toLowerCase();
+  if (issue.id === "no-schema" || title.includes("structured data") || title.includes("json-ld")) {
+    return {
+      title: "Google cannot read the business details on this page",
+      detail: "The page is missing the hidden business details Google uses for richer search results.",
+    };
+  }
+  return { title: issue.title, detail: issue.detail };
+}
+
+function plainNextSteps(report: CustomerReport) {
+  const open = report.issues.some(
+    (issue) => issue.severity !== "pass" && issueStatus(issue) === "open",
+  );
+  return (report.details.nextSteps || []).filter((step) => {
+    const text = step.toLowerCase();
+    if (text.includes("compile shelfseo") || text.includes("approve patches") || text.includes("log in")) {
+      return false;
+    }
+    if (!open && (text.includes("fix critical") || text.includes("highest-severity"))) {
+      return false;
+    }
+    return true;
+  });
+}
+
 function issueStatus(issue: OpsIssue) {
   return issue.status || (issue.severity === "pass" ? "verified" : "open");
 }
@@ -283,6 +310,26 @@ export function CustomerAccount() {
       });
       if (next[0]?.website) setDomain(hostOf(next[0].website));
       else if (nextReports[0]?.website) setDomain(hostOf(nextReports[0].website));
+      const latest = nextReports[0];
+      if (latest) {
+        void fetch("/api/account/refresh-result", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reportId: latest.id }),
+        })
+          .then(async (refreshRes) => {
+            const refreshed = (await refreshRes.json().catch(() => null)) as {
+              report?: CustomerReport;
+            } | null;
+            if (!refreshRes.ok || !refreshed?.report) return;
+            setReports((current) =>
+              current.map((report) =>
+                report.id === refreshed.report!.id ? refreshed.report! : report,
+              ),
+            );
+          })
+          .catch(() => null);
+      }
     } catch {
       setError("Could not reach your dashboard.");
     } finally {
@@ -360,7 +407,7 @@ export function CustomerAccount() {
         avgScore == null
           ? null
           : avgScore >= 80
-            ? "Strong"
+            ? "Page setup only"
             : avgScore >= 55
               ? "Needs work"
               : "Critical",
@@ -1339,14 +1386,17 @@ function DigitalReport({
             <strong>
               {report.score == null ? "—" : <CountUp value={String(report.score)} />}
             </strong>
-            <span>SEO</span>
+            <span>PAGE</span>
           </div>
         </div>
         <div>
           <p className="ss-dash-crumb">Saved report for this website</p>
           <h2>{report.hostname || hostOf(report.website)}</h2>
           <p className="ss-dash-muted">
-            {report.summary || "Scan complete."}{" "}
+            Page setup is {report.score == null ? "not scored" : `${report.score} out of 100`}.
+            This checks the page itself. It does not mean a new website is already strong on Google.
+          </p>
+          <p className="ss-dash-muted">
             {new Date(report.createdAt).toLocaleString()}
           </p>
           <p className="ss-dash-muted">
@@ -1391,30 +1441,37 @@ function DigitalReport({
       </div>
       <SeverityBars issues={report.issues} />
       <ul className="ss-dash-issue-rows">
-        {report.issues.map((issue) => (
-          <li key={`${issue.id}-${issue.title}`}>
-            <span
-              className={`ss-dash-sev is-${
-                issue.severity === "critical" || issue.severity === "high"
-                  ? "hot"
-                  : "mid"
-              }`}
-            >
-              {issue.severity}
-            </span>
-            <div>
-              <strong>{issue.title}</strong>
-              <p>{issue.detail}</p>
-            </div>
-            <em>{issueStatus(issue)}</em>
-          </li>
-        ))}
+        {report.issues.map((issue) => {
+          const plain = plainReportIssue(issue);
+          return (
+            <li key={`${issue.id}-${issue.title}`}>
+              <span
+                className={`ss-dash-sev is-${
+                  issue.severity === "critical" || issue.severity === "high"
+                    ? "hot"
+                    : "mid"
+                }`}
+              >
+                {issue.severity === "critical" || issue.severity === "high"
+                  ? "Serious"
+                  : issue.severity === "pass"
+                    ? "OK"
+                    : "Smaller"}
+              </span>
+              <div>
+                <strong>{plain.title}</strong>
+                <p>{plain.detail}</p>
+              </div>
+              <em>{issueStatus(issue)}</em>
+            </li>
+          );
+        })}
       </ul>
-      {report.details?.nextSteps?.length ? (
+      {plainNextSteps(report).length ? (
         <div className="ss-dash-reco">
-          <p className="ss-dash-crumb">Next steps</p>
+          <p className="ss-dash-crumb">What to do next</p>
           <ul className="ss-dash-issue-rows">
-            {report.details.nextSteps.map((step) => (
+            {plainNextSteps(report).map((step) => (
               <li key={step}>
                 <div>
                   <p>{step}</p>
@@ -1559,7 +1616,7 @@ function SignalStrip({
         <i aria-hidden />
         {scanning ? "SCAN" : "NODE"} {site}
       </span>
-      <span>SCORE {score == null ? "—" : score}</span>
+      <span>PAGE {score == null ? "—" : score}</span>
       <span>QUEUE {open}</span>
       <span>REPORTS {reports}</span>
       <span>TOOLS {tools.length}</span>

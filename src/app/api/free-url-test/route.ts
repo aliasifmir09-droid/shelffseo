@@ -235,6 +235,11 @@ export async function POST(request: Request) {
       });
     }
 
+    const { livePageHasStructuredData, withoutFalseSchemaIssue } = await import(
+      "@/lib/url-test/resolve-scan-url"
+    );
+    const hasSchema = await livePageHasStructuredData(normalizedUrl);
+    mapped.issues = withoutFalseSchemaIssue(mapped.issues, hasSchema);
     setCachedAudit(cacheKey, mapped);
     return finishReport(
       ip,
@@ -246,7 +251,7 @@ export async function POST(request: Request) {
         description: meta.description || "",
         canonical: meta.canonical || "",
         h1: h1List,
-        hasStructuredData: Boolean(checks.has_micromarkup),
+        hasStructuredData: hasSchema ?? Boolean(checks.has_micromarkup),
         apiCostUsd: live.costUsd,
       },
       email,

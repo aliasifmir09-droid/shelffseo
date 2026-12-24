@@ -236,8 +236,8 @@ export function mapOnPageToUrlTestResult(input: {
     summary: `Live DataForSEO On-Page${input.cached ? " (cached 24h)" : ""} for ${parsed?.hostname || input.url}.`,
     issues,
     nextSteps: [
-      "Compile ShelfSEO patches for grounded TypeScript + Python fixes.",
-      "Approve patches in the workspace before shipping.",
+      "Fix the serious problems first.",
+      "Contact ShelfSEO or call (917) 460-5550 for the solution.",
     ],
     estimatedCostCents: Math.round((input.costUsd || 0) * 100),
     pagePreview: buildPagePreview({
@@ -307,6 +307,19 @@ export async function analyzeUrl(rawUrl: string): Promise<UrlTestResult> {
       },
       cached: false,
     });
+    const { livePageHasStructuredData, withoutFalseSchemaIssue } = await import(
+      "@/lib/url-test/resolve-scan-url"
+    );
+    const hasSchema = await livePageHasStructuredData(normalizedUrl);
+    mapped.issues = withoutFalseSchemaIssue(mapped.issues, hasSchema);
+    if (!mapped.issues.length) {
+      mapped.issues.push({
+        id: "live-ok",
+        severity: "pass",
+        title: "The page has the basic details Google looks for",
+        detail: "The live page includes a title, heading, and business details Google can read.",
+      });
+    }
     setCachedAudit(`onpage:${normalizedUrl}`, mapped);
     return mapped;
   } catch {

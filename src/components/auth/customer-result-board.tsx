@@ -73,7 +73,9 @@ function resultSentence(
   snapshot: CustomerDomainSnapshot | null,
 ) {
   const scoreText =
-    score == null ? `${host} does not have a score yet.` : `${host} scores ${score} out of 100.`;
+    score == null
+      ? `${host} does not have a page setup score yet.`
+      : `${host} page setup is ${score} out of 100. That checks the page itself. It does not mean a new website is already strong on Google.`;
   const problemText =
     serious === 0
       ? "The page check found no serious problems."
@@ -215,9 +217,9 @@ export function CustomerResultBoard({
 
       <div className="ss-dash-result-grid">
         <article>
-          <span>Website score</span>
+          <span>Page setup</span>
           <strong>{current.score == null ? "—" : current.score}</strong>
-          <em>Out of 100. Higher is better.</em>
+          <em>Out of 100. This is the page check, not Google rank.</em>
         </article>
         <article>
           <span>Serious problems</span>
