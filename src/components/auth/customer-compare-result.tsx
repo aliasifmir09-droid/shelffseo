@@ -68,9 +68,16 @@ function PassedList({ issues, empty }: { issues: PageIssue[]; empty: string }) {
   );
 }
 
+function scoreTone(score: number | null) {
+  if (score == null) return "unknown";
+  if (score >= 80) return "good";
+  if (score >= 55) return "mid";
+  return "low";
+}
+
 function phoneSpeedLine(score: number | null | undefined) {
   if (typeof score === "number") return `Phone speed ${score} out of 100`;
-  return "Phone speed was not measured";
+  return "";
 }
 
 export function CustomerCompareResult({
@@ -107,21 +114,37 @@ export function CustomerCompareResult({
       <div className="ss-dash-compare-result">
         <div>
           <p className="ss-dash-crumb">Your website</p>
+          <div
+            className={`ss-dash-score-ring is-compact is-${scoreTone(yourScore)}`}
+            style={{ ["--score" as string]: String(yourScore ?? 0) }}
+          >
+            <strong>{yourScore == null ? "—" : yourScore}</strong>
+            <span>out of 100</span>
+          </div>
           <strong>{yourHost}</strong>
-          <p>{yourScore == null ? "—" : yourScore}/100</p>
           <p className="ss-dash-muted">
             {yourOpen.length} page problem{yourOpen.length === 1 ? "" : "s"}
           </p>
-          <p className="ss-dash-muted">{phoneSpeedLine(yourPhoneSpeed)}</p>
+          {phoneSpeedLine(yourPhoneSpeed) ? (
+            <p className="ss-dash-muted">{phoneSpeedLine(yourPhoneSpeed)}</p>
+          ) : null}
         </div>
         <div>
           <p className="ss-dash-crumb">Other website</p>
+          <div
+            className={`ss-dash-score-ring is-compact is-${scoreTone(compare.score)}`}
+            style={{ ["--score" as string]: String(compare.score ?? 0) }}
+          >
+            <strong>{compare.score}</strong>
+            <span>out of 100</span>
+          </div>
           <strong>{compare.hostname}</strong>
-          <p>{compare.score}/100</p>
           <p className="ss-dash-muted">
             {theirOpen.length} page problem{theirOpen.length === 1 ? "" : "s"}
           </p>
-          <p className="ss-dash-muted">{phoneSpeedLine(compare.phoneSpeed)}</p>
+          {phoneSpeedLine(compare.phoneSpeed) ? (
+            <p className="ss-dash-muted">{phoneSpeedLine(compare.phoneSpeed)}</p>
+          ) : null}
         </div>
       </div>
       <p className="ss-dash-muted">

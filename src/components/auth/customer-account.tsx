@@ -754,7 +754,7 @@ export function CustomerAccount() {
                   ? hostOf(domain)
                   : "Add your website"}
             </strong>
-            <em className="ss-dash-live">Live</em>
+            {simpleReport ? null : <em className="ss-dash-live">Live</em>}
           </div>
           {simpleReport ? null : (
             <form className="ss-dash-top-search" onSubmit={runAnalyze}>
@@ -783,7 +783,7 @@ export function CustomerAccount() {
           </div>
         </header>
 
-        {!loading && email ? (
+        {!loading && email && !(simpleReport && nav === "overview" && sub === "summary") ? (
           <SignalStrip
             site={
               scanning && domain.trim()
@@ -950,6 +950,7 @@ export function CustomerAccount() {
           !TOOL_NAV_IDS.has(nav) &&
           !(nav === "local" && sub === "tools") ? (
             <>
+              {simpleReport && nav === "overview" && sub === "summary" ? null : (
               <div className="ss-dash-page-head">
                 <div>
                   <p className="ss-dash-crumb">
@@ -993,6 +994,7 @@ export function CustomerAccount() {
                   )}
                 </div>
               </div>
+              )}
 
               {nav === "overview" && sub === "summary" && selectedReport ? (
                 <CustomerResultBoard

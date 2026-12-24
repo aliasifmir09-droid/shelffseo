@@ -45,12 +45,12 @@ export function CustomerCompareScan({
   }
 
   return (
-    <section className="ss-dash-panel" aria-label="Compare another website">
-      <p className="ss-dash-crumb">Other site</p>
+    <section className="ss-dash-panel ss-dash-compare-panel" aria-label="Compare another website">
+      <p className="ss-dash-crumb">Homepage comparison</p>
       <h2>See how another website compares</h2>
       <p className="ss-dash-muted">
         Enter one other website. We check that homepage and show which page is ahead.
-        This compares the pages. Call ShelfSEO if you want the fix.
+        Call ShelfSEO if you want the fix.
       </p>
       <form className="ss-dash-compare-form" onSubmit={(event) => void scanOtherSite(event)}>
         <input

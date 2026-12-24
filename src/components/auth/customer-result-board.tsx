@@ -32,24 +32,29 @@ function searchCopy(snapshot: CustomerDomainSnapshot | null, pending: boolean) {
   return "This is the saved page check for this website.";
 }
 
+function scoreTone(score: number | null) {
+  if (score == null) return "unknown";
+  if (score >= 80) return "good";
+  if (score >= 55) return "mid";
+  return "low";
+}
+
 function resultSentence(
   host: string,
   score: number | null,
   serious: number,
   snapshot: CustomerDomainSnapshot | null,
 ) {
-  const scoreText =
+  const problemText =
     score == null
       ? `${host} does not have a score yet.`
-      : `${host} scored ${score} out of 100 on the page check.`;
-  const problemText =
-    serious === 0
-      ? "No serious problems were found."
-      : serious === 1
-        ? "1 serious problem needs a fix."
-        : `${serious} serious problems need a fix.`;
+      : serious === 0
+        ? "No serious problems were found."
+        : serious === 1
+          ? "1 serious problem needs a fix."
+          : `${serious} serious problems need a fix.`;
   if (!snapshot || snapshot.organicKeywords == null) {
-    return `${scoreText} ${problemText}`;
+    return problemText;
   }
   const keywordText = `Google shows this website for ${formatNumber(snapshot.organicKeywords)} searches.`;
   const topText =
@@ -62,7 +67,7 @@ function resultSentence(
     snapshot.estimatedTraffic == null
       ? ""
       : ` Estimated visits from Google are about ${formatNumber(snapshot.estimatedTraffic)} a month.`;
-  return `${scoreText} ${problemText} ${keywordText}${topText}${visitText}`;
+  return `${problemText} ${keywordText}${topText}${visitText}`;
 }
 
 export function CustomerResultBoard({
@@ -158,14 +163,19 @@ export function CustomerResultBoard({
         snapshot.referringDomains != null),
   );
   const passed = passedChecks(current.issues);
+  const showSpeed = perf?.mode === "live" || speedPending;
+  const showGoogleSearches = pending || Boolean(snapshot?.keywords.length);
   const scannedAt = current.details.scannedAt || current.createdAt;
   const savedSteps = current.details.nextSteps || [];
   const staleSteps = savedSteps.some((step) =>
     /indexability|implement the fixes/i.test(step),
   );
+  const seriousOpen = errors + (pending ? 0 : visibilityProblems.length);
   const nextSteps = (staleSteps
     ? [
-        "Fix the serious page problems first, then the smaller ones.",
+        seriousOpen
+          ? "Fix the serious page problems first, then the smaller ones."
+          : "Fix the smaller page problems.",
         "Ask ShelfSEO to make the fixes if you want them done for you.",
       ]
     : savedSteps
@@ -186,110 +196,98 @@ export function CustomerResultBoard({
 
   return (
     <section className="ss-dash-result" aria-label="Website result">
-      <div className="ss-dash-result-head">
-        <div>
-          <p className="ss-dash-crumb">Your website result</p>
-          <h2>{host}</h2>
-          <p className="ss-dash-muted">
-            Checked {new Date(scannedAt).toLocaleString()}. {searchCopy(snapshot, pending)}
-          </p>
-        </div>
-        <Link href="/contact" className="ss-dash-btn-ghost">
-          Ask ShelfSEO to fix this
-        </Link>
-      </div>
-
-      <p className="ss-dash-result-lead">
-        {resultSentence(host, pageScore, errors, pending ? null : snapshot)}
-      </p>
-
-      <div className="ss-dash-result-grid">
-        <article>
-          <span>Page score</span>
+      <div className="ss-dash-result-hero">
+        <div
+          className={`ss-dash-score-ring is-${scoreTone(pageScore)}`}
+          style={{ ["--score" as string]: String(pageScore ?? 0) }}
+          aria-label={pageScore == null ? "Page score is not ready" : `Page score ${pageScore} out of 100`}
+        >
           <strong>{pageScore == null ? "—" : pageScore}</strong>
-          <em>Out of 100 for this page.</em>
-        </article>
-        <article className={!pending && errors + visibilityProblems.length > 0 ? "is-alert" : undefined}>
-          <span>Serious problems</span>
-          <strong>{pending ? "…" : errors + visibilityProblems.length}</strong>
-          <em>Page problems and Google problems</em>
-        </article>
-        <article className={warnings > 0 ? "is-watch" : undefined}>
-          <span>Smaller problems</span>
-          <strong>{warnings}</strong>
-          <em>Worth fixing next</em>
-        </article>
-        <article>
-          <span>Phone speed</span>
-          <strong>
-            {speedPending && perf?.mode !== "live"
-              ? "…"
-              : perf?.performanceScore != null
-                ? perf.performanceScore
-                : "—"}
-          </strong>
-          <em>
-            {perf?.mode === "live"
-              ? "How fast the page opens on a phone. Out of 100."
-              : speedPending
-                ? "Checking phone speed"
-                : "Phone speed was not measured"}
-          </em>
-        </article>
-        {hasGoogleNumbers ? (
-          <>
-            <article>
-              <span>Google searches</span>
-              <strong>{formatNumber(snapshot?.organicKeywords ?? null)}</strong>
-              <em>Searches where this website appears</em>
-            </article>
-            <article>
-              <span>Monthly visits</span>
-              <strong>{formatNumber(snapshot?.estimatedTraffic ?? null)}</strong>
-              <em>Estimated visits from Google</em>
-            </article>
-            <article
-              className={
-                snapshot?.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0
-                  ? "is-alert"
-                  : undefined
-              }
-            >
-              <span>Top 3 on Google</span>
-              <strong>{formatNumber(snapshot?.top3 ?? null)}</strong>
-              <em>Searches where you are in the top 3</em>
-            </article>
-            <article>
-              <span>Other websites</span>
-              <strong>{formatNumber(snapshot?.referringDomains ?? null)}</strong>
-              <em>
-                {snapshot?.backlinks != null
-                  ? `${formatNumber(snapshot.backlinks)} links point here`
-                  : "Websites that link to you"}
-              </em>
-            </article>
-          </>
-        ) : null}
+          <span>out of 100</span>
+        </div>
+        <div className="ss-dash-result-hero-copy">
+          <p className="ss-dash-crumb">Free website report</p>
+          <h2>{host}</h2>
+          <p className="ss-dash-result-lead">
+            {resultSentence(
+              host,
+              pageScore,
+              errors + (pending ? 0 : visibilityProblems.length),
+              pending ? null : snapshot,
+            )}
+          </p>
+          <p className="ss-dash-muted">
+            Checked {new Date(scannedAt).toLocaleDateString()}. {searchCopy(snapshot, pending)}
+          </p>
+          <div className={`ss-dash-result-facts${showSpeed ? "" : " is-two"}`}>
+            <p>
+              <strong>{pending ? "…" : errors + visibilityProblems.length}</strong>
+              <span>Serious problems</span>
+            </p>
+            <p>
+              <strong>{warnings}</strong>
+              <span>Smaller problems</span>
+            </p>
+            {showSpeed ? (
+              <p>
+                <strong>
+                  {perf?.mode === "live" && perf.performanceScore != null
+                    ? perf.performanceScore
+                    : "…"}
+                </strong>
+                <span>{perf?.mode === "live" ? "Phone speed" : "Checking phone speed"}</span>
+              </p>
+            ) : null}
+          </div>
+          <a href="tel:+19174605550" className="ss-dash-result-cta">
+            Call (917) 460-5550
+          </a>
+        </div>
       </div>
+
+      {hasGoogleNumbers ? (
+        <div className="ss-dash-result-grid">
+          <article>
+            <span>Google searches</span>
+            <strong>{formatNumber(snapshot?.organicKeywords ?? null)}</strong>
+            <em>Searches where this website appears</em>
+          </article>
+          <article>
+            <span>Monthly visits</span>
+            <strong>{formatNumber(snapshot?.estimatedTraffic ?? null)}</strong>
+            <em>Estimated visits from Google</em>
+          </article>
+          <article
+            className={
+              snapshot?.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0
+                ? "is-alert"
+                : undefined
+            }
+          >
+            <span>Top 3 on Google</span>
+            <strong>{formatNumber(snapshot?.top3 ?? null)}</strong>
+            <em>Searches where you are in the top 3</em>
+          </article>
+          <article>
+            <span>Other websites</span>
+            <strong>{formatNumber(snapshot?.referringDomains ?? null)}</strong>
+            <em>
+              {snapshot?.backlinks != null
+                ? `${formatNumber(snapshot.backlinks)} links point here`
+                : "Websites that link to you"}
+            </em>
+          </article>
+        </div>
+      ) : null}
 
       {error ? <p className="ss-dash-error">{error}</p> : null}
-      {snapshot?.note && !hasGoogleNumbers ? (
-        <p className="ss-dash-muted">Google numbers are not available for this website yet. The page problems below are still the live result.</p>
-      ) : snapshot?.note ? (
+      {snapshot?.note && hasGoogleNumbers ? (
         <p className="ss-dash-muted">{snapshot.note}</p>
       ) : null}
 
-      <div className="ss-dash-result-split">
+      <div className={`ss-dash-result-split${showGoogleSearches ? "" : " is-single"}`}>
         <div className={needsFix ? "ss-dash-issue-alert" : undefined}>
-          <p className="ss-dash-crumb">
-            What is wrong
-            {needsFix ? (
-              <span className="ss-dash-issue-live">
-                <i aria-hidden="true" />
-                Live issues
-              </span>
-            ) : null}
-          </p>
+          <p className="ss-dash-crumb">What needs a fix</p>
           {pending ? (
             <p className="ss-dash-muted">Checking the Google problems for this website…</p>
           ) : null}
@@ -328,35 +326,33 @@ export function CustomerResultBoard({
           ) : pending ? null : (
             <p className="ss-dash-muted">This check found no problems to fix.</p>
           )}
-          {passed.length ? (
-            <div className="ss-dash-passed-block">
-              <p className="ss-dash-crumb">What already passed</p>
-              <ul className="ss-dash-passed">
-                {passed.map((issue) => (
-                  <li key={issue.id || issue.title}>{plainIssue(issue).title}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
           {needsFix ? (
             <div className="ss-dash-result-ask">
               <p>Ask ShelfSEO to fix this. You do not need to do it yourself.</p>
               <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
-                <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary ss-dash-fix-pulse">
+                <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">
                   Request the fix
                 </Link>
-                <a href="tel:+19174605550" className="ss-lock-btn">
-                  Call (917) 460-5550
-                </a>
               </div>
             </div>
           ) : null}
         </div>
+        {passed.length ? (
+          <div className="ss-dash-passed-block">
+            <p className="ss-dash-crumb">What already passed</p>
+            <ul className="ss-dash-passed">
+              {passed.map((issue) => (
+                <li key={issue.id || issue.title}>{plainIssue(issue).title}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {showGoogleSearches ? (
         <div>
           <p className="ss-dash-crumb">Where you show up on Google</p>
           {pending ? (
             <p className="ss-dash-muted">Checking the Google searches for this website…</p>
-          ) : snapshot?.keywords.length ? (
+          ) : (
             <div className="ss-dash-keyword-table">
               <table>
                 <thead>
@@ -367,7 +363,7 @@ export function CustomerResultBoard({
                   </tr>
                 </thead>
                 <tbody>
-                  {snapshot.keywords.map((row) => (
+                  {snapshot?.keywords.map((row) => (
                     <tr
                       key={row.keyword}
                       className={row.position != null && row.position > 10 ? "is-late" : undefined}
@@ -383,10 +379,6 @@ export function CustomerResultBoard({
                 </tbody>
               </table>
             </div>
-          ) : (
-            <p className="ss-dash-muted">
-              No Google search list is available for this website yet.
-            </p>
           )}
           {snapshot?.keywords.length ? (
             <p className="ss-dash-muted">
@@ -394,6 +386,7 @@ export function CustomerResultBoard({
             </p>
           ) : null}
         </div>
+        ) : null}
       </div>
 
       {nextSteps.length ? (
