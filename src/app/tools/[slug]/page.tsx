@@ -266,8 +266,8 @@ async function ToolPageBody({
         ) : customerSite ? (
           <span className="ml-3 text-sm text-[#4A5B73]">Site: {customerSite}</span>
         ) : (
-          <Link href="/tools/subscribe" className="ml-3 text-sm font-semibold text-[var(--ss-blue)]">
-            Subscribe to see results for your website
+          <Link href="/contact" className="ml-3 text-sm font-semibold text-[var(--ss-blue)]">
+            Contact ShelfSEO for the solution
           </Link>
         )}
       </p>

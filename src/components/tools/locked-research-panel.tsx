@@ -3,37 +3,30 @@ import Link from "next/link";
 export function LockedResearchPanel({
   toolName,
   site,
-  requested,
 }: {
   toolName: string;
   site?: string;
   requested?: boolean;
 }) {
   return (
-    <section className="ss-dash-panel ss-dash-lock" aria-label="Locked keyword results">
-      <p className="ss-dash-crumb">Locked</p>
-      <h2>{toolName} is locked</h2>
+    <section className="ss-dash-panel ss-dash-lock" aria-label="Website issues and contact">
+      <p className="ss-dash-crumb">Contact for the solution</p>
+      <h2>{toolName} is not part of the free scan</h2>
       <p className="ss-dash-muted">
-        The free scan shows website issues
-        {site ? ` for ${site}` : ""}, and you can scan one other site. Keyword
-        volume, ranking keywords, and keyword ideas stay locked until the paid
-        tools are on. After payment is confirmed, this page shows the live result.
+        The free scan shows the mistakes
+        {site ? ` on ${site}` : " on the website"}, and you can scan one other
+        site. ShelfSEO does not take payment online. Contact us for the solution.
       </p>
-      {requested ? (
-        <p className="ss-dash-ok">
-          Request received. Results stay locked until payment is confirmed.
-        </p>
-      ) : null}
       <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
-        <Link href="/tools/subscribe" className="ss-lock-btn ss-lock-btn-primary">
-          Pay to unlock
-        </Link>
-        <Link href="/contact?intent=tools-subscribe" className="ss-lock-btn">
+        <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">
           Contact ShelfSEO
         </Link>
         <a href="tel:+19174605550" className="ss-lock-btn">
           Call (917) 460-5550
         </a>
+        <Link href="/free-seo-checker" className="ss-lock-btn">
+          See the mistakes
+        </Link>
       </div>
     </section>
   );

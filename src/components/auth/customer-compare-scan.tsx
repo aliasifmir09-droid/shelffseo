@@ -52,8 +52,7 @@ export function CustomerCompareScan({
       <p className="ss-dash-muted">
         Your free report covers {report.hostname || report.website}. Enter a competitor or
         another public site and ShelfSEO scans that homepage too. Scores and page issues
-        stay free. Keyword volume, ranking keywords, and the keyword gap stay locked until
-        payment is confirmed.
+        stay free. Contact ShelfSEO for the solution. Payment is not taken online.
       </p>
       <form className="ss-dash-compare-form" onSubmit={(event) => void scanOtherSite(event)}>
         <input
@@ -96,8 +95,8 @@ export function CustomerCompareScan({
           </ul>
           {!toolsUnlocked ? (
             <p className="ss-dash-muted">
-              Want keyword volume and ranking keywords for these sites?{" "}
-              <Link href="/tools/subscribe">Pay to unlock more</Link>.
+              Want the solution for these mistakes?{" "}
+              <Link href="/contact">Contact ShelfSEO</Link> or call (917) 460-5550.
             </p>
           ) : null}
         </div>

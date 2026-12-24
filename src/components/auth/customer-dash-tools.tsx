@@ -50,9 +50,8 @@ export function CustomerDashTools({
               : toolCategories.find((item) => item.id === active)?.title}
           </h2>
           <p className="ss-dash-muted">
-            The free scan covers your website and one other site. Keyword,
-            ranking, and competitor keyword results stay locked until payment is
-            confirmed.
+            The free scan shows the mistakes on your website and one other site.
+            Contact ShelfSEO for the solution. Payment is not taken online.
             {site ? ` Working site: ${site}.` : " Add a website, then open any tool."}
           </p>
         </div>
@@ -93,7 +92,7 @@ export function CustomerDashTools({
                     ? "ShelfSEO exclusive"
                     : `Like ${tool.suiteEquivalent}`}</em>
                   <p>{tool.summary}</p>
-                  <span>{locked ? "Locked · pay to unlock" : "Open tool"}</span>
+                  <span>{locked ? "Contact for the solution" : "Open tool"}</span>
                 </Link>
                 );
               })}

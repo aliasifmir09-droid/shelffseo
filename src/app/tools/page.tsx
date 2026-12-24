@@ -10,7 +10,7 @@ const count = toolCount();
 export const metadata: Metadata = pageMetadata({
   path: "/tools",
   title: `${count} SEO tools`,
-  description: `Open every ShelfSEO tool. ${count} tools for keywords, rankings, audits, content, local SEO, and AI search. Keyword results stay locked until payment is confirmed.`,
+  description: `Open every ShelfSEO tool. ${count} tools for keywords, rankings, audits, content, local SEO, and AI search. The free scan shows website mistakes. Contact ShelfSEO for the solution.`,
 });
 
 export default function ToolsPage() {
@@ -23,8 +23,8 @@ export default function ToolsPage() {
             All {count} SEO tools
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ss-ink-soft)] sm:text-base">
-            Every tool is listed on this page. The free scan covers a website and one other site.
-            Keyword, ranking, and competitor keyword results stay locked until payment is confirmed.
+            Every tool is listed on this page. The free scan shows the mistakes on a website and one
+            other site. Contact ShelfSEO for the solution. Payment is not taken online.
           </p>
         </div>
       </section>

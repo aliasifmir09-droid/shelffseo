@@ -1,28 +1,47 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { ToolsSubscribeForm } from "@/components/tools/tools-subscribe-form";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/tools/subscribe",
-  title: "Subscribe to SEO tool results",
+  title: "Contact ShelfSEO for the solution",
   description:
-    "Keyword, ranking, and competitor results stay locked until payment is confirmed. After the paid tools are on, those pages show the live result for your website.",
+    "The free scan shows website mistakes. ShelfSEO does not take payment online. Contact ShelfSEO for the solution.",
 });
 
 export default function ToolsSubscribePage() {
   return (
     <MarketingShell>
       <section className="ss-container py-10">
-        <p className="ss-eyebrow">SEO tools</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Subscribe the tools to your website</h1>
+        <p className="ss-eyebrow">SEO report</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+          Contact us for the solution
+        </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ss-ink-soft)] sm:text-base">
-          The free scan covers your website and one other site. Keyword volume, ranking keywords, and
-          competitor keyword results stay locked until payment is confirmed. After the paid tools are
-          on, those pages show the live result and save it to your account.
+          The free scan shows the mistakes on your website and one other site.
+          ShelfSEO does not take payment online. Call or send the website and we
+          will tell you how to fix the issues.
         </p>
-        <div className="mt-6 max-w-xl">
-          <ToolsSubscribeForm />
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/contact"
+            className="inline-flex h-11 items-center rounded-md bg-[var(--ss-blue)] px-4 text-sm font-semibold text-white"
+          >
+            Contact ShelfSEO
+          </Link>
+          <a
+            href="tel:+19174605550"
+            className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+          >
+            Call (917) 460-5550
+          </a>
+          <Link
+            href="/free-seo-checker"
+            className="inline-flex h-11 items-center rounded-md border border-[var(--ss-border)] px-4 text-sm font-semibold"
+          >
+            See the mistakes
+          </Link>
         </div>
       </section>
     </MarketingShell>

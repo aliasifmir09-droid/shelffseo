@@ -50,10 +50,10 @@ export function ToolsDirectory({
         {visible.length} of {tools.length} tools
       </p>
       <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-        The free scan covers a website and one other site. Keyword, ranking, and competitor keyword
-        results stay locked until payment is confirmed.{" "}
-        <Link href="/tools/subscribe" className="font-semibold text-[var(--ss-blue)]">
-          Pay to unlock
+        The free scan shows the mistakes on a website and one other site. Contact ShelfSEO for the
+        solution. Payment is not taken online.{" "}
+        <Link href="/contact" className="font-semibold text-[var(--ss-blue)]">
+          Contact us
         </Link>
         .
       </p>
@@ -116,7 +116,7 @@ export function ToolsDirectory({
                                 : "rounded-md bg-[var(--ss-bg)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--ss-teal)]"
                             }
                           >
-                            {locked ? "Locked · pay to unlock" : "Open tool"}
+                            {locked ? "Contact for the solution" : "Open tool"}
                           </span>
                         </div>
                         <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">

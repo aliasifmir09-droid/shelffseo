@@ -141,8 +141,8 @@ export function CompareUnlockPanel({
             See how you stack up against a rival site
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-white/60">
-            The free scan can also read another website. Keyword volume and
-            ranking keywords stay locked until payment is confirmed.
+            The free scan shows the mistakes on your website and one other site.
+            Contact ShelfSEO for the solution. Payment is not taken online.
           </p>
 
           {rivalScore != null ? (

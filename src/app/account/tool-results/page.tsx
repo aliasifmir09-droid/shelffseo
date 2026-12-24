@@ -42,9 +42,10 @@ async function ToolResultsBody() {
           </p>
         ) : (
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
-            Keyword results stay locked until payment is confirmed.{" "}
-            <Link href="/tools/subscribe" className="font-semibold text-[var(--ss-blue)]">
-              Pay to unlock
+            The free scan shows the mistakes. Contact ShelfSEO for the solution. Payment is not taken
+            online.{" "}
+            <Link href="/contact" className="font-semibold text-[var(--ss-blue)]">
+              Contact us
             </Link>
           </p>
         )}

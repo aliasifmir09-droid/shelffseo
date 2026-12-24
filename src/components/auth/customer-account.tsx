@@ -220,7 +220,6 @@ export function CustomerAccount() {
   const [locked, setLocked] = useState(false);
   const [packageAccess, setPackageAccess] = useState(false);
   const [toolsUnlocked, setToolsUnlocked] = useState(false);
-  const [toolRequestPending, setToolRequestPending] = useState(false);
   const [lockedUntil, setLockedUntil] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [scanning, setScanning] = useState(false);
@@ -259,7 +258,6 @@ export function CustomerAccount() {
         lock?: { locked?: boolean; until?: string | null };
         packageAccess?: boolean;
         toolsUnlocked?: boolean;
-        toolSubscription?: { status?: string } | null;
         error?: string;
       };
       if (!res.ok) {
@@ -273,7 +271,6 @@ export function CustomerAccount() {
       setLocked(Boolean(data.lock?.locked));
       setPackageAccess(Boolean(data.packageAccess));
       setToolsUnlocked(Boolean(data.toolsUnlocked));
-      setToolRequestPending(data.toolSubscription?.status === "requested");
       setLockedUntil(data.lock?.until || null);
       setSelectedId((prev) => {
         if (prev && next.some((c) => c.id === prev)) return prev;
@@ -968,26 +965,22 @@ export function CustomerAccount() {
               ) : null}
 
               {nav === "overview" && sub === "summary" && selectedReport && !toolsUnlocked ? (
-                <section className="ss-dash-panel ss-dash-lock" aria-label="Locked keyword results">
-                  <p className="ss-dash-crumb">Locked</p>
-                  <h2>Keyword results are locked</h2>
+                <section className="ss-dash-panel ss-dash-lock" aria-label="Contact for the solution">
+                  <p className="ss-dash-crumb">Solution</p>
+                  <h2>Contact ShelfSEO for the solution</h2>
                   <p className="ss-dash-muted">
-                    The free scan covers {selectedReport.hostname || hostOf(selectedReport.website)} and
-                    one other website. Search volume, ranking keywords, and keyword ideas stay locked
-                    until payment is confirmed. After that, the keyword tools show the live result.
+                    The free scan shows the mistakes on{" "}
+                    {selectedReport.hostname || hostOf(selectedReport.website)} and one other website.
+                    ShelfSEO does not take payment online. Contact us and we will tell you how to fix
+                    the issues.
                   </p>
-                  {toolRequestPending ? (
-                    <p className="ss-dash-ok">
-                      Request received. Keyword results stay locked until payment is confirmed.
-                    </p>
-                  ) : null}
                   <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
-                    <Link href="/tools/subscribe" className="ss-lock-btn ss-lock-btn-primary">
-                      Pay to unlock keywords
-                    </Link>
-                    <Link href="/contact?intent=tools-subscribe" className="ss-lock-btn">
+                    <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">
                       Contact ShelfSEO
                     </Link>
+                    <a href="tel:+19174605550" className="ss-lock-btn">
+                      Call (917) 460-5550
+                    </a>
                   </div>
                 </section>
               ) : null}
@@ -1473,7 +1466,7 @@ function DigitalReport({
                 href={`/tools/${tool.slug}?site=${encodeURIComponent(report.hostname || hostOf(report.website))}`}
               >
                 {tool.slug === "keyword-overview" && !toolsUnlocked
-                  ? "Keyword Overview · Locked"
+                  ? "Contact for the solution"
                   : tool.name}
               </Link>
             ),

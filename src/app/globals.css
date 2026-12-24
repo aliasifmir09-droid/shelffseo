@@ -6740,6 +6740,22 @@
     color: #fff;
   }
 
+  .ss-dash-hero-links a.ss-lock-btn {
+    color: #0f172a;
+  }
+
+  .ss-dash-hero-links a.ss-lock-btn-primary {
+    color: #fff;
+  }
+
+  .ss-dash .ss-dash-hero-links a.ss-lock-btn {
+    color: #f8fafc;
+  }
+
+  .ss-dash .ss-dash-hero-links a.ss-lock-btn-primary {
+    color: #fff;
+  }
+
   .ss-dash-compare-form {
     display: flex;
     gap: 0.5rem;

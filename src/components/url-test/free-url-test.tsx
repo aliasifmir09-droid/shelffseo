@@ -531,7 +531,7 @@ export function FreeUrlTest() {
                 className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
               />
               <p className="mt-2 text-xs text-white/45">
-                After the free report, scan another website. Keyword results stay locked until payment.
+                After the free report, scan another website. Contact ShelfSEO for the solution.
               </p>
             </div>
           ) : null}

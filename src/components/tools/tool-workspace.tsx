@@ -56,7 +56,7 @@ export function ToolWorkspace({
             <p className={variant === "dash" ? "ss-dash-muted" : "mt-1 text-sm text-[#6B7C94]"}>
               {clientSite
                 ? `Live results for ${clientSite}. Same website as the saved report.`
-                : `Sample preview · subscribe to see results for your website`}
+                : `Sample preview. The free scan shows the mistakes on your website. Contact ShelfSEO for the solution.`}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

@@ -58,9 +58,9 @@ async function refuseLockedResearch(slug: string) {
   if (await customerResearchUnlocked(session?.email)) return null;
   return NextResponse.json(
     {
-      error: "Keyword results are locked until payment is confirmed.",
+      error: "The free scan shows the mistakes. Contact ShelfSEO for the solution.",
       code: "TOOLS_LOCKED",
-      subscribePath: "/tools/subscribe",
+      contactPath: "/contact",
     },
     { status: 402 },
   );
