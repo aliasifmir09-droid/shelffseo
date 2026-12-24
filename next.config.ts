@@ -68,11 +68,16 @@ const nextConfig: NextConfig = {
       { source: "/seo/ai-search-visibility", destination: "/ai-search-visibility", permanent: true },
       { source: "/seo/nyc-local-seo", destination: "/nyc-local-seo", permanent: true },
       { source: "/seo/national-seo", destination: "/national-seo", permanent: true },
+      { source: "/seo/shopify-seo", destination: "/shopify-seo", permanent: true },
+      { source: "/seo/wordpress-seo", destination: "/wordpress-seo", permanent: true },
+      { source: "/seo/google-business-profile", destination: "/google-business-profile", permanent: true },
       {
         source: "/websites/website-redesign",
         destination: "/website-redesign",
         permanent: true,
       },
+      { source: "/websites/shopify-websites", destination: "/shopify-website-design", permanent: true },
+      { source: "/websites/wordpress-websites", destination: "/wordpress-website", permanent: true },
       // Retired /company/[slug] knowledge pages. /company itself stays live.
       {
         source: "/company/:slug",

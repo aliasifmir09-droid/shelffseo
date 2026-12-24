@@ -45,14 +45,18 @@ export function canonicalSitemapPaths(): {
     "ai-search-visibility",
     "nyc-local-seo",
     "national-seo",
+    "shopify-seo",
+    "wordpress-seo",
+    "google-business-profile",
   ]);
   for (const service of seoServices) {
     if (seoHubSkip.has(service.slug)) continue;
     add(`/seo/${service.slug}`, 0.75);
   }
 
+  const websiteHubSkip = new Set(["website-redesign", "shopify-websites", "wordpress-websites"]);
   for (const service of websiteServices) {
-    if (service.slug === "website-redesign") continue;
+    if (websiteHubSkip.has(service.slug)) continue;
     add(`/websites/${service.slug}`, 0.7);
   }
 

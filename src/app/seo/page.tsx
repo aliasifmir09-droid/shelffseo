@@ -34,6 +34,19 @@ const geoPillars = [
   },
 ];
 
+const seoServiceHref: Record<string, string> = {
+  "enterprise-seo": "/enterprise-seo",
+  "ecommerce-seo": "/ecommerce-seo",
+  "saas-seo": "/saas-seo",
+  "b2b-seo": "/b2b-seo",
+  "ai-search-visibility": "/ai-search-visibility",
+  "nyc-local-seo": "/nyc-local-seo",
+  "national-seo": "/national-seo",
+  "shopify-seo": "/shopify-seo",
+  "wordpress-seo": "/wordpress-seo",
+  "google-business-profile": "/google-business-profile",
+};
+
 const primary = [
   {
     href: "/seo/seo-audit",
@@ -184,7 +197,7 @@ export default function Page() {
           {seoServices.map((item) => (
             <Link
               key={item.slug}
-              href={`/seo/${item.slug}`}
+              href={seoServiceHref[item.slug] ?? `/seo/${item.slug}`}
               className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3 text-sm hover:border-[var(--ss-blue)]"
             >
               <span className="font-medium text-[var(--ss-ink)]">{item.name}</span>
