@@ -5786,22 +5786,38 @@
   }
 
   .ss-dash-result-grid article.is-alert {
-    border-color: rgba(251, 113, 133, 0.85);
-    box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35), 0 0 22px rgba(244, 63, 94, 0.22);
+    border-color: #ff4d6d;
+    background:
+      linear-gradient(180deg, rgba(190, 24, 64, 0.55), rgba(136, 19, 55, 0.42)),
+      #4c0519;
+    box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.45), 0 0 28px rgba(255, 45, 85, 0.38);
     animation: ss-dash-issue-glow 1.8s ease-in-out infinite;
   }
 
+  .ss-dash-result-grid article.is-alert span,
+  .ss-dash-result-grid article.is-alert em {
+    color: #fecdd3;
+  }
+
   .ss-dash-result-grid article.is-alert strong {
-    color: #fb7185;
+    color: #fff1f2;
   }
 
   .ss-dash-result-grid article.is-watch {
-    border-color: rgba(251, 191, 36, 0.7);
-    box-shadow: 0 0 16px rgba(245, 158, 11, 0.16);
+    border-color: #f5b942;
+    background:
+      linear-gradient(180deg, rgba(180, 83, 9, 0.42), rgba(120, 53, 15, 0.32)),
+      #451a03;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+  }
+
+  .ss-dash-result-grid article.is-watch span,
+  .ss-dash-result-grid article.is-watch em {
+    color: #fde68a;
   }
 
   .ss-dash-result-grid article.is-watch strong {
-    color: #fbbf24;
+    color: #fff7d6;
   }
 
   .ss-dash-result-grid span,
@@ -5810,6 +5826,16 @@
     color: var(--dash-muted);
     font-style: normal;
     font-size: 0.75rem;
+  }
+
+  .ss-dash-result-grid article.is-alert span,
+  .ss-dash-result-grid article.is-alert em {
+    color: #fecdd3;
+  }
+
+  .ss-dash-result-grid article.is-watch span,
+  .ss-dash-result-grid article.is-watch em {
+    color: #fde68a;
   }
 
   .ss-dash-result-grid span {
@@ -5859,7 +5885,7 @@
   }
 
   .ss-dash-keyword-table tr.is-late td:nth-child(2) {
-    color: #fb7185;
+    color: #ff6b81;
     font-weight: 700;
   }
 
@@ -5867,12 +5893,40 @@
     position: relative;
     overflow: hidden;
     padding: 0.85rem;
-    border: 1px solid rgba(251, 113, 133, 0.7);
+    border: 1px solid #ff4d6d;
     border-radius: 14px;
     background:
-      linear-gradient(180deg, rgba(127, 29, 29, 0.28), rgba(2, 8, 23, 0.2)),
-      rgba(2, 8, 23, 0.35);
-    box-shadow: 0 0 24px rgba(244, 63, 94, 0.16);
+      linear-gradient(165deg, #9f1239 0%, #881337 42%, #6b1230 100%);
+    box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.35), 0 16px 36px rgba(159, 18, 57, 0.38);
+    color: #fff7f8;
+  }
+
+  .ss-dash-issue-alert .ss-dash-crumb,
+  .ss-dash-issue-alert .ss-dash-muted,
+  .ss-dash-issue-alert .ss-dash-issue-rows p,
+  .ss-dash-issue-alert .ss-dash-result-ask p {
+    color: #ffe4e6;
+  }
+
+  .ss-dash-issue-alert .ss-dash-issue-rows strong,
+  .ss-dash-issue-alert .ss-dash-result-ask {
+    color: #fff7f8;
+  }
+
+  .ss-dash-issue-alert .ss-dash-issue-rows li {
+    border-top-color: rgba(255, 228, 230, 0.22);
+  }
+
+  .ss-dash-issue-alert .ss-lock-btn {
+    border-color: rgba(255, 228, 230, 0.45);
+    color: #fff7f8;
+    background: rgba(76, 5, 25, 0.35);
+  }
+
+  .ss-dash-issue-alert .ss-lock-btn-primary {
+    border-color: #fff1f2;
+    background: #fff1f2;
+    color: #9f1239;
   }
 
   .ss-dash-issue-alert::before {
@@ -5880,8 +5934,8 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 3px;
-    background: #fb7185;
-    box-shadow: 0 0 16px rgba(251, 113, 133, 0.9);
+    background: #ffd0d8;
+    box-shadow: 0 0 16px rgba(255, 208, 216, 0.95);
     animation: ss-dash-issue-bar 1.6s ease-in-out infinite;
   }
 
@@ -5891,9 +5945,14 @@
     left: 0;
     right: 0;
     top: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #fb7185, #fff1f2, #fb7185, transparent);
-    box-shadow: 0 0 16px rgba(251, 113, 133, 0.95);
+    height: 18%;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(255, 241, 242, 0.16),
+      transparent
+    );
+    box-shadow: none;
     animation: ss-dash-issue-scan 2.2s linear infinite;
     pointer-events: none;
     z-index: 0;
@@ -5910,9 +5969,10 @@
     gap: 0.35rem;
     margin-left: 0.55rem;
     padding: 0.12rem 0.45rem;
-    border: 1px solid rgba(251, 113, 133, 0.7);
+    border: 1px solid rgba(255, 228, 230, 0.7);
     border-radius: 999px;
-    color: #fecdd3;
+    background: rgba(255, 241, 242, 0.12);
+    color: #fff1f2;
     font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -5923,8 +5983,8 @@
     width: 7px;
     height: 7px;
     border-radius: 99px;
-    background: #fb7185;
-    box-shadow: 0 0 10px rgba(251, 113, 133, 0.95);
+    background: #fff1f2;
+    box-shadow: 0 0 10px rgba(255, 241, 242, 0.95);
     animation: ss-dash-issue-dot 1.2s ease-out infinite;
   }
 
@@ -5941,12 +6001,14 @@
   }
 
   .ss-dash-issue-alert .ss-dash-sev.is-hot {
-    background: rgba(251, 113, 133, 0.16);
+    background: #fff1f2;
+    color: #9f1239;
     animation: ss-dash-issue-glow 1.8s ease-in-out infinite;
   }
 
   .ss-dash-issue-alert .ss-dash-sev.is-mid {
-    background: rgba(251, 191, 36, 0.14);
+    background: #fde68a;
+    color: #78350f;
   }
 
   .ss-dash-fix-pulse {
@@ -5965,10 +6027,10 @@
   @keyframes ss-dash-issue-glow {
     0%,
     100% {
-      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.35), 0 0 10px rgba(244, 63, 94, 0.18);
+      box-shadow: 0 0 0 1px rgba(255, 77, 109, 0.4), 0 0 12px rgba(255, 45, 85, 0.28);
     }
     50% {
-      box-shadow: 0 0 0 2px rgba(251, 113, 133, 0.95), 0 0 34px rgba(244, 63, 94, 0.55);
+      box-shadow: 0 0 0 2px rgba(255, 143, 163, 0.95), 0 0 36px rgba(255, 45, 85, 0.62);
     }
   }
 
@@ -5984,10 +6046,10 @@
 
   @keyframes ss-dash-issue-scan {
     0% {
-      top: -2%;
+      top: -18%;
     }
     100% {
-      top: 102%;
+      top: 100%;
     }
   }
 
@@ -7078,6 +7140,18 @@
 
   .ss-dash .ss-dash-hero-links a.ss-lock-btn-primary {
     color: #fff;
+  }
+
+  .ss-dash .ss-dash-issue-alert .ss-dash-hero-links a.ss-lock-btn {
+    border-color: rgba(255, 241, 242, 0.7);
+    background: rgba(255, 241, 242, 0.14);
+    color: #fff7f8;
+  }
+
+  .ss-dash .ss-dash-issue-alert .ss-dash-hero-links a.ss-lock-btn-primary {
+    border-color: #fff1f2;
+    background: #fff1f2;
+    color: #9f1239;
   }
 
   .ss-dash-compare-form {
