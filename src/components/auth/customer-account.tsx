@@ -33,6 +33,7 @@ import {
   recommendedToolsForIssues,
 } from "@/components/auth/customer-dash-tools";
 import {
+  byFixPriority,
   googleProblemIssues,
   issueBucket,
   plainIssue,
@@ -539,7 +540,7 @@ export function CustomerAccount() {
           ? allIssues.filter((i) => issueStatus(i) === "open")
           : [];
       }
-      return allIssues.filter((i) => issueStatus(i) === "open");
+      return byFixPriority(allIssues.filter((i) => issueStatus(i) === "open"));
     }
     if (nav === "seo" && sub === "content") {
       return allIssues.filter((i) =>
@@ -1021,7 +1022,7 @@ export function CustomerAccount() {
 
               {nav === "overview" && sub === "summary" && selectedReport ? (
                 <CustomerCompareScan
-                  key={`compare-${selectedReport.id}`}
+                  key={`compare-${selectedReport.id}-${selectedReport.details.pageCheckVersion || 0}-${selectedReport.details.compareScan?.scannedAt || "none"}`}
                   report={selectedReport}
                   toolsUnlocked={toolsUnlocked}
                   onScanned={(compareScan: CompareScanResult) => {

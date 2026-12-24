@@ -67,10 +67,28 @@ export function plainIssue(issue: Pick<OpsIssue, "id" | "title" | "detail">) {
       detail: "One clear main heading makes the page easier for visitors and Google to understand.",
     };
   }
+  if (issue.id === "canonical-mismatch" || title.includes("different homepage address")) {
+    return {
+      title: "Google is pointed at a different homepage address",
+      detail: issue.detail || "The main address on the page does not match the page that opened.",
+    };
+  }
   if (issue.id === "no-canonical" || title.includes("canonical")) {
     return {
       title: "The page does not say which address is the main one",
       detail: "A canonical address tells Google which copy of the page to show.",
+    };
+  }
+  if (issue.id === "missing-alt" || title.includes("pictures have no description")) {
+    return {
+      title: "Some pictures have no description",
+      detail: issue.detail || "Screen readers and Google use a short description for each picture.",
+    };
+  }
+  if (issue.id === "duplicate-home" || title.includes("second address")) {
+    return {
+      title: "The homepage also opens at a second address",
+      detail: issue.detail || "Google can find the same homepage at more than one address.",
     };
   }
   if (issue.id === "noindex" || title.includes("noindex")) {
@@ -96,6 +114,29 @@ export function plainIssue(issue: Pick<OpsIssue, "id" | "title" | "detail">) {
 
 export function openPageIssues<T extends { severity: string }>(issues: T[]) {
   return issues.filter((issue) => issueBucket(issue.severity) !== "pass");
+}
+
+const PRIORITY: Record<string, number> = {
+  critical: 0,
+  high: 1,
+  medium: 2,
+  low: 3,
+  pass: 4,
+};
+
+export function byFixPriority<T extends { severity: string }>(issues: T[]) {
+  return [...issues].sort(
+    (left, right) =>
+      (PRIORITY[left.severity.toLowerCase()] ?? 3) - (PRIORITY[right.severity.toLowerCase()] ?? 3),
+  );
+}
+
+export function passedChecks<T extends { id?: string; severity: string }>(issues: T[]) {
+  const specific = issues.filter(
+    (issue) => issueBucket(issue.severity) === "pass" && issue.id !== "live-ok",
+  );
+  if (specific.length) return specific;
+  return issues.filter((issue) => issue.id === "live-ok");
 }
 
 function issueKey(issue: { id?: string; title: string }) {

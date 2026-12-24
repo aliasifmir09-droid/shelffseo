@@ -8,6 +8,9 @@ import {
 } from "@/lib/url-test/page-signals";
 import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
 
+/** Bump when the homepage check adds a signal saved reports must pick up. */
+export const PAGE_CHECK_VERSION = 2;
+
 function decodeEntities(value: string): string {
   return value
     .replace(/&nbsp;/gi, " ")
@@ -52,6 +55,59 @@ function headings(html: string, tag: "h1" | "h2"): string[] {
     if (out.length >= 12) break;
   }
   return out;
+}
+
+function pageAddress(raw: string): string | null {
+  try {
+    const url = new URL(raw);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    return `${url.protocol}//${url.hostname.toLowerCase()}${path}`;
+  } catch {
+    return null;
+  }
+}
+
+function picturesWithoutDescription(html: string): { total: number; missing: number } {
+  const tags = html.match(/<img\b[^>]*>/gi) || [];
+  let missing = 0;
+  for (const tag of tags) {
+    const alt = tag.match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const value = alt ? (alt[1] ?? alt[2] ?? alt[3] ?? "") : null;
+    if (value == null || !value.trim()) missing += 1;
+  }
+  return { total: tags.length, missing };
+}
+
+function isHomepagePath(raw: string): boolean {
+  try {
+    const path = new URL(raw).pathname.replace(/\/+$/, "") || "/";
+    return path === "/";
+  } catch {
+    return false;
+  }
+}
+
+async function homepageAlsoOpensAtIndex(finalUrl: string, title: string | null): Promise<boolean | null> {
+  if (!isHomepagePath(finalUrl)) return null;
+  try {
+    const target = new URL("/index.html", finalUrl).toString();
+    const extra = await safeSameHostFetch({
+      pageUrl: finalUrl,
+      targetUrl: target,
+      method: "GET",
+      maxBytes: 80_000,
+    });
+    if (extra.status !== 200 || !extra.bodyText) return false;
+    const extraFinal = extra.finalUrl || target;
+    if (isHomepagePath(extraFinal)) return false;
+    const extraTitle =
+      firstMatch(extra.bodyText, /<title[^>]*>([\s\S]*?)<\/title>/i) ||
+      metaContent(extra.bodyText, "og:title");
+    if (title && extraTitle && extraTitle === title) return true;
+    return /\/index\.html$/i.test(new URL(extraFinal).pathname);
+  } catch {
+    return null;
+  }
 }
 
 function scoreFromIssues(issues: UrlTestIssue[]): number {
@@ -130,8 +186,12 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
   const content = parseContentMetrics(html);
   const hasJsonLd = /<script[^>]+type=["']application\/ld\+json["'][^>]*>/i.test(html);
   const hasMicrodata = /\sitemscope(\s|>)/i.test(html);
+  const checkedUrl = page.finalUrl || url;
+  const pictures = picturesWithoutDescription(html);
+  const duplicateHome = await homepageAlsoOpensAtIndex(checkedUrl, title);
 
   const issues: UrlTestIssue[] = [];
+  const passed: UrlTestIssue[] = [];
 
   if (page.status >= 400) {
     issues.push({
@@ -139,6 +199,13 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       severity: "critical",
       title: "Page returned an error status",
       detail: `Live response status is ${page.status}.`,
+    });
+  } else {
+    passed.push({
+      id: "http-ok",
+      severity: "pass",
+      title: "The page opened normally",
+      detail: "Visitors and Google can load this page.",
     });
   }
   if (!title) {
@@ -155,6 +222,13 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       title: "Title length is outside 30–65 characters",
       detail: `Live title is ${title.length} characters: “${title}”.`,
     });
+  } else {
+    passed.push({
+      id: "title-ok",
+      severity: "pass",
+      title: "The page has a title that fits",
+      detail: "Google can use this title as the headline in search results.",
+    });
   }
   if (!description) {
     issues.push({
@@ -169,6 +243,13 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       severity: "medium",
       title: "Meta description length is outside 70–165 characters",
       detail: `Live description is ${description.length} characters.`,
+    });
+  } else {
+    passed.push({
+      id: "description-ok",
+      severity: "pass",
+      title: "The short description fits",
+      detail: "Google can show this description under the page title.",
     });
   }
   if (h1.length === 0) {
@@ -185,6 +266,13 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       title: "More than one H1",
       detail: `The page has ${h1.length} H1 headings. The first is “${h1[0]}”.`,
     });
+  } else {
+    passed.push({
+      id: "h1-ok",
+      severity: "pass",
+      title: "The page has one main heading",
+      detail: "The main heading tells visitors and Google what the page is about.",
+    });
   }
   if (indexability.noindex) {
     issues.push({
@@ -192,6 +280,13 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       severity: "critical",
       title: "Page is marked noindex",
       detail: `Robots meta is “${indexability.robotsMeta}”.`,
+    });
+  } else {
+    passed.push({
+      id: "index-ok",
+      severity: "pass",
+      title: "Google is allowed to show this page",
+      detail: "The page does not ask Google to leave it out of search results.",
     });
   }
   if (!indexability.canonical) {
@@ -201,6 +296,24 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       title: "No canonical URL",
       detail: "The fetched HTML has no canonical link.",
     });
+  } else {
+    const checkedAddress = pageAddress(checkedUrl);
+    const canonicalAddress = pageAddress(indexability.canonical);
+    if (checkedAddress && canonicalAddress && checkedAddress !== canonicalAddress) {
+      issues.push({
+        id: "canonical-mismatch",
+        severity: "high",
+        title: "Google is pointed at a different homepage address",
+        detail: `This page is ${checkedAddress}, but the main address on the page is ${canonicalAddress}.`,
+      });
+    } else {
+      passed.push({
+        id: "canonical-ok",
+        severity: "pass",
+        title: "The page names its main address",
+        detail: "The canonical address matches the page that opened.",
+      });
+    }
   }
   if (!hasJsonLd && !hasMicrodata) {
     issues.push({
@@ -208,6 +321,13 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       severity: "high",
       title: "No structured data detected",
       detail: "The fetched HTML has no JSON-LD or microdata.",
+    });
+  } else {
+    passed.push({
+      id: "schema-ok",
+      severity: "pass",
+      title: "Google can read the business details",
+      detail: "The page includes the hidden business details Google uses for richer results.",
     });
   }
   if (content.thinContent) {
@@ -217,8 +337,46 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       title: "Thin visible copy",
       detail: `The page has about ${content.wordCount} visible words.`,
     });
+  } else {
+    passed.push({
+      id: "content-ok",
+      severity: "pass",
+      title: "The page has enough text",
+      detail: "Visitors and Google have enough words to understand the page.",
+    });
+  }
+  if (pictures.total > 0 && pictures.missing > 0) {
+    issues.push({
+      id: "missing-alt",
+      severity: "medium",
+      title: "Some pictures have no description",
+      detail: `${pictures.missing} of ${pictures.total} pictures have no description. Screen readers and Google use that description.`,
+    });
+  } else if (pictures.total > 0) {
+    passed.push({
+      id: "images-ok",
+      severity: "pass",
+      title: "Pictures have descriptions",
+      detail: "Each picture on this page has a description.",
+    });
+  }
+  if (duplicateHome === true) {
+    issues.push({
+      id: "duplicate-home",
+      severity: "medium",
+      title: "The homepage also opens at a second address",
+      detail: `${new URL("/index.html", checkedUrl).toString()} also opens and shows the homepage.`,
+    });
+  } else if (duplicateHome === false) {
+    passed.push({
+      id: "home-address-ok",
+      severity: "pass",
+      title: "The homepage opens at one address",
+      detail: "The second homepage address does not open as its own page.",
+    });
   }
 
+  issues.push(...passed);
   if (!issues.length) {
     issues.push({
       id: "live-ok",
@@ -234,11 +392,11 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     source: "live-crawl",
     score: scoreFromIssues(issues),
     mode: "live",
-    summary: `Live on-page crawl of ${parsed.hostname}. Title, headings, canonical, indexability, and schema were read from the page response.`,
+    summary: `Live on-page crawl of ${parsed.hostname}. Title, headings, canonical, pictures, indexability, and schema were read from the page response.`,
     issues,
     nextSteps: [
-      "Fix critical and high issues first: status, indexability, title, H1, and schema.",
-      "Ask ShelfSEO to implement the fixes if you want them done for you.",
+      "Fix the serious page problems first, then the smaller ones.",
+      "Ask ShelfSEO to make the fixes if you want them done for you.",
       "Log in to reopen this report. Each email gets one free report for one website.",
     ],
     estimatedCostCents: 0,

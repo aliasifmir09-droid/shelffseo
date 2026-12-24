@@ -12,6 +12,8 @@ export type CustomerCompareScan = {
   openIssues: number;
   issues: { id?: string; title: string; severity: string; detail: string }[];
   scannedAt: string;
+  phoneSpeed?: number | null;
+  pageCheckVersion?: number;
 };
 
 export type CustomerDomainSnapshot = {
@@ -41,6 +43,8 @@ export type CustomerReportDetails = {
   compareScan?: CustomerCompareScan;
   domainSnapshot?: CustomerDomainSnapshot;
   pageCheckedAt?: string;
+  pageScore?: number | null;
+  pageCheckVersion?: number;
 };
 
 export type CustomerReport = {

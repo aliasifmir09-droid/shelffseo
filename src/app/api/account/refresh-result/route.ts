@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
-import { getCustomerReport, updateCustomerReportFix } from "@/lib/auth/reports";
+import {
+  getCustomerReport,
+  updateCustomerReportFix,
+  type CustomerCompareScan,
+} from "@/lib/auth/reports";
+import type { OpsIssue } from "@/lib/ops/types";
 import { safeSameHostFetch } from "@/lib/server/safe-origin-fetch";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { refuseCrossSiteWrite } from "@/lib/server/http-guard";
+import { analyzeUrlLive, PAGE_CHECK_VERSION } from "@/lib/url-test/live-onpage";
 import { pageHasStructuredData, resolveScanUrl } from "@/lib/url-test/resolve-scan-url";
 import { fetchPagespeedEvidence } from "@/lib/url-test/pagespeed";
 
@@ -15,6 +21,36 @@ function schemaIssue(issue: { id?: string; title?: string }) {
     title.includes("json-ld") ||
     title.includes("business details")
   );
+}
+
+function mergePageIssues(
+  previous: OpsIssue[],
+  next: { id: string; severity: string; title: string; detail: string }[],
+): OpsIssue[] {
+  const earlier = new Map(previous.map((issue) => [issue.id, issue]));
+  const mapped = next.map((issue) => {
+    const old = earlier.get(issue.id);
+    return {
+      id: issue.id,
+      severity: issue.severity,
+      title: issue.title,
+      detail: issue.detail,
+      status: old?.status || (issue.severity === "pass" ? "verified" : "open"),
+    } satisfies OpsIssue;
+  });
+  const ids = new Set(mapped.map((issue) => issue.id));
+  const speedIssues = previous.filter(
+    (issue) => issue.id.startsWith("cwv-") && !ids.has(issue.id),
+  );
+  return [...mapped, ...speedIssues];
+}
+
+async function measuredPhoneSpeed(url: string): Promise<number | null> {
+  const performance = await fetchPagespeedEvidence(url).catch(() => null);
+  if (performance?.mode === "live" && typeof performance.performanceScore === "number") {
+    return performance.performanceScore;
+  }
+  return null;
 }
 
 export async function POST(request: Request) {
@@ -45,9 +81,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const needsSchemaCheck = report.issues.some(schemaIssue);
+  const staleNextSteps = (report.details.nextSteps || []).some((step) =>
+    /indexability|implement the fixes/i.test(step),
+  );
+  const needsPageCheck =
+    report.details.pageCheckVersion !== PAGE_CHECK_VERSION || staleNextSteps;
+  const needsCompareCheck =
+    Boolean(report.details.compareScan) &&
+    report.details.compareScan?.pageCheckVersion !== PAGE_CHECK_VERSION;
+  const needsSchemaCheck = !needsPageCheck && report.issues.some(schemaIssue);
   const needsSpeed = report.details.performance?.mode !== "live";
-  if (!needsSchemaCheck && !needsSpeed) {
+  if (!needsPageCheck && !needsCompareCheck && !needsSchemaCheck && !needsSpeed) {
     return NextResponse.json({ ok: true, report, changed: false });
   }
 
@@ -65,7 +109,29 @@ export async function POST(request: Request) {
 
   let issues = report.issues;
   let pageCheckedAt = report.details.pageCheckedAt;
-  if (needsSchemaCheck) {
+  let pageScore = report.details.pageScore;
+  let pageCheckVersion = report.details.pageCheckVersion;
+  let score = report.score;
+  let summary = report.summary;
+  let nextSteps = report.details.nextSteps;
+  let compareScan = report.details.compareScan;
+
+  if (needsPageCheck) {
+    try {
+      const live = await analyzeUrlLive(scanUrl);
+      if (!live.issues.some((issue) => issue.id === "crawl-failed")) {
+        issues = mergePageIssues(report.issues, live.issues);
+        pageScore = live.score;
+        pageCheckVersion = PAGE_CHECK_VERSION;
+        pageCheckedAt = new Date().toISOString();
+        score = live.score;
+        summary = live.summary || summary;
+        nextSteps = live.nextSteps;
+      }
+    } catch {
+      // Keep the saved finding if the live page cannot be read.
+    }
+  } else if (needsSchemaCheck) {
     try {
       const page = await safeSameHostFetch({
         pageUrl: scanUrl,
@@ -98,11 +164,47 @@ export async function POST(request: Request) {
     performance = await fetchPagespeedEvidence(scanUrl).catch(() => performance);
   }
 
+  if (needsCompareCheck && compareScan) {
+    try {
+      const live = await analyzeUrlLive(compareScan.website);
+      if (!live.issues.some((issue) => issue.id === "crawl-failed")) {
+        const openIssues = live.issues.filter((issue) => issue.severity !== "pass");
+        const phoneSpeed =
+          (await measuredPhoneSpeed(compareScan.website)) ?? compareScan.phoneSpeed ?? null;
+        const nextCompare: CustomerCompareScan = {
+          website: live.url || compareScan.website,
+          hostname: live.hostname || compareScan.hostname,
+          score: live.score,
+          summary: live.summary,
+          openIssues: openIssues.length,
+          issues: live.issues.map((issue) => ({
+            id: issue.id,
+            title: issue.title,
+            severity: issue.severity,
+            detail: issue.detail,
+          })),
+          scannedAt: new Date().toISOString(),
+          phoneSpeed,
+          pageCheckVersion: PAGE_CHECK_VERSION,
+        };
+        compareScan = nextCompare;
+      }
+    } catch {
+      // Keep the saved comparison if the other homepage cannot be read.
+    }
+  }
+
   const updated = await updateCustomerReportFix(report.id, {
+    score,
+    summary,
     issues,
     details: {
       performance,
       pageCheckedAt,
+      pageScore,
+      pageCheckVersion,
+      nextSteps,
+      ...(compareScan ? { compareScan } : {}),
     },
   });
 

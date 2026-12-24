@@ -11,7 +11,7 @@ import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { sendInboxNotice } from "@/lib/server/resend-mail";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { analyzeUrl } from "@/lib/url-test/analyze";
-import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
+import { analyzeUrlLive, PAGE_CHECK_VERSION } from "@/lib/url-test/live-onpage";
 import {
   fetchPagespeedEvidence,
   unavailablePerformanceEvidence,
@@ -110,6 +110,9 @@ export async function POST(request: Request) {
       performance?: Awaited<ReturnType<typeof fetchPagespeedEvidence>>;
       nextSteps?: string[];
       scannedAt?: string;
+      pageScore?: number | null;
+      pageCheckVersion?: number;
+      pageCheckedAt?: string;
     } = {};
 
     if (body.rescan || (!issues.length && score == null)) {
@@ -152,14 +155,7 @@ export async function POST(request: Request) {
           : [];
       issues = [...mappedIssues, ...extra];
 
-      const scores = [
-        result.score,
-        performance.mode === "live" ? performance.performanceScore : null,
-      ].filter((n): n is number => typeof n === "number");
-      score =
-        scores.length > 0
-          ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-          : result.score;
+      score = result.score;
       mode = result.mode || result.source || "scan";
       summary =
         result.summary ||
@@ -169,6 +165,9 @@ export async function POST(request: Request) {
         performance,
         nextSteps: result.nextSteps,
         scannedAt: new Date().toISOString(),
+        pageScore: result.score,
+        pageCheckVersion: PAGE_CHECK_VERSION,
+        pageCheckedAt: new Date().toISOString(),
       };
       await lockFreeCheck({
         email,

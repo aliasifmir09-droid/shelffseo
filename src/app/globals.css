@@ -7201,6 +7201,21 @@
     margin-top: 1rem;
   }
 
+  .ss-dash-passed-block {
+    margin-top: 0.9rem;
+  }
+
+  .ss-dash-passed {
+    margin: 0.35rem 0 0;
+    padding-left: 1.15rem;
+    color: var(--dash-ink);
+    line-height: 1.45;
+  }
+
+  .ss-dash-passed li + li {
+    margin-top: 0.2rem;
+  }
+
   .ss-dash-compare-lead {
     margin: 0;
     color: var(--dash-ink);

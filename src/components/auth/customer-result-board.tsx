@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  byFixPriority,
   compareHeadline,
   formatResultNumber as formatNumber,
   googleProblems,
   issueBucket,
   openPageIssues,
+  passedChecks,
   plainIssue,
 } from "@/lib/account/result-problems";
 import type { CustomerDomainSnapshot, CustomerReport } from "@/lib/auth/reports";
@@ -142,14 +144,28 @@ export function CustomerResultBoard({
 
   const errors = current.issues.filter((issue) => issueBucket(issue.severity) === "error").length;
   const warnings = current.issues.filter((issue) => issueBucket(issue.severity) === "warning").length;
-  const mistakes = current.issues.filter((issue) => issueBucket(issue.severity) !== "pass");
+  const mistakes = byFixPriority(
+    current.issues.filter((issue) => issueBucket(issue.severity) !== "pass"),
+  );
   const visibilityProblems = pending ? [] : googleProblems(snapshot);
   const needsFix = mistakes.length > 0 || visibilityProblems.length > 0;
   const perf = current.details.performance;
   const host = current.hostname || current.website;
   const compare = current.details.compareScan;
+  const pageScore = current.details.pageScore ?? current.score;
+  const passed = passedChecks(current.issues);
   const scannedAt = current.details.scannedAt || current.createdAt;
-  const nextSteps = (current.details.nextSteps || []).filter((step) => {
+  const savedSteps = current.details.nextSteps || [];
+  const staleSteps = savedSteps.some((step) =>
+    /indexability|implement the fixes/i.test(step),
+  );
+  const nextSteps = (staleSteps
+    ? [
+        "Fix the serious page problems first, then the smaller ones.",
+        "Ask ShelfSEO to make the fixes if you want them done for you.",
+      ]
+    : savedSteps
+  ).filter((step) => {
     const text = step.toLowerCase();
     if (text.includes("log in")) return false;
     if (text.includes("compile shelfseo") || text.includes("approve patches")) return false;
@@ -180,13 +196,13 @@ export function CustomerResultBoard({
       </div>
 
       <p className="ss-dash-result-lead">
-        {resultSentence(host, current.score, errors, pending ? null : snapshot)}
+        {resultSentence(host, pageScore, errors, pending ? null : snapshot)}
       </p>
 
       <div className="ss-dash-result-grid">
         <article>
           <span>Page setup</span>
-          <strong>{current.score == null ? "—" : current.score}</strong>
+          <strong>{pageScore == null ? "—" : pageScore}</strong>
           <em>Out of 100. This is the page check, not Google rank.</em>
         </article>
         <article className={!pending && errors + visibilityProblems.length > 0 ? "is-alert" : undefined}>
@@ -254,16 +270,21 @@ export function CustomerResultBoard({
       {compare ? (
         <div className="ss-dash-compare-board">
           <p className="ss-dash-compare-lead">
-            {compareHeadline(host, current.score, compare.hostname, compare.score)}
+            {compareHeadline(host, pageScore, compare.hostname, compare.score)}
           </p>
           <div className="ss-dash-result-compare">
             <div>
               <p className="ss-dash-crumb">Your website</p>
               <strong>{host}</strong>
-              <p>{current.score == null ? "—" : current.score} out of 100</p>
+              <p>{pageScore == null ? "—" : pageScore} out of 100</p>
               <p className="ss-dash-muted">
                 {openPageIssues(current.issues).length} page problem
                 {openPageIssues(current.issues).length === 1 ? "" : "s"}
+              </p>
+              <p className="ss-dash-muted">
+                {perf?.mode === "live" && perf.performanceScore != null
+                  ? `Phone speed ${perf.performanceScore} out of 100`
+                  : "Phone speed was not measured"}
               </p>
             </div>
             <div>
@@ -272,6 +293,11 @@ export function CustomerResultBoard({
               <p>{compare.score} out of 100</p>
               <p className="ss-dash-muted">
                 {compare.openIssues} page problem{compare.openIssues === 1 ? "" : "s"}
+              </p>
+              <p className="ss-dash-muted">
+                {typeof compare.phoneSpeed === "number"
+                  ? `Phone speed ${compare.phoneSpeed} out of 100`
+                  : "Phone speed was not measured"}
               </p>
             </div>
           </div>
@@ -327,6 +353,16 @@ export function CustomerResultBoard({
           ) : pending ? null : (
             <p className="ss-dash-muted">This check found no problems to fix.</p>
           )}
+          {passed.length ? (
+            <div className="ss-dash-passed-block">
+              <p className="ss-dash-crumb">What already passed</p>
+              <ul className="ss-dash-passed">
+                {passed.map((issue) => (
+                  <li key={issue.id || issue.title}>{plainIssue(issue).title}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {needsFix ? (
             <div className="ss-dash-result-ask">
               <p>Ask ShelfSEO to fix this. You do not need to do it yourself.</p>

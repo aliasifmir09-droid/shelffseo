@@ -9,7 +9,8 @@ import {
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { normalizeWebsite } from "@/lib/tools/subscription";
-import { analyzeUrlLive } from "@/lib/url-test/live-onpage";
+import { analyzeUrlLive, PAGE_CHECK_VERSION } from "@/lib/url-test/live-onpage";
+import { fetchPagespeedEvidence } from "@/lib/url-test/pagespeed";
 
 function hostKey(raw: string) {
   try {
@@ -92,19 +93,26 @@ export async function POST(request: Request) {
   }
 
   const openIssues = live.issues.filter((issue) => issue.severity !== "pass");
+  const performance = await fetchPagespeedEvidence(live.url || website).catch(() => null);
+  const phoneSpeed =
+    performance?.mode === "live" && typeof performance.performanceScore === "number"
+      ? performance.performanceScore
+      : null;
   const compareScan: CustomerCompareScan = {
     website: live.url || website,
     hostname: live.hostname || hostKey(website),
     score: live.score,
     summary: live.summary,
     openIssues: openIssues.length,
-    issues: openIssues.map((issue) => ({
+    issues: live.issues.map((issue) => ({
       id: issue.id,
       title: issue.title,
       severity: issue.severity,
       detail: issue.detail,
     })),
     scannedAt: new Date().toISOString(),
+    phoneSpeed,
+    pageCheckVersion: PAGE_CHECK_VERSION,
   };
 
   await updateCustomerReportFix(report.id, {
@@ -114,7 +122,7 @@ export async function POST(request: Request) {
   return NextResponse.json({
     ok: true,
     reportId: report.id,
-    yourScore: report.score,
+    yourScore: report.details.pageScore ?? report.score,
     yourHost: report.hostname || hostKey(report.website),
     compareScan,
   });

@@ -70,8 +70,13 @@ export function CustomerCompareScan({
       {result ? (
         <CustomerCompareResult
           yourHost={report.hostname || report.website}
-          yourScore={report.score}
+          yourScore={report.details.pageScore ?? report.score}
           yourIssues={report.issues}
+          yourPhoneSpeed={
+            report.details.performance?.mode === "live"
+              ? report.details.performance.performanceScore
+              : null
+          }
           compare={result}
           showContact={false}
         />
