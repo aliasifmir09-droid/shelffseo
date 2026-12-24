@@ -47,11 +47,20 @@ export function OpsCustomerReports() {
   const [busy, setBusy] = useState(false);
   const detailRef = useRef<HTMLDivElement>(null);
   const scrollDetail = useRef(false);
+  const reportsRef = useRef<CustomerReport[]>([]);
+  const selectedIdRef = useRef<string | null>(null);
+  const saveQueue = useRef(Promise.resolve());
 
   const selected = reports.find((report) => report.id === selectedId) || null;
 
+  function remember(next: CustomerReport[]) {
+    reportsRef.current = next;
+    setReports(next);
+  }
+
   function openReport(id: string) {
     scrollDetail.current = true;
+    selectedIdRef.current = id;
     setSelectedId(id);
     setNotice(null);
   }
@@ -71,10 +80,14 @@ export function OpsCustomerReports() {
     }
     const data = (await res.json()) as { reports?: CustomerReport[] };
     const next = data.reports || [];
-    setReports(next);
+    remember(next);
     setSelectedId((prev) => {
-      if (prev && next.some((report) => report.id === prev)) return prev;
-      return next[0]?.id ?? null;
+      const chosen =
+        prev && next.some((report) => report.id === prev)
+          ? prev
+          : (next[0]?.id ?? null);
+      selectedIdRef.current = chosen;
+      return chosen;
     });
     setError(null);
   }
@@ -89,8 +102,10 @@ export function OpsCustomerReports() {
       .then((data) => {
         if (cancelled) return;
         const next = data.reports || [];
-        setReports(next);
-        setSelectedId(next[0]?.id ?? null);
+        remember(next);
+        const chosen = next[0]?.id ?? null;
+        selectedIdRef.current = chosen;
+        setSelectedId(chosen);
         setError(null);
       })
       .catch(() => {
@@ -101,38 +116,69 @@ export function OpsCustomerReports() {
     };
   }, []);
 
-  async function save(patch: {
+  function replaceReport(report: CustomerReport) {
+    remember(
+      reportsRef.current.map((row) => (row.id === report.id ? report : row)),
+    );
+  }
+
+  function save(patch: {
     issues?: OpsIssue[];
     fixNotes?: string;
     fixStatus?: CustomerReport["details"]["fixStatus"];
   }) {
-    if (!selected) return;
-    setBusy(true);
-    const res = await fetch(`/api/ops/reports/${selected.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patch),
+    const id = selectedIdRef.current;
+    if (!id) return Promise.resolve();
+    const run = async () => {
+      setBusy(true);
+      const res = await fetch(`/api/ops/reports/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      setBusy(false);
+      if (!res.ok) {
+        setError("Could not save the fix.");
+        setNotice(null);
+        return;
+      }
+      const data = (await res.json()) as { report?: CustomerReport };
+      if (data.report) replaceReport(data.report);
+      setError(null);
+      setNotice("Fix saved. The customer report shows this status after they log in.");
+    };
+    saveQueue.current = saveQueue.current.then(run, run);
+    return saveQueue.current;
+  }
+
+  function markIssue(issueId: string, status: OpsIssue["status"]) {
+    const current = reportsRef.current.find(
+      (report) => report.id === selectedIdRef.current,
+    );
+    if (!current) return;
+    const issues = current.issues.map((row) =>
+      row.id === issueId ? { ...row, status } : row,
+    );
+    const allDone = issues.every(
+      (row) =>
+        row.severity === "pass" ||
+        row.status === "fixed" ||
+        row.status === "verified",
+    );
+    const fixStatus = allDone ? "fixed" : "in_progress";
+    replaceReport({
+      ...current,
+      issues,
+      details: { ...current.details, fixStatus },
     });
-    setBusy(false);
-    if (!res.ok) {
-      setError("Could not save the fix.");
-      setNotice(null);
-      return;
-    }
-    const data = (await res.json()) as { report?: CustomerReport };
-    if (data.report) {
-      setReports((prev) =>
-        prev.map((report) => (report.id === data.report!.id ? data.report! : report)),
-      );
-    }
-    setError(null);
-    setNotice("Fix saved. The customer report shows this status after they log in.");
+    void save({ issues, fixStatus });
   }
 
   async function rescan() {
-    if (!selected) return;
+    const id = selectedIdRef.current;
+    if (!id) return;
     setBusy(true);
-    const res = await fetch(`/api/ops/reports/${selected.id}/rescan`, {
+    const res = await fetch(`/api/ops/reports/${id}/rescan`, {
       method: "POST",
     });
     setBusy(false);
@@ -143,14 +189,20 @@ export function OpsCustomerReports() {
     }
     const data = (await res.json()) as { report?: CustomerReport };
     if (data.report) {
-      setReports((prev) =>
-        prev.map((report) => (report.id === data.report!.id ? data.report! : report)),
-      );
+      replaceReport(data.report);
       const verified = data.report.issues.filter(
         (issue) => issue.status === "verified",
       ).length;
+      const stillOpen = data.report.issues.filter(
+        (issue) =>
+          issue.severity !== "pass" &&
+          issue.status !== "fixed" &&
+          issue.status !== "verified",
+      ).length;
       setNotice(
-        `Rescan finished. Score ${data.report.score ?? "—"}. ${verified} issue${verified === 1 ? "" : "s"} verified.`,
+        stillOpen
+          ? `Rescan finished. Score ${data.report.score ?? "—"}. ${verified} verified, ${stillOpen} still open.`
+          : `Rescan finished. Score ${data.report.score ?? "—"}. ${verified} issue${verified === 1 ? "" : "s"} verified.`,
       );
     }
     setError(null);
@@ -168,7 +220,6 @@ export function OpsCustomerReports() {
         Free reports saved by customers. Open one, mark the fix, then rescan to verify.
       </p>
       {error ? <p className="ss-ops-error">{error}</p> : null}
-      {notice ? <p className="ss-ops-notice">{notice}</p> : null}
       {reports.length === 0 ? (
         <p className="ss-ops-muted">No customer reports saved yet.</p>
       ) : (
@@ -204,6 +255,7 @@ export function OpsCustomerReports() {
                   <p className="ss-ops-muted">
                     Score {selected.score ?? "—"} · {selected.summary}
                   </p>
+                  {notice ? <p className="ss-ops-notice">{notice}</p> : null}
                 </div>
                 <div className="ss-ops-detail-actions">
                   <label className="ss-ops-select">
@@ -242,26 +294,9 @@ export function OpsCustomerReports() {
                         aria-label={`Fix status for ${issue.title}`}
                         value={issue.status || "open"}
                         disabled={busy}
-                        onChange={(e) => {
-                          const issues = selected.issues.map((row) =>
-                            row.id === issue.id
-                              ? {
-                                  ...row,
-                                  status: e.target.value as OpsIssue["status"],
-                                }
-                              : row,
-                          );
-                          const allDone = issues.every(
-                            (row) =>
-                              row.severity === "pass" ||
-                              row.status === "fixed" ||
-                              row.status === "verified",
-                          );
-                          void save({
-                            issues,
-                            fixStatus: allDone ? "fixed" : "in_progress",
-                          });
-                        }}
+                        onChange={(e) =>
+                          markIssue(issue.id, e.target.value as OpsIssue["status"])
+                        }
                       >
                         <option value="open">Open</option>
                         <option value="in_progress">In progress</option>
