@@ -8,6 +8,8 @@ export type CustomerReportDetails = {
   performance?: PerformanceEvidence | null;
   nextSteps?: string[];
   scannedAt?: string;
+  fixNotes?: string;
+  fixStatus?: "detected" | "in_progress" | "fixed" | "verified";
 };
 
 export type CustomerReport = {
@@ -134,4 +136,57 @@ export async function listCustomerReports(
     [normalizeEmail(email), limit],
   );
   return rows.map(mapRow);
+}
+
+export async function listAllCustomerReports(
+  limit = 80,
+): Promise<CustomerReport[]> {
+  const rows = await sql<ReportRow>(
+    `select * from customer_reports
+     order by created_at desc
+     limit $1`,
+    [limit],
+  );
+  return rows.map(mapRow);
+}
+
+export async function getCustomerReport(
+  id: string,
+): Promise<CustomerReport | null> {
+  const rows = await sql<ReportRow>(
+    `select * from customer_reports where id = $1 limit 1`,
+    [id],
+  );
+  return rows[0] ? mapRow(rows[0]) : null;
+}
+
+export async function updateCustomerReportFix(
+  id: string,
+  patch: {
+    score?: number | null;
+    summary?: string;
+    issues?: OpsIssue[];
+    details?: CustomerReportDetails;
+  },
+): Promise<CustomerReport | null> {
+  const current = await getCustomerReport(id);
+  if (!current) return null;
+  const issues = patch.issues ?? current.issues;
+  const details = { ...current.details, ...(patch.details || {}) };
+  await sql(
+    `update customer_reports
+     set score = $2,
+         summary = $3,
+         issues_json = $4,
+         details_json = $5
+     where id = $1`,
+    [
+      id,
+      patch.score === undefined ? current.score : patch.score,
+      patch.summary ?? current.summary,
+      JSON.stringify(issues),
+      JSON.stringify(details),
+    ],
+  );
+  return getCustomerReport(id);
 }

@@ -1334,6 +1334,12 @@ function DigitalReport({ report }: { report: CustomerReport }) {
             Website: {report.website || report.hostname}. Tools opened from this
             dashboard use this same website, not the sample store.
           </p>
+          {report.details.fixStatus ? (
+            <p className="ss-dash-muted">
+              Fix status: {report.details.fixStatus.replace("_", " ")}.
+              {report.details.fixNotes ? ` ${report.details.fixNotes}` : ""}
+            </p>
+          ) : null}
         </div>
       </div>
       <div className="ss-dash-metrics">

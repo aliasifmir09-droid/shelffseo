@@ -13,7 +13,7 @@ export type OpsIssue = {
   severity: string;
   title: string;
   detail: string;
-  status?: "open" | "fixed" | "verified";
+  status?: "open" | "in_progress" | "fixed" | "verified";
 };
 
 export type OpsCase = {

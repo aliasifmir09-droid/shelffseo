@@ -6585,6 +6585,13 @@
   }
 
   .ss-ops-message,
+  .ss-ops-reports {
+    margin: 16px 0 20px;
+    padding: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 16px;
+  }
+
   .ss-ops-issues,
   .ss-ops-notes {
     margin-top: 1rem;
