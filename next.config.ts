@@ -73,6 +73,12 @@ const nextConfig: NextConfig = {
         destination: "/website-redesign",
         permanent: true,
       },
+      // Retired /company/[slug] knowledge pages. /company itself stays live.
+      {
+        source: "/company/:slug",
+        destination: "/about",
+        permanent: true,
+      },
     ];
   },
   turbopack: {
