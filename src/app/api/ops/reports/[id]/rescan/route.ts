@@ -31,12 +31,43 @@ export async function POST(request: Request, ctx: Ctx) {
   }
 
   const live = await analyzeUrlLive(current.website);
+  if (live.issues.some((issue) => issue.id === "crawl-failed")) {
+    return NextResponse.json(
+      {
+        error:
+          live.issues.find((issue) => issue.id === "crawl-failed")?.detail ||
+          "The website could not be fetched.",
+      },
+      { status: 422 },
+    );
+  }
+
+  const liveChecks = new Set([
+    "http-status",
+    "broken",
+    "no-title",
+    "title-length",
+    "no-description",
+    "description-length",
+    "no-h1",
+    "dup-h1",
+    "noindex",
+    "no-canonical",
+    "no-schema",
+    "thin-content",
+    "live-ok",
+  ]);
+  const alias: Record<string, string> = { broken: "http-status" };
+  const canonical = (id: string) => alias[id] || id;
+
   const openIds = new Set(
     live.issues
       .filter((issue) => issue.severity !== "pass")
       .map((issue) => issue.id),
   );
-  const previous = new Map(current.issues.map((issue) => [issue.id, issue]));
+  const previous = new Map(
+    current.issues.map((issue) => [canonical(issue.id), issue]),
+  );
   const issues: OpsIssue[] = live.issues.map((issue) => {
     const before = previous.get(issue.id);
     if (issue.severity === "pass") {
@@ -59,13 +90,23 @@ export async function POST(request: Request, ctx: Ctx) {
 
   for (const issue of current.issues) {
     if (issue.severity === "pass") continue;
-    if (!openIds.has(issue.id) && !issues.some((row) => row.id === issue.id)) {
+    const id = canonical(issue.id);
+    if (openIds.has(id) || issues.some((row) => row.id === id)) continue;
+    if (liveChecks.has(issue.id) || liveChecks.has(id)) {
       issues.push({
         ...issue,
+        id,
         status: "verified",
         detail: `${issue.detail} Rescan no longer finds this issue.`,
       });
+      continue;
     }
+    issues.push({
+      ...issue,
+      detail: issue.detail.includes("This rescan did not recheck this item.")
+        ? issue.detail
+        : `${issue.detail} This rescan did not recheck this item.`,
+    });
   }
 
   const stillOpen = issues.some(
