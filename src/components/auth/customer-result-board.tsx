@@ -257,12 +257,12 @@ export function CustomerResultBoard({
           <strong>{current.score == null ? "—" : current.score}</strong>
           <em>Out of 100. This is the page check, not Google rank.</em>
         </article>
-        <article>
+        <article className={!pending && errors + visibilityProblems.length > 0 ? "is-alert" : undefined}>
           <span>Serious problems</span>
           <strong>{pending ? "…" : errors + visibilityProblems.length}</strong>
           <em>Page problems and Google problems</em>
         </article>
-        <article>
+        <article className={warnings > 0 ? "is-watch" : undefined}>
           <span>Smaller problems</span>
           <strong>{warnings}</strong>
           <em>Worth fixing next</em>
@@ -294,7 +294,13 @@ export function CustomerResultBoard({
           <strong>{pending ? "…" : formatNumber(snapshot?.estimatedTraffic ?? null)}</strong>
           <em>Estimated visits from Google</em>
         </article>
-        <article>
+        <article
+          className={
+            !pending && snapshot?.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0
+              ? "is-alert"
+              : undefined
+          }
+        >
           <span>Top 3 on Google</span>
           <strong>{pending ? "…" : formatNumber(snapshot?.top3 ?? null)}</strong>
           <em>Searches where you are in the top 3</em>
@@ -332,8 +338,16 @@ export function CustomerResultBoard({
       ) : null}
 
       <div className="ss-dash-result-split">
-        <div>
-          <p className="ss-dash-crumb">What is wrong</p>
+        <div className={needsFix ? "ss-dash-issue-alert" : undefined}>
+          <p className="ss-dash-crumb">
+            What is wrong
+            {needsFix ? (
+              <span className="ss-dash-issue-live">
+                <i aria-hidden="true" />
+                Live issues
+              </span>
+            ) : null}
+          </p>
           {pending ? (
             <p className="ss-dash-muted">Checking the Google problems for this website…</p>
           ) : null}
@@ -352,7 +366,13 @@ export function CustomerResultBoard({
                 const plain = plainIssue(issue);
                 return (
                   <li key={`${issue.id}-${issue.title}`}>
-                    <span className="ss-dash-sev is-hot">
+                    <span
+                      className={
+                        issueBucket(issue.severity) === "error"
+                          ? "ss-dash-sev is-hot"
+                          : "ss-dash-sev is-mid"
+                      }
+                    >
                       {issueBucket(issue.severity) === "error" ? "Serious" : "Smaller"}
                     </span>
                     <div>
@@ -370,7 +390,7 @@ export function CustomerResultBoard({
             <div className="ss-dash-result-ask">
               <p>Ask ShelfSEO to fix this. You do not need to do it yourself.</p>
               <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
-                <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">
+                <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary ss-dash-fix-pulse">
                   Request the fix
                 </Link>
                 <a href="tel:+19174605550" className="ss-lock-btn">
@@ -396,7 +416,10 @@ export function CustomerResultBoard({
                 </thead>
                 <tbody>
                   {snapshot.keywords.map((row) => (
-                    <tr key={row.keyword}>
+                    <tr
+                      key={row.keyword}
+                      className={row.position != null && row.position > 10 ? "is-late" : undefined}
+                    >
                       <td>
                         {row.keyword}
                         {row.url ? <em>{row.url}</em> : null}
