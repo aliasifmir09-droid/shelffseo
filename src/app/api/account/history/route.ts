@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { refreshFailedSavedReport } from "@/lib/auth/refresh-failed-report";
 import { customerVisibleCase, listOpsCasesByEmail } from "@/lib/ops/cases";
@@ -26,11 +27,12 @@ export async function GET() {
       email: session.email,
       cases,
       reports,
+      packageAccess: hasFullPackageAccess(session.email),
       lock: {
         locked: lock.locked,
         until: lock.until,
         hostname: lock.hostname,
-        oneTime: true,
+        oneTime: !hasFullPackageAccess(session.email),
       },
     });
   } catch (error) {

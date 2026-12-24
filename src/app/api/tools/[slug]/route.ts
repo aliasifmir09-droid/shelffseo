@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { clientIp } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { runClientTool } from "@/lib/tools/run-client-tool";
+import { normalizeWebsite } from "@/lib/tools/subscription";
 import { runTool } from "@/lib/tools/run-tool";
 import {
   readToolSubscription,
@@ -60,6 +62,12 @@ async function clientResult(slug: string, website = "") {
       (report) => hostKey(report.hostname || report.website) === requested,
     );
     target = match?.website || "";
+    if (!target && hasFullPackageAccess(session.email)) {
+      target = normalizeWebsite(website) || "";
+    }
+  } else if (hasFullPackageAccess(session.email)) {
+    const reports = await listCustomerReports(session.email, 5).catch(() => []);
+    target = reports[0]?.website || "";
   }
   if (!target) return null;
   const payload = await runClientTool(slug, target);

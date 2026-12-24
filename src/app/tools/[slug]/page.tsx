@@ -14,10 +14,12 @@ import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool"
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
 import { runClientTool, toolCacheIsFresh } from "@/lib/tools/run-client-tool";
+import { normalizeWebsite } from "@/lib/tools/subscription";
 import { buildToolPayload } from "@/lib/tools/sample-data";
 import {
   readToolResult,
@@ -134,10 +136,15 @@ async function ToolPageBody({
   }
 
   if (customerSite) {
-    const website = savedReport?.website || subscription?.website || "";
+    const fullAccess = Boolean(session?.email && hasFullPackageAccess(session.email));
+    const website =
+      savedReport?.website ||
+      subscription?.website ||
+      (fullAccess ? normalizeWebsite(customerSite) || "" : "");
     const allowed =
       Boolean(session?.email) &&
       (Boolean(savedReport) ||
+        fullAccess ||
         (subscription?.status === "active" &&
           hostKey(subscription.hostname) === siteHost));
     let livePayload = null;
@@ -179,6 +186,36 @@ async function ToolPageBody({
                 Open dashboard
               </Link>
             </div>
+          </section>
+        )}
+      </CustomerToolFrame>
+    );
+  }
+
+  if (session?.email && hasFullPackageAccess(session.email) && reports[0]?.website) {
+    const website = reports[0].website;
+    const siteHost = hostKey(reports[0].hostname || website);
+    const saved = await readToolResult(session.email, slug).catch(() => null);
+    const livePayload = toolCacheIsFresh(saved, siteHost, tool)
+      ? saved
+      : await runClientTool(slug, website).catch(() => null);
+    if (livePayload && livePayload !== saved) {
+      await saveToolResult(session.email, website, livePayload).catch(() => undefined);
+    }
+    return (
+      <CustomerToolFrame site={siteHost} title={tool.name}>
+        {livePayload ? (
+          <ToolWorkspace
+            tool={tool}
+            initialPayload={livePayload}
+            clientSite={siteHost}
+            variant="dash"
+          />
+        ) : (
+          <section className="ss-dash-panel">
+            <p className="ss-dash-muted">
+              The live result for {siteHost} could not be read. Open the saved report and try again.
+            </p>
           </section>
         )}
       </CustomerToolFrame>

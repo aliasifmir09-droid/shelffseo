@@ -217,6 +217,7 @@ export function CustomerAccount() {
   const [cases, setCases] = useState<OpsCase[]>([]);
   const [reports, setReports] = useState<CustomerReport[]>([]);
   const [locked, setLocked] = useState(false);
+  const [packageAccess, setPackageAccess] = useState(false);
   const [lockedUntil, setLockedUntil] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [scanning, setScanning] = useState(false);
@@ -253,6 +254,7 @@ export function CustomerAccount() {
         cases?: OpsCase[];
         reports?: CustomerReport[];
         lock?: { locked?: boolean; until?: string | null };
+        packageAccess?: boolean;
         error?: string;
       };
       if (!res.ok) {
@@ -264,6 +266,7 @@ export function CustomerAccount() {
       setCases(next);
       setReports(nextReports);
       setLocked(Boolean(data.lock?.locked));
+      setPackageAccess(Boolean(data.packageAccess));
       setLockedUntil(data.lock?.until || null);
       setSelectedId((prev) => {
         if (prev && next.some((c) => c.id === prev)) return prev;
@@ -922,7 +925,13 @@ export function CustomerAccount() {
                   <Metric
                     label="Past reports"
                     value={String(stats.reports)}
-                    hint={locked ? "Free report used" : "Free check ready"}
+                    hint={
+                      packageAccess
+                        ? "Full package on"
+                        : locked
+                          ? "Free report used"
+                          : "Free check ready"
+                    }
                     tone="neutral"
                   />
                 </section>
@@ -1236,9 +1245,11 @@ export function CustomerAccount() {
                       </dl>
                     ) : (
                       <p className="ss-dash-muted">
-                        {locked
-                          ? "This email already used its one free report. Buy a package or contact ShelfSEO for another scan. The saved report stays open."
-                          : "Run one free scan from the top bar. After that, another check needs a package or Contact."}
+                        {packageAccess
+                          ? "Full package is on for this email. Run a scan, open the tools, then use the fix list: audit, Fix Sprint, and a rescan."
+                          : locked
+                            ? "This email already used its one free report. Buy a package or contact ShelfSEO for another scan. The saved report stays open."
+                            : "Run one free scan from the top bar. After that, another check needs a package or Contact."}
                       </p>
                     )}
                     <div className="ss-dash-flow">

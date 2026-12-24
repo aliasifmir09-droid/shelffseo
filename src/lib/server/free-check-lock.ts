@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { sql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/auth/customer";
+import { hasFullPackageAccess } from "@/lib/auth/package-access";
 
 export const FREE_CHECK_LOCK_DAYS = 30;
 const ONE_TIME_UNTIL = "9999-12-31T00:00:00.000Z";
@@ -15,6 +16,9 @@ export async function isFreeCheckLocked(input: {
 }): Promise<{ locked: boolean; until: string | null; hostname: string | null }> {
   const email = input.email ? normalizeEmail(input.email) : "";
   const ipHash = input.ip ? hashIp(input.ip) : "";
+  if (email && hasFullPackageAccess(email)) {
+    return { locked: false, until: null, hostname: null };
+  }
   if (!email && !ipHash) return { locked: false, until: null, hostname: null };
 
   try {
@@ -54,6 +58,7 @@ export async function lockFreeCheck(input: {
 }) {
   const email = input.email ? normalizeEmail(input.email) : "";
   const ipHash = input.ip ? hashIp(input.ip) : "";
+  if (email && hasFullPackageAccess(email)) return;
   if (!email && !ipHash) return;
 
   const until = ONE_TIME_UNTIL;
