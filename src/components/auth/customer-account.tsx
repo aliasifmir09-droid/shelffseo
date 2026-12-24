@@ -26,11 +26,12 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
+import { CustomerCompareScan } from "@/components/auth/customer-compare-scan";
 import {
   CustomerDashTools,
   recommendedToolsForIssues,
 } from "@/components/auth/customer-dash-tools";
-import type { CustomerReport } from "@/lib/auth/reports";
+import type { CustomerCompareScan as CompareScanResult, CustomerReport } from "@/lib/auth/reports";
 import type { OpsCase, OpsIssue } from "@/lib/ops/types";
 import { toolCategories, tools, type ToolCategoryId } from "@/lib/tools/catalog";
 
@@ -218,6 +219,8 @@ export function CustomerAccount() {
   const [reports, setReports] = useState<CustomerReport[]>([]);
   const [locked, setLocked] = useState(false);
   const [packageAccess, setPackageAccess] = useState(false);
+  const [toolsUnlocked, setToolsUnlocked] = useState(false);
+  const [toolRequestPending, setToolRequestPending] = useState(false);
   const [lockedUntil, setLockedUntil] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [scanning, setScanning] = useState(false);
@@ -255,6 +258,8 @@ export function CustomerAccount() {
         reports?: CustomerReport[];
         lock?: { locked?: boolean; until?: string | null };
         packageAccess?: boolean;
+        toolsUnlocked?: boolean;
+        toolSubscription?: { status?: string } | null;
         error?: string;
       };
       if (!res.ok) {
@@ -267,6 +272,8 @@ export function CustomerAccount() {
       setReports(nextReports);
       setLocked(Boolean(data.lock?.locked));
       setPackageAccess(Boolean(data.packageAccess));
+      setToolsUnlocked(Boolean(data.toolsUnlocked));
+      setToolRequestPending(data.toolSubscription?.status === "requested");
       setLockedUntil(data.lock?.until || null);
       setSelectedId((prev) => {
         if (prev && next.some((c) => c.id === prev)) return prev;
@@ -761,6 +768,7 @@ export function CustomerAccount() {
                     : (nav as ToolCategoryId)
               }
               site={stats.site ? hostOf(stats.site) : undefined}
+              unlocked={toolsUnlocked}
             />
           ) : null}
 
@@ -768,6 +776,7 @@ export function CustomerAccount() {
             <CustomerDashTools
               category="local"
               site={stats.site ? hostOf(stats.site) : undefined}
+              unlocked={toolsUnlocked}
             />
           ) : null}
 
@@ -938,7 +947,49 @@ export function CustomerAccount() {
               ) : null}
 
               {nav === "overview" && sub === "summary" && selectedReport ? (
-                <DigitalReport report={selectedReport} />
+                <DigitalReport report={selectedReport} toolsUnlocked={toolsUnlocked} />
+              ) : null}
+
+              {nav === "overview" && sub === "summary" && selectedReport ? (
+                <CustomerCompareScan
+                  key={selectedReport.id}
+                  report={selectedReport}
+                  toolsUnlocked={toolsUnlocked}
+                  onScanned={(compareScan: CompareScanResult) => {
+                    setReports((current) =>
+                      current.map((report) =>
+                        report.id === selectedReport.id
+                          ? { ...report, details: { ...report.details, compareScan } }
+                          : report,
+                      ),
+                    );
+                  }}
+                />
+              ) : null}
+
+              {nav === "overview" && sub === "summary" && selectedReport && !toolsUnlocked ? (
+                <section className="ss-dash-panel ss-dash-lock" aria-label="Locked keyword results">
+                  <p className="ss-dash-crumb">Locked</p>
+                  <h2>Keyword results are locked</h2>
+                  <p className="ss-dash-muted">
+                    The free scan covers {selectedReport.hostname || hostOf(selectedReport.website)} and
+                    one other website. Search volume, ranking keywords, and keyword ideas stay locked
+                    until payment is confirmed. After that, the keyword tools show the live result.
+                  </p>
+                  {toolRequestPending ? (
+                    <p className="ss-dash-ok">
+                      Request received. Keyword results stay locked until payment is confirmed.
+                    </p>
+                  ) : null}
+                  <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
+                    <Link href="/tools/subscribe" className="ss-lock-btn ss-lock-btn-primary">
+                      Pay to unlock keywords
+                    </Link>
+                    <Link href="/contact?intent=tools-subscribe" className="ss-lock-btn">
+                      Contact ShelfSEO
+                    </Link>
+                  </div>
+                </section>
               ) : null}
 
               {nav === "overview" && sub === "summary" ? (
@@ -1091,10 +1142,11 @@ export function CustomerAccount() {
 
               {nav === "reports" && sub === "latest" && selectedReport ? (
                 <>
-                  <DigitalReport report={selectedReport} />
+                  <DigitalReport report={selectedReport} toolsUnlocked={toolsUnlocked} />
                   <CustomerDashTools
                     category="onpage"
                     site={selectedReport.hostname}
+                    unlocked={toolsUnlocked}
                   />
                 </>
               ) : null}
@@ -1303,7 +1355,13 @@ export function CustomerAccount() {
   );
 }
 
-function DigitalReport({ report }: { report: CustomerReport }) {
+function DigitalReport({
+  report,
+  toolsUnlocked,
+}: {
+  report: CustomerReport;
+  toolsUnlocked: boolean;
+}) {
   const perf = report.details?.performance;
   const open = report.issues.filter((i) => issueStatus(i) === "open").length;
   return (
@@ -1414,7 +1472,9 @@ function DigitalReport({ report }: { report: CustomerReport }) {
                 key={tool.slug}
                 href={`/tools/${tool.slug}?site=${encodeURIComponent(report.hostname || hostOf(report.website))}`}
               >
-                {tool.name}
+                {tool.slug === "keyword-overview" && !toolsUnlocked
+                  ? "Keyword Overview · Locked"
+                  : tool.name}
               </Link>
             ),
           )}

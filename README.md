@@ -34,8 +34,9 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 - Industries: `/industries/law-firms`, `/industries/dentists`, `/industries/ecommerce`, …
 - City pages: `/seo/new-york`, `/seo/los-angeles`, `/seo/chicago`, … (major U.S. metros)
 - `/sample-report` — intentional public fictional product sample (Detected → Verified)
-- `/tools` — every SEO tool. Guests see a labeled sample. After a client subscribes and ops turns the tools on, every tool shows the result for that client website and saves it to `/account/tool-results`.
-- `/tools/subscribe` — client asks to subscribe the tools to one website. Ops turns the subscription on from `/ops`.
+- `/tools` — on-page tools stay open. Keyword, ranking, and competitor keyword tools stay locked until payment is confirmed. After ops turns the paid tools on, those pages show the live result for that website and save it to `/account/tool-results`.
+- `/tools/subscribe` — client asks to unlock keyword results for one website. There is no card charge on this page. Ops turns the tools on from `/ops` after payment is confirmed.
+- `/api/account/compare-scan` — logged-in customer with a saved report can scan one other public website. This returns the homepage score and page issues. It does not unlock keyword results.
 - `/login` — customer login (Google or a 6-digit email code, no password)
 - `/account` — customer dashboard: free check, digital SEO report, issue queue, past reports
 - `/account/tool-results` — saved tool results for a subscribed website

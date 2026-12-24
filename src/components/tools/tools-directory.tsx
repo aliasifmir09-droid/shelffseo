@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import type { ShelfSeoTool, ToolCategoryId } from "@/lib/tools/catalog";
+import { isPaidResearchTool } from "@/lib/tools/paid-research";
 
 type Category = {
   id: ToolCategoryId;
@@ -49,11 +50,12 @@ export function ToolsDirectory({
         {visible.length} of {tools.length} tools
       </p>
       <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-        Sample previews are open to everyone.{" "}
+        The free scan covers a website and one other site. Keyword, ranking, and competitor keyword
+        results stay locked until payment is confirmed.{" "}
         <Link href="/tools/subscribe" className="font-semibold text-[var(--ss-blue)]">
-          Subscribe
-        </Link>{" "}
-        to show results for your website and save them to your account.
+          Pay to unlock
+        </Link>
+        .
       </p>
 
       <nav
@@ -92,7 +94,9 @@ export function ToolsDirectory({
                 </div>
                 <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">{category.blurb}</p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {items.map((tool) => (
+                  {items.map((tool) => {
+                    const locked = isPaidResearchTool(tool);
+                    return (
                     <li key={tool.slug} className="min-w-0">
                       <Link
                         href={`/tools/${tool.slug}`}
@@ -105,8 +109,14 @@ export function ToolsDirectory({
                           <span className="max-w-full break-words rounded-md border border-[var(--ss-border)] px-2 py-0.5 font-mono text-[10px] leading-snug text-[var(--ss-ink-soft)]">
                             ≈ {tool.suiteEquivalent}
                           </span>
-                          <span className="rounded-md bg-[var(--ss-bg)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--ss-teal)]">
-                            Open tool
+                          <span
+                            className={
+                              locked
+                                ? "rounded-md bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800"
+                                : "rounded-md bg-[var(--ss-bg)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--ss-teal)]"
+                            }
+                          >
+                            {locked ? "Locked · pay to unlock" : "Open tool"}
                           </span>
                         </div>
                         <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
@@ -114,7 +124,8 @@ export function ToolsDirectory({
                         </p>
                       </Link>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               </section>
             );

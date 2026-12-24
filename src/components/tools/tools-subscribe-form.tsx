@@ -83,13 +83,13 @@ export function ToolsSubscribeForm() {
         </p>
       ) : subscription?.status === "requested" ? (
         <p className="text-sm text-[var(--ss-ink)]">
-          Request received for {subscription.hostname}. We turn the tools on after the subscription is
-          confirmed. Call (917) 460-5550 if you want to finish the subscription now.
+          Request received for {subscription.hostname}. Keyword results stay locked until payment is
+          confirmed. Call (917) 460-5550 to finish payment and turn the tools on.
         </p>
       ) : (
         <p className="text-sm text-[var(--ss-ink-soft)]">
-          Enter the website the tools should check. There is no card charge on this page. We confirm
-          the subscription, then every tool shows results for this site.
+          Enter the website. Keyword and ranking results stay locked until payment is confirmed.
+          This page sends the request. It does not charge a card.
         </p>
       )}
 

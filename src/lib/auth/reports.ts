@@ -4,12 +4,23 @@ import { normalizeEmail } from "@/lib/auth/customer";
 import type { OpsIssue } from "@/lib/ops/types";
 import type { PerformanceEvidence } from "@/lib/url-test/pagespeed";
 
+export type CustomerCompareScan = {
+  website: string;
+  hostname: string;
+  score: number;
+  summary: string;
+  openIssues: number;
+  issues: { title: string; severity: string; detail: string }[];
+  scannedAt: string;
+};
+
 export type CustomerReportDetails = {
   performance?: PerformanceEvidence | null;
   nextSteps?: string[];
   scannedAt?: string;
   fixNotes?: string;
   fixStatus?: "detected" | "in_progress" | "fixed" | "verified";
+  compareScan?: CustomerCompareScan;
 };
 
 export type CustomerReport = {

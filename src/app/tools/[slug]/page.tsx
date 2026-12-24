@@ -12,12 +12,17 @@ import { AiEngineMatrixTool } from "@/components/tools/ai-engine-matrix-tool";
 import { DiffPusherTool } from "@/components/tools/diff-pusher-tool";
 import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool";
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
+import { LockedResearchPanel } from "@/components/tools/locked-research-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
+import {
+  customerResearchUnlocked,
+  isPaidResearchTool,
+} from "@/lib/tools/paid-lock";
 import { runClientTool, toolCacheIsFresh } from "@/lib/tools/run-client-tool";
 import { normalizeWebsite } from "@/lib/tools/subscription";
 import { buildToolPayload } from "@/lib/tools/sample-data";
@@ -104,6 +109,31 @@ async function ToolPageBody({
   const reports = session?.email
     ? await listCustomerReports(session.email, 5).catch(() => [])
     : [];
+  const researchUnlocked = await customerResearchUnlocked(session?.email);
+  if (isPaidResearchTool(tool) && !researchUnlocked) {
+    const lock = (
+      <LockedResearchPanel
+        toolName={tool.name}
+        site={customerSite || reports[0]?.hostname || subscription?.hostname}
+        requested={subscription?.status === "requested"}
+      />
+    );
+    if (customerSite || session?.email) {
+      return (
+        <CustomerToolFrame
+          site={customerSite || reports[0]?.hostname || "Your website"}
+          title={tool.name}
+        >
+          {lock}
+        </CustomerToolFrame>
+      );
+    }
+    return (
+      <AppShell eyebrow="Locked keyword tool" title={tool.name}>
+        {lock}
+      </AppShell>
+    );
+  }
   const siteHost = hostKey(customerSite);
   const savedReport = siteHost
     ? reports.find((report) => hostKey(report.hostname || report.website) === siteHost)

@@ -6702,6 +6702,112 @@
     }
   }
 
+  .ss-dash-lock {
+    border-color: rgba(251, 191, 36, 0.45);
+  }
+
+  .ss-lock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.5rem 0.95rem;
+    text-decoration: none;
+  }
+
+  .ss-lock-btn-primary {
+    border-color: transparent;
+    background: #1d4ed8;
+    color: #fff;
+  }
+
+  .ss-dash .ss-lock-btn {
+    border-color: rgba(148, 163, 184, 0.45);
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+  }
+
+  .ss-dash .ss-lock-btn-primary {
+    border-color: transparent;
+    background: #2563eb;
+    color: #fff;
+  }
+
+  .ss-dash-compare-form {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 34rem;
+    margin-top: 0.85rem;
+    background: rgba(2, 8, 23, 0.7);
+    border: 1px solid var(--dash-line);
+    border-radius: 14px;
+    padding: 0.35rem;
+  }
+
+  .ss-dash-compare-form input {
+    flex: 1;
+    border: 0;
+    outline: none;
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    min-width: 0;
+    background: transparent;
+    color: var(--dash-ink);
+  }
+
+  .ss-dash-compare-form button {
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.55rem 0.95rem;
+    cursor: pointer;
+  }
+
+  .ss-dash-compare-form button:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+    background: #1e3a5f;
+    color: #e0f2fe;
+  }
+
+  .ss-dash-compare-result {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+
+  .ss-dash-compare-result > div {
+    border: 1px solid var(--dash-line);
+    border-radius: 12px;
+    padding: 0.85rem;
+  }
+
+  @media (min-width: 720px) {
+    .ss-dash-compare-result {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ss-dash-compare-result ul,
+    .ss-dash-compare-result > p {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .ss-dash-tool-card.is-locked span {
+    color: #fbbf24;
+  }
+
   .ss-dash-admin-unlock {
     min-height: 100svh;
     display: grid;

@@ -5,6 +5,8 @@ import { listCustomerReports } from "@/lib/auth/reports";
 import { refreshFailedSavedReport } from "@/lib/auth/refresh-failed-report";
 import { customerVisibleCase, listOpsCasesByEmail } from "@/lib/ops/cases";
 import { isFreeCheckLocked } from "@/lib/server/free-check-lock";
+import { customerResearchUnlocked } from "@/lib/tools/paid-lock";
+import { readToolSubscription } from "@/lib/tools/subscription";
 
 export async function GET() {
   const session = await readCustomerSession().catch(() => null);
@@ -17,10 +19,12 @@ export async function GET() {
 
   try {
     await refreshFailedSavedReport(session.email).catch(() => null);
-    const [cases, reports, lock] = await Promise.all([
+    const [cases, reports, lock, toolsUnlocked, subscription] = await Promise.all([
       listOpsCasesByEmail(session.email).then((rows) => rows.map(customerVisibleCase)),
       listCustomerReports(session.email),
       isFreeCheckLocked({ email: session.email }),
+      customerResearchUnlocked(session.email),
+      readToolSubscription(session.email).catch(() => null),
     ]);
     return NextResponse.json({
       ok: true,
@@ -28,6 +32,10 @@ export async function GET() {
       cases,
       reports,
       packageAccess: hasFullPackageAccess(session.email),
+      toolsUnlocked,
+      toolSubscription: subscription
+        ? { status: subscription.status, hostname: subscription.hostname }
+        : null,
       lock: {
         locked: lock.locked,
         until: lock.until,

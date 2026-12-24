@@ -141,8 +141,8 @@ export function CompareUnlockPanel({
             See how you stack up against a rival site
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-white/60">
-            Free report stays open. Enter your email to unlock a side-by-side
-            score vs a competitor — then call ShelfSEO to close the gap.
+            The free scan can also read another website. Keyword volume and
+            ranking keywords stay locked until payment is confirmed.
           </p>
 
           {rivalScore != null ? (

@@ -7,13 +7,16 @@ import {
   tools,
   type ToolCategoryId,
 } from "@/lib/tools/catalog";
+import { isPaidResearchTool } from "@/lib/tools/paid-research";
 
 export function CustomerDashTools({
   category,
   site,
+  unlocked = false,
 }: {
   category?: ToolCategoryId | "all";
   site?: string;
+  unlocked?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const active = category && category !== "all" ? category : "all";
@@ -47,7 +50,9 @@ export function CustomerDashTools({
               : toolCategories.find((item) => item.id === active)?.title}
           </h2>
           <p className="ss-dash-muted">
-            Competitive, keyword, technical, local, and AI tools in one board.
+            The free scan covers your website and one other site. Keyword,
+            ranking, and competitor keyword results stay locked until payment is
+            confirmed.
             {site ? ` Working site: ${site}.` : " Add a website, then open any tool."}
           </p>
         </div>
@@ -71,7 +76,9 @@ export function CustomerDashTools({
               <span>{items.length} tools</span>
             </div>
             <div className="ss-dash-tools-grid">
-              {items.map((tool) => (
+              {items.map((tool) => {
+                const locked = isPaidResearchTool(tool) && !unlocked;
+                return (
                 <Link
                   key={tool.slug}
                   href={
@@ -79,16 +86,17 @@ export function CustomerDashTools({
                       ? `/tools/${tool.slug}?site=${encodeURIComponent(site)}`
                       : `/tools/${tool.slug}`
                   }
-                  className="ss-dash-tool-card"
+                  className={locked ? "ss-dash-tool-card is-locked" : "ss-dash-tool-card"}
                 >
                   <strong>{tool.name}</strong>
                   <em>{tool.suiteEquivalent === "—" || tool.suiteEquivalent.startsWith("—")
                     ? "ShelfSEO exclusive"
                     : `Like ${tool.suiteEquivalent}`}</em>
                   <p>{tool.summary}</p>
-                  <span>Open tool</span>
+                  <span>{locked ? "Locked · pay to unlock" : "Open tool"}</span>
                 </Link>
-              ))}
+                );
+              })}
             </div>
           </div>
         );

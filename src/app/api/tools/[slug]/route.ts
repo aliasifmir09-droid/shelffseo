@@ -4,6 +4,10 @@ import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { clientIp } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
+import {
+  customerResearchUnlocked,
+  isPaidResearchSlug,
+} from "@/lib/tools/paid-lock";
 import { runClientTool } from "@/lib/tools/run-client-tool";
 import { normalizeWebsite } from "@/lib/tools/subscription";
 import { runTool } from "@/lib/tools/run-tool";
@@ -48,6 +52,20 @@ function hostKey(raw: string) {
   }
 }
 
+async function refuseLockedResearch(slug: string) {
+  if (!isPaidResearchSlug(slug)) return null;
+  const session = await readCustomerSession().catch(() => null);
+  if (await customerResearchUnlocked(session?.email)) return null;
+  return NextResponse.json(
+    {
+      error: "Keyword results are locked until payment is confirmed.",
+      code: "TOOLS_LOCKED",
+      subscribePath: "/tools/subscribe",
+    },
+    { status: 402 },
+  );
+}
+
 async function clientResult(slug: string, website = "") {
   const session = await readCustomerSession().catch(() => null);
   if (!session?.email) return null;
@@ -80,6 +98,8 @@ export async function GET(request: Request, context: RouteContext) {
   const limited = refuseToolBurst(request);
   if (limited) return limited;
   const { slug } = await context.params;
+  const locked = await refuseLockedResearch(slug);
+  if (locked) return locked;
   const live = await clientResult(slug);
   if (live) return NextResponse.json(live);
   const payload = await runTool(slug);
@@ -96,6 +116,8 @@ export async function POST(request: Request, context: RouteContext) {
   if (limited) return limited;
 
   const { slug } = await context.params;
+  const locked = await refuseLockedResearch(slug);
+  if (locked) return locked;
   let website = "";
   try {
     const body = (await request.json()) as { website?: string };

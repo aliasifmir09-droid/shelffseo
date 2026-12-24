@@ -6,6 +6,8 @@ import { Suspense } from "react";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { pageMetadata } from "@/lib/seo/site";
+import { customerResearchUnlocked } from "@/lib/tools/paid-lock";
+import { isPaidResearchSlug } from "@/lib/tools/paid-research";
 import { listToolResults, readToolSubscription } from "@/lib/tools/subscription";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,10 +22,14 @@ async function ToolResultsBody() {
   const session = await readCustomerSession().catch(() => null);
   if (!session?.email) redirect("/login?next=/account/tool-results");
 
-  const [subscription, results] = await Promise.all([
+  const [subscription, savedResults, unlocked] = await Promise.all([
     readToolSubscription(session.email),
     listToolResults(session.email),
+    customerResearchUnlocked(session.email),
   ]);
+  const results = unlocked
+    ? savedResults
+    : savedResults.filter((result) => !isPaidResearchSlug(result.slug));
 
   return (
     <MarketingShell>
@@ -36,9 +42,9 @@ async function ToolResultsBody() {
           </p>
         ) : (
           <p className="mt-3 text-sm text-[var(--ss-ink-soft)]">
-            Tool results for your website appear here after the subscription is on.{" "}
+            Keyword results stay locked until payment is confirmed.{" "}
             <Link href="/tools/subscribe" className="font-semibold text-[var(--ss-blue)]">
-              Subscribe
+              Pay to unlock
             </Link>
           </p>
         )}

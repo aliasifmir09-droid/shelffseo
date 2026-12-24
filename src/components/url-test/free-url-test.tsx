@@ -249,11 +249,64 @@ export function FreeUrlTest() {
   }
 
   function runCompetitorCompare(rivalRaw = compareUrl) {
-    markLimitReached();
-    setError(
-      "Your free SEO report is used. Call ShelfSEO for competitor compare and the Fix Sprint.",
-    );
-    void rivalRaw;
+    const rival = withWebsiteProtocol(rivalRaw.trim());
+    if (!rival) {
+      setError("Enter another website to scan.");
+      return;
+    }
+    setError(null);
+    startCompare(async () => {
+      try {
+        const res = await fetch("/api/account/compare-scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ website: rival }),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          error?: string;
+          loginPath?: string;
+          compareScan?: {
+            website: string;
+            hostname: string;
+            score: number;
+            summary: string;
+            issues: { title: string; severity: string; detail: string }[];
+          };
+        } | null;
+        if (res.status === 401) {
+          router.push(data?.loginPath || "/login?next=/free-seo-checker");
+          return;
+        }
+        if (!res.ok || !data?.compareScan) {
+          throw new Error(data?.error || "Could not scan that website.");
+        }
+        setCompareResult({
+          url: data.compareScan.website,
+          hostname: data.compareScan.hostname,
+          source: "live-crawl",
+          score: data.compareScan.score,
+          mode: "live",
+          summary: data.compareScan.summary,
+          issues: data.compareScan.issues.map((issue, index) => ({
+            id: `compare-${index}`,
+            severity:
+              issue.severity === "critical" ||
+              issue.severity === "high" ||
+              issue.severity === "medium" ||
+              issue.severity === "pass"
+                ? issue.severity
+                : "medium",
+            title: issue.title,
+            detail: issue.detail,
+          })),
+          nextSteps: [],
+          estimatedCostCents: 0,
+        });
+        setCompareLive(null);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not scan that website.");
+      }
+    });
   }
 
   useEffect(() => {
@@ -478,7 +531,7 @@ export function FreeUrlTest() {
                 className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 !text-white placeholder:!text-white/35"
               />
               <p className="mt-2 text-xs text-white/45">
-                Competitor compare unlocks with email after your free report.
+                After the free report, scan another website. Keyword results stay locked until payment.
               </p>
             </div>
           ) : null}
@@ -598,7 +651,7 @@ export function FreeUrlTest() {
             yourScore={yourScore}
             compareUrl={compareUrl}
             onCompareUrlChange={setCompareUrl}
-            unlocked={compareUnlocked}
+            unlocked
             onUnlocked={(rival) => {
               setCompareUnlocked(true);
               runCompetitorCompare(rival);
