@@ -32,6 +32,21 @@ function searchCopy(snapshot: CustomerDomainSnapshot | null, pending: boolean) {
   return "This is the saved page check for this website.";
 }
 
+function DetailText({ text }: { text: string }) {
+  const parts = text.split("/");
+  return (
+    <>
+      {parts.map((part, index) => (
+        <span key={`${part}-${index}`}>
+          {index > 0 ? "/" : null}
+          {part}
+          {index < parts.length - 1 ? <wbr /> : null}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function scoreTone(score: number | null) {
   if (score == null) return "unknown";
   if (score >= 80) return "good";
@@ -192,7 +207,9 @@ export function CustomerResultBoard({
       return false;
     }
     return true;
-  });
+  }).map((step) =>
+    !seriousOpen && /serious/i.test(step) ? "Fix the smaller page problems." : step,
+  );
 
   return (
     <section className="ss-dash-result" aria-label="Website result">
@@ -298,7 +315,7 @@ export function CustomerResultBoard({
                   <span className="ss-dash-sev is-hot">Serious</span>
                   <div>
                     <strong>{problem.title}</strong>
-                    <p>{problem.detail}</p>
+                    <p><DetailText text={problem.detail} /></p>
                   </div>
                 </li>
               ))}
@@ -317,7 +334,7 @@ export function CustomerResultBoard({
                     </span>
                     <div>
                       <strong>{plain.title}</strong>
-                      <p>{plain.detail}</p>
+                      <p><DetailText text={plain.detail} /></p>
                     </div>
                   </li>
                 );

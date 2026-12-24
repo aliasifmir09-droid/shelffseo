@@ -45,7 +45,15 @@ function IssueList({
             </span>
             <div>
               <strong>{plain.title}</strong>
-              <p>{plain.detail}</p>
+              <p>
+                {plain.detail.split("/").map((part, index, parts) => (
+                  <span key={`${part}-${index}`}>
+                    {index > 0 ? "/" : null}
+                    {part}
+                    {index < parts.length - 1 ? <wbr /> : null}
+                  </span>
+                ))}
+              </p>
             </div>
           </li>
         );

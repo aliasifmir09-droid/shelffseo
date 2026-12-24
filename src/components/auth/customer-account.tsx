@@ -783,7 +783,7 @@ export function CustomerAccount() {
           </div>
         </header>
 
-        {!loading && email && !(simpleReport && nav === "overview" && sub === "summary") ? (
+        {!loading && email && !(simpleReport && (nav === "overview" || nav === "issues")) ? (
           <SignalStrip
             site={
               scanning && domain.trim()
@@ -950,7 +950,7 @@ export function CustomerAccount() {
           !TOOL_NAV_IDS.has(nav) &&
           !(nav === "local" && sub === "tools") ? (
             <>
-              {simpleReport && nav === "overview" && sub === "summary" ? null : (
+              {simpleReport && ((nav === "overview" && sub === "summary") || nav === "issues") ? null : (
               <div className="ss-dash-page-head">
                 <div>
                   <p className="ss-dash-crumb">
@@ -1303,7 +1303,7 @@ export function CustomerAccount() {
               nav === "local" ||
               (nav === "overview" && sub === "summary" && !simpleReport) ? (
                 <section className="ss-dash-panels">
-                  <div className="ss-dash-panel">
+                  <div className={`ss-dash-panel${simpleReport ? " is-simple-problems" : ""}`}>
                     <div className="ss-dash-panel-head">
                       <h2>
                         {nav === "local"
@@ -1316,7 +1316,7 @@ export function CustomerAccount() {
                               ? "Problems to fix"
                               : "Issue pipeline"}
                       </h2>
-                      <span>{simpleReport ? "Fix these" : "Detected → Verified"}</span>
+                      {simpleReport ? null : <span>Detected → Verified</span>}
                     </div>
                     {filteredIssues.length > 0 ? (
                       <ul className="ss-dash-issue-rows">
@@ -1332,9 +1332,17 @@ export function CustomerAccount() {
                               </span>
                               <div>
                                 <strong>{plain.title}</strong>
-                                <p>{plain.detail}</p>
+                                <p>
+                                  {plain.detail.split("/").map((part, index, parts) => (
+                                    <span key={`${part}-${index}`}>
+                                      {index > 0 ? "/" : null}
+                                      {part}
+                                      {index < parts.length - 1 ? <wbr /> : null}
+                                    </span>
+                                  ))}
+                                </p>
                               </div>
-                              <em>{issueStatus(issue)}</em>
+                              {simpleReport ? null : <em>{issueStatus(issue)}</em>}
                             </li>
                           );
                         })}
@@ -1365,6 +1373,7 @@ export function CustomerAccount() {
                     ) : null}
                   </div>
 
+                  {simpleReport && nav === "issues" ? null : (
                   <div className="ss-dash-panel">
                     <div className="ss-dash-panel-head">
                       <h2>{selected ? "Project details" : "Next step"}</h2>
@@ -1456,6 +1465,7 @@ export function CustomerAccount() {
                       <Link href="/contact">Talk to ShelfSEO</Link>
                     </div>
                   </div>
+                  )}
                 </section>
               ) : null}
             </>
