@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  compareHeadline,
   formatResultNumber as formatNumber,
   googleProblems,
   issueBucket,
+  openPageIssues,
   plainIssue,
 } from "@/lib/account/result-problems";
 import type { CustomerDomainSnapshot, CustomerReport } from "@/lib/auth/reports";
@@ -250,19 +252,28 @@ export function CustomerResultBoard({
       {snapshot?.note ? <p className="ss-dash-muted">{snapshot.note}</p> : null}
 
       {compare ? (
-        <div className="ss-dash-result-compare">
-          <div>
-            <p className="ss-dash-crumb">Your website</p>
-            <strong>{host}</strong>
-            <p>{current.score == null ? "—" : current.score} out of 100</p>
-          </div>
-          <div>
-            <p className="ss-dash-crumb">The other website you checked</p>
-            <strong>{compare.hostname}</strong>
-            <p>{compare.score} out of 100</p>
-            <p className="ss-dash-muted">
-              {compare.openIssues} problem{compare.openIssues === 1 ? "" : "s"} found
-            </p>
+        <div className="ss-dash-compare-board">
+          <p className="ss-dash-compare-lead">
+            {compareHeadline(host, current.score, compare.hostname, compare.score)}
+          </p>
+          <div className="ss-dash-result-compare">
+            <div>
+              <p className="ss-dash-crumb">Your website</p>
+              <strong>{host}</strong>
+              <p>{current.score == null ? "—" : current.score} out of 100</p>
+              <p className="ss-dash-muted">
+                {openPageIssues(current.issues).length} page problem
+                {openPageIssues(current.issues).length === 1 ? "" : "s"}
+              </p>
+            </div>
+            <div>
+              <p className="ss-dash-crumb">The other website you checked</p>
+              <strong>{compare.hostname}</strong>
+              <p>{compare.score} out of 100</p>
+              <p className="ss-dash-muted">
+                {compare.openIssues} page problem{compare.openIssues === 1 ? "" : "s"}
+              </p>
+            </div>
           </div>
         </div>
       ) : null}

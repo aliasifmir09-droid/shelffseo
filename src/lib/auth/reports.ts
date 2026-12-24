@@ -10,7 +10,7 @@ export type CustomerCompareScan = {
   score: number;
   summary: string;
   openIssues: number;
-  issues: { title: string; severity: string; detail: string }[];
+  issues: { id?: string; title: string; severity: string; detail: string }[];
   scannedAt: string;
 };
 

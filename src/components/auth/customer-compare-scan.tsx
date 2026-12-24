@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { CustomerCompareResult } from "@/components/auth/customer-compare-result";
 import type { CustomerCompareScan, CustomerReport } from "@/lib/auth/reports";
 
 export function CustomerCompareScan({
   report,
-  toolsUnlocked,
   onScanned,
 }: {
   report: CustomerReport;
@@ -46,13 +45,14 @@ export function CustomerCompareScan({
   }
 
   return (
-    <section className="ss-dash-panel" aria-label="Scan another website">
+    <section className="ss-dash-panel" aria-label="Compare another website">
       <p className="ss-dash-crumb">Other site</p>
-      <h2>Scan another website</h2>
+      <h2>See how another website compares</h2>
       <p className="ss-dash-muted">
         Your free report covers {report.hostname || report.website}. Enter a competitor or
-        another public site and ShelfSEO scans that homepage too. Scores and page issues
-        stay free. Contact ShelfSEO for the solution. Payment is not taken online.
+        another public site. ShelfSEO checks that homepage and shows where each site is
+        ahead. Page scores and page problems stay free. This is not a Google ranking.
+        Contact ShelfSEO for the solution. Payment is not taken online.
       </p>
       <form className="ss-dash-compare-form" onSubmit={(event) => void scanOtherSite(event)}>
         <input
@@ -63,43 +63,18 @@ export function CustomerCompareScan({
           autoComplete="off"
         />
         <button type="submit" disabled={pending || !website.trim()}>
-          {pending ? "Scanning…" : "Scan other site"}
+          {pending ? "Scanning…" : "Compare this site"}
         </button>
       </form>
       {error ? <p className="ss-dash-error">{error}</p> : null}
       {result ? (
-        <div className="ss-dash-compare-result">
-          <div>
-            <p className="ss-dash-crumb">Your site</p>
-            <strong>{report.hostname || report.website}</strong>
-            <p>{report.score == null ? "—" : report.score}/100</p>
-          </div>
-          <div>
-            <p className="ss-dash-crumb">Other site</p>
-            <strong>{result.hostname}</strong>
-            <p>{result.score}/100</p>
-            <p className="ss-dash-muted">
-              {result.openIssues} open issue{result.openIssues === 1 ? "" : "s"}
-            </p>
-          </div>
-          <ul className="ss-dash-issue-rows">
-            {result.issues.map((issue) => (
-              <li key={`${issue.title}-${issue.severity}`}>
-                <span className="ss-dash-sev is-mid">{issue.severity}</span>
-                <div>
-                  <strong>{issue.title}</strong>
-                  <p>{issue.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          {!toolsUnlocked ? (
-            <p className="ss-dash-muted">
-              Want the solution for these mistakes?{" "}
-              <Link href="/contact">Contact ShelfSEO</Link> or call (917) 460-5550.
-            </p>
-          ) : null}
-        </div>
+        <CustomerCompareResult
+          yourHost={report.hostname || report.website}
+          yourScore={report.score}
+          yourIssues={report.issues}
+          compare={result}
+          showContact={false}
+        />
       ) : null}
     </section>
   );

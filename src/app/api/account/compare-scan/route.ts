@@ -98,7 +98,8 @@ export async function POST(request: Request) {
     score: live.score,
     summary: live.summary,
     openIssues: openIssues.length,
-    issues: openIssues.slice(0, 6).map((issue) => ({
+    issues: openIssues.map((issue) => ({
+      id: issue.id,
       title: issue.title,
       severity: issue.severity,
       detail: issue.detail,
