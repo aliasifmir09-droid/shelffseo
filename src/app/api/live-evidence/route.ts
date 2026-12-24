@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkDataForSeoAuth } from "@/lib/server/dataforseo";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
 import { refuseCompanionWithoutReport } from "@/lib/server/free-report-access";
 import { clientIp, refuseCrossSiteWrite } from "@/lib/server/http-guard";
@@ -69,7 +70,16 @@ export async function POST(request: Request) {
   return NextResponse.json({ ...report, cached: false });
 }
 
+let authCache: { at: number; value: "accepted" | "rejected" | "missing" } | null =
+  null;
+
 export async function GET() {
+  if (!authCache || Date.now() - authCache.at > 5 * 60_000) {
+    authCache = {
+      at: Date.now(),
+      value: await checkDataForSeoAuth().catch(() => "rejected" as const),
+    };
+  }
   return NextResponse.json({
     ok: true,
     version: "1.0",
@@ -80,6 +90,7 @@ export async function GET() {
     dataforseoConfigured: Boolean(
       process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD,
     ),
+    dataforseoAuth: authCache.value,
     hint: "POST { url } → robots/sitemap/llms, CWV, broken internal links, image alt/LCP checks (demo fallback).",
   });
 }

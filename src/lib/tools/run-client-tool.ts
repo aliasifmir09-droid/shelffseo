@@ -96,6 +96,7 @@ type ToolDataKind =
   | "sitemap"
   | "redirect"
   | "rank"
+  | "history"
   | "pages"
   | "competitors"
   | "keywords"
@@ -123,6 +124,7 @@ function keywordFromTitle(title: string | null | undefined, hostname: string) {
 }
 
 export function toolDataKind(tool: ShelfSeoTool): ToolDataKind {
+  if (tool.slug === "historical-rankings") return "history";
   if (tool.slug === "robots-checker") return "robots";
   if (tool.slug === "sitemap-audit" || tool.slug === "index-coverage") return "sitemap";
   if (tool.slug === "redirect-checker") return "redirect";
@@ -188,7 +190,7 @@ export function toolCacheIsFresh(
       subtitle.includes(tool.name.toLowerCase())
     );
   }
-  return subtitle.startsWith("results for") || subtitle.startsWith("live lookup for");
+  return subtitle.startsWith("results for");
 }
 
 function crawlPayload(
@@ -394,6 +396,49 @@ export async function runClientTool(
   }
 
   try {
+    if (kind === "history") {
+      const history = await postDataForSeo<{
+        items?: Array<{
+          year?: number;
+          month?: number;
+          metrics?: { organic?: { count?: number; etv?: number; pos_1?: number } };
+        }>;
+      }>("dataforseo_labs/google/historical_rank_overview/live", {
+        target: host,
+        location_code: 2840,
+        language_code: "en",
+      });
+      const rows = (history.result?.items || []).map((item) => [
+        item.year && item.month
+          ? `${item.year}-${String(item.month).padStart(2, "0")}`
+          : "—",
+        item.metrics?.organic?.count ?? "—",
+        formatNumber(item.metrics?.organic?.etv),
+        item.metrics?.organic?.pos_1 ?? "—",
+      ]);
+      const message =
+        history.statusMessage ||
+        "DataForSEO did not return historical rankings for this domain.";
+      const latest = rows[rows.length - 1];
+      return lookupPayload(base, host, {
+        metrics: [
+          { label: "Months returned", value: String(rows.length) },
+          { label: "Latest keywords", value: String(latest?.[1] ?? "—") },
+          { label: "Latest traffic", value: String(latest?.[2] ?? "—") },
+          { label: "Host", value: host },
+        ],
+        columns: ["Month", "Organic keywords", "Est. traffic", "Position 1"],
+        rows,
+        insights: [
+          `${tool.name} used historical ranking data for ${host}.`,
+          rows.length ? `Showing ${rows.length} months.` : message,
+        ],
+        cost: history.costUsd,
+        ok: rows.length > 0,
+        message,
+      });
+    }
+
     if (kind === "rank") {
       const overview = await postDataForSeo<DomainOverviewResult>(
         "dataforseo_labs/google/domain_rank_overview/live",
@@ -565,10 +610,14 @@ export async function runClientTool(
       ]);
       const own = rows.find((row) => row[3] === "This website");
       const message = serp.statusMessage || "DataForSEO did not return Google results.";
+      const lookupFailed = rows.length === 0;
       return lookupPayload(base, host, {
         metrics: [
           { label: "Search", value: keyword },
-          { label: "This site rank", value: own ? String(own[0]) : "Not in top 10" },
+          {
+            label: "This site rank",
+            value: lookupFailed ? "Lookup failed" : own ? String(own[0]) : "Not in top 10",
+          },
           { label: "Results", value: String(rows.length) },
           { label: "Host", value: host },
         ],
@@ -576,10 +625,11 @@ export async function runClientTool(
         rows,
         insights: [
           `${tool.name} checked Google for “${keyword}”.`,
-          own
-            ? `${host} appears at position ${own[0]} for that search.`
-            : `${host} was not in the top 10 for “${keyword}”.`,
-          rows.length ? message : message,
+          lookupFailed
+            ? message
+            : own
+              ? `${host} appears at position ${own[0]} for that search.`
+              : `${host} was not in the top 10 for “${keyword}”.`,
         ],
         cost: serp.costUsd,
         ok: rows.length > 0,

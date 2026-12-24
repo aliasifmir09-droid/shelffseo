@@ -1,5 +1,32 @@
+function cleanSecret(value: string | undefined) {
+  return (value || "").trim().replace(/^["']|["']$/g, "");
+}
+
 export function hasDataForSeoSecrets(): boolean {
-  return Boolean(process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD);
+  return Boolean(
+    cleanSecret(process.env.DATAFORSEO_LOGIN) &&
+      cleanSecret(process.env.DATAFORSEO_PASSWORD),
+  );
+}
+
+function failedStatus(status: number) {
+  if (status === 401) {
+    return "DataForSEO rejected the API login. Use the API login and API password from DataForSEO API Access, not the dashboard password.";
+  }
+  return `DataForSEO request failed (${status})`;
+}
+
+export async function checkDataForSeoAuth(): Promise<
+  "accepted" | "rejected" | "missing"
+> {
+  if (!hasDataForSeoSecrets()) return "missing";
+  const response = await fetch("https://api.dataforseo.com/v3/appendix/user_data", {
+    headers: { Authorization: getDataForSeoAuthHeader() },
+    cache: "no-store",
+  });
+  if (!response.ok) return "rejected";
+  const json = (await response.json()) as { status_code?: number };
+  return json.status_code === 20000 ? "accepted" : "rejected";
 }
 
 export async function postDataForSeo<T>(
@@ -18,7 +45,7 @@ export async function postDataForSeo<T>(
     return {
       result: null,
       costUsd: 0,
-      statusMessage: `DataForSEO request failed (${response.status})`,
+      statusMessage: failedStatus(response.status),
     };
   }
   const json = (await response.json()) as {
@@ -39,8 +66,8 @@ export async function postDataForSeo<T>(
 }
 
 export function getDataForSeoAuthHeader(): string {
-  const login = process.env.DATAFORSEO_LOGIN;
-  const password = process.env.DATAFORSEO_PASSWORD;
+  const login = cleanSecret(process.env.DATAFORSEO_LOGIN);
+  const password = cleanSecret(process.env.DATAFORSEO_PASSWORD);
   if (!login || !password) {
     throw new Error("Missing DATAFORSEO_LOGIN or DATAFORSEO_PASSWORD");
   }
