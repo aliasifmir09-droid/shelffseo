@@ -47,7 +47,7 @@ export function sampleProspectPitch(
       {
         title: "AI states wrong return window",
         before: "ChatGPT invents 90-day returns.",
-        after: "MerchantReturnPolicy + FAQ override from real policy TODO.",
+        after: "Return policy and FAQ use the store’s real return window.",
         exclusive: true,
       },
       {

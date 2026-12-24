@@ -4,7 +4,7 @@ import { io } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CustomerToolFrame } from "@/components/auth/customer-tool-frame";
-import { AppShell } from "@/components/site/app-shell";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { AgencyDigestTool } from "@/components/tools/agency-digest-tool";
 import { AgentReadinessTool } from "@/components/tools/agent-readiness-tool";
 import { AgenticFeedTool } from "@/components/tools/agentic-feed-tool";
@@ -129,9 +129,15 @@ async function ToolPageBody({
       );
     }
     return (
-      <AppShell eyebrow="Locked keyword tool" title={tool.name}>
-        {lock}
-      </AppShell>
+      <MarketingShell>
+        <section className="ss-container py-8 sm:py-10">
+          <p className="ss-eyebrow">Locked keyword tool</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--ss-ink)]">
+            {tool.name}
+          </h1>
+          <div className="mt-6">{lock}</div>
+        </section>
+      </MarketingShell>
     );
   }
   const siteHost = hostKey(customerSite);
@@ -252,28 +258,45 @@ async function ToolPageBody({
     );
   }
 
+  const ownHeading =
+    slug === "agentic-feed-validator" ||
+    slug === "llms-txt-generator" ||
+    slug === "diff-pusher" ||
+    slug === "ai-engine-matrix" ||
+    slug === "funnel-stage-visibility" ||
+    slug === "agency-win-digest";
+
   return (
-    <AppShell
-      eyebrow={`Digital tool · ≈ ${tool.suiteEquivalent}`}
-      title={tool.name}
-    >
-      <p className="mb-3">
-        <Link href="/tools" className="text-sm font-semibold text-[var(--ss-blue)]">
-          All tools
-        </Link>
-        {subscription?.status === "active" ? (
-          <span className="ml-3 text-sm text-[#4A5B73]">Results for {subscription.hostname}</span>
-        ) : customerSite ? (
-          <span className="ml-3 text-sm text-[#4A5B73]">Site: {customerSite}</span>
-        ) : (
-          <Link href="/contact" className="ml-3 text-sm font-semibold text-[var(--ss-blue)]">
-            Contact ShelfSEO for the solution
-          </Link>
+    <MarketingShell>
+      <section className="ss-container py-8 sm:py-10">
+        {ownHeading ? null : (
+          <>
+            <p className="ss-eyebrow">{`Digital tool · ≈ ${tool.suiteEquivalent}`}</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--ss-ink)]">
+              {tool.name}
+            </h1>
+          </>
         )}
-      </p>
-      <p className="mb-5 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>
-      {body}
-    </AppShell>
+        <p className="mb-3 mt-3">
+          <Link href="/tools" className="text-sm font-semibold text-[var(--ss-blue)]">
+            All tools
+          </Link>
+          {subscription?.status === "active" ? (
+            <span className="ml-3 text-sm text-[#4A5B73]">Results for {subscription.hostname}</span>
+          ) : customerSite ? (
+            <span className="ml-3 text-sm text-[#4A5B73]">Site: {customerSite}</span>
+          ) : (
+            <Link href="/contact" className="ml-3 text-sm font-semibold text-[var(--ss-blue)]">
+              Contact ShelfSEO for the solution
+            </Link>
+          )}
+        </p>
+        {ownHeading ? null : (
+          <p className="mb-5 max-w-2xl text-sm text-[#4A5B73]">{tool.summary}</p>
+        )}
+        {body}
+      </section>
+    </MarketingShell>
   );
 }
 

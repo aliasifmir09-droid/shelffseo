@@ -1428,6 +1428,660 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
         "Prioritize fresh social proof on threads AI already cites — never invent stars.",
       ],
     }),
+
+  "content-gap": (tool) =>
+    base(tool, {
+      subtitle: `Content gap sample · ${domain}`,
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Missing topics", value: "18" },
+        { label: "Rival pages", value: "42" },
+        { label: "Quick wins", value: "6" },
+        { label: "Catalog fit", value: "High" },
+      ],
+      table: {
+        columns: ["Topic", "Rival", "Your page", "Next step"],
+        rows: [
+          ["Waterproof trail shoes", "gearwire.example", "Missing", "Add collection guide"],
+          ["Gaiter sizing", "outdoorlab.example", "Thin", "Expand PDP FAQ"],
+          ["Mud traction test", "runnersedge.example", "Missing", "Write a real test note"],
+        ],
+      },
+      insights: ["Only add pages that match products already in the catalog."],
+    }),
+
+  "seo-brief": (tool) =>
+    base(tool, {
+      subtitle: `SEO brief sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Primary intent", value: "Buy" },
+        { label: "Outline sections", value: "7" },
+        { label: "FAQ items", value: "5" },
+        { label: "Schema", value: "Product" },
+      ],
+      table: {
+        columns: ["Section", "What to cover", "Source"],
+        rows: [
+          ["Title", "Product name, waterproof claim, brand", "Catalog props"],
+          ["Intro", "Who the shoe is for and the trail use", "Product description"],
+          ["FAQ", "Fit, waterproofing, return window", "Store policy"],
+        ],
+      },
+      insights: ["Keep every claim tied to a catalog field or a published policy."],
+    }),
+
+  "content-optimizer": (tool) =>
+    base(tool, {
+      subtitle: `Content optimizer sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Page score", value: "68" },
+        { label: "Missing terms", value: "4" },
+        { label: "Title length", value: "48" },
+        { label: "Readability", value: "OK" },
+      ],
+      table: {
+        columns: ["Check", "Now", "Suggested fix"],
+        rows: [
+          ["Title", "Meridian Shoe", "Add waterproof and trail use"],
+          ["H1", "Matches title", "Keep one H1"],
+          ["Body", "No fit notes", "Add sizing from the catalog"],
+        ],
+      },
+      insights: ["Rewrite from product facts already on the page."],
+    }),
+
+  "ai-article-outline": (tool) =>
+    base(tool, {
+      subtitle: `Article outline sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Sections", value: "6" },
+        { label: "Questions", value: "4" },
+        { label: "Internal links", value: "3" },
+        { label: "Draft status", value: "Outline" },
+      ],
+      table: {
+        columns: ["Heading", "Purpose", "Link"],
+        rows: [
+          ["Who this shoe fits", "Match buyer intent", "/collections/trail-running"],
+          ["Waterproof care", "Answer a common question", "/guides/waterproof-trail-shoes"],
+          ["Compare gaiters", "Help the next click", "/products/ridge-gaiters-pro"],
+        ],
+      },
+      insights: ["Outline first. Write the draft only from verified product details."],
+    }),
+
+  "advertising-research": (tool) =>
+    base(tool, {
+      subtitle: `Ad research sample · ${domain}`,
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Ad keywords", value: "24" },
+        { label: "Rival ads", value: "9" },
+        { label: "Avg. CPC", value: "$1.40" },
+        { label: "Top intent", value: "Buy" },
+      ],
+      table: {
+        columns: ["Keyword", "CPC", "Rival ad", "Landing page"],
+        rows: [
+          ["waterproof trail shoes", "$1.80", "gearwire.example", "/collections/trail-running"],
+          ["men's trail runners", "$1.20", "runnersedge.example", "/products/meridian-trail-running-shoe"],
+          ["hiking gaiters", "$0.90", "outdoorlab.example", "/products/ridge-gaiters-pro"],
+        ],
+      },
+      insights: ["Send paid clicks to the page that already matches the query."],
+    }),
+
+  "pla-research": (tool) =>
+    base(tool, {
+      subtitle: `Shopping ads sample · ${domain}`,
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Products seen", value: "12" },
+        { label: "Missing GTIN", value: "3" },
+        { label: "Price shown", value: "Yes" },
+        { label: "Feed health", value: "Watch" },
+      ],
+      table: {
+        columns: ["Product", "Shopping title", "Issue", "Fix"],
+        rows: [
+          ["Meridian Trail", "Trail shoe", "Title too thin", "Add waterproof + brand"],
+          ["Ridge Gaiters", "Gaiters", "No size", "Bind size from catalog"],
+          ["Storm Shell", "Jacket", "Image crop", "Use the main product photo"],
+        ],
+      },
+      insights: ["Shopping titles should use the real product name and attributes."],
+    }),
+
+  "map-rank-tracker": (tool) =>
+    base(tool, {
+      subtitle: "Map rank sample · Jackson Heights grid",
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Grid points", value: "9" },
+        { label: "Top 3", value: "4" },
+        { label: "Not found", value: "2" },
+        { label: "Best rank", value: "2" },
+      ],
+      table: {
+        columns: ["Area", "Query", "Map rank", "Note"],
+        rows: [
+          ["Jackson Heights", "seo agency queens", "2", "Near the office"],
+          ["Astoria", "seo agency queens", "6", "Weaker outside the neighborhood"],
+          ["Manhattan", "seo agency nyc", "—", "Not in the local pack"],
+        ],
+      },
+      insights: ["Track the neighborhoods you actually serve. Do not invent a second office."],
+    }),
+
+  "gbp-checklist": (tool) =>
+    base(tool, {
+      subtitle: "Google Business Profile checklist sample",
+      estimatedCostCents: 1,
+      metrics: [
+        { label: "Complete", value: "8/12" },
+        { label: "Photos", value: "Needed" },
+        { label: "Hours", value: "Set" },
+        { label: "Categories", value: "2" },
+      ],
+      table: {
+        columns: ["Item", "Status", "Action"],
+        rows: [
+          ["Name, address, phone", "Match", "Keep the Jackson Heights address"],
+          ["Hours", "Set", "Confirm holiday hours"],
+          ["Photos", "Few", "Add real storefront photos"],
+          ["Services", "Partial", "List SEO, websites, and apps"],
+        ],
+      },
+      insights: ["Use the real business name, address, and phone. Do not add a fake location."],
+    }),
+
+  "review-themes": (tool) =>
+    base(tool, {
+      subtitle: "Review theme sample · public reviews only",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Themes", value: "5" },
+        { label: "Positive", value: "3" },
+        { label: "Needs reply", value: "2" },
+        { label: "Rating shown", value: "Sample" },
+      ],
+      table: {
+        columns: ["Theme", "Tone", "What customers mention", "Reply"],
+        rows: [
+          ["Clear report", "Positive", "Mistakes were easy to see", "Thank them"],
+          ["Slow follow-up", "Negative", "Wanted a call back sooner", "Reply with the real timeline"],
+          ["Local help", "Positive", "Jackson Heights office", "Keep the address accurate"],
+        ],
+      },
+      insights: ["Reply from real reviews only. Never invent stars or quotes."],
+    }),
+
+  "social-competitors": (tool) =>
+    base(tool, {
+      subtitle: `Social competitor sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Rivals watched", value: "3" },
+        { label: "Post themes", value: "6" },
+        { label: "Your gaps", value: "2" },
+        { label: "Best channel", value: "Instagram" },
+      ],
+      table: {
+        columns: ["Rival", "Theme", "Cadence", "Idea to test"],
+        rows: [
+          ["gearwire.example", "Trail tests", "Weekly", "Show a real product test"],
+          ["outdoorlab.example", "Fit guides", "Twice a month", "Publish a sizing guide"],
+          ["runnersedge.example", "Customer photos", "Weekly", "Ask for permission first"],
+        ],
+      },
+      insights: ["Use competitor themes as ideas. Do not copy their posts or photos."],
+    }),
+
+  "traffic-analytics": (tool) =>
+    base(tool, {
+      subtitle: `Traffic sample · ${domain}`,
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Est. visits", value: "18,400" },
+        { label: "Organic share", value: "62%" },
+        { label: "Top page", value: "PDP" },
+        { label: "Change", value: "+4%" },
+      ],
+      table: {
+        columns: ["Page", "Est. visits", "Source", "Note"],
+        rows: [
+          ["/products/meridian-trail-running-shoe", "4,200", "Organic", "Main product page"],
+          ["/collections/trail-running", "3,100", "Organic", "Collection page"],
+          ["/guides/waterproof-trail-shoes", "1,600", "Organic", "Guide supports the PDP"],
+        ],
+      },
+      insights: ["These figures are a sample. Live traffic needs the connected analytics account."],
+    }),
+
+  "market-overview": (tool) =>
+    base(tool, {
+      subtitle: `Market sample · trail footwear`,
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Rivals", value: "4" },
+        { label: "Your share", value: "11%" },
+        { label: "Leader", value: "22%" },
+        { label: "Trend", value: "Flat" },
+      ],
+      table: {
+        columns: ["Domain", "Est. share", "Strong page", "Gap"],
+        rows: [
+          ["shop.salomon.example", "22%", "Trail collection", "Brand demand"],
+          ["www.hoka.example", "18%", "Road-to-trail", "Comfort queries"],
+          [domain, "11%", "Meridian PDP", "Non-brand guides"],
+        ],
+      },
+      insights: ["Treat market share as an estimate, then check the pages that win the clicks."],
+    }),
+
+  "bulk-analysis": (tool) =>
+    base(tool, {
+      subtitle: "Bulk analysis sample · rival domains",
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Domains", value: "4" },
+        { label: "Weak pages", value: "7" },
+        { label: "Strong pages", value: "5" },
+        { label: "Ready to review", value: "3" },
+      ],
+      table: {
+        columns: ["Domain", "Authority", "Organic pages", "Priority"],
+        rows: [
+          ["shop.salomon.example", "62", "840", "Watch"],
+          ["www.hoka.example", "58", "610", "Watch"],
+          ["gearwire.example", "41", "190", "Review gaps"],
+        ],
+      },
+      insights: ["Start with the rival pages that already get traffic."],
+    }),
+
+  "keyword-manager": (tool) =>
+    base(tool, {
+      subtitle: `Keyword list sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Saved lists", value: "3" },
+        { label: "Keywords", value: "46" },
+        { label: "Tagged PDPs", value: "12" },
+        { label: "Needs volume", value: "8" },
+      ],
+      table: {
+        columns: ["List", "Keyword", "Tag", "Target page"],
+        rows: [
+          ["Trail PDPs", "waterproof trail shoes", "PDP", "/products/meridian-trail-running-shoe"],
+          ["Collections", "trail running shoes", "Collection", "/collections/trail-running"],
+          ["Guides", "how to waterproof shoes", "Guide", "/guides/waterproof-trail-shoes"],
+        ],
+      },
+      insights: ["Keep one target page for each keyword list."],
+    }),
+
+  "batch-keyword-analysis": (tool) =>
+    base(tool, {
+      subtitle: "Batch keyword sample",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Keywords", value: "20" },
+        { label: "With volume", value: "16" },
+        { label: "High difficulty", value: "5" },
+        { label: "Easy wins", value: "4" },
+      ],
+      table: {
+        columns: ["Keyword", "Volume", "Difficulty", "Intent"],
+        rows: [
+          ["waterproof trail shoes", "2,400", "38", "Buy"],
+          ["trail shoe sizing", "720", "22", "Learn"],
+          ["best gaiters for mud", "390", "19", "Compare"],
+        ],
+      },
+      insights: ["Batch the list, then map each keyword to one existing page."],
+    }),
+
+  "serp-features": (tool) =>
+    base(tool, {
+      subtitle: "SERP feature sample",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Queries", value: "15" },
+        { label: "Snippets", value: "4" },
+        { label: "People also ask", value: "9" },
+        { label: "Shopping", value: "6" },
+      ],
+      table: {
+        columns: ["Query", "Feature", "Who shows", "Your chance"],
+        rows: [
+          ["waterproof trail shoes", "Shopping", "Rivals", "Fix product feed"],
+          ["how to clean trail shoes", "Featured snippet", "Guide site", "Answer on the guide"],
+          ["trail shoes near me", "Map pack", "Local stores", "Keep the real address"],
+        ],
+      },
+      insights: ["Match the page type to the feature Google already shows."],
+    }),
+
+  "historical-rankings": (tool) =>
+    base(tool, {
+      subtitle: `Ranking history sample · ${domain}`,
+      estimatedCostCents: 3,
+      metrics: [
+        { label: "Keywords", value: "40" },
+        { label: "Up", value: "11" },
+        { label: "Down", value: "6" },
+        { label: "Stable", value: "23" },
+      ],
+      table: {
+        columns: ["Keyword", "30 days ago", "Now", "Change"],
+        rows: [
+          ["northline trail shoes", "4", "3", "Up"],
+          ["waterproof trail shoes", "18", "21", "Down"],
+          ["meridian trail shoe", "2", "2", "Stable"],
+        ],
+      },
+      insights: ["Review the keywords that dropped before changing the page."],
+    }),
+
+  "log-file-analyzer": (tool) =>
+    base(tool, {
+      subtitle: `Crawl log sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Bot hits", value: "12,480" },
+        { label: "Wasted URLs", value: "860" },
+        { label: "Soft 404s", value: "14" },
+        { label: "PDP hits", value: "31%" },
+      ],
+      table: {
+        columns: ["Path", "Bot hits", "Status", "Issue"],
+        rows: [
+          ["/products/meridian-trail-running-shoe", "920", "200", "Healthy"],
+          ["/collections/trail-running?sort=price", "410", "200", "Parameter waste"],
+          ["/products/old-sku", "76", "200", "Soft 404"],
+        ],
+      },
+      insights: ["Stop bots from spending time on filter URLs and dead product pages."],
+    }),
+
+  "internal-linking": (tool) =>
+    base(tool, {
+      subtitle: `Internal link sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Pages checked", value: "36" },
+        { label: "Orphan pages", value: "3" },
+        { label: "Weak PDPs", value: "5" },
+        { label: "Good hubs", value: "4" },
+      ],
+      table: {
+        columns: ["Page", "Links in", "Links out", "Fix"],
+        rows: [
+          ["/products/ridge-gaiters-pro", "1", "2", "Link from the trail collection"],
+          ["/guides/waterproof-trail-shoes", "2", "4", "Link to the Meridian PDP"],
+          ["/collections/trail-running", "8", "12", "Keep as the hub"],
+        ],
+      },
+      insights: ["Link guides and collections to the product pages that should rank."],
+    }),
+
+  "sitemap-audit": (tool) =>
+    base(tool, {
+      subtitle: `Sitemap sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "URLs in sitemap", value: "128" },
+        { label: "Missing", value: "4" },
+        { label: "Non-indexable", value: "3" },
+        { label: "Orphaned", value: "2" },
+      ],
+      table: {
+        columns: ["URL", "In sitemap", "Indexable", "Issue"],
+        rows: [
+          ["/products/meridian-trail-running-shoe", "Yes", "Yes", "OK"],
+          ["/products/ridge-gaiters-pro", "No", "Yes", "Add to sitemap"],
+          ["/collections/sale?sort=price", "Yes", "No", "Remove filter URL"],
+        ],
+      },
+      insights: ["The sitemap should list live product and collection pages only."],
+    }),
+
+  "robots-checker": (tool) =>
+    base(tool, {
+      subtitle: `robots.txt sample · ${domain}`,
+      estimatedCostCents: 1,
+      metrics: [
+        { label: "File found", value: "Yes" },
+        { label: "Blocked paths", value: "3" },
+        { label: "Sitemap line", value: "Yes" },
+        { label: "AI crawlers", value: "Allowed" },
+      ],
+      table: {
+        columns: ["Rule", "Path", "Result", "Note"],
+        rows: [
+          ["Allow", "/products/", "Open", "Product pages can be crawled"],
+          ["Disallow", "/cart", "Blocked", "Keep checkout paths closed"],
+          ["Disallow", "/search", "Blocked", "Search results stay out of the index"],
+          ["Sitemap", "/sitemap.xml", "Listed", "Crawlers can find the sitemap"],
+        ],
+      },
+      insights: ["Block cart, account, and search paths. Leave product pages open."],
+    }),
+
+  "redirect-checker": (tool) =>
+    base(tool, {
+      subtitle: `Redirect sample · ${domain}`,
+      estimatedCostCents: 1,
+      metrics: [
+        { label: "URLs checked", value: "24" },
+        { label: "Clean 301", value: "18" },
+        { label: "Chains", value: "2" },
+        { label: "Broken", value: "1" },
+      ],
+      table: {
+        columns: ["From", "To", "Status", "Issue"],
+        rows: [
+          ["/shoe", "/products/meridian-trail-running-shoe", "301", "OK"],
+          ["/old-gaiters", "/sale → /products/ridge-gaiters-pro", "301", "Chain"],
+          ["/discontinued-sku", "—", "404", "Point to the replacement product"],
+        ],
+      },
+      insights: ["Send each old URL straight to the live replacement page."],
+    }),
+
+  "hreflang-audit": (tool) =>
+    base(tool, {
+      subtitle: `Hreflang sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Pages checked", value: "20" },
+        { label: "Valid pairs", value: "16" },
+        { label: "Missing return", value: "3" },
+        { label: "Bad codes", value: "1" },
+      ],
+      table: {
+        columns: ["Page", "Language", "Return tag", "Issue"],
+        rows: [
+          ["/products/meridian-trail-running-shoe", "en-us", "Yes", "OK"],
+          ["/es/products/meridian-trail-running-shoe", "es-us", "No", "Add the return tag"],
+          ["/en-uk/collections/trail-running", "en-uk", "Yes", "Confirm the UK page exists"],
+        ],
+      },
+      insights: ["Each language page must point back to the others."],
+    }),
+
+  "seo-content-template": (tool) =>
+    base(tool, {
+      subtitle: "Content template sample · product page",
+      estimatedCostCents: 1,
+      metrics: [
+        { label: "Blocks", value: "6" },
+        { label: "Required fields", value: "4" },
+        { label: "FAQ slots", value: "3" },
+        { label: "Schema", value: "Product" },
+      ],
+      table: {
+        columns: ["Block", "Required", "Example"],
+        rows: [
+          ["Title", "Yes", "Product name + main use"],
+          ["Short description", "Yes", "Catalog description"],
+          ["Specs", "Yes", "Weight, drop, waterproof rating"],
+          ["FAQ", "Yes", "Fit, care, returns"],
+        ],
+      },
+      insights: ["Use the same blocks on every product page so missing fields are easy to spot."],
+    }),
+
+  "ai-content-drafts": (tool) =>
+    base(tool, {
+      subtitle: "Draft sample · needs a human review",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Drafts", value: "3" },
+        { label: "Ready to edit", value: "2" },
+        { label: "Needs facts", value: "1" },
+        { label: "Published", value: "0" },
+      ],
+      table: {
+        columns: ["Draft", "Page", "Status", "Review"],
+        rows: [
+          ["Meridian PDP intro", "Product", "Ready to edit", "Check waterproof claim"],
+          ["Trail collection blurb", "Collection", "Ready to edit", "Check product count"],
+          ["Return policy FAQ", "Policy", "Needs facts", "Use the real return window"],
+        ],
+      },
+      insights: ["A draft stays unpublished until someone checks the facts."],
+    }),
+
+  "ppc-keyword-tool": (tool) =>
+    base(tool, {
+      subtitle: "PPC keyword sample",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Keywords", value: "30" },
+        { label: "Buy intent", value: "14" },
+        { label: "Avg. CPC", value: "$1.35" },
+        { label: "Negatives", value: "6" },
+      ],
+      table: {
+        columns: ["Keyword", "CPC", "Intent", "Use"],
+        rows: [
+          ["buy waterproof trail shoes", "$1.90", "Buy", "Product campaign"],
+          ["trail shoes vs hiking boots", "$0.80", "Compare", "Guide campaign"],
+          ["free trail shoes", "$0.20", "Poor fit", "Add as a negative"],
+        ],
+      },
+      insights: ["Bid on queries that match a page you can actually sell from."],
+    }),
+
+  "display-advertising": (tool) =>
+    base(tool, {
+      subtitle: "Display ad sample",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Placements", value: "8" },
+        { label: "Rival ads", value: "5" },
+        { label: "Brand safe", value: "6" },
+        { label: "Skip", value: "2" },
+      ],
+      table: {
+        columns: ["Placement", "Rival", "Fit", "Note"],
+        rows: [
+          ["outdoorlab.example", "Yes", "Good", "Trail readers"],
+          ["gearwire.example", "Yes", "Good", "Gear reviews"],
+          ["coupon-spam.example", "No", "Poor", "Skip this placement"],
+        ],
+      },
+      insights: ["Keep display ads on sites that match the product."],
+    }),
+
+  "listing-management": (tool) =>
+    base(tool, {
+      subtitle: "Listing sample · name, address, phone",
+      estimatedCostCents: 1,
+      metrics: [
+        { label: "Listings", value: "6" },
+        { label: "Matching", value: "4" },
+        { label: "Mismatch", value: "2" },
+        { label: "Missing", value: "0" },
+      ],
+      table: {
+        columns: ["Directory", "Name", "Phone", "Status"],
+        rows: [
+          ["Google", "ShelfSEO", "(917) 460-5550", "Match"],
+          ["Bing", "ShelfSEO", "(917) 460-5550", "Match"],
+          ["Old directory", "Shelf SEO Inc", "(917) 460-5550", "Name differs"],
+        ],
+      },
+      insights: ["Use one public name, address, and phone on every listing."],
+    }),
+
+  "social-poster-calendar": (tool) =>
+    base(tool, {
+      subtitle: "Social calendar sample · drafts only",
+      estimatedCostCents: 1,
+      metrics: [
+        { label: "Planned posts", value: "8" },
+        { label: "This week", value: "2" },
+        { label: "Needs photo", value: "3" },
+        { label: "Posted", value: "0" },
+      ],
+      table: {
+        columns: ["Day", "Channel", "Post", "Status"],
+        rows: [
+          ["Monday", "Instagram", "Trail shoe fit tip", "Draft"],
+          ["Wednesday", "Facebook", "Guide: waterproof care", "Needs photo"],
+          ["Friday", "LinkedIn", "What the free scan checks", "Draft"],
+        ],
+      },
+      insights: ["This calendar is a plan. Nothing posts until a person approves it."],
+    }),
+
+  "serp-change-alerts": (tool) =>
+    base(tool, {
+      subtitle: "SERP change sample",
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Watched queries", value: "12" },
+        { label: "Changes", value: "3" },
+        { label: "New rivals", value: "1" },
+        { label: "Feature lost", value: "1" },
+      ],
+      table: {
+        columns: ["Query", "Change", "When", "Action"],
+        rows: [
+          ["waterproof trail shoes", "Shopping pack grew", "This week", "Check the product feed"],
+          ["trail shoe sizing", "Snippet changed", "This week", "Update the guide answer"],
+          ["northline trail shoes", "New rival ad", "Yesterday", "Review the brand query"],
+        ],
+      },
+      insights: ["Look at the page that lost the feature before rewriting anything else."],
+    }),
+
+  "traffic-journey": (tool) =>
+    base(tool, {
+      subtitle: `Journey sample · ${domain}`,
+      estimatedCostCents: 2,
+      metrics: [
+        { label: "Paths", value: "5" },
+        { label: "Start on guide", value: "34%" },
+        { label: "Reach PDP", value: "21%" },
+        { label: "Drop before cart", value: "High" },
+      ],
+      table: {
+        columns: ["Step", "Page", "Next step", "Drop"],
+        rows: [
+          ["1", "/guides/waterproof-trail-shoes", "Open the PDP", "28%"],
+          ["2", "/products/meridian-trail-running-shoe", "Add to cart", "41%"],
+          ["3", "/cart", "Checkout", "18%"],
+        ],
+      },
+      insights: ["Fix the step where the most visitors leave."],
+    }),
 };
 
 export function buildToolPayload(slug: string): ToolPayload | null {
@@ -1438,10 +2092,13 @@ export function buildToolPayload(slug: string): ToolPayload | null {
     return base(tool, {
       subtitle: tool.summary,
       estimatedCostCents: 2,
-      metrics: [{ label: "Status", value: "Sample stub" }],
+      metrics: [
+        { label: "Preview", value: "Sample" },
+        { label: "Live site", value: "After login" },
+      ],
       table: {
-        columns: ["Note"],
-        rows: [["Full sample dataset landing with live DataForSEO wiring."]],
+        columns: ["Check", "Sample result", "What to do"],
+        rows: [[tool.name, "Sample preview", "Log in and open the saved report for a live result"]],
       },
       insights: [tool.summary],
     });

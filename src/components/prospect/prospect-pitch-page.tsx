@@ -40,10 +40,8 @@ export function ProspectPitchPage() {
           Before vs After — close the GEO deal
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A5B73]">
-          Instant shareable audit + live diff preview for any prospect domain.
-          Shows research-suite gaps plus ShelfSEO exclusives research suites,
-          research suites leave on the table. Sample labeled
-          until live secrets.
+          Sample before-and-after pitch for a prospect domain. The scores are a
+          preview. A live pitch uses the prospect website after you log in.
         </p>
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">

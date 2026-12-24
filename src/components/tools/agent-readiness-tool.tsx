@@ -87,7 +87,7 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
     <div className="space-y-4 text-[#0B1220]">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8EAF2] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
           <p className="text-sm text-[#6B7C94]">
-            No-code merchant view + developer UCP diffs (sample mode)
+            Live store scan. Log in first. One email gets one free report.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Badge
@@ -169,7 +169,7 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
           <p className="text-sm text-[#4A5B73]">
             {isPending
               ? "Checking how ready your store is for search & AI shopping…"
-              : "Check a storefront URL, then open the findings."}
+              : "Log in, then check a storefront URL to open the findings."}
           </p>
         )}
 

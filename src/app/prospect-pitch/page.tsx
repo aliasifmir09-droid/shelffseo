@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AppShell } from "@/components/site/app-shell";
+import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { ProspectPitchPage } from "@/components/prospect/prospect-pitch-page";
 import { pageMetadata } from "@/lib/seo/site";
 
@@ -12,12 +12,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <AppShell
-      eyebrow="Agency toolkit"
-      title="Prospect pitch"
-      hideTitle
-    >
-      <ProspectPitchPage />
-    </AppShell>
+    <MarketingShell>
+      <section className="ss-container py-8 sm:py-10">
+        <ProspectPitchPage />
+      </section>
+    </MarketingShell>
   );
 }
