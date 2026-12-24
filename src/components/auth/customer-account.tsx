@@ -32,7 +32,16 @@ import {
   CustomerDashTools,
   recommendedToolsForIssues,
 } from "@/components/auth/customer-dash-tools";
-import type { CustomerCompareScan as CompareScanResult, CustomerReport } from "@/lib/auth/reports";
+import {
+  googleProblemIssues,
+  issueBucket,
+  plainIssue,
+} from "@/lib/account/result-problems";
+import type {
+  CustomerCompareScan as CompareScanResult,
+  CustomerDomainSnapshot,
+  CustomerReport,
+} from "@/lib/auth/reports";
 import type { OpsCase, OpsIssue } from "@/lib/ops/types";
 import { toolCategories, tools, type ToolCategoryId } from "@/lib/tools/catalog";
 
@@ -204,14 +213,7 @@ function hostOf(raw: string) {
 }
 
 function plainReportIssue(issue: OpsIssue) {
-  const title = issue.title.toLowerCase();
-  if (issue.id === "no-schema" || title.includes("structured data") || title.includes("json-ld")) {
-    return {
-      title: "Google cannot read the business details on this page",
-      detail: "The page is missing the hidden business details Google uses for richer search results.",
-    };
-  }
-  return { title: issue.title, detail: issue.detail };
+  return plainIssue(issue);
 }
 
 function plainNextSteps(report: CustomerReport) {
@@ -259,6 +261,7 @@ export function CustomerAccount() {
   const [domain, setDomain] = useState("");
   const [mobileNav, setMobileNav] = useState(false);
   const [analyzeMsg, setAnalyzeMsg] = useState("");
+  const [snapshotSettledId, setSnapshotSettledId] = useState<string | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
@@ -373,10 +376,55 @@ export function CustomerAccount() {
   );
 
   const allIssues = useMemo(() => {
+    if (selectedReport) {
+      return [
+        ...googleProblemIssues(selectedReport.details.domainSnapshot),
+        ...selectedReport.issues,
+      ];
+    }
     if (selected?.issues.length) return selected.issues;
-    if (selectedReport?.issues.length) return selectedReport.issues;
     return reports.flatMap((r) => r.issues);
   }, [selected, selectedReport, reports]);
+
+  const snapshotPending = Boolean(
+    selectedReport &&
+      !selectedReport.details.domainSnapshot &&
+      snapshotSettledId !== selectedReport.id,
+  );
+
+  useEffect(() => {
+    const report = selectedReport;
+    if (!report || report.details.domainSnapshot) return;
+    let cancelled = false;
+    fetch(`/api/account/domain-snapshot?reportId=${encodeURIComponent(report.id)}`, {
+      cache: "no-store",
+    })
+      .then(async (res) => {
+        const data = (await res.json().catch(() => null)) as {
+          snapshot?: CustomerDomainSnapshot;
+        } | null;
+        if (cancelled) return;
+        if (res.ok && data?.snapshot) {
+          setReports((current) =>
+            current.map((item) =>
+              item.id === report.id
+                ? {
+                    ...item,
+                    details: { ...item.details, domainSnapshot: data.snapshot },
+                  }
+                : item,
+            ),
+          );
+        }
+        setSnapshotSettledId(report.id);
+      })
+      .catch(() => {
+        if (!cancelled) setSnapshotSettledId(report.id);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedReport]);
 
   const stats = useMemo(() => {
     const open = allIssues.filter((i) => issueStatus(i) === "open").length;
@@ -513,6 +561,9 @@ export function CustomerAccount() {
           `${i.id} ${i.title} ${i.detail}`,
         ),
       );
+    }
+    if (nav === "overview") {
+      return allIssues.filter((i) => issueStatus(i) === "open");
     }
     return allIssues;
   }, [allIssues, nav, selected?.status, sub]);
@@ -926,7 +977,7 @@ export function CustomerAccount() {
                         Boolean(stats.site),
                         Boolean(email),
                         stats.avgScore != null,
-                        allIssues.length > 0,
+                        Boolean(selectedReport) && !snapshotPending,
                       ].filter(Boolean).length}
                       /4 complete
                     </span>
@@ -953,9 +1004,15 @@ export function CustomerAccount() {
                     />
                     <SetupStep
                       label="Issue queue"
-                      done={allIssues.length > 0}
+                      done={Boolean(selectedReport) && !snapshotPending}
                       detail={
-                        allIssues.length ? `${allIssues.length} tracked` : "Waiting"
+                        !selectedReport
+                          ? "Waiting"
+                          : snapshotPending
+                            ? "Checking"
+                            : stats.open
+                              ? `${stats.open} open`
+                              : "No open problems"
                       }
                     />
                   </div>
@@ -1221,25 +1278,24 @@ export function CustomerAccount() {
                     </div>
                     {filteredIssues.length > 0 ? (
                       <ul className="ss-dash-issue-rows">
-                        {filteredIssues.map((issue) => (
-                          <li key={`${issue.id}-${issue.title}`}>
-                            <span
-                              className={`ss-dash-sev is-${
-                                issue.severity === "critical" ||
-                                issue.severity === "high"
-                                  ? "hot"
-                                  : "mid"
-                              }`}
-                            >
-                              {issue.severity}
-                            </span>
-                            <div>
-                              <strong>{issue.title}</strong>
-                              <p>{issue.detail}</p>
-                            </div>
-                            <em>{issueStatus(issue)}</em>
-                          </li>
-                        ))}
+                        {filteredIssues.map((issue) => {
+                          const plain = plainIssue(issue);
+                          const serious = issueBucket(issue.severity) === "error";
+                          return (
+                            <li key={`${issue.id}-${issue.title}`}>
+                              <span
+                                className={`ss-dash-sev is-${serious ? "hot" : "mid"}`}
+                              >
+                                {serious ? "Serious" : "Smaller"}
+                              </span>
+                              <div>
+                                <strong>{plain.title}</strong>
+                                <p>{plain.detail}</p>
+                              </div>
+                              <em>{issueStatus(issue)}</em>
+                            </li>
+                          );
+                        })}
                       </ul>
                     ) : (
                       <div className="ss-dash-empty-panel">
@@ -1247,10 +1303,24 @@ export function CustomerAccount() {
                         <p>
                           {nav === "local"
                             ? "This homepage scan did not check Google Business, maps, or NAP. Open a local tool to look up map listings for this website."
-                            : "Nothing in this queue yet. Run the free check or contact us for a package."}
+                            : snapshotPending
+                              ? "Checking the Google problems for this website…"
+                              : selectedReport
+                                ? "This check found no open problems."
+                                : "Nothing in this queue yet. Run the free check or contact us for a package."}
                         </p>
                       </div>
                     )}
+                    {nav === "issues" && stats.open > 0 ? (
+                      <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start", marginTop: "0.85rem" }}>
+                        <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">
+                          Request the fix
+                        </Link>
+                        <a href="tel:+19174605550" className="ss-lock-btn">
+                          Call (917) 460-5550
+                        </a>
+                      </div>
+                    ) : null}
                   </div>
 
                   <div className="ss-dash-panel">
