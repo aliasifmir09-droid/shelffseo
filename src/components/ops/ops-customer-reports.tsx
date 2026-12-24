@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CustomerReport } from "@/lib/auth/reports";
 import type { OpsIssue } from "@/lib/ops/types";
 
@@ -43,9 +43,25 @@ export function OpsCustomerReports() {
   const [reports, setReports] = useState<CustomerReport[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const scrollDetail = useRef(false);
 
   const selected = reports.find((report) => report.id === selectedId) || null;
+
+  function openReport(id: string) {
+    scrollDetail.current = true;
+    setSelectedId(id);
+    setNotice(null);
+  }
+
+  useEffect(() => {
+    if (!scrollDetail.current) return;
+    scrollDetail.current = false;
+    if (!window.matchMedia("(max-width: 959px)").matches) return;
+    detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [selectedId]);
 
   async function load() {
     const res = await fetch("/api/ops/reports", { cache: "no-store" });
@@ -100,6 +116,7 @@ export function OpsCustomerReports() {
     setBusy(false);
     if (!res.ok) {
       setError("Could not save the fix.");
+      setNotice(null);
       return;
     }
     const data = (await res.json()) as { report?: CustomerReport };
@@ -109,6 +126,7 @@ export function OpsCustomerReports() {
       );
     }
     setError(null);
+    setNotice("Fix saved. The customer report shows this status after they log in.");
   }
 
   async function rescan() {
@@ -120,12 +138,19 @@ export function OpsCustomerReports() {
     setBusy(false);
     if (!res.ok) {
       setError("Could not rescan that website.");
+      setNotice(null);
       return;
     }
     const data = (await res.json()) as { report?: CustomerReport };
     if (data.report) {
       setReports((prev) =>
         prev.map((report) => (report.id === data.report!.id ? data.report! : report)),
+      );
+      const verified = data.report.issues.filter(
+        (issue) => issue.status === "verified",
+      ).length;
+      setNotice(
+        `Rescan finished. Score ${data.report.score ?? "—"}. ${verified} issue${verified === 1 ? "" : "s"} verified.`,
       );
     }
     setError(null);
@@ -143,6 +168,7 @@ export function OpsCustomerReports() {
         Free reports saved by customers. Open one, mark the fix, then rescan to verify.
       </p>
       {error ? <p className="ss-ops-error">{error}</p> : null}
+      {notice ? <p className="ss-ops-notice">{notice}</p> : null}
       {reports.length === 0 ? (
         <p className="ss-ops-muted">No customer reports saved yet.</p>
       ) : (
@@ -157,7 +183,7 @@ export function OpsCustomerReports() {
                       ? "ss-ops-case-card is-active"
                       : "ss-ops-case-card"
                   }
-                  onClick={() => setSelectedId(report.id)}
+                  onClick={() => openReport(report.id)}
                 >
                   <strong>{report.hostname || report.website}</strong>
                   <span className="ss-ops-muted">{report.email}</span>
@@ -170,7 +196,7 @@ export function OpsCustomerReports() {
             ))}
           </ul>
           {selected ? (
-            <div className="ss-ops-detail">
+            <div className="ss-ops-detail" ref={detailRef}>
               <div className="ss-ops-detail-head">
                 <div>
                   <p className="ss-ops-kicker">{selected.email}</p>

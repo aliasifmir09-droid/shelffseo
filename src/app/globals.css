@@ -6644,8 +6644,24 @@
 
   .ss-ops-issue select {
     width: auto;
-    min-width: 7rem;
+    min-width: 9.5rem;
     padding: 0.35rem 0.45rem;
+  }
+
+  .ss-ops-notice {
+    margin: 0.4rem 0 0.8rem;
+    color: var(--ops-ok);
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 719px) {
+    .ss-ops-issue-top {
+      grid-template-columns: 1fr;
+    }
+
+    .ss-ops-issue select {
+      width: 100%;
+    }
   }
 
   .ss-ops-issue p {
