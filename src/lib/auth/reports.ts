@@ -14,6 +14,23 @@ export type CustomerCompareScan = {
   scannedAt: string;
 };
 
+export type CustomerDomainSnapshot = {
+  hostname: string;
+  fetchedAt: string;
+  organicKeywords: number | null;
+  estimatedTraffic: number | null;
+  top3: number | null;
+  referringDomains: number | null;
+  backlinks: number | null;
+  keywords: {
+    keyword: string;
+    position: number | null;
+    volume: number | null;
+    url: string;
+  }[];
+  note: string;
+};
+
 export type CustomerReportDetails = {
   performance?: PerformanceEvidence | null;
   nextSteps?: string[];
@@ -21,6 +38,7 @@ export type CustomerReportDetails = {
   fixNotes?: string;
   fixStatus?: "detected" | "in_progress" | "fixed" | "verified";
   compareScan?: CustomerCompareScan;
+  domainSnapshot?: CustomerDomainSnapshot;
 };
 
 export type CustomerReport = {

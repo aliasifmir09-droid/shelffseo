@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
 import { CustomerCompareScan } from "@/components/auth/customer-compare-scan";
+import { CustomerResultBoard } from "@/components/auth/customer-result-board";
 import {
   CustomerDashTools,
   recommendedToolsForIssues,
@@ -857,6 +858,10 @@ export function CustomerAccount() {
                 </div>
               </div>
 
+              {nav === "overview" && sub === "summary" && selectedReport ? (
+                <CustomerResultBoard key={`result-${selectedReport.id}`} report={selectedReport} />
+              ) : null}
+
               {nav === "overview" && (sub === "summary" || sub === "setup") ? (
                 <section className="ss-dash-setup" aria-label="Setup progress">
                   <div className="ss-dash-setup-top">
@@ -902,54 +907,9 @@ export function CustomerAccount() {
                 </section>
               ) : null}
 
-              {nav === "overview" && sub === "summary" ? (
-                <section className="ss-dash-metrics" aria-label="Key metrics">
-                  <Metric
-                    label="SEO score"
-                    value={stats.avgScore != null ? String(stats.avgScore) : "—"}
-                    hint={stats.health || "Awaiting scan"}
-                    tone={scoreTone(stats.avgScore)}
-                  />
-                  <Metric
-                    label="Open issues"
-                    value={String(stats.open)}
-                    hint="Needs attention"
-                    tone={stats.open > 0 ? "bad" : "good"}
-                  />
-                  <Metric
-                    label="In progress"
-                    value={String(stats.inProgress)}
-                    hint="Active fixes"
-                    tone="warn"
-                  />
-                  <Metric
-                    label="Verified"
-                    value={String(stats.verified)}
-                    hint="Confirmed"
-                    tone="good"
-                  />
-                  <Metric
-                    label="Past reports"
-                    value={String(stats.reports)}
-                    hint={
-                      packageAccess
-                        ? "Full package on"
-                        : locked
-                          ? "Free report used"
-                          : "Free check ready"
-                    }
-                    tone="neutral"
-                  />
-                </section>
-              ) : null}
-
-              {nav === "overview" && sub === "summary" && selectedReport ? (
-                <DigitalReport report={selectedReport} toolsUnlocked={toolsUnlocked} />
-              ) : null}
-
               {nav === "overview" && sub === "summary" && selectedReport ? (
                 <CustomerCompareScan
-                  key={selectedReport.id}
+                  key={`compare-${selectedReport.id}`}
                   report={selectedReport}
                   toolsUnlocked={toolsUnlocked}
                   onScanned={(compareScan: CompareScanResult) => {
