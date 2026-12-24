@@ -6045,11 +6045,28 @@
     border-top: 1px solid var(--dash-line);
     text-align: left;
     vertical-align: top;
+    color: #e8eef8;
+    background: transparent;
+  }
+
+  .ss-dash-tool-live thead,
+  .ss-dash-tool-live th {
+    background: rgba(15, 23, 42, 0.9);
+    color: #cbd5e1;
   }
 
   .ss-dash-tool-live h2 {
     margin: 0 0 8px;
     font-size: 15px;
+  }
+
+  .ss-dash-tool-live .text-\[\#0B1220\] {
+    color: #e8eef8;
+  }
+
+  .ss-dash-tool-live .text-\[\#4A5B73\],
+  .ss-dash-tool-live .text-\[\#6B7C94\] {
+    color: #b7c4d6;
   }
 
   .ss-dash-tool-split {

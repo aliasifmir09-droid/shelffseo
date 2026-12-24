@@ -1177,7 +1177,7 @@ export function CustomerAccount() {
                         <AlertTriangle size={18} aria-hidden />
                         <p>
                           {nav === "local"
-                            ? "No local listing issues in this scan. Ask ShelfSEO for a Google Business and NAP audit."
+                            ? "This homepage scan did not check Google Business, maps, or NAP. Open a local tool to look up map listings for this website."
                             : "Nothing in this queue yet. Run the free check or contact us for a package."}
                         </p>
                       </div>

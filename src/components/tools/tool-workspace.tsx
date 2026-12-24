@@ -30,7 +30,7 @@ export function ToolWorkspace({
         const res = await fetch(`/api/tools/${tool.slug}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({}),
+          body: JSON.stringify(clientSite ? { website: clientSite } : {}),
         });
         if (!res.ok) {
           const err = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -140,7 +140,11 @@ export function ToolWorkspace({
                     {row.map((cell, j) => (
                       <td
                         key={j}
-                        className="px-4 py-2.5 align-top text-[#0B1220]"
+                        className={
+                          variant === "dash"
+                            ? "px-4 py-2.5 align-top text-[#e8eef8]"
+                            : "px-4 py-2.5 align-top text-[#0B1220]"
+                        }
                       >
                         {cell}
                       </td>

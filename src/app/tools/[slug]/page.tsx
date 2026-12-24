@@ -17,7 +17,7 @@ import { readCustomerSession } from "@/lib/auth/customer";
 import { listCustomerReports } from "@/lib/auth/reports";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
-import { runClientTool } from "@/lib/tools/run-client-tool";
+import { runClientTool, toolCacheIsFresh } from "@/lib/tools/run-client-tool";
 import { buildToolPayload } from "@/lib/tools/sample-data";
 import {
   readToolResult,
@@ -109,7 +109,7 @@ async function ToolPageBody({
   if (subscription?.status === "active" && session?.email) {
     const saved = await readToolResult(session.email, slug).catch(() => null);
     const clientPayload =
-      saved && saved.subtitle.includes(subscription.hostname)
+      toolCacheIsFresh(saved, subscription.hostname, tool)
         ? saved
         : await runClientTool(slug, subscription.website).catch(() => null);
     if (clientPayload) {
@@ -143,10 +143,9 @@ async function ToolPageBody({
     let livePayload = null;
     if (allowed && session?.email && website) {
       const saved = await readToolResult(session.email, slug).catch(() => null);
-      livePayload =
-        saved && saved.subtitle.toLowerCase().includes(siteHost)
-          ? saved
-          : await runClientTool(slug, website).catch(() => null);
+      livePayload = toolCacheIsFresh(saved, siteHost, tool)
+        ? saved
+        : await runClientTool(slug, website).catch(() => null);
       if (livePayload && livePayload !== saved) {
         await saveToolResult(session.email, website, livePayload).catch(() => undefined);
       }

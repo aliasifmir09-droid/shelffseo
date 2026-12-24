@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { listCustomerReports } from "@/lib/auth/reports";
 import { clientIp } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import { runClientTool } from "@/lib/tools/run-client-tool";
@@ -33,14 +34,37 @@ function refuseToolBurst(request: Request): NextResponse | null {
   return null;
 }
 
-async function clientResult(slug: string) {
+function hostKey(raw: string) {
+  const value = raw.trim();
+  if (!value) return "";
+  try {
+    return new URL(value.startsWith("http") ? value : `https://${value}`)
+      .hostname.replace(/^www\./, "")
+      .toLowerCase();
+  } catch {
+    return value.replace(/^www\./, "").toLowerCase();
+  }
+}
+
+async function clientResult(slug: string, website = "") {
   const session = await readCustomerSession().catch(() => null);
   if (!session?.email) return null;
   const subscription = await readToolSubscription(session.email);
-  if (!subscription || subscription.status !== "active") return null;
-  const payload = await runClientTool(slug, subscription.website);
+  const requested = hostKey(website);
+  let target = "";
+  if (subscription?.status === "active" && (!requested || hostKey(subscription.hostname) === requested)) {
+    target = subscription.website;
+  } else if (requested) {
+    const reports = await listCustomerReports(session.email, 5).catch(() => []);
+    const match = reports.find(
+      (report) => hostKey(report.hostname || report.website) === requested,
+    );
+    target = match?.website || "";
+  }
+  if (!target) return null;
+  const payload = await runClientTool(slug, target);
   if (!payload) return null;
-  await saveToolResult(session.email, subscription.website, payload);
+  await saveToolResult(session.email, target, payload);
   return payload;
 }
 
@@ -64,7 +88,14 @@ export async function POST(request: Request, context: RouteContext) {
   if (limited) return limited;
 
   const { slug } = await context.params;
-  const live = await clientResult(slug);
+  let website = "";
+  try {
+    const body = (await request.json()) as { website?: string };
+    website = String(body?.website || "");
+  } catch {
+    website = "";
+  }
+  const live = await clientResult(slug, website);
   if (live) {
     return NextResponse.json({
       ...live,
