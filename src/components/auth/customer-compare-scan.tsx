@@ -49,10 +49,8 @@ export function CustomerCompareScan({
       <p className="ss-dash-crumb">Other site</p>
       <h2>See how another website compares</h2>
       <p className="ss-dash-muted">
-        Your free report covers {report.hostname || report.website}. Enter a competitor or
-        another public site. ShelfSEO checks that homepage and shows where each site is
-        ahead. Page scores and page problems stay free. This is not a Google ranking.
-        Contact ShelfSEO for the solution. Payment is not taken online.
+        Enter one other website. We check that homepage and show which page is ahead.
+        This compares the pages. Call ShelfSEO if you want the fix.
       </p>
       <form className="ss-dash-compare-form" onSubmit={(event) => void scanOtherSite(event)}>
         <input

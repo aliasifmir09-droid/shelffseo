@@ -139,17 +139,17 @@ export function CustomerCompareResult({
       </p>
       <div className="ss-dash-compare-split">
         <div>
-          <p className="ss-dash-crumb">What the other website does better</p>
+          <p className="ss-dash-crumb">Problems on your homepage that the other website does not have</p>
           <IssueList
             issues={theyDoBetter}
-            empty="Nothing. Your homepage has no page problem that the other website already fixed."
+            empty="Your homepage has no extra page problem."
           />
         </div>
         <div>
-          <p className="ss-dash-crumb">What you already do better</p>
+          <p className="ss-dash-crumb">Problems only the other website has</p>
           <IssueList
             issues={youDoBetter}
-            empty="Nothing. The other homepage has no page problem that yours already fixed."
+            empty="The other homepage has no extra page problem."
           />
         </div>
       </div>
@@ -177,8 +177,7 @@ export function CustomerCompareResult({
       </div>
       <p className="ss-dash-muted">
         This compares the two homepages. It does not show who ranks higher on Google.
-        Phone speed is shown only when Google measured it. Keyword and competitor research
-        stay locked. Contact ShelfSEO for the solution.
+        Phone speed is shown only when Google measured it. Call ShelfSEO for the solution.
       </p>
       {showContact ? (
         <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>

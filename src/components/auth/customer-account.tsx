@@ -463,7 +463,34 @@ export function CustomerAccount() {
     };
   }, [allIssues, cases, reports, selected, selectedReport]);
 
-  const activeNav = NAV.find((n) => n.id === nav) || NAV[0];
+  const simpleReport = !toolsUnlocked;
+  const visibleNav = simpleReport
+    ? NAV.filter((item) =>
+        item.id === "overview" ||
+        item.id === "issues" ||
+        item.id === "reports" ||
+        item.id === "settings",
+      ).map((item) => ({
+        ...item,
+        label:
+          item.id === "overview"
+            ? "Report"
+            : item.id === "issues"
+              ? "Problems"
+              : item.id === "reports"
+                ? "Saved report"
+                : "Account",
+        items:
+          item.id === "overview"
+            ? [{ id: "summary", label: "Your result" }]
+            : item.id === "issues"
+              ? [{ id: "open", label: "Problems to fix" }]
+              : item.id === "reports"
+                ? [{ id: "latest", label: "Latest report" }]
+                : [{ id: "account", label: "Account" }],
+      }))
+    : NAV;
+  const activeNav = visibleNav.find((n) => n.id === nav) || visibleNav[0] || NAV[0];
   const hasData = cases.length > 0 || reports.length > 0;
   const latestPerf = selectedReport?.details?.performance || null;
 
@@ -588,7 +615,7 @@ export function CustomerAccount() {
         <Link href="/" className="ss-dash-rail-brand" aria-label="ShelfSEO">
           <BrandMark size={28} tone="dark" />
         </Link>
-        {NAV.map((item) => {
+        {visibleNav.map((item) => {
           const Icon = item.icon;
           return (
             <button
@@ -630,9 +657,9 @@ export function CustomerAccount() {
             <X size={18} />
           </button>
         </div>
-        <p className="ss-dash-side-title">Workspace</p>
+        <p className="ss-dash-side-title">{simpleReport ? "Your report" : "Workspace"}</p>
         <nav className="ss-dash-side-nav ss-dash-side-sections" aria-label="Dashboard sections">
-          {NAV.map((item) => (
+          {visibleNav.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -729,21 +756,25 @@ export function CustomerAccount() {
             </strong>
             <em className="ss-dash-live">Live</em>
           </div>
-          <form className="ss-dash-top-search" onSubmit={runAnalyze}>
-            <Search size={16} aria-hidden />
-            <input
-              value={domain}
-              onChange={(e) => setDomain(e.target.value)}
-              placeholder="Enter website to scan"
-              aria-label="Analyze website"
-            />
-            <button type="submit" disabled={scanning || locked}>
-              {scanning ? "Scanning…" : locked ? "Locked" : "Analyze"}
-            </button>
-          </form>
-          <Link href="/growth" className="text-sm font-semibold text-[var(--ss-blue)]">
-            Growth watch
-          </Link>
+          {simpleReport ? null : (
+            <form className="ss-dash-top-search" onSubmit={runAnalyze}>
+              <Search size={16} aria-hidden />
+              <input
+                value={domain}
+                onChange={(e) => setDomain(e.target.value)}
+                placeholder="Enter website to scan"
+                aria-label="Analyze website"
+              />
+              <button type="submit" disabled={scanning || locked}>
+                {scanning ? "Scanning…" : locked ? "Locked" : "Analyze"}
+              </button>
+            </form>
+          )}
+          {simpleReport ? null : (
+            <Link href="/growth" className="text-sm font-semibold text-[var(--ss-blue)]">
+              Growth watch
+            </Link>
+          )}
           <div className="ss-dash-user">
             <span>{email}</span>
             <button type="button" onClick={() => void logout()}>
@@ -766,6 +797,7 @@ export function CustomerAccount() {
             reports={stats.reports}
             locked={locked}
             scanning={scanning}
+            simple={simpleReport}
           />
         ) : null}
 
@@ -921,8 +953,11 @@ export function CustomerAccount() {
               <div className="ss-dash-page-head">
                 <div>
                   <p className="ss-dash-crumb">
-                    Home · {activeNav.label}
-                    {sub ? ` · ${activeNav.items.find((i) => i.id === sub)?.label}` : ""}
+                    {simpleReport
+                      ? activeNav.label
+                      : `Home · ${activeNav.label}${
+                          sub ? ` · ${activeNav.items.find((i) => i.id === sub)?.label}` : ""
+                        }`}
                   </p>
                   <h1>
                     {selected?.company ||
@@ -941,19 +976,21 @@ export function CustomerAccount() {
                 </div>
                 <div className="ss-dash-page-actions">
                   <Link href="/contact" className="ss-dash-btn-ghost">
-                    Request call
+                    {simpleReport ? "Ask for the fix" : "Request call"}
                   </Link>
-                  <button
-                    type="button"
-                    className="ss-dash-btn-primary"
-                    disabled={scanning || locked}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      void runAnalyze(e as unknown as React.FormEvent);
-                    }}
-                  >
-                    {locked ? "Free check locked" : scanning ? "Scanning…" : "Run free check"}
-                  </button>
+                  {simpleReport && locked ? null : (
+                    <button
+                      type="button"
+                      className="ss-dash-btn-primary"
+                      disabled={scanning || locked}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        void runAnalyze(e as unknown as React.FormEvent);
+                      }}
+                    >
+                      {locked ? "Free check locked" : scanning ? "Scanning…" : "Run free check"}
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -969,7 +1006,7 @@ export function CustomerAccount() {
                 />
               ) : null}
 
-              {nav === "overview" && (sub === "summary" || sub === "setup") ? (
+              {nav === "overview" && (sub === "summary" || sub === "setup") && !simpleReport ? (
                 <section className="ss-dash-setup" aria-label="Setup progress">
                   <div className="ss-dash-setup-top">
                     <h2>Dashboard setup</h2>
@@ -1058,7 +1095,7 @@ export function CustomerAccount() {
                 </section>
               ) : null}
 
-              {nav === "overview" && sub === "summary" ? (
+              {nav === "overview" && sub === "summary" && !simpleReport ? (
                 <section className="ss-dash-tools">
                   <div className="ss-dash-tools-head">
                     <div>
@@ -1262,7 +1299,7 @@ export function CustomerAccount() {
               {nav === "issues" ||
               nav === "seo" ||
               nav === "local" ||
-              (nav === "overview" && sub === "summary") ? (
+              (nav === "overview" && sub === "summary" && !simpleReport) ? (
                 <section className="ss-dash-panels">
                   <div className="ss-dash-panel">
                     <div className="ss-dash-panel-head">
@@ -1273,9 +1310,11 @@ export function CustomerAccount() {
                             ? sub === "content"
                               ? "Content issues"
                               : "Technical issues"
-                            : "Issue pipeline"}
+                            : simpleReport
+                              ? "Problems to fix"
+                              : "Issue pipeline"}
                       </h2>
-                      <span>Detected → Verified</span>
+                      <span>{simpleReport ? "Fix these" : "Detected → Verified"}</span>
                     </div>
                     {filteredIssues.length > 0 ? (
                       <ul className="ss-dash-issue-rows">
@@ -1673,6 +1712,7 @@ function SignalStrip({
   reports,
   locked,
   scanning,
+  simple,
 }: {
   site: string;
   score: number | null;
@@ -1680,7 +1720,18 @@ function SignalStrip({
   reports: number;
   locked: boolean;
   scanning: boolean;
+  simple?: boolean;
 }) {
+  if (simple) {
+    return (
+      <div className="ss-dash-signal is-simple" aria-label="Report status">
+        <span>{scanning ? `Checking ${site}` : site}</span>
+        <span>Score {score == null ? "—" : score}</span>
+        <span>{open === 1 ? "1 problem" : `${open} problems`}</span>
+        <span>{locked ? "Free report saved" : "Free report ready"}</span>
+      </div>
+    );
+  }
   return (
     <div className="ss-dash-signal" aria-label="Live board status">
       <span>

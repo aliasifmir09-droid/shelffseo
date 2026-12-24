@@ -5164,6 +5164,13 @@
     gap: 0.35rem;
   }
 
+  .ss-dash-signal.is-simple {
+    font-family: inherit;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.86rem;
+  }
+
   .ss-dash-signal span i {
     width: 6px;
     height: 6px;
@@ -6338,6 +6345,8 @@
     }
     .ss-dash-menu {
       display: grid;
+      width: 44px;
+      height: 44px;
     }
     .ss-dash-backdrop {
       display: block;
@@ -6368,6 +6377,48 @@
     }
     .ss-dash-hero-form {
       flex-direction: column;
+    }
+    .ss-dash-top {
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .ss-dash-user {
+      margin-left: auto;
+    }
+    .ss-dash-user button,
+    .ss-dash-btn-ghost,
+    .ss-dash-btn-primary,
+    .ss-dash-page-actions a,
+    .ss-dash-page-actions button {
+      min-height: 44px;
+    }
+    .ss-dash-page-head {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .ss-dash-page-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .ss-dash-page-actions a,
+    .ss-dash-page-actions button {
+      width: 100%;
+      text-align: center;
+    }
+    .ss-dash-body {
+      padding: 0.9rem 0.85rem 1.6rem;
+    }
+    .ss-dash-result-head .ss-dash-btn-ghost {
+      width: 100%;
+      text-align: center;
+    }
+    .ss-dash-compare-form {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .ss-dash-compare-form button {
+      width: 100%;
+      min-height: 44px;
     }
   }
 
@@ -7171,7 +7222,9 @@
     outline: none;
     padding: 0.7rem 0.85rem;
     font: inherit;
+    line-height: 1.3;
     min-width: 0;
+    min-height: 44px;
     background: transparent;
     color: var(--dash-ink);
   }
@@ -7193,6 +7246,27 @@
     cursor: not-allowed;
     background: #1e3a5f;
     color: #e0f2fe;
+  }
+
+  @media (max-width: 640px) {
+    .ss-dash-compare-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: none;
+    }
+    .ss-dash-compare-form input,
+    .ss-dash-compare-form button {
+      width: 100%;
+      min-height: 44px;
+    }
+    .ss-dash-page-actions {
+      display: grid;
+      width: 100%;
+    }
+    .ss-dash-page-actions a,
+    .ss-dash-page-actions button {
+      width: 100%;
+    }
   }
 
   .ss-dash-compare-board {

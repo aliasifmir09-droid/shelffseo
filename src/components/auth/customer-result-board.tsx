@@ -4,11 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   byFixPriority,
-  compareHeadline,
   formatResultNumber as formatNumber,
   googleProblems,
   issueBucket,
-  openPageIssues,
   passedChecks,
   plainIssue,
 } from "@/lib/account/result-problems";
@@ -42,14 +40,14 @@ function resultSentence(
 ) {
   const scoreText =
     score == null
-      ? `${host} does not have a page setup score yet.`
-      : `${host} page setup is ${score} out of 100. That checks the page itself. It does not mean a new website is already strong on Google.`;
+      ? `${host} does not have a score yet.`
+      : `${host} scored ${score} out of 100 on the page check.`;
   const problemText =
     serious === 0
-        ? "The page check found no serious page problems."
+      ? "No serious problems were found."
       : serious === 1
-        ? "The page check found 1 serious problem."
-        : `The page check found ${serious} serious problems.`;
+        ? "1 serious problem needs a fix."
+        : `${serious} serious problems need a fix.`;
   if (!snapshot || snapshot.organicKeywords == null) {
     return `${scoreText} ${problemText}`;
   }
@@ -151,8 +149,14 @@ export function CustomerResultBoard({
   const needsFix = mistakes.length > 0 || visibilityProblems.length > 0;
   const perf = current.details.performance;
   const host = current.hostname || current.website;
-  const compare = current.details.compareScan;
   const pageScore = current.details.pageScore ?? current.score;
+  const hasGoogleNumbers = Boolean(
+    snapshot &&
+      (snapshot.organicKeywords != null ||
+        snapshot.estimatedTraffic != null ||
+        snapshot.top3 != null ||
+        snapshot.referringDomains != null),
+  );
   const passed = passedChecks(current.issues);
   const scannedAt = current.details.scannedAt || current.createdAt;
   const savedSteps = current.details.nextSteps || [];
@@ -201,9 +205,9 @@ export function CustomerResultBoard({
 
       <div className="ss-dash-result-grid">
         <article>
-          <span>Page setup</span>
+          <span>Page score</span>
           <strong>{pageScore == null ? "—" : pageScore}</strong>
-          <em>Out of 100. This is the page check, not Google rank.</em>
+          <em>Out of 100 for this page.</em>
         </article>
         <article className={!pending && errors + visibilityProblems.length > 0 ? "is-alert" : undefined}>
           <span>Serious problems</span>
@@ -232,76 +236,47 @@ export function CustomerResultBoard({
                 : "Phone speed was not measured"}
           </em>
         </article>
-        <article>
-          <span>Google searches</span>
-          <strong>{pending ? "…" : formatNumber(snapshot?.organicKeywords ?? null)}</strong>
-          <em>Searches where this website appears</em>
-        </article>
-        <article>
-          <span>Monthly visits</span>
-          <strong>{pending ? "…" : formatNumber(snapshot?.estimatedTraffic ?? null)}</strong>
-          <em>Estimated visits from Google</em>
-        </article>
-        <article
-          className={
-            !pending && snapshot?.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0
-              ? "is-alert"
-              : undefined
-          }
-        >
-          <span>Top 3 on Google</span>
-          <strong>{pending ? "…" : formatNumber(snapshot?.top3 ?? null)}</strong>
-          <em>Searches where you are in the top 3</em>
-        </article>
-        <article>
-          <span>Other websites</span>
-          <strong>{pending ? "…" : formatNumber(snapshot?.referringDomains ?? null)}</strong>
-          <em>
-            {snapshot?.backlinks != null
-              ? `${formatNumber(snapshot.backlinks)} links point here`
-              : "Websites that link to you"}
-          </em>
-        </article>
+        {hasGoogleNumbers ? (
+          <>
+            <article>
+              <span>Google searches</span>
+              <strong>{formatNumber(snapshot?.organicKeywords ?? null)}</strong>
+              <em>Searches where this website appears</em>
+            </article>
+            <article>
+              <span>Monthly visits</span>
+              <strong>{formatNumber(snapshot?.estimatedTraffic ?? null)}</strong>
+              <em>Estimated visits from Google</em>
+            </article>
+            <article
+              className={
+                snapshot?.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0
+                  ? "is-alert"
+                  : undefined
+              }
+            >
+              <span>Top 3 on Google</span>
+              <strong>{formatNumber(snapshot?.top3 ?? null)}</strong>
+              <em>Searches where you are in the top 3</em>
+            </article>
+            <article>
+              <span>Other websites</span>
+              <strong>{formatNumber(snapshot?.referringDomains ?? null)}</strong>
+              <em>
+                {snapshot?.backlinks != null
+                  ? `${formatNumber(snapshot.backlinks)} links point here`
+                  : "Websites that link to you"}
+              </em>
+            </article>
+          </>
+        ) : null}
       </div>
 
       {error ? <p className="ss-dash-error">{error}</p> : null}
-      {snapshot?.note ? <p className="ss-dash-muted">{snapshot.note}</p> : null}
-
-      {compare ? (
-        <div className="ss-dash-compare-board">
-          <p className="ss-dash-compare-lead">
-            {compareHeadline(host, pageScore, compare.hostname, compare.score)}
-          </p>
-          <div className="ss-dash-result-compare">
-            <div>
-              <p className="ss-dash-crumb">Your website</p>
-              <strong>{host}</strong>
-              <p>{pageScore == null ? "—" : pageScore} out of 100</p>
-              <p className="ss-dash-muted">
-                {openPageIssues(current.issues).length} page problem
-                {openPageIssues(current.issues).length === 1 ? "" : "s"}
-              </p>
-              <p className="ss-dash-muted">
-                {perf?.mode === "live" && perf.performanceScore != null
-                  ? `Phone speed ${perf.performanceScore} out of 100`
-                  : "Phone speed was not measured"}
-              </p>
-            </div>
-            <div>
-              <p className="ss-dash-crumb">The other website you checked</p>
-              <strong>{compare.hostname}</strong>
-              <p>{compare.score} out of 100</p>
-              <p className="ss-dash-muted">
-                {compare.openIssues} page problem{compare.openIssues === 1 ? "" : "s"}
-              </p>
-              <p className="ss-dash-muted">
-                {typeof compare.phoneSpeed === "number"
-                  ? `Phone speed ${compare.phoneSpeed} out of 100`
-                  : "Phone speed was not measured"}
-              </p>
-            </div>
-          </div>
-        </div>
+      {snapshot?.note && !hasGoogleNumbers ? (
+        <p className="ss-dash-muted">Google numbers are not available for this website yet. The page problems below are still the live result.</p>
+      ) : snapshot?.note ? (
+        <p className="ss-dash-muted">{snapshot.note}</p>
       ) : null}
 
       <div className="ss-dash-result-split">
@@ -410,13 +385,14 @@ export function CustomerResultBoard({
             </div>
           ) : (
             <p className="ss-dash-muted">
-              No Google searches were returned for this website yet.
+              No Google search list is available for this website yet.
             </p>
           )}
-          <p className="ss-dash-muted">
-            A lower place number is better. Place 1 is the first result. This list is only
-            for {host}.
-          </p>
+          {snapshot?.keywords.length ? (
+            <p className="ss-dash-muted">
+              Place 1 is the first result. A lower place number is better.
+            </p>
+          ) : null}
         </div>
       </div>
 
