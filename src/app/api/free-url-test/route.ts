@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { listCustomerReports, saveCustomerReport } from "@/lib/auth/reports";
+import {
+  isFailedCrawlReport,
+  refreshFailedSavedReport,
+} from "@/lib/auth/refresh-failed-report";
+import { fetchPagespeedEvidence } from "@/lib/url-test/pagespeed";
 import { getCachedAudit, setCachedAudit } from "@/lib/server/audit-cache";
 import {
   fetchOnPageInstant,
@@ -49,9 +54,25 @@ async function finishReport(
       title: string;
       detail: string;
     }>;
+    nextSteps?: string[];
   },
   email: string,
 ) {
+  if (isFailedCrawlReport(body)) {
+    return NextResponse.json(
+      {
+        ...body,
+        freeReportRemaining: 1,
+        freeLimitReached: false,
+        savedToEmail: false,
+        error:
+          body.issues?.find((issue) => issue.id === "crawl-failed")?.detail ||
+          "The page could not be fetched. Check the URL and try again.",
+      },
+      { status: 422 },
+    );
+  }
+
   completeFreeReport(ip);
   await lockFreeCheck({
     email,
@@ -70,6 +91,9 @@ async function finishReport(
     ],
   });
   if (body.url) {
+    const performance = await fetchPagespeedEvidence(String(body.url)).catch(
+      () => null,
+    );
     await saveCustomerReport({
       email,
       website: String(body.url),
@@ -84,6 +108,13 @@ async function finishReport(
         detail: issue.detail,
         status: issue.severity === "pass" ? "verified" : "open",
       })),
+      details: {
+        performance,
+        nextSteps: Array.isArray(body.nextSteps)
+          ? (body.nextSteps as string[])
+          : undefined,
+        scannedAt: new Date().toISOString(),
+      },
     }).catch(() => undefined);
   }
   return NextResponse.json({
@@ -251,6 +282,7 @@ export async function GET() {
   const durable = await isFreeCheckLocked({ email: session.email });
   let savedReport: UrlTestResult | null = null;
   if (durable.locked) {
+    await refreshFailedSavedReport(session.email).catch(() => null);
     const reports = await listCustomerReports(session.email, 1).catch(() => []);
     const latest = reports[0];
     if (latest) {

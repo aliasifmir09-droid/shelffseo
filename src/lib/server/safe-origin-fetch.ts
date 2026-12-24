@@ -69,6 +69,13 @@ async function assertPublicHostname(hostname: string): Promise<void> {
   }
 }
 
+/** www and the bare domain are the same site. Other hosts stay blocked. */
+export function sameSiteHost(left: string, right: string): boolean {
+  const normalize = (host: string) =>
+    host.toLowerCase().replace(/\.$/, "").replace(/^www\./, "");
+  return normalize(left) === normalize(right);
+}
+
 function assertAllowedUrl(raw: string, expectedHost: string): URL {
   const url = new URL(raw);
   if (url.protocol !== "http:" && url.protocol !== "https:") {
@@ -78,7 +85,7 @@ function assertAllowedUrl(raw: string, expectedHost: string): URL {
   if (url.port && url.port !== "80" && url.port !== "443") {
     throw new Error("Non-standard ports blocked");
   }
-  if (url.hostname.toLowerCase() !== expectedHost.toLowerCase()) {
+  if (!sameSiteHost(url.hostname, expectedHost)) {
     throw new Error("Cross-host redirect blocked");
   }
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -196,7 +203,7 @@ function assertSameHostUrl(raw: string, expectedHost: string): URL {
   if (url.port && url.port !== "80" && url.port !== "443") {
     throw new Error("Non-standard ports blocked");
   }
-  if (url.hostname.toLowerCase() !== expectedHost.toLowerCase()) {
+  if (!sameSiteHost(url.hostname, expectedHost)) {
     throw new Error("Cross-host blocked");
   }
   return url;
