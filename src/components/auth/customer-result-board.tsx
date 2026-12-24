@@ -66,6 +66,40 @@ function searchCopy(snapshot: CustomerDomainSnapshot | null, pending: boolean) {
   return "This is the saved page check for this website.";
 }
 
+function googleProblems(snapshot: CustomerDomainSnapshot | null) {
+  if (!snapshot) return [];
+  const problems: { title: string; detail: string }[] = [];
+  if (snapshot.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0) {
+    problems.push({
+      title: "This website is not in the top 3 on Google",
+      detail: `Google shows it for ${formatNumber(snapshot.organicKeywords)} searches, and none of those are in the top 3. Most visitors click the first few results.`,
+    });
+  }
+  const places = snapshot.keywords
+    .map((row) => row.position)
+    .filter((position): position is number => position != null);
+  const best = places.length ? Math.min(...places) : null;
+  if (best != null && best > 10) {
+    const page = Math.ceil(best / 10);
+    problems.push({
+      title: "The best Google place in this list is still past page 1",
+      detail: `The highest place here is ${best}, about page ${page}. People rarely go past the first page.`,
+    });
+  }
+  if (
+    snapshot.top3 === 0 &&
+    snapshot.estimatedTraffic != null &&
+    snapshot.organicKeywords != null &&
+    snapshot.organicKeywords > 0
+  ) {
+    problems.push({
+      title: "Google visits are low",
+      detail: `Estimated visits from Google are about ${formatNumber(snapshot.estimatedTraffic)} a month, even though the website appears for ${formatNumber(snapshot.organicKeywords)} searches.`,
+    });
+  }
+  return problems;
+}
+
 function resultSentence(
   host: string,
   score: number | null,
@@ -78,7 +112,7 @@ function resultSentence(
       : `${host} page setup is ${score} out of 100. That checks the page itself. It does not mean a new website is already strong on Google.`;
   const problemText =
     serious === 0
-      ? "The page check found no serious problems."
+        ? "The page check found no serious page problems."
       : serious === 1
         ? "The page check found 1 serious problem."
         : `The page check found ${serious} serious problems.`;
@@ -177,6 +211,8 @@ export function CustomerResultBoard({
   const errors = current.issues.filter((issue) => issueBucket(issue.severity) === "error").length;
   const warnings = current.issues.filter((issue) => issueBucket(issue.severity) === "warning").length;
   const mistakes = current.issues.filter((issue) => issueBucket(issue.severity) !== "pass");
+  const visibilityProblems = pending ? [] : googleProblems(snapshot);
+  const needsFix = mistakes.length > 0 || visibilityProblems.length > 0;
   const perf = current.details.performance;
   const host = current.hostname || current.website;
   const compare = current.details.compareScan;
@@ -223,8 +259,8 @@ export function CustomerResultBoard({
         </article>
         <article>
           <span>Serious problems</span>
-          <strong>{errors}</strong>
-          <em>Fix these first</em>
+          <strong>{pending ? "…" : errors + visibilityProblems.length}</strong>
+          <em>Page problems and Google problems</em>
         </article>
         <article>
           <span>Smaller problems</span>
@@ -298,8 +334,20 @@ export function CustomerResultBoard({
       <div className="ss-dash-result-split">
         <div>
           <p className="ss-dash-crumb">What is wrong</p>
-          {mistakes.length ? (
+          {pending ? (
+            <p className="ss-dash-muted">Checking the Google problems for this website…</p>
+          ) : null}
+          {mistakes.length || visibilityProblems.length ? (
             <ul className="ss-dash-issue-rows">
+              {visibilityProblems.map((problem) => (
+                <li key={problem.title}>
+                  <span className="ss-dash-sev is-hot">Serious</span>
+                  <div>
+                    <strong>{problem.title}</strong>
+                    <p>{problem.detail}</p>
+                  </div>
+                </li>
+              ))}
               {mistakes.map((issue) => {
                 const plain = plainIssue(issue);
                 return (
@@ -315,15 +363,21 @@ export function CustomerResultBoard({
                 );
               })}
             </ul>
-          ) : (
+          ) : pending ? null : (
             <p className="ss-dash-muted">This check found no problems to fix.</p>
           )}
-          {mistakes.length ? (
-            <p className="ss-dash-muted">
-              You do not need to fix this yourself.{" "}
-              <Link href="/contact">Contact ShelfSEO</Link> or call (917) 460-5550 and we
-              will tell you the solution.
-            </p>
+          {needsFix ? (
+            <div className="ss-dash-result-ask">
+              <p>Ask ShelfSEO to fix this. You do not need to do it yourself.</p>
+              <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
+                <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">
+                  Request the fix
+                </Link>
+                <a href="tel:+19174605550" className="ss-lock-btn">
+                  Call (917) 460-5550
+                </a>
+              </div>
+            </div>
           ) : null}
         </div>
         <div>

@@ -984,10 +984,10 @@ export function CustomerAccount() {
                   <p className="ss-dash-crumb">Solution</p>
                   <h2>Contact ShelfSEO for the solution</h2>
                   <p className="ss-dash-muted">
-                    The free scan shows the mistakes on{" "}
+                    The free scan shows the page problems and the Google problems on{" "}
                     {selectedReport.hostname || hostOf(selectedReport.website)} and one other website.
-                    ShelfSEO does not take payment online. Contact us and we will tell you how to fix
-                    the issues.
+                    ShelfSEO does not take payment online. Request the fix and we will tell you how to
+                    fix the issues.
                   </p>
                   <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
                     <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">

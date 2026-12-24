@@ -5839,6 +5839,14 @@
     overflow-wrap: anywhere;
   }
 
+  .ss-dash-result-ask {
+    margin-top: 0.75rem;
+  }
+
+  .ss-dash-result-ask p {
+    margin: 0 0 0.55rem;
+  }
+
   .ss-dash-result-next {
     margin-top: 0.9rem;
   }
