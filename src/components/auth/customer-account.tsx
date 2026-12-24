@@ -859,7 +859,15 @@ export function CustomerAccount() {
               </div>
 
               {nav === "overview" && sub === "summary" && selectedReport ? (
-                <CustomerResultBoard key={`result-${selectedReport.id}`} report={selectedReport} />
+                <CustomerResultBoard
+                  key={`result-${selectedReport.id}`}
+                  report={selectedReport}
+                  onReport={(next) => {
+                    setReports((current) =>
+                      current.map((report) => (report.id === next.id ? next : report)),
+                    );
+                  }}
+                />
               ) : null}
 
               {nav === "overview" && (sub === "summary" || sub === "setup") ? (

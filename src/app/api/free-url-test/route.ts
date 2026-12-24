@@ -176,7 +176,8 @@ export async function POST(request: Request) {
     return NextResponse.json(payload, { status: 429 });
   }
 
-  const normalizedUrl = parsedUrl.toString();
+  const { resolveScanUrl } = await import("@/lib/url-test/resolve-scan-url");
+  const normalizedUrl = await resolveScanUrl(parsedUrl.toString());
   openCompanionScanWindow(ip, parsedUrl.hostname);
 
   if (!hasDataForSeoSecrets()) {

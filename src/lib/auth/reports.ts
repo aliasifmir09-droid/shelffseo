@@ -29,6 +29,7 @@ export type CustomerDomainSnapshot = {
     url: string;
   }[];
   note: string;
+  order?: "position";
 };
 
 export type CustomerReportDetails = {
@@ -39,6 +40,7 @@ export type CustomerReportDetails = {
   fixStatus?: "detected" | "in_progress" | "fixed" | "verified";
   compareScan?: CustomerCompareScan;
   domainSnapshot?: CustomerDomainSnapshot;
+  pageCheckedAt?: string;
 };
 
 export type CustomerReport = {

@@ -5765,6 +5765,12 @@
     font-size: 1.45rem;
   }
 
+  .ss-dash-result-lead {
+    margin: 0 0 0.85rem;
+    font-size: 1.02rem;
+    line-height: 1.45;
+  }
+
   .ss-dash-result-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

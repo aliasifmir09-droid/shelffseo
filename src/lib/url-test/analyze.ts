@@ -169,48 +169,48 @@ export function mapOnPageToUrlTestResult(input: {
     issues.push({
       id: "broken",
       severity: "critical",
-      title: "URL appears broken",
-      detail: `Status code ${input.statusCode ?? "unknown"}.`,
+      title: "This page did not open",
+      detail: `The website answered with status ${input.statusCode ?? "unknown"}.`,
     });
   }
   if (raw.noTitle) {
     issues.push({
       id: "no-title",
       severity: "critical",
-      title: "Missing title",
-      detail: "Add a keyword-aligned title bound to the real product name.",
+      title: "The page has no title",
+      detail: "Google uses the page title as the blue headline in search results.",
     });
   }
   if (raw.noDescription) {
     issues.push({
       id: "no-description",
       severity: "high",
-      title: "Missing meta description",
-      detail: "Write a description from live product props — never invent price/reviews.",
+      title: "The page has no short description",
+      detail: "Google often shows this short description under the page title.",
     });
   }
   if (raw.noH1Tag) {
     issues.push({
       id: "no-h1",
       severity: "high",
-      title: "Missing H1",
-      detail: "H1 should remain the product name from storefront props.",
+      title: "The page has no main heading",
+      detail: "The main heading tells visitors and Google what the page is about.",
     });
   }
   if (raw.duplicateH1Tag) {
     issues.push({
       id: "dup-h1",
       severity: "medium",
-      title: "Duplicate H1 tags",
-      detail: "Keep a single H1 on the PDP template.",
+      title: "The page has more than one main heading",
+      detail: "Use one main heading so the page topic is clear.",
     });
   }
   if (raw.noMicromarkup) {
     issues.push({
       id: "no-schema",
       severity: "critical",
-      title: "No structured data / JSON-LD detected",
-      detail: "Ship Product + Offer schema bound to live props via ShelfSEO.",
+      title: "Google cannot read the business details on this page",
+      detail: "The page is missing the hidden business details Google uses for richer search results.",
     });
   }
   if (!issues.length) {
@@ -271,7 +271,8 @@ export async function analyzeUrl(rawUrl: string): Promise<UrlTestResult> {
   const parsed = isValidHttpUrl(rawUrl);
   if (!parsed) return analyzeUrlLive(rawUrl);
 
-  const normalizedUrl = parsed.toString();
+  const { resolveScanUrl } = await import("@/lib/url-test/resolve-scan-url");
+  const normalizedUrl = await resolveScanUrl(parsed.toString());
   const cached = getCachedAudit<UrlTestResult>(`onpage:${normalizedUrl}`);
   if (cached) {
     return { ...cached, summary: cached.summary.replace("(cached 24h)", "").trim() + " (cached 24h)" };

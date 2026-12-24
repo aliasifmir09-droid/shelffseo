@@ -51,6 +51,7 @@ export function snapshotIsFresh(
 ) {
   if (!snapshot) return false;
   if (hostOf(snapshot.hostname) !== hostOf(hostname)) return false;
+  if (snapshot.keywords.length > 0 && snapshot.order !== "position") return false;
   const age = Date.now() - new Date(snapshot.fetchedAt).getTime();
   const hasNumbers =
     snapshot.organicKeywords != null ||
@@ -92,7 +93,7 @@ export async function loadDomainSnapshot(
         location_code: 2840,
         language_code: "en",
         limit: 8,
-        order_by: ["keyword_data.keyword_info.search_volume,desc"],
+        order_by: ["ranked_serp_element.serp_item.rank_group,asc"],
       },
     ),
     postDataForSeo<BacklinksSummary>("backlinks/summary/live", {
@@ -133,6 +134,7 @@ export async function loadDomainSnapshot(
     referringDomains: finite(links.result?.referring_domains),
     backlinks: finite(links.result?.backlinks),
     keywords,
+    order: "position",
     note: missing
       ? overview.statusMessage ||
         ranked.statusMessage ||
