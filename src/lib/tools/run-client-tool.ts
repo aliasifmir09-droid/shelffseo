@@ -65,8 +65,8 @@ function crawlPayload(
     metrics: [
       { label: "Page score", value: String(crawl.score), hint: "From the live page" },
       { label: "Issues", value: String(crawl.issues.filter((issue) => issue.severity !== "pass").length) },
-      { label: "Website", value: crawl.hostname || website },
-      { label: "Source", value: "Live page" },
+      { label: "Title", value: crawl.pagePreview?.title || "Not found", hint: crawl.hostname || website },
+      { label: "Canonical", value: crawl.pagePreview?.canonical || "Not found" },
     ],
     table: {
       columns: ["Check", "Severity", "What the page showed"],

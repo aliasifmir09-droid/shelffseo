@@ -1313,11 +1313,15 @@ function DigitalReport({ report }: { report: CustomerReport }) {
           </div>
         </div>
         <div>
-          <p className="ss-dash-crumb">Digital report</p>
+          <p className="ss-dash-crumb">Saved report for this website</p>
           <h2>{report.hostname || hostOf(report.website)}</h2>
           <p className="ss-dash-muted">
             {report.summary || "Scan complete."}{" "}
             {new Date(report.createdAt).toLocaleString()}
+          </p>
+          <p className="ss-dash-muted">
+            Website: {report.website || report.hostname}. Tools opened from this
+            dashboard use this same website, not the sample store.
           </p>
         </div>
       </div>
@@ -1333,20 +1337,20 @@ function DigitalReport({ report }: { report: CustomerReport }) {
           value={
             perf?.performanceScore != null ? String(perf.performanceScore) : "—"
           }
-          hint={perf?.mode === "live" ? "Live mobile" : "Estimate"}
+          hint={perf?.mode === "live" ? "Live mobile" : "Not measured on this scan"}
           tone={scoreTone(perf?.performanceScore ?? null)}
         />
         <Metric
-          label="Mode"
-          value={report.mode || "scan"}
-          hint={report.source}
+          label="LCP"
+          value={perf?.lcpMs != null ? `${perf.lcpMs}ms` : "—"}
+          hint={perf?.lcpRating || "unknown"}
           tone="neutral"
         />
         <Metric
-          label="Saved"
-          value="Yes"
-          hint="Visible after login"
-          tone="good"
+          label="Source"
+          value={report.mode === "live" ? "Live" : report.mode || "scan"}
+          hint={report.source === "live-crawl" ? "Live page crawl" : report.source}
+          tone="neutral"
         />
       </div>
       <SeverityBars issues={report.issues} />
@@ -1370,12 +1374,29 @@ function DigitalReport({ report }: { report: CustomerReport }) {
           </li>
         ))}
       </ul>
+      {report.details?.nextSteps?.length ? (
+        <div className="ss-dash-reco">
+          <p className="ss-dash-crumb">Next steps</p>
+          <ul className="ss-dash-issue-rows">
+            {report.details.nextSteps.map((step) => (
+              <li key={step}>
+                <div>
+                  <p>{step}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <div className="ss-dash-reco">
-        <p className="ss-dash-crumb">Open next</p>
+        <p className="ss-dash-crumb">Open next on this website</p>
         <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
           {recommendedToolsForIssues(report.issues.map((issue) => issue.title)).map(
             (tool) => (
-              <Link key={tool.slug} href={`/tools/${tool.slug}`}>
+              <Link
+                key={tool.slug}
+                href={`/tools/${tool.slug}?site=${encodeURIComponent(report.hostname || hostOf(report.website))}`}
+              >
                 {tool.name}
               </Link>
             ),

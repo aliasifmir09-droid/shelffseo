@@ -12,10 +12,12 @@ export function ToolWorkspace({
   tool,
   initialPayload,
   clientSite,
+  variant = "light",
 }: {
   tool: ShelfSeoTool;
   initialPayload: ToolPayload;
   clientSite?: string;
+  variant?: "light" | "dash";
 }) {
   const [payload, setPayload] = useState(initialPayload);
   const [error, setError] = useState<string | null>(null);
@@ -42,18 +44,18 @@ export function ToolWorkspace({
   }
 
   return (
-    <div className="space-y-4 text-[#0B1220]">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8EAF2] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
+    <div className={variant === "dash" ? "ss-dash-tool-live" : "space-y-4 text-[#0B1220]"}>
+      <div className={variant === "dash" ? "ss-dash-panel" : "flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8EAF2] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]"}>
           <div className="min-w-0">
             <Link
-              href="/tools"
-              className="text-xs font-semibold text-[#008CA3] hover:text-[#0B1220]"
+              href={variant === "dash" ? "/account" : "/tools"}
+              className={variant === "dash" ? "ss-dash-crumb" : "text-xs font-semibold text-[#008CA3] hover:text-[#0B1220]"}
             >
-              ← All tools
+              {variant === "dash" ? "← Back to report" : "← All tools"}
             </Link>
-            <p className="mt-1 text-sm text-[#6B7C94]">
+            <p className={variant === "dash" ? "ss-dash-muted" : "mt-1 text-sm text-[#6B7C94]"}>
               {clientSite
-                ? `Results for ${clientSite}`
+                ? `Live results for ${clientSite}. Same website as the saved report.`
                 : `Sample preview · subscribe to see results for your website`}
             </p>
           </div>
@@ -95,9 +97,9 @@ export function ToolWorkspace({
           </p>
         ) : null}
 
-        <p className="text-sm text-[#4A5B73]">{payload.subtitle}</p>
+        <p className={variant === "dash" ? "ss-dash-muted" : "text-sm text-[#4A5B73]"}>{payload.subtitle}</p>
 
-        <div className="mt-6 overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+        <div className={variant === "dash" ? "ss-dash-panel" : "mt-6 overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]"}>
           <div className="grid gap-px bg-[#E6EDF7] sm:grid-cols-2 lg:grid-cols-4">
             {payload.metrics.map((metric) => (
               <div key={metric.label} className="bg-white px-4 py-3">
@@ -115,10 +117,11 @@ export function ToolWorkspace({
           </div>
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]">
-          <div className="border-b border-[#E6EDF7] bg-[#F8FAFD] px-4 py-2 font-mono text-[11px] text-[#6B7C94]">
-            results · ~{payload.estimatedCostCents}¢ when live DataForSEO is
-            bound
+        <div className={variant === "dash" ? "ss-dash-panel" : "mt-8 overflow-hidden rounded-xl border border-[#D7E0EE] bg-white shadow-[0_1px_0_rgba(15,23,42,0.04)]"}>
+          <div className={variant === "dash" ? "ss-dash-panel-head" : "border-b border-[#E6EDF7] bg-[#F8FAFD] px-4 py-2 font-mono text-[11px] text-[#6B7C94]"}>
+            {payload.source === "sample"
+              ? "Sample rows · not this website"
+              : `Live rows for ${clientSite || "this website"}`}
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
@@ -149,9 +152,9 @@ export function ToolWorkspace({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <section className="rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
-            <h2 className="text-sm font-semibold tracking-tight text-[#0B1220]">
+        <div className={variant === "dash" ? "ss-dash-tool-split" : "mt-8 grid gap-6 lg:grid-cols-2"}>
+          <section className={variant === "dash" ? "ss-dash-panel" : "rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)]"}>
+            <h2 className={variant === "dash" ? undefined : "text-sm font-semibold tracking-tight text-[#0B1220]"}>
               Insights
             </h2>
             <ul className="mt-3 space-y-2">
@@ -165,9 +168,9 @@ export function ToolWorkspace({
               ))}
             </ul>
           </section>
-          <section className="rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
-            <h2 className="text-sm font-semibold tracking-tight text-[#0B1220]">
-              Code execution hook
+          <section className={variant === "dash" ? "ss-dash-panel" : "rounded-xl border border-[#D7E0EE] bg-white p-4 shadow-[0_1px_0_rgba(15,23,42,0.04)]"}>
+            <h2 className={variant === "dash" ? undefined : "text-sm font-semibold tracking-tight text-[#0B1220]"}>
+              What to fix
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#4A5B73]">
               {payload.codeHook}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { io } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { CustomerToolFrame } from "@/components/auth/customer-tool-frame";
 import { AppShell } from "@/components/site/app-shell";
 import { AgencyDigestTool } from "@/components/tools/agency-digest-tool";
 import { AgentReadinessTool } from "@/components/tools/agent-readiness-tool";
@@ -13,6 +14,7 @@ import { FunnelVisibilityTool } from "@/components/tools/funnel-visibility-tool"
 import { LlmsTxtTool } from "@/components/tools/llms-txt-tool";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { listCustomerReports } from "@/lib/auth/reports";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
 import { runClientTool } from "@/lib/tools/run-client-tool";
@@ -25,6 +27,18 @@ import {
 
 export function generateStaticParams() {
   return tools.map((tool) => ({ slug: tool.slug }));
+}
+
+function hostKey(raw: string) {
+  const value = raw.trim();
+  if (!value) return "";
+  try {
+    return new URL(value.startsWith("http") ? value : `https://${value}`)
+      .hostname.replace(/^www\./, "")
+      .toLowerCase();
+  } catch {
+    return value.replace(/^www\./, "").toLowerCase();
+  }
 }
 
 export async function generateMetadata({
@@ -85,6 +99,13 @@ async function ToolPageBody({
   const subscription = session?.email
     ? await readToolSubscription(session.email).catch(() => null)
     : null;
+  const reports = session?.email
+    ? await listCustomerReports(session.email, 5).catch(() => [])
+    : [];
+  const siteHost = hostKey(customerSite);
+  const savedReport = siteHost
+    ? reports.find((report) => hostKey(report.hostname || report.website) === siteHost)
+    : undefined;
   if (subscription?.status === "active" && session?.email) {
     const saved = await readToolResult(session.email, slug).catch(() => null);
     const clientPayload =
@@ -110,6 +131,59 @@ async function ToolPageBody({
         </>
       );
     }
+  }
+
+  if (customerSite) {
+    const website = savedReport?.website || subscription?.website || "";
+    const allowed =
+      Boolean(session?.email) &&
+      (Boolean(savedReport) ||
+        (subscription?.status === "active" &&
+          hostKey(subscription.hostname) === siteHost));
+    let livePayload = null;
+    if (allowed && session?.email && website) {
+      const saved = await readToolResult(session.email, slug).catch(() => null);
+      livePayload =
+        saved && saved.subtitle.toLowerCase().includes(siteHost)
+          ? saved
+          : await runClientTool(slug, website).catch(() => null);
+      if (livePayload && livePayload !== saved) {
+        await saveToolResult(session.email, website, livePayload).catch(() => undefined);
+      }
+    }
+
+    return (
+      <CustomerToolFrame site={siteHost || customerSite} title={tool.name}>
+        {livePayload ? (
+          <ToolWorkspace
+            tool={tool}
+            initialPayload={livePayload}
+            clientSite={siteHost || customerSite}
+            variant="dash"
+          />
+        ) : (
+          <section className="ss-dash-panel">
+            <div className="ss-dash-panel-head">
+              <h2>Open the saved report first</h2>
+              <span>Same website</span>
+            </div>
+            <p className="ss-dash-muted">
+              {allowed
+                ? `The live result for ${siteHost || customerSite} could not be read. Open the saved report and try this tool again.`
+                : `This tool shows the live result for ${siteHost || customerSite}. Log in with the email that saved the report for this website. The sample store is not this website.`}
+            </p>
+            <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
+              <Link href="/login?next=/account" className="ss-dash-btn-primary">
+                Log in
+              </Link>
+              <Link href="/account" className="ss-dash-btn-ghost">
+                Open dashboard
+              </Link>
+            </div>
+          </section>
+        )}
+      </CustomerToolFrame>
+    );
   }
 
   return (
@@ -147,11 +221,11 @@ export default function ToolPage({
   return (
     <Suspense
       fallback={
-        <AppShell title="Loading tool…" hideTitle>
-          <div className="rounded-2xl border border-[#E8EAF2] bg-white p-8 text-sm text-[#6B7C94]">
-            Loading tool…
-          </div>
-        </AppShell>
+        <CustomerToolFrame site="Website" title="Loading tool">
+          <section className="ss-dash-panel">
+            <p className="ss-dash-muted">Loading the result for this website…</p>
+          </section>
+        </CustomerToolFrame>
       }
     >
       <ToolPageBody params={params} searchParams={searchParams} />
