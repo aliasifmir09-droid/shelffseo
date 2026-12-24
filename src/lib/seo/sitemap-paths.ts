@@ -107,8 +107,44 @@ export function canonicalSitemapPaths(): {
   add("/learn/fix-seo-errors", 0.88, "weekly");
   add("/learn/free-website-seo-test", 0.88, "weekly");
   add("/learn/free-seo-checker-comparison", 0.88, "weekly");
+  add("/learn", 0.9, "weekly");
   add("/learn/google-people-first-content", 0.9, "monthly");
   add("/learn/google-spam-policies", 0.9, "monthly");
+  add("/learn/ai-shopping-agent-readiness", 0.8, "monthly");
+  add("/learn/product-schema-rich-results", 0.8, "monthly");
+  add("/learn/ucp-acp-feed-validation", 0.8, "monthly");
+  add("/industries", 0.85, "weekly");
+  add("/services", 0.9, "weekly");
+  add("/ecommerce", 0.8, "monthly");
+  add("/branding", 0.75, "monthly");
+  add("/maintenance", 0.75, "monthly");
+  add("/resources", 0.75, "monthly");
+  add("/website-architecture", 0.75, "monthly");
+  add("/seo-implementation", 0.8, "monthly");
+  add("/performance", 0.75, "monthly");
+  add("/integrations", 0.7, "monthly");
+  add("/accessibility", 0.5, "monthly");
+  add("/corporate-website-development", 0.85, "weekly");
+  add("/enterprise-ai-visibility", 0.8, "weekly");
+  add("/manhattan-seo-agency", 0.85, "weekly");
+  add("/manhattan-website-development", 0.85, "weekly");
+  for (const path of [
+    "/cookies",
+    "/refund-policy",
+    "/data-processing",
+    "/project-change-policy",
+    "/maintenance-policy",
+    "/business-continuity",
+    "/backup-disaster-recovery",
+    "/incident-response",
+    "/vendor-policy",
+    "/support-policy",
+    "/data-retention",
+    "/sla",
+    "/service-agreement",
+  ]) {
+    add(path, 0.4, "monthly");
+  }
   add("/audit", 0.9, "weekly");
   add("/tools", 0.9, "weekly");
   add("/sample-report", 0.75, "monthly");
