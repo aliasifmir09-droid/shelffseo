@@ -9,6 +9,70 @@ export function absoluteUrl(path = "/"): string {
   return `${SITE_HOST}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+const TITLE_SUFFIX = " · ShelfSEO";
+
+function renderedTitle(title: string) {
+  return /shelf\s*seo/i.test(title) ? title : `${title}${TITLE_SUFFIX}`;
+}
+
+function cutWords(value: string, max: number) {
+  if (value.length <= max) return value;
+  const sliced = value.slice(0, max + 1);
+  const cut = sliced.lastIndexOf(" ");
+  let next = cut >= 12 ? sliced.slice(0, cut) : value.slice(0, max);
+  for (let i = 0; i < 4; i += 1) {
+    const trimmed = next
+      .replace(/[\s,;:–—&-]+$/, "")
+      .replace(/\s+(and|or|for|the|a|of|to|with|in)$/i, "");
+    if (trimmed === next) break;
+    next = trimmed;
+  }
+  return next;
+}
+
+export function fitSeoTitle(title: string) {
+  let next = title.replace(/\s+/g, " ").trim();
+  for (const pad of [" for U.S. businesses", " services", " in New York"]) {
+    if (renderedTitle(next).length >= 30) break;
+    if (renderedTitle(`${next}${pad}`).length <= 65) next = `${next}${pad}`;
+  }
+  if (renderedTitle(next).length > 65) {
+    const hadBrand = /shelf\s*seo/i.test(next);
+    const budget = hadBrand ? 65 : 65 - TITLE_SUFFIX.length;
+    next = cutWords(next, budget);
+    if (hadBrand && !/shelf\s*seo/i.test(next)) {
+      next = `${cutWords(next, 65 - TITLE_SUFFIX.length)}${TITLE_SUFFIX}`;
+    }
+  }
+  return next;
+}
+
+export function fitSeoDescription(description: string) {
+  let text = description.replace(/\s+/g, " ").trim();
+  if (text.length > 165) {
+    const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+    let built = "";
+    for (const sentence of sentences) {
+      const piece = sentence.trim();
+      const candidate = built ? `${built} ${piece}` : piece;
+      if (candidate.length <= 165) built = candidate;
+      else break;
+    }
+    if (built.length >= 70) {
+      text = built;
+    } else {
+      text = cutWords(text, 164).replace(/[,:;–—-]+$/, "");
+      if (!/[.!?]$/.test(text)) text = `${text}.`;
+    }
+  }
+  if (text.length < 70) {
+    const extra = "ShelfSEO is in Jackson Heights, New York.";
+    text = `${text}${/[.!?]$/.test(text) ? "" : "."} ${extra}`.replace(/\s+/g, " ").trim();
+    if (text.length > 165) text = cutWords(text, 165);
+  }
+  return text;
+}
+
 export function pageMetadata({
   title,
   description,
@@ -21,14 +85,18 @@ export function pageMetadata({
   noIndex?: boolean;
 }) {
   const url = absoluteUrl(path);
-  const documentTitle = /shelf\s*seo/i.test(title) ? { absolute: title } : title;
+  const fittedTitle = fitSeoTitle(title);
+  const fittedDescription = fitSeoDescription(description);
+  const documentTitle = /shelf\s*seo/i.test(fittedTitle)
+    ? { absolute: fittedTitle }
+    : fittedTitle;
   return {
     title: documentTitle,
-    description,
+    description: fittedDescription,
     alternates: { canonical: url },
     openGraph: {
-      title,
-      description,
+      title: renderedTitle(fittedTitle),
+      description: fittedDescription,
       url,
       siteName: "ShelfSEO",
       type: "website" as const,
@@ -43,8 +111,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image" as const,
-      title,
-      description,
+      title: renderedTitle(fittedTitle),
+      description: fittedDescription,
       images: [absoluteUrl("/brand/icon-512.png")],
     },
     robots: noIndex
