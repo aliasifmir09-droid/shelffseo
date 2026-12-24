@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isValidEmail } from "@/lib/auth/customer";
 import {
   getCustomerReport,
   updateCustomerReportFix,
@@ -28,6 +29,9 @@ export async function PATCH(request: Request, ctx: Ctx) {
     issues?: OpsIssue[];
     fixNotes?: string;
     fixStatus?: CustomerReportDetails["fixStatus"];
+    email?: string;
+    website?: string;
+    summary?: string;
   };
   try {
     body = (await request.json()) as typeof body;
@@ -52,9 +56,16 @@ export async function PATCH(request: Request, ctx: Ctx) {
   if (body.fixStatus && !FIX_STATUSES.has(body.fixStatus)) {
     return NextResponse.json({ error: "Invalid fix status" }, { status: 400 });
   }
+  if (typeof body.email === "string" && body.email.trim() && !isValidEmail(body.email)) {
+    return NextResponse.json({ error: "Enter a valid customer email." }, { status: 400 });
+  }
 
   const updated = await updateCustomerReportFix(id, {
     issues,
+    email: typeof body.email === "string" ? body.email : undefined,
+    website: typeof body.website === "string" ? body.website : undefined,
+    summary:
+      typeof body.summary === "string" ? body.summary.slice(0, 500) : undefined,
     details: {
       fixNotes:
         typeof body.fixNotes === "string"

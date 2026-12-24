@@ -27,6 +27,17 @@ export async function PATCH(request: Request, ctx: Ctx) {
     priority?: string;
     notes?: string;
     issues?: OpsIssue[];
+    name?: string;
+    company?: string;
+    email?: string;
+    phone?: string;
+    website?: string;
+    cityState?: string;
+    service?: string;
+    businessType?: string;
+    budget?: string;
+    timeline?: string;
+    message?: string;
   };
   try {
     body = (await request.json()) as typeof body;
@@ -49,6 +60,9 @@ export async function PATCH(request: Request, ctx: Ctx) {
     return NextResponse.json({ error: "Invalid priority" }, { status: 400 });
   }
 
+  const text = (value: unknown, max: number) =>
+    typeof value === "string" ? value.trim().slice(0, max) : undefined;
+
   const updated = await updateOpsCase(id, {
     status: body.status as OpsStatus | undefined,
     priority: body.priority as
@@ -59,6 +73,17 @@ export async function PATCH(request: Request, ctx: Ctx) {
       | undefined,
     notes: typeof body.notes === "string" ? body.notes.slice(0, 4000) : undefined,
     issues: Array.isArray(body.issues) ? body.issues : undefined,
+    name: text(body.name, 160),
+    company: text(body.company, 160),
+    email: text(body.email, 200),
+    phone: text(body.phone, 40),
+    website: text(body.website, 300),
+    cityState: text(body.cityState, 120),
+    service: text(body.service, 120),
+    businessType: text(body.businessType, 120),
+    budget: text(body.budget, 80),
+    timeline: text(body.timeline, 80),
+    message: text(body.message, 4000),
   });
 
   if (!updated) {

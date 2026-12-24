@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { OpsCommandCenter } from "@/components/ops/ops-command-center";
+import { OpsAdminDashboard } from "@/components/ops/ops-admin-dashboard";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,5 +11,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function OpsPage() {
-  return <OpsCommandCenter />;
+  return <OpsAdminDashboard />;
 }

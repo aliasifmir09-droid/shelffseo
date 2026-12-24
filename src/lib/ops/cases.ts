@@ -149,6 +149,17 @@ export async function updateOpsCase(
     scanMode?: string;
     issues?: OpsIssue[];
     lastScanAt?: string | null;
+    name?: string;
+    company?: string;
+    email?: string;
+    phone?: string;
+    website?: string;
+    cityState?: string;
+    service?: string;
+    businessType?: string;
+    budget?: string;
+    timeline?: string;
+    message?: string;
   },
 ): Promise<OpsCase | null> {
   const current = await getOpsCase(id);
@@ -163,6 +174,17 @@ export async function updateOpsCase(
     issues: patch.issues ?? current.issues,
     lastScanAt:
       patch.lastScanAt === undefined ? current.lastScanAt : patch.lastScanAt,
+    name: patch.name ?? current.name,
+    company: patch.company ?? current.company,
+    email: patch.email ?? current.email,
+    phone: patch.phone ?? current.phone,
+    website: patch.website ?? current.website,
+    cityState: patch.cityState ?? current.cityState,
+    service: patch.service ?? current.service,
+    businessType: patch.businessType ?? current.businessType,
+    budget: patch.budget ?? current.budget,
+    timeline: patch.timeline ?? current.timeline,
+    message: patch.message ?? current.message,
   };
 
   await sql(
@@ -174,6 +196,17 @@ export async function updateOpsCase(
       scan_mode = $6,
       issues_json = $7,
       last_scan_at = $8,
+      name = $9,
+      company = $10,
+      email = $11,
+      phone = $12,
+      website = $13,
+      city_state = $14,
+      service = $15,
+      business_type = $16,
+      budget = $17,
+      timeline = $18,
+      message = $19,
       updated_at = now()
     where id = $1`,
     [
@@ -185,6 +218,17 @@ export async function updateOpsCase(
       next.scanMode,
       JSON.stringify(next.issues),
       next.lastScanAt,
+      next.name,
+      next.company,
+      next.email,
+      next.phone,
+      next.website,
+      next.cityState,
+      next.service,
+      next.businessType,
+      next.budget,
+      next.timeline,
+      next.message,
     ],
   );
 

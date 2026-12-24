@@ -167,18 +167,27 @@ export async function updateCustomerReportFix(
     summary?: string;
     issues?: OpsIssue[];
     details?: CustomerReportDetails;
+    email?: string;
+    website?: string;
   },
 ): Promise<CustomerReport | null> {
   const current = await getCustomerReport(id);
   if (!current) return null;
   const issues = patch.issues ?? current.issues;
   const details = { ...current.details, ...(patch.details || {}) };
+  const email = patch.email?.trim()
+    ? normalizeEmail(patch.email)
+    : current.email;
+  const website = patch.website?.trim() || current.website;
   await sql(
     `update customer_reports
      set score = $2,
          summary = $3,
          issues_json = $4,
-         details_json = $5
+         details_json = $5,
+         email = $6,
+         website = $7,
+         hostname = $8
      where id = $1`,
     [
       id,
@@ -186,6 +195,9 @@ export async function updateCustomerReportFix(
       patch.summary ?? current.summary,
       JSON.stringify(issues),
       JSON.stringify(details),
+      email,
+      website,
+      hostnameOf(website),
     ],
   );
   return getCustomerReport(id);
