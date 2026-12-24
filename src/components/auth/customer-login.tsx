@@ -186,6 +186,37 @@ export function CustomerLogin() {
     }
   }
 
+  function fillCode(raw: string) {
+    const clean = raw.replace(/\D/g, "").slice(0, 6);
+    if (!clean) return;
+    const next = ["", "", "", "", "", ""];
+    clean.split("").forEach((char, i) => {
+      next[i] = char;
+    });
+    applyDigits(next);
+    inputs.current[Math.min(clean.length, 5)]?.focus();
+  }
+
+  function onPaste(event: React.ClipboardEvent<HTMLInputElement>) {
+    event.preventDefault();
+    fillCode(event.clipboardData.getData("text"));
+  }
+
+  async function pasteCode() {
+    try {
+      const text = await navigator.clipboard.readText();
+      fillCode(text);
+      if (text.replace(/\D/g, "").length < 6) {
+        setError("Paste the 6-digit code from the email.");
+      } else {
+        setError("");
+      }
+    } catch {
+      setError("Copy the code from the email, then paste it into the boxes.");
+      inputs.current[0]?.focus();
+    }
+  }
+
   const title =
     step === "welcome"
       ? firstTime
@@ -227,7 +258,7 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? `Enter the code sent to ${email}.`
+              ? `Copy the code from the email sent to ${email}, then paste it here.`
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}
@@ -302,9 +333,15 @@ export function CustomerLogin() {
                   disabled={step === "checking"}
                   onChange={(e) => onDigit(index, e.target.value)}
                   onKeyDown={(e) => onKey(index, e.key)}
+                  onPaste={onPaste}
                 />
               ))}
             </div>
+            {step === "code" ? (
+              <button type="button" className="ss-otp-paste" onClick={() => void pasteCode()}>
+                Paste code
+              </button>
+            ) : null}
             {step === "checking" ? (
               <div className="ss-otp-spinner" aria-hidden>
                 <span />

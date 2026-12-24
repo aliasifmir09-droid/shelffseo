@@ -48,7 +48,7 @@ Open [http://127.0.0.1:3847](http://127.0.0.1:3847).
 Customers open `/login` and can:
 
 1. **Continue with Google** — needs `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET`
-2. **Send code** — a 6-digit code goes to the email. First-time addresses get a welcome email. The code expires in 10 minutes.
+2. **Send code** — a 6-digit code goes to the email. First-time addresses get a welcome email. The code is in the subject and in the email so it is easy to copy, then paste on the login page. The code expires in 10 minutes.
 
 There is no password. Password signup and password login are closed. After sign-in they land on `/account`. Locally, with `RESEND_API_KEY` unset, the code is printed in the dev server log as `[auth:otp:dev]`. Production email login needs Resend. A public contact form creates an ops case only. It does not write a report into that email’s customer account. Customer project lists do not include staff notes.
 

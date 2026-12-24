@@ -222,6 +222,75 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;");
 }
 
+export function buildLoginOtpEmail(input: {
+  email: string;
+  code: string;
+  firstTime: boolean;
+}) {
+  const code = input.code.replace(/\D/g, "").slice(0, 6);
+  const welcome = input.firstTime
+    ? "Welcome to ShelfSEO. Your account is ready. Copy this code and paste it on the login page."
+    : "Copy this code and paste it on the login page. No password is needed.";
+  const subject = input.firstTime
+    ? `Welcome to ShelfSEO — your login code: ${code}`
+    : `Your ShelfSEO login code: ${code}`;
+  const safeEmail = escapeHtml(input.email);
+  const digits = code
+    .split("")
+    .map(
+      (digit) =>
+        `<td align="center" style="width:42px;height:52px;border:1px solid #d0d7e2;border-radius:8px;background:#ffffff;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:28px;font-weight:700;color:#111827;">${digit}</td>`,
+    )
+    .join('<td style="width:8px;font-size:0;line-height:0;">&nbsp;</td>');
+
+  return {
+    subject,
+    text: [
+      input.firstTime ? "Welcome to ShelfSEO." : "Sign in to ShelfSEO.",
+      "",
+      welcome,
+      "",
+      "Your login code:",
+      code,
+      "",
+      "Copy the code, then paste it on the login page.",
+      "This code expires in 10 minutes. If you did not request it, ignore this email.",
+      "",
+      "ShelfSEO · Jackson Heights, NY · (917) 460-5550",
+    ].join("\n"),
+    html: `
+      <div style="margin:0;padding:0;background:#f4f6f8;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f6f8;">
+          <tr>
+            <td align="center" style="padding:32px 16px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;">
+                <tr>
+                  <td style="padding:28px 24px;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;color:#111827;">
+                    <p style="margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#1d4ed8;">ShelfSEO</p>
+                    <h1 style="margin:0 0 10px;font-size:24px;line-height:1.3;color:#111827;">${
+                      input.firstTime ? "Welcome to ShelfSEO" : "Your login code"
+                    }</h1>
+                    <p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#374151;">${welcome}</p>
+                    <p style="margin:0 0 10px;font-size:13px;color:#6b7280;">Code requested</p>
+                    <table role="presentation" cellspacing="0" cellpadding="0" style="margin:0 0 16px;">
+                      <tr>${digits}</tr>
+                    </table>
+                    <p style="margin:0 0 8px;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:0.18em;color:#111827;-webkit-user-select:all;user-select:all;">${code}</p>
+                    <p style="margin:0 0 16px;font-size:14px;line-height:1.5;color:#374151;">Select the code, copy it, then paste it on the login page.</p>
+                    <a href="https://www.shelfseo.com/login" style="display:inline-block;background:#1a73e8;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:12px 18px;border-radius:8px;">Open login and paste the code</a>
+                    <p style="margin:18px 0 0;font-size:13px;line-height:1.5;color:#6b7280;">Sent to ${safeEmail}. This code expires in 10 minutes. If you did not ask for it, you can ignore this email.</p>
+                    <p style="margin:16px 0 0;font-size:12px;line-height:1.5;color:#9ca3af;">ShelfSEO · 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </div>
+    `,
+  };
+}
+
 /** Six-digit login code. First-time inboxes get a welcome. */
 export async function sendLoginOtpEmail(input: {
   email: string;
@@ -237,14 +306,7 @@ export async function sendLoginOtpEmail(input: {
     return { mode: "sample" };
   }
 
-  const code = input.code.replace(/\D/g, "").slice(0, 6);
-  const welcome = input.firstTime
-    ? "Welcome to ShelfSEO. Your account is ready. Use this code to open your dashboard."
-    : "Use this code to sign in. No password is needed.";
-  const subject = input.firstTime
-    ? "Welcome to ShelfSEO — your login code"
-    : "Your ShelfSEO login code";
-  const safeEmail = escapeHtml(input.email);
+  const message = buildLoginOtpEmail(input);
 
   try {
     const { Resend } = await import("resend");
@@ -252,49 +314,9 @@ export async function sendLoginOtpEmail(input: {
     const result = await resend.emails.send({
       from: fromAddress(),
       to: [input.email],
-      subject,
-      text: [
-        input.firstTime ? "Welcome to ShelfSEO." : "Sign in to ShelfSEO.",
-        "",
-        welcome,
-        "",
-        `Your login code: ${code}`,
-        "",
-        "This code expires in 10 minutes. If you did not request it, ignore this email.",
-        "",
-        "ShelfSEO · Jackson Heights, NY · (917) 460-5550",
-      ].join("\n"),
-      html: `
-        <div style="margin:0;padding:0;background:#07111f;">
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#07111f;">
-            <tr>
-              <td align="center" style="padding:36px 16px;">
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#0b1a2e;border:1px solid rgba(125,211,252,0.22);border-radius:20px;">
-                  <tr>
-                    <td style="padding:32px 28px 28px;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;color:#e8eef8;">
-                      <p style="margin:0 0 18px;font-size:13px;letter-spacing:0.18em;text-transform:uppercase;color:#7dd3fc;">ShelfSEO</p>
-                      <h1 style="margin:0 0 12px;font-size:30px;line-height:1.2;color:#f8fbff;">${
-                        input.firstTime ? "Welcome to ShelfSEO" : "Your login code"
-                      }</h1>
-                      <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#c5d4e8;">${welcome}</p>
-                      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#071422;border:1px solid rgba(125,211,252,0.28);border-radius:16px;">
-                        <tr>
-                          <td align="center" style="padding:22px 12px;">
-                            <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#7dd3fc;">Login code</p>
-                            <p style="margin:0;font-size:36px;letter-spacing:0.32em;font-weight:700;color:#ffffff;">${code}</p>
-                          </td>
-                        </tr>
-                      </table>
-                      <p style="margin:18px 0 0;font-size:14px;line-height:1.55;color:#9fb0c7;">Sent to ${safeEmail}. This code expires in 10 minutes. If you did not ask for it, you can ignore this email.</p>
-                      <p style="margin:22px 0 0;font-size:12px;line-height:1.5;color:#7f93ad;">ShelfSEO · 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550</p>
-                    </td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-          </table>
-        </div>
-      `,
+      subject: message.subject,
+      text: message.text,
+      html: message.html,
     });
     if (result.error) {
       console.error("[auth:otp:error]", result.error);
