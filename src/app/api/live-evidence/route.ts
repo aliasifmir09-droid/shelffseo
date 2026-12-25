@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 
   const ip = clientIp(request);
   if (
-    !checkRateLimit(
+    !await checkRateLimit(
       `live-evidence:${ip}`,
       VENDOR_RATE.liveEvidence.max,
       VENDOR_RATE.liveEvidence.windowMs,

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`leads:${ip}`, 6)) {
+  if (!await checkRateLimit(`leads:${ip}`, 6)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again later." },
       { status: 429 },
@@ -259,15 +259,5 @@ export async function POST(request: Request) {
 }
 
 export async function GET() {
-  return NextResponse.json({
-    ok: true,
-    emailConfigured: Boolean(process.env.RESEND_API_KEY),
-    fromConfigured: Boolean(
-      process.env.RESEND_FROM_EMAIL || process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
-    ),
-    notifyConfigured: Boolean(
-      process.env.LEADS_NOTIFY_EMAIL || process.env.NEXT_PUBLIC_BUSINESS_EMAIL,
-    ),
-    hint: "POST callback { name, phone, consent }, compare-unlock { email, website, message, consent }, audit-gate, or full lead JSON → Resend when configured.",
-  });
+  return NextResponse.json({ ok: true });
 }

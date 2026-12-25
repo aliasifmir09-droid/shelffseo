@@ -29,9 +29,9 @@ function refuseCrossSiteWrite(request: Request): NextResponse | null {
 
 type RouteContext = { params: Promise<{ slug: string }> };
 
-function refuseToolBurst(request: Request): NextResponse | null {
+async function refuseToolBurst(request: Request): Promise<NextResponse | null> {
   const ip = clientIp(request);
-  if (!checkRateLimit(`tools:${ip}`, 40, 15 * 60 * 1000)) {
+  if (!(await checkRateLimit(`tools:${ip}`, 40, 15 * 60 * 1000))) {
     return NextResponse.json(
       { error: "Too many tool refreshes. Try again shortly." },
       { status: 429 },
@@ -95,7 +95,7 @@ async function clientResult(slug: string, website = "") {
 }
 
 export async function GET(request: Request, context: RouteContext) {
-  const limited = refuseToolBurst(request);
+  const limited = await refuseToolBurst(request);
   if (limited) return limited;
   const { slug } = await context.params;
   const locked = await refuseLockedResearch(slug);
@@ -112,7 +112,7 @@ export async function GET(request: Request, context: RouteContext) {
 export async function POST(request: Request, context: RouteContext) {
   const blocked = refuseCrossSiteWrite(request);
   if (blocked) return blocked;
-  const limited = refuseToolBurst(request);
+  const limited = await refuseToolBurst(request);
   if (limited) return limited;
 
   const { slug } = await context.params;

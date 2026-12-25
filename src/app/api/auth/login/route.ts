@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`auth-login:${ip}`, 8)) {
+  if (!await checkRateLimit(`auth-login:${ip}`, 8)) {
     return NextResponse.json(
       { error: "Too many login attempts. Try again shortly." },
       { status: 429 },

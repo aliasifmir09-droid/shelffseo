@@ -14,7 +14,7 @@ export async function POST(request: Request, ctx: Ctx) {
   if (!(await readOpsSessionOk())) return refuseOpsUnauthorized();
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`ops-scan:${ip}`, 20)) {
+  if (!await checkRateLimit(`ops-scan:${ip}`, 20)) {
     return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
   }
 

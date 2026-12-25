@@ -16,7 +16,7 @@ export async function POST(request: Request) {
 
   const ip = clientIp(request);
   if (
-    !checkRateLimit(
+    !await checkRateLimit(
       `agent-ready:${ip}`,
       VENDOR_RATE.agentReady.max,
       VENDOR_RATE.agentReady.windowMs,

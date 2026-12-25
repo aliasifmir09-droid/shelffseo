@@ -95,7 +95,6 @@ export function CustomerLogin() {
         if (data.retryAfter) setSeconds(data.retryAfter);
         return;
       }
-      setFirstTime(Boolean(data.firstTime));
       setDigits(["", "", "", "", "", ""]);
       setStep("code");
       setSeconds(data.retryAfter || 30);

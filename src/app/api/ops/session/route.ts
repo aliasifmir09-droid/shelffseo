@@ -21,8 +21,7 @@ export async function GET() {
   const unlocked = await readOpsSessionOk();
   return NextResponse.json({
     unlocked,
-    authConfigured: opsAuthConfigured(),
-    devBypass: opsDevBypassAllowed(),
+    ready: opsAuthConfigured() || opsDevBypassAllowed(),
   });
 }
 
@@ -31,7 +30,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`ops-unlock:${ip}`, 12)) {
+  if (!await checkRateLimit(`ops-unlock:${ip}`, 12)) {
     return NextResponse.json(
       { error: "Too many unlock attempts." },
       { status: 429 },

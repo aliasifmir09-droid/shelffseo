@@ -69,12 +69,11 @@ export function OpsCommandCenter() {
     const res = await fetch("/api/ops/session", { cache: "no-store" });
     const data = (await res.json()) as {
       unlocked?: boolean;
-      authConfigured?: boolean;
-      devBypass?: boolean;
+      ready?: boolean;
     };
     setUnlocked(Boolean(data.unlocked));
-    setAuthConfigured(Boolean(data.authConfigured));
-    setDevBypass(Boolean(data.devBypass));
+    setAuthConfigured(Boolean(data.ready));
+    setDevBypass(false);
     return Boolean(data.unlocked);
   }, []);
 

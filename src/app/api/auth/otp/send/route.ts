@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`auth-otp-send:${ip}`, 8, 15 * 60 * 1000)) {
+  if (!await checkRateLimit(`auth-otp-send:${ip}`, 8, 15 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many codes requested. Try again shortly." },
       { status: 429 },
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
   if (open.locked) {
     return NextResponse.json({ error: open.error }, { status: 429 });
   }
-  if (!checkRateLimit(`auth-otp-email:${email}`, 5, 15 * 60 * 1000)) {
+  if (!await checkRateLimit(`auth-otp-email:${email}`, 5, 15 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many codes for this email. Try again shortly." },
       { status: 429 },
@@ -82,11 +82,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      firstTime,
       retryAfter: issued.retryAfter,
-      message: firstTime
-        ? "Welcome. Check your email for the login code."
-        : "Check your email for the login code.",
+      message: "Check your email for the login code.",
     });
   } catch (error) {
     console.error(

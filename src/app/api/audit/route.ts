@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`audit:${ip}`, VENDOR_RATE.audit.max, VENDOR_RATE.audit.windowMs)) {
+  if (!await checkRateLimit(`audit:${ip}`, VENDOR_RATE.audit.max, VENDOR_RATE.audit.windowMs)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },

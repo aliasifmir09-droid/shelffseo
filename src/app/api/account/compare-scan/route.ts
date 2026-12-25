@@ -36,8 +36,8 @@ export async function POST(request: Request) {
 
   const ip = clientIp(request);
   if (
-    !checkRateLimit(`compare-scan:${session.email}`, 4, 60 * 60 * 1000) ||
-    !checkRateLimit(`compare-scan-ip:${ip}`, 8, 60 * 60 * 1000)
+    !await checkRateLimit(`compare-scan:${session.email}`, 4, 60 * 60 * 1000) ||
+    !await checkRateLimit(`compare-scan-ip:${ip}`, 8, 60 * 60 * 1000)
   ) {
     return NextResponse.json(
       { error: "Too many other-site scans. Try again in an hour." },

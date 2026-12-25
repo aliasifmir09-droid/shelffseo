@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`auth-otp-verify:${ip}`, 20, 15 * 60 * 1000)) {
+  if (!await checkRateLimit(`auth-otp-verify:${ip}`, 20, 15 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many attempts. Try again shortly." },
       { status: 429 },

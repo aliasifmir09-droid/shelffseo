@@ -134,7 +134,7 @@ export async function POST(request: Request) {
   }
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`growth:${ip}`, 12)) {
+  if (!await checkRateLimit(`growth:${ip}`, 12)) {
     return NextResponse.json({ error: "Too many growth scans. Try again later." }, { status: 429 });
   }
 

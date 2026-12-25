@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`ai-feed:${ip}`, VENDOR_RATE.aiFeed.max, VENDOR_RATE.aiFeed.windowMs)) {
+  if (!await checkRateLimit(`ai-feed:${ip}`, VENDOR_RATE.aiFeed.max, VENDOR_RATE.aiFeed.windowMs)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },

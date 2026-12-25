@@ -1,4 +1,4 @@
-import { createHash, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHmac, randomInt, randomUUID, timingSafeEqual } from "node:crypto";
 import { sql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/auth/customer";
 
@@ -6,8 +6,17 @@ const OTP_TTL_MS = 1000 * 60 * 10;
 const OTP_RESEND_MS = 1000 * 30;
 const OTP_MAX_ATTEMPTS = 5;
 
+function otpSecret() {
+  return (
+    process.env.OTP_PEPPER?.trim() ||
+    process.env.OPS_DASHBOARD_KEY?.trim() ||
+    process.env.DATABASE_URL?.trim() ||
+    "local-dev-otp"
+  );
+}
+
 function hashCode(email: string, code: string) {
-  return createHash("sha256")
+  return createHmac("sha256", otpSecret())
     .update(`${normalizeEmail(email)}:${code}`)
     .digest("hex");
 }

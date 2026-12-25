@@ -33,7 +33,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, snapshot: cached, cached: true });
   }
 
-  if (!checkRateLimit(`domain-snapshot:${session.email}`, 20, 60 * 60 * 1000)) {
+  if (!await checkRateLimit(`domain-snapshot:${session.email}`, 20, 60 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many search lookups. Try again later." },
       { status: 429 },

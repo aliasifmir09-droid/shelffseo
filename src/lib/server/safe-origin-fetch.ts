@@ -1,5 +1,8 @@
 import dns from "node:dns/promises";
+import http from "node:http";
+import https from "node:https";
 import net from "node:net";
+import zlib from "node:zlib";
 
 const ALLOWED_PATHS = new Set([
   "/robots.txt",
@@ -118,6 +121,94 @@ function collectResponseHeaders(res: Response): Record<string, string> {
   return out;
 }
 
+/** Fetch only the public address that was already checked for this hostname. */
+async function pinnedFetch(
+  rawUrl: string,
+  init: { method: "GET" | "HEAD"; signal: AbortSignal; headers: Record<string, string> },
+): Promise<Response> {
+  const url = new URL(rawUrl);
+  const records = await dns.lookup(url.hostname, { all: true, verbatim: true });
+  if (!records.length) throw new Error("DNS lookup failed");
+  for (const record of records) {
+    if (isBlockedIp(record.address)) throw new Error("Blocked resolved IP");
+  }
+  const pinned = records[0];
+  const transport = url.protocol === "https:" ? https : http;
+
+  return await new Promise<Response>((resolve, reject) => {
+    const request = transport.request(
+      {
+        protocol: url.protocol,
+        hostname: url.hostname,
+        servername: url.hostname,
+        port: url.port || (url.protocol === "https:" ? 443 : 80),
+        path: `${url.pathname}${url.search}`,
+        method: init.method,
+        headers: init.headers,
+        lookup: (_hostname, options, callback) => {
+          const family = pinned.family === 6 ? 6 : 4;
+          if (options.all) {
+            callback(null, [{ address: pinned.address, family }]);
+            return;
+          }
+          callback(null, pinned.address, family);
+        },
+      },
+      (response) => {
+        const chunks: Buffer[] = [];
+        let received = 0;
+        response.on("data", (chunk) => {
+          received += chunk.length;
+          if (received > 2_000_000) {
+            request.destroy(new Error("Response too large"));
+            return;
+          }
+          chunks.push(Buffer.from(chunk));
+        });
+        response.on("end", () => {
+          const headers = new Headers();
+          for (const [key, value] of Object.entries(response.headers)) {
+            if (typeof value === "string") headers.set(key, value);
+            else if (Array.isArray(value)) headers.set(key, value.join(", "));
+          }
+          try {
+            const raw = Buffer.concat(chunks);
+            const encodingHeader = response.headers["content-encoding"];
+            const encoding = (
+              Array.isArray(encodingHeader) ? encodingHeader[0] : encodingHeader || ""
+            ).toLowerCase();
+            const body =
+              encoding === "gzip" || encoding === "x-gzip"
+                ? zlib.gunzipSync(raw)
+                : encoding === "deflate"
+                  ? zlib.inflateSync(raw)
+                  : encoding === "br"
+                    ? zlib.brotliDecompressSync(raw)
+                    : raw;
+            if (encoding) {
+              headers.delete("content-encoding");
+              headers.delete("content-length");
+            }
+            resolve(
+              new Response(body, {
+                status: response.statusCode || 502,
+                headers,
+              }),
+            );
+          } catch (error) {
+            reject(error);
+          }
+        });
+      },
+    );
+    const abort = () => request.destroy(new Error("The request timed out."));
+    if (init.signal.aborted) abort();
+    else init.signal.addEventListener("abort", abort, { once: true });
+    request.on("error", reject);
+    request.end();
+  });
+}
+
 /**
  * SSRF-safe GET for a small allowlist of discovery paths on the submitted host only.
  * Resolves DNS, blocks private/link-local/metadata IPs, caps redirects/body/time.
@@ -143,9 +234,8 @@ export async function safeOriginPathFetch(input: {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const res = await fetch(current.toString(), {
+      const res = await pinnedFetch(current.toString(), {
         method: "GET",
-        redirect: "manual",
         signal: controller.signal,
         headers: {
           "User-Agent": "ShelfSEO-LiveEvidence/1.0 (+https://www.shelfseo.com)",
@@ -239,9 +329,8 @@ export async function safeSameHostFetch(input: {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const res = await fetch(current.toString(), {
+      const res = await pinnedFetch(current.toString(), {
         method,
-        redirect: "manual",
         signal: controller.signal,
         headers: {
           "User-Agent": "ShelfSEO-PageAssets/1.0 (+https://www.shelfseo.com)",
@@ -331,9 +420,8 @@ export async function safePublicHttpsFetch(input: {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
     try {
-      const res = await fetch(current.toString(), {
+      const res = await pinnedFetch(current.toString(), {
         method: "GET",
-        redirect: "manual",
         signal: controller.signal,
         headers: {
           "User-Agent": "ShelfSEO-FeedParse/1.0 (+https://www.shelfseo.com)",

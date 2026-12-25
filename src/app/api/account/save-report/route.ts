@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`save-report:${ip}`, 12)) {
+  if (!await checkRateLimit(`save-report:${ip}`, 12)) {
     return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
   }
 
@@ -102,79 +102,63 @@ export async function POST(request: Request) {
   const website = parsed.toString();
 
   try {
-    let score = body.score ?? null;
-    let mode = body.mode || "";
-    let issues = Array.isArray(body.issues) ? body.issues : [];
-    let summary = body.summary || "";
-    let details: {
-      performance?: Awaited<ReturnType<typeof fetchPagespeedEvidence>>;
-      nextSteps?: string[];
-      scannedAt?: string;
-      pageScore?: number | null;
-      pageCheckVersion?: number;
-      pageCheckedAt?: string;
-    } = {};
-
-    if (body.rescan || (!issues.length && score == null)) {
-      const locked = await isFreeCheckLocked({ email });
-      if (locked.locked) {
-        return NextResponse.json(freeLimitPayload(locked.until, locked.hostname), {
-          status: 429,
-        });
-      }
-
-      let result;
-      try {
-        result = await analyzeUrl(website);
-      } catch {
-        result = await analyzeUrlLive(website);
-      }
-
-      let performance;
-      try {
-        performance = await fetchPagespeedEvidence(website);
-      } catch {
-        performance = unavailablePerformanceEvidence(
-          parsed.hostname,
-          "The PageSpeed request failed.",
-        );
-      }
-
-      const mappedIssues: OpsIssue[] = result.issues.map((issue) => ({
-        id: issue.id,
-        severity: issue.severity,
-        title: issue.title,
-        detail: issue.detail,
-        status: issue.severity === "pass" ? "verified" : "open",
-      }));
-      const extra =
-        performance.mode === "live"
-          ? cwvIssues(performance).filter(
-              (issue) => !mappedIssues.some((row) => row.id === issue.id),
-            )
-          : [];
-      issues = [...mappedIssues, ...extra];
-
-      score = result.score;
-      mode = result.mode || result.source || "scan";
-      summary =
-        result.summary ||
-        performance.summary ||
-        `SEO scan for ${parsed.hostname}`;
-      details = {
-        performance,
-        nextSteps: result.nextSteps,
-        scannedAt: new Date().toISOString(),
-        pageScore: result.score,
-        pageCheckVersion: PAGE_CHECK_VERSION,
-        pageCheckedAt: new Date().toISOString(),
-      };
-      await lockFreeCheck({
-        email,
-        ip,
-        hostname: result.hostname || parsed.hostname,
+    const locked = await isFreeCheckLocked({ email });
+    if (locked.locked) {
+      return NextResponse.json(freeLimitPayload(locked.until, locked.hostname), {
+        status: 429,
       });
     }
+
+    let result;
+    try {
+      result = await analyzeUrl(website);
+    } catch {
+      result = await analyzeUrlLive(website);
+    }
+
+    let performance;
+    try {
+      performance = await fetchPagespeedEvidence(website);
+    } catch {
+      performance = unavailablePerformanceEvidence(
+        parsed.hostname,
+        "The PageSpeed request failed.",
+      );
+    }
+
+    const mappedIssues: OpsIssue[] = result.issues.map((issue) => ({
+      id: issue.id,
+      severity: issue.severity,
+      title: issue.title,
+      detail: issue.detail,
+      status: issue.severity === "pass" ? "verified" : "open",
+    }));
+    const extra =
+      performance.mode === "live"
+        ? cwvIssues(performance).filter(
+            (issue) => !mappedIssues.some((row) => row.id === issue.id),
+          )
+        : [];
+    const issues = [...mappedIssues, ...extra];
+    const score = result.score;
+    const mode = result.mode || result.source || "scan";
+    const summary =
+      result.summary ||
+      performance.summary ||
+      `SEO scan for ${parsed.hostname}`;
+    const details = {
+      performance,
+      nextSteps: result.nextSteps,
+      scannedAt: new Date().toISOString(),
+      pageScore: result.score,
+      pageCheckVersion: PAGE_CHECK_VERSION,
+      pageCheckedAt: new Date().toISOString(),
+    };
+    await lockFreeCheck({
+      email,
+      ip,
+      hostname: result.hostname || parsed.hostname,
+    });
 
     const report = await saveCustomerReport({
       email,

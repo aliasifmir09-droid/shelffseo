@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   }
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`tools-subscribe:${ip}`, 8, 60 * 60 * 1000)) {
+  if (!await checkRateLimit(`tools-subscribe:${ip}`, 8, 60 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many subscribe requests. Try again later." }, { status: 429 });
   }
 

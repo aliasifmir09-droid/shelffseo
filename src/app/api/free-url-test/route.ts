@@ -130,7 +130,7 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!checkRateLimit(`free-url:${ip}`, VENDOR_RATE.freeUrl.max, VENDOR_RATE.freeUrl.windowMs)) {
+  if (!await checkRateLimit(`free-url:${ip}`, VENDOR_RATE.freeUrl.max, VENDOR_RATE.freeUrl.windowMs)) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },

@@ -95,7 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, report, changed: false });
   }
 
-  if (!checkRateLimit(`refresh-result:${session.email}`, 12, 60 * 60 * 1000)) {
+  if (!await checkRateLimit(`refresh-result:${session.email}`, 12, 60 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many result checks. Try again later." },
       { status: 429 },
