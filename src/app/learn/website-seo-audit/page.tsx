@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/learn/website-seo-audit",
-  title: "Website SEO Audit Checklist — What a Full Audit Should Include",
+  title: "Website SEO audit checklist",
   description: `Website SEO audit checklist: on-page, technical, schema, local, and AI readiness. Start with ShelfSEO’s free full problem report, then call ${companyContact.phone} for a full audit and fixes.`,
 });
 

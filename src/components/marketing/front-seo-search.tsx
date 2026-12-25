@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { startFreeSeoReport, withWebsiteProtocol } from "@/lib/free-report/start";
+import { publicWebsiteUrl, startFreeSeoReport } from "@/lib/free-report/start";
 
 export function FrontSeoSearch() {
   const router = useRouter();
@@ -14,16 +14,13 @@ export function FrontSeoSearch() {
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const nextUrl = withWebsiteProtocol(url);
+    const nextUrl = publicWebsiteUrl(url);
     if (!nextUrl) {
-      setError("Enter a website, for example yourbusiness.com.");
-      return;
-    }
-    try {
-      const parsed = new URL(nextUrl);
-      if (!parsed.hostname.includes(".")) throw new Error();
-    } catch {
-      setError("Enter a valid website, for example yourbusiness.com.");
+      setError(
+        url.trim()
+          ? "Enter a valid website, for example yourbusiness.com."
+          : "Enter a website, for example yourbusiness.com.",
+      );
       return;
     }
     setError("");

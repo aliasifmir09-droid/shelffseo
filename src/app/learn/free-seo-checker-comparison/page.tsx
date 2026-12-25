@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/learn/free-seo-checker-comparison",
-  title: "Free SEO Checker Comparison — What a Better Free Report Includes",
+  title: "Free SEO checker comparison",
   description: `Free SEO checker comparison checklist: score, category bars, passed checks, fix-first queue, full problem list, and a call path for solutions. See why ShelfSEO’s free full report is built to convert — call ${companyContact.phone}.`,
 });
 

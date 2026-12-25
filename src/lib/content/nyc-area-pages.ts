@@ -143,7 +143,7 @@ export const nycAreaPages: NycAreaPage[] = [
   {
     path: "/tribeca-seo",
     name: "Tribeca",
-    title: "Tribeca SEO for studios, hospitality, and professional firms",
+    title: "Tribeca SEO for studios and firms",
     headline: "Tribeca SEO when the brand is known and the service is not",
     description:
       "Tribeca SEO from ShelfSEO. Service pages for studios, hospitality, design, and firms that already get brand searches and still miss service searches.",
@@ -353,7 +353,7 @@ export const nycAreaPages: NycAreaPage[] = [
   {
     path: "/brooklyn-heights-seo",
     name: "Brooklyn Heights",
-    title: "Brooklyn Heights SEO for practices and professional services",
+    title: "Brooklyn Heights SEO for practices",
     headline: "Brooklyn Heights SEO for nearby professional searches",
     description:
       "Brooklyn Heights SEO from ShelfSEO. Neighborhood pages for practices and professional services, linked to Brooklyn SEO and separate from the Manhattan pages.",

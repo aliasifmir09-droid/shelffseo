@@ -306,7 +306,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/usa-app-development",
-    title: "USA app development company · iOS, Android & MVP from $8,000",
+    title: "USA app development from $8,000",
     headline: "USA app development with clear MVP floors and ownership",
     description:
       "Hire a USA app development company for iOS, Android, and cross-platform MVPs — published pricing from $8,000, nationwide remote delivery from NYC, and website + SEO when you need acquisition beside the app.",

@@ -20,10 +20,13 @@ function cutWords(value: string, max: number) {
   const sliced = value.slice(0, max + 1);
   const cut = sliced.lastIndexOf(" ");
   let next = cut >= 12 ? sliced.slice(0, cut) : value.slice(0, max);
-  for (let i = 0; i < 4; i += 1) {
+  for (let i = 0; i < 8; i += 1) {
     const trimmed = next
       .replace(/[\s,;:–—&-]+$/, "")
-      .replace(/\s+(and|or|for|the|a|of|to|with|in)$/i, "");
+      .replace(
+        /\s+(and|or|for|the|a|an|of|to|with|in|on|from|your|our|should|after|before|free|professional|organic|systems)$/i,
+        "",
+      );
     if (trimmed === next) break;
     next = trimmed;
   }

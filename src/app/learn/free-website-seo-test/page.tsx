@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/learn/free-website-seo-test",
-  title: "Free Website SEO Test Checklist — Before & After Your Report",
+  title: "Free website SEO test checklist",
   description: `Free website SEO test checklist. Prepare your URL, run ShelfSEO’s free full report, then call ${companyContact.phone} for fixes. Covers on-page, technical, and AI readiness.`,
 });
 

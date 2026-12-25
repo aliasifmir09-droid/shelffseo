@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { startFreeSeoReport, withWebsiteProtocol } from "@/lib/free-report/start";
+import { publicWebsiteUrl, startFreeSeoReport } from "@/lib/free-report/start";
 
 export function AuditIntake() {
   const router = useRouter();
@@ -15,9 +15,13 @@ export function AuditIntake() {
 
   async function runScan(e: React.FormEvent) {
     e.preventDefault();
-    const nextUrl = withWebsiteProtocol(website);
+    const nextUrl = publicWebsiteUrl(website);
     if (!nextUrl) {
-      setError("Enter a website, for example yourbusiness.com.");
+      setError(
+        website.trim()
+          ? "Enter a valid website, for example yourbusiness.com."
+          : "Enter a website, for example yourbusiness.com.",
+      );
       return;
     }
     setError("");

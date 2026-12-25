@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { startFreeSeoReport, withWebsiteProtocol } from "@/lib/free-report/start";
+import { publicWebsiteUrl, startFreeSeoReport } from "@/lib/free-report/start";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 
 const steps = [
@@ -33,10 +33,19 @@ export function SiteCheckBand({
 }) {
   const router = useRouter();
   const [url, setUrl] = useState("");
+  const [error, setError] = useState("");
 
   async function runCheck() {
-    const nextUrl = withWebsiteProtocol(url);
-    if (!nextUrl) return;
+    const nextUrl = publicWebsiteUrl(url);
+    if (!nextUrl) {
+      setError(
+        url.trim()
+          ? "Enter a valid website, for example yourbusiness.com."
+          : "Enter a website, for example yourbusiness.com.",
+      );
+      return;
+    }
+    setError("");
     const next = await startFreeSeoReport(nextUrl);
     router.push(next);
   }
@@ -122,7 +131,10 @@ export function SiteCheckBand({
               inputMode="url"
               autoComplete="url"
               value={url}
-              onChange={(e) => setUrl(e.target.value)}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                if (error) setError("");
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") runCheck();
               }}
@@ -137,6 +149,7 @@ export function SiteCheckBand({
               {freeReportSlogans.ctaPrimary}
             </button>
           </div>
+          {error ? <p className="mt-3 text-sm text-[#FCA5A5]">{error}</p> : null}
 
           <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {delivers.map((item) => (

@@ -11,7 +11,7 @@ import {
 } from "@/components/url-test/compare-unlock-panel";
 import { ScanResultsPanel } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
-import { loginPathForReport, withWebsiteProtocol } from "@/lib/free-report/start";
+import { loginPathForReport, publicWebsiteUrl } from "@/lib/free-report/start";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
 import type { AgentReadinessReport } from "@/lib/agent-ready/types";
 import { buildAiFeedSummary } from "@/lib/url-test/ai-feed-summary";
@@ -121,7 +121,8 @@ export function FreeUrlTest() {
       phone?: string;
     } | null;
     if (err?.code === "LOGIN_REQUIRED" || res.status === 401) {
-      router.push(loginPathForReport(url || initialUrl || ""));
+      const reportUrl = publicWebsiteUrl(url || initialUrl || "");
+      if (reportUrl) router.push(loginPathForReport(reportUrl));
     }
     if (err?.code === "FREE_LIMIT_REACHED" || res.status === 429) {
       if (err?.code === "FREE_LIMIT_REACHED") {
@@ -139,11 +140,16 @@ export function FreeUrlTest() {
     (merchantFeed?.mode === "demo" && merchantFeed.format !== "none");
 
   async function runFreeScan(nextUrl = url) {
-    nextUrl = withWebsiteProtocol(nextUrl);
-    if (!nextUrl) {
-      setError("Enter a website URL first.");
+    const checked = publicWebsiteUrl(nextUrl);
+    if (!checked) {
+      setError(
+        nextUrl.trim()
+          ? "Enter a valid website, for example yourbusiness.com."
+          : "Enter a website URL first.",
+      );
       return;
     }
+    nextUrl = checked;
     try {
       const me = await fetch("/api/auth/me", { cache: "no-store" });
       const meData = (await me.json()) as { authenticated?: boolean };
@@ -249,9 +255,13 @@ export function FreeUrlTest() {
   }
 
   function runCompetitorCompare(rivalRaw = compareUrl) {
-    const rival = withWebsiteProtocol(rivalRaw.trim());
+    const rival = publicWebsiteUrl(rivalRaw);
     if (!rival) {
-      setError("Enter another website to scan.");
+      setError(
+        rivalRaw.trim()
+          ? "Enter a valid website, for example yourbusiness.com."
+          : "Enter another website to scan.",
+      );
       return;
     }
     setError(null);
@@ -321,7 +331,9 @@ export function FreeUrlTest() {
         setLimitInfo(status);
         if (status.loginRequired) {
           if (autoScan && initialUrl) {
-            router.push(loginPathForReport(initialUrl));
+            const reportUrl = publicWebsiteUrl(initialUrl);
+            if (reportUrl) router.push(loginPathForReport(reportUrl));
+            else setError("Enter a valid website, for example yourbusiness.com.");
           }
           return;
         }
@@ -460,7 +472,10 @@ export function FreeUrlTest() {
             <Input
               id="shelfseo-free-url-test"
               value={url}
-              onChange={(e) => setUrl(e.target.value)}
+              onChange={(e) => {
+                setUrl(e.target.value);
+                if (error) setError(null);
+              }}
               placeholder="yourbusiness.com"
               autoComplete="url"
               inputMode="url"
@@ -491,12 +506,27 @@ export function FreeUrlTest() {
                   : "Type your website above, then run the free SEO checker."}
               </p>
             ) : null}
+            {error ? (
+              <div className="rounded-md border border-red-300/40 bg-red-500/10 px-3 py-2 text-sm text-[#FECACA]" role="alert">
+                <p>{error}</p>
+              </div>
+            ) : null}
             {guest ? (
               <p className="text-sm text-white/70">
                 Log in with your email to get this report. One email gets one free report for one website.{" "}
                 <Link
-                  href={loginPathForReport(url || initialUrl)}
+                  href={
+                    publicWebsiteUrl(url || initialUrl)
+                      ? loginPathForReport(url || initialUrl)
+                      : "/login"
+                  }
                   className="font-semibold text-[#93C5FD]"
+                  onClick={(event) => {
+                    if ((url || initialUrl).trim() && !publicWebsiteUrl(url || initialUrl)) {
+                      event.preventDefault();
+                      setError("Enter a valid website, for example yourbusiness.com.");
+                    }
+                  }}
                 >
                   Log in
                 </Link>
@@ -592,23 +622,6 @@ export function FreeUrlTest() {
               <p className="mt-1 text-xs text-[var(--ss-ink-soft)]">{d}</p>
             </div>
           ))}
-        </div>
-      ) : null}
-
-      {error ? (
-        <div className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900">
-          <p>{error}</p>
-          <p className="mt-2">
-            Call{" "}
-            <a href={companyContact.phoneHref} className="font-semibold underline">
-              {companyContact.phone}
-            </a>{" "}
-            or{" "}
-            <Link href="/contact?intent=seo-opportunity#request-call" className="font-semibold underline">
-              request a call-back
-            </Link>
-            .
-          </p>
         </div>
       ) : null}
 

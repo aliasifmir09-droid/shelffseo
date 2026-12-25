@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/learn/seo-score-explained",
-  title: "SEO Score Explained — What 0–100 Means on a Free SEO Report",
+  title: "SEO score explained",
   description: `SEO score explained in plain English. Learn what a free SEO report score means, how errors lower it, and when to call ShelfSEO at ${companyContact.phone}.`,
 });
 

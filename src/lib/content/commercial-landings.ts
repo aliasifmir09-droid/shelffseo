@@ -276,7 +276,7 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/local-seo-nyc",
-    title: "Local SEO NYC · Maps & organic",
+    title: "Local SEO NYC for Maps and search",
     headline: "Local SEO in NYC for Maps, neighborhoods, and calls",
     description:
       "Local SEO for New York City businesses: Google Business Profile alignment, borough and neighborhood pages, on-page fixes, and measurement—from ShelfSEO in Jackson Heights.",
@@ -1320,7 +1320,7 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/nyc-app-development",
-    title: "NYC app developer — iPhone and Android apps from $8,000",
+    title: "NYC app developer from $8,000",
     headline: "NYC app developer for businesses that need a working first version",
     description:
       "ShelfSEO is an NYC app developer working from 37-68 74th St, Jackson Heights. iPhone, Android, and cross-platform apps start at $8,000. You own the code and the store accounts.",
@@ -1468,7 +1468,7 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/tribeca-website-design",
-    title: "Tribeca website design for studios and professional firms",
+    title: "Tribeca website design for studios",
     headline: "Tribeca website design when the brand is known and the service is not",
     description:
       "Tribeca website design from ShelfSEO. Service pages for studios, hospitality, design, and firms that already get brand searches. Sites from $1,000.",
@@ -1604,7 +1604,7 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/financial-district-website-design",
-    title: "Financial District website design for finance and B2B firms",
+    title: "Financial District website design for B2B firms",
     headline: "Financial District website design that explains the offer",
     description:
       "Financial District website design from ShelfSEO. Service pages for finance and B2B firms whose buyers need the offer explained, the firm identified, and a way to start a conversation.",

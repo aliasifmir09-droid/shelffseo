@@ -5,7 +5,7 @@ import { educationByline, googleEducationSources } from "@/lib/content/google-ed
 import { absoluteUrl, pageMetadata } from "@/lib/seo/site";
 
 const path = "/learn/google-people-first-content";
-const title = "How to publish people-first content Google’s systems are built to reward";
+const title = "People-first content for Google";
 const description =
   "A practical guide to Google’s helpful-content standard: who should write, how to show your work, and which shortcuts count as spam. No ranking guarantee.";
 

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/learn/fix-seo-errors",
-  title: "How to Prioritize SEO Errors — Fix Order After a Free Report",
+  title: "How to prioritize SEO errors",
   description: `How to prioritize SEO errors, warnings, and notices after a free SEO report. Call ShelfSEO at ${companyContact.phone} when you want the fix done for you.`,
 });
 

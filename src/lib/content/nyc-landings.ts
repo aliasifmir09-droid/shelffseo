@@ -84,7 +84,7 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/brooklyn-seo",
-    title: "Brooklyn SEO Agency — neighborhood Maps & organic",
+    title: "Brooklyn SEO for Maps and search",
     headline: "Brooklyn SEO agency for neighborhood-driven local demand",
     description: "Local SEO for Brooklyn businesses that win on neighborhood intent, Maps presence, and mobile conversion — from ShelfSEO’s NYC SEO team.",
     audience: "Contractors, clinics, restaurants, professional services, and multi-location brands serving Brooklyn neighborhoods.",
@@ -136,7 +136,7 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/nyc-website-from-1000",
-    title: "NYC website from $1,000 — SEO-ready sites from an NYC SEO company",
+    title: "NYC website from $1,000",
     headline: "NYC website from $1,000 \u2014 SEO Starter for local businesses",
     description:
       "A professional, mobile-friendly, SEO-ready website for New York small businesses that need calls and leads — built by an NYC SEO company without a long agency process.",
