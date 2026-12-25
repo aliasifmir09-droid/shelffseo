@@ -97,8 +97,8 @@ export const nycLandings: NycLanding[] = [
   },
   {
     path: "/queens-seo",
-    title: "Queens SEO — Jackson Heights office",
-    headline: "Queens SEO from the Jackson Heights office",
+    title: "Queens SEO company in Jackson Heights",
+    headline: "Queens SEO company from the Jackson Heights office",
     description:
       "Queens SEO from ShelfSEO at 37-68 74th St, Jackson Heights, NY 11372. Local pages, Google Business Profile alignment, and Fix Sprints for Queens businesses. Start with a free SEO checker. Rankings are not guaranteed.",
     audience:

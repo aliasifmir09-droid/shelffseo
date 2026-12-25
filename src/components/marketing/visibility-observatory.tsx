@@ -297,10 +297,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             SEO, websites, and apps for New York and U.S. businesses
           </p>
           <h1 className="ss-obs-headline mt-4 text-[1.85rem] font-semibold leading-[1.12] tracking-tight sm:mt-5 sm:text-5xl lg:text-[3.6rem]">
-            <span className="sm:hidden">
-              SEO, websites, and apps from New York
-            </span>
-            <span className="hidden sm:inline">{headline}</span>
+            {headline}
           </h1>
           <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
             <span className="sm:hidden">

@@ -6,6 +6,13 @@ import { MarketingShell } from "@/components/marketing/marketing-shell";
 import { getIndustry, industries } from "@/lib/content/industries";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo/site";
 
+function industrySeoTitle(name: string) {
+  if (name === "NYC businesses" || name === "SaaS" || name === "B2B") {
+    return `SEO and websites for ${name}`;
+  }
+  return `SEO and websites for ${name.toLowerCase()}`;
+}
+
 export async function generateStaticParams() {
   return industries.map((item) => ({ slug: item.slug }));
 }
@@ -14,7 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const item = getIndustry(slug);
   if (!item) return {};
-  return pageMetadata({ path: `/industries/${item.slug}`, title: item.name, description: item.description });
+  return pageMetadata({
+    path: `/industries/${item.slug}`,
+    title: industrySeoTitle(item.name),
+    description: item.description,
+  });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,8 +48,17 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <span className="ss-dual-pill ss-dual-pill-ai">AI</span>
         </div>
           <p className="ss-eyebrow">Industries</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight">{item.name}</h1>
+          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight">
+            {industrySeoTitle(item.name)}
+          </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">{item.description}</p>
+          {item.slug === "law-firms" || item.slug === "lawyers" ? (
+            <p className="mt-4 text-sm">
+              <Link href="/seo-for-nyc-law-firms" className="font-semibold text-[var(--ss-blue)]">
+                SEO company for lawyers in New York
+              </Link>
+            </p>
+          ) : null}
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/audit" className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white">Analyze my website</Link>
             <Link href="/contact#request-call" className="rounded-md border border-[var(--ss-border)] px-4 py-2.5 text-sm font-semibold">Get a free local SEO review</Link>

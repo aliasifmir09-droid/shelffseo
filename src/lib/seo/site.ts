@@ -35,10 +35,6 @@ function cutWords(value: string, max: number) {
 
 export function fitSeoTitle(title: string) {
   let next = title.replace(/\s+/g, " ").trim();
-  for (const pad of [" for U.S. businesses", " services", " in New York"]) {
-    if (renderedTitle(next).length >= 30) break;
-    if (renderedTitle(`${next}${pad}`).length <= 65) next = `${next}${pad}`;
-  }
   if (renderedTitle(next).length > 65) {
     const hadBrand = /shelf\s*seo/i.test(next);
     const budget = hadBrand ? 65 : 65 - TITLE_SUFFIX.length;
@@ -50,10 +46,18 @@ export function fitSeoTitle(title: string) {
   return next;
 }
 
+function splitSentences(text: string) {
+  const protectedText = text
+    .replace(/\b(?:[A-Za-z]\.){2,}/g, (match) => match.replace(/\./g, "\u0000"))
+    .replace(/\b([A-Za-z0-9-]+)\.(com|net|org|io|co)\b/gi, "$1\u0000$2");
+  const parts = protectedText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [protectedText];
+  return parts.map((part) => part.replace(/\u0000/g, ".").trim()).filter(Boolean);
+}
+
 export function fitSeoDescription(description: string) {
   let text = description.replace(/\s+/g, " ").trim();
   if (text.length > 165) {
-    const sentences = text.match(/[^.!?]+[.!?]+/g) || [];
+    const sentences = splitSentences(text);
     let built = "";
     for (const sentence of sentences) {
       const piece = sentence.trim();

@@ -10,7 +10,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
-  title: "SEO checker online — free SEO check of one website",
+  title: "Free SEO checker and SEO check online",
   description:
     "SEO checker online for one public website. Paste a URL, get an SEO check online, and see the title, heading, and index problems on that page. One email gets one free report.",
 });

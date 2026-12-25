@@ -338,10 +338,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo-for-law-firms",
-    title: "SEO for law firms",
+    title: "SEO for law firms in the United States",
     headline: "SEO for law firms that need qualified intake",
     description:
-      "Practice-area SEO, technical foundations, and conversion-minded pages for law firms across the U.S. New York firms can also use the NYC law firm page. Rankings are not guaranteed.",
+      "Practice-area SEO, technical foundations, and intake pages for law firms across the United States. New York firms can use the NYC law firm page. Rankings are not guaranteed.",
     bullets: ["Practice-area architecture", "Local + practice intent", "Technical and on-page SEO", "Intake form and CTA clarity", "Monthly growth options"],
     localContext: "Law firm search is competitive and claim-sensitive. We prioritize clear practice pages, trust signals, and measurable intake paths.",
     pricing: "Growth/Custom websites and SEO retainers are common for multi-practice firms.",
@@ -353,7 +353,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo-for-dentists",
-    title: "SEO for dentists",
+    title: "SEO for dentists and dental practices",
     headline: "SEO for dentists and dental practices",
     description: "Local and practice SEO for dental clinics that need appointment demand from Google and Maps, with clear conversion paths.",
     bullets: ["Service and location pages", "Google Business Profile support", "Technical + on-page SEO", "Booking/CTA clarity", "Monthly local SEO"],
@@ -1383,7 +1383,7 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo-for-plumbers",
-    title: "SEO for plumbers",
+    title: "SEO for plumbers and plumbing companies",
     headline: "SEO for plumbers and emergency plumbing companies",
     description: "Local SEO and service-area pages for plumbers who need calls for emergency and scheduled work across U.S. metros.",
     bullets: ["Emergency + service pages", "City/service-area landings", "Click-to-call mobile UX", "GBP and review guidance", "Fix Sprint for weak sites"],
