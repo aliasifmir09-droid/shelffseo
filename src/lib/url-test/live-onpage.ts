@@ -7,9 +7,10 @@ import {
   parseIndexability,
 } from "@/lib/url-test/page-signals";
 import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
+import { crawlSiteSample } from "@/lib/url-test/site-sample";
 
-/** Bump when the homepage check adds a signal saved reports must pick up. */
-export const PAGE_CHECK_VERSION = 3;
+/** Bump when the site check adds a signal saved reports must pick up. */
+export const PAGE_CHECK_VERSION = 4;
 
 function decodeEntities(value: string): string {
   return value
@@ -376,6 +377,14 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     });
   }
 
+  const siteSample = await crawlSiteSample(checkedUrl, html).catch(() => null);
+  if (siteSample) {
+    for (const issue of siteSample.issues) {
+      if (issue.severity === "pass") passed.push(issue);
+      else issues.push(issue);
+    }
+  }
+
   issues.push(...passed);
   if (!issues.length) {
     issues.push({
@@ -392,7 +401,9 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     source: "live-crawl",
     score: scoreFromIssues(issues),
     mode: "live",
-    summary: `Live on-page crawl of ${parsed.hostname}. Title, headings, canonical, pictures, indexability, and schema were read from the page response.`,
+    summary: siteSample
+      ? `Checked ${siteSample.pagesChecked} pages and ${siteSample.linksChecked} internal links on ${parsed.hostname}. Titles, headings, pictures, sitemap, and broken links were read from the live site.`
+      : `Live on-page crawl of ${parsed.hostname}. Title, headings, canonical, pictures, indexability, and schema were read from the page response.`,
     issues,
     nextSteps: [
       "Fix the serious page problems first, then the smaller ones.",

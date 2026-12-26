@@ -157,15 +157,11 @@ async function pinnedFetch(
       (response) => {
         const chunks: Buffer[] = [];
         let received = 0;
-        response.on("data", (chunk) => {
-          received += chunk.length;
-          if (received > 2_000_000) {
-            request.destroy(new Error("Response too large"));
-            return;
-          }
-          chunks.push(Buffer.from(chunk));
-        });
-        response.on("end", () => {
+        let truncated = false;
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
           const headers = new Headers();
           for (const [key, value] of Object.entries(response.headers)) {
             if (typeof value === "string") headers.set(key, value);
@@ -178,14 +174,16 @@ async function pinnedFetch(
               Array.isArray(encodingHeader) ? encodingHeader[0] : encodingHeader || ""
             ).toLowerCase();
             const body =
-              encoding === "gzip" || encoding === "x-gzip"
-                ? zlib.gunzipSync(raw)
-                : encoding === "deflate"
-                  ? zlib.inflateSync(raw)
-                  : encoding === "br"
-                    ? zlib.brotliDecompressSync(raw)
-                    : raw;
-            if (encoding) {
+              truncated && encoding
+                ? raw
+                : encoding === "gzip" || encoding === "x-gzip"
+                  ? zlib.gunzipSync(raw)
+                  : encoding === "deflate"
+                    ? zlib.inflateSync(raw)
+                    : encoding === "br"
+                      ? zlib.brotliDecompressSync(raw)
+                      : raw;
+            if (encoding && !truncated) {
               headers.delete("content-encoding");
               headers.delete("content-length");
             }
@@ -198,7 +196,22 @@ async function pinnedFetch(
           } catch (error) {
             reject(error);
           }
+        };
+        response.on("data", (chunk) => {
+          if (truncated) return;
+          received += chunk.length;
+          if (received > 2_000_000) {
+            truncated = true;
+            const keep = chunk.length - (received - 2_000_000);
+            if (keep > 0) chunks.push(Buffer.from(chunk.subarray(0, keep)));
+            response.destroy();
+            finish();
+            return;
+          }
+          chunks.push(Buffer.from(chunk));
         });
+        response.on("end", finish);
+        response.on("close", finish);
       },
     );
     const abort = () => request.destroy(new Error("The request timed out."));

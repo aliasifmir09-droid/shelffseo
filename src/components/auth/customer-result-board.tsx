@@ -67,10 +67,10 @@ function resultSentence(
     score == null
       ? `${host} does not have a page-check score yet.`
       : serious === 0
-        ? `The homepage page check is ${score} out of 100. No serious page problems were found.`
+        ? `The site check is ${score} out of 100. No serious page problems were found.`
         : serious === 1
-          ? `The homepage page check is ${score} out of 100. 1 serious page problem needs a fix.`
-          : `The homepage page check is ${score} out of 100. ${serious} serious page problems need a fix.`;
+          ? `The site check is ${score} out of 100. 1 serious page problem needs a fix.`
+          : `The site check is ${score} out of 100. ${serious} serious page problems need a fix.`;
   if (!snapshot || snapshot.organicKeywords == null) {
     return problemText;
   }
@@ -232,13 +232,13 @@ export function CustomerResultBoard({
           <span>out of 100</span>
         </div>
         <div className="ss-dash-result-hero-copy">
-          <p className="ss-dash-crumb">Homepage page check</p>
+          <p className="ss-dash-crumb">Site check</p>
           <h2>{host}</h2>
           <p className="ss-dash-result-lead">
             {resultSentence(host, pageScore, errors, pending ? null : snapshot)}
           </p>
           <p className="ss-dash-muted">
-            Checked {new Date(scannedAt).toLocaleDateString()}. {searchCopy(snapshot, pending)}
+            Checked {new Date(scannedAt).toLocaleDateString()}. {current.summary} {searchCopy(snapshot, pending)}
           </p>
           <div className={`ss-dash-result-facts${showSpeed ? "" : " is-two"}`}>
             <p>

@@ -20,6 +20,9 @@ export function issueBucket(severity: string) {
 }
 
 export function plainIssue(issue: Pick<OpsIssue, "id" | "title" | "detail">) {
+  if (issue.id?.startsWith("site-")) {
+    return { title: issue.title, detail: issue.detail };
+  }
   const title = issue.title.toLowerCase();
   if (title.includes("structured data") || title.includes("json-ld") || issue.id === "no-schema") {
     return {
