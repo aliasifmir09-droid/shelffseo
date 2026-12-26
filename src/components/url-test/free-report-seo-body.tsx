@@ -5,14 +5,12 @@ import {
 } from "@/lib/content/free-report-cluster";
 import { companyContact } from "@/lib/content/company-contact";
 import { freeReportSlogans } from "@/lib/marketing/slogans";
-import { toolCount } from "@/lib/tools/catalog";
 
 export function FreeReportSeoBody({
   variant = "report",
 }: {
   variant?: "report" | "checker";
 }) {
-  const count = toolCount();
   const isChecker = variant === "checker";
   const heading = isChecker
     ? "SEO checker online: check one website, then call for the fix"
@@ -252,8 +250,9 @@ export function FreeReportSeoBody({
             <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
               free SEO checker
             </Link>{" "}
-            is the free report. It reads the public URL you submit and lists the
-            problems on that page. A paid audit goes deeper across the site.
+            is the free report. It checks the homepage and a sample of other
+            pages, lists the site problems, and shows estimated Google figures.
+            A paid audit goes deeper across the site.
           </p>
         </section>
       ) : (
@@ -266,7 +265,7 @@ export function FreeReportSeoBody({
             <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)] hover:underline">
               free SEO checker
             </Link>
-            . It reads the public URL you submit. Call {companyContact.phone} for the solution.
+            . It checks one website and lists the site problems. Call {companyContact.phone} for the solution.
           </p>
         </section>
       )}

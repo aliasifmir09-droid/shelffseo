@@ -46,10 +46,10 @@ export default function AuditPage() {
         </div>
           <p className="ss-eyebrow">SEO audit · free check or paid review</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Choose a free URL check or a paid SEO audit
+            Choose a free website check or a paid SEO audit
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            For an SEO check online, open the free SEO checker. It reads the public URL you submit.
+            For an SEO check online, open the free SEO checker. It reads the homepage and a sample of other pages on the website you submit.
             A paid audit starts at $99 and adds a specialist review, a prioritized backlog, and
             fixed-price repair options.
           </p>

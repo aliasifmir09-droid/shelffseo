@@ -1,6 +1,5 @@
 import { companyContact } from "@/lib/content/company-contact";
 import { expandedFreeReportFaqs } from "@/lib/content/free-report-cluster";
-import { toolCount } from "@/lib/tools/catalog";
 import { absoluteUrl, breadcrumbJsonLd, SITE_HOST } from "@/lib/seo/site";
 
 export const freeReportFaqs = expandedFreeReportFaqs;
@@ -12,7 +11,6 @@ export function freeReportJsonLd(input: {
   description: string;
   faqs: { q: string; a: string }[];
 }) {
-  const count = toolCount();
   return [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -40,20 +38,19 @@ export function freeReportJsonLd(input: {
         telephone: companyContact.phoneHref.replace("tel:", ""),
       },
       featureList: [
-        "Free check of the submitted public URL",
-        "SEO score out of 100",
-        "Errors, warnings, and notices",
-        "On-page and technical SEO checks",
-        "AI search readiness signals",
-        `${count}-tool SEO toolkit`,
+        "Free check of one website",
+        "Site score out of 100",
+        "Site problems from the homepage and a sample of other pages",
+        "Estimated Google searches, visits, and links",
+        "Top searches for that website",
       ],
     },
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: "How to get a free SEO report of the URL you submit",
+      name: "How to get a free SEO report of one website",
       description:
-        "Paste a public website URL into ShelfSEO to receive a free report of the problems on that page, then call ShelfSEO for the solution.",
+        "Paste a public website URL into ShelfSEO to receive a free report of the site problems and estimated Google figures, then call ShelfSEO for the solution.",
       step: [
         {
           "@type": "HowToStep",
@@ -63,7 +60,7 @@ export function freeReportJsonLd(input: {
         {
           "@type": "HowToStep",
           name: "Get your free report",
-          text: "Review your SEO score plus errors, warnings, and notices found on the submitted URL.",
+          text: "Review the site score, the site problems, and the estimated Google figures for that website.",
         },
         {
           "@type": "HowToStep",

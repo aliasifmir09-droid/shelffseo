@@ -1,7 +1,4 @@
 import { companyContact } from "@/lib/content/company-contact";
-import { toolCount } from "@/lib/tools/catalog";
-
-const count = toolCount();
 
 /** Shared long-form content for the free SEO report ranking cluster. */
 export const freeReportCluster = {
