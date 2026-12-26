@@ -66,7 +66,7 @@ export function downloadFreeReportPdf(input: {
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.text("ShelfSEO — Free Full SEO Report", margin, y);
+  doc.text("ShelfSEO — Domain overview", margin, y);
   y += 8;
 
   doc.setFont("helvetica", "normal");
@@ -110,13 +110,13 @@ export function downloadFreeReportPdf(input: {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text(
-      `Estimated searches: ${input.snapshot.organicKeywords ?? "—"}  ·  Estimated visits: ${input.snapshot.estimatedTraffic ?? "—"}  ·  Top 3: ${input.snapshot.top3 ?? "—"}  ·  First page: ${input.snapshot.top10 ?? "—"}`,
+      `Organic keywords: ${input.snapshot.organicKeywords ?? "—"}  ·  Organic traffic: ${input.snapshot.estimatedTraffic ?? "—"}  ·  Top 3: ${input.snapshot.top3 ?? "—"}  ·  First page: ${input.snapshot.top10 ?? "—"}`,
       margin,
       y,
     );
     y += 5;
     doc.text(
-      `Page 2: ${input.snapshot.page2 ?? "—"}  ·  Paid searches: ${input.snapshot.paidKeywords ?? "—"}  ·  Referring domains: ${input.snapshot.referringDomains ?? "—"}  ·  Backlinks: ${input.snapshot.backlinks ?? "—"}`,
+      `Page 2: ${input.snapshot.page2 ?? "—"}  ·  Paid traffic: ${input.snapshot.paidTraffic ?? "—"}  ·  Paid keywords: ${input.snapshot.paidKeywords ?? "—"}  ·  Referring domains: ${input.snapshot.referringDomains ?? "—"}  ·  Backlinks: ${input.snapshot.backlinks ?? "—"}`,
       margin,
       y,
     );

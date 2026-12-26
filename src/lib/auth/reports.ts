@@ -37,13 +37,31 @@ export type CustomerDomainSnapshot = {
     keyword: string;
     position: number | null;
     volume: number | null;
+    cpc?: number | null;
     url: string;
     liveUrl?: string;
     noindex?: boolean;
     pageMentionsQuery?: boolean | null;
   }[];
+  history?: {
+    month: string;
+    organicKeywords: number | null;
+    estimatedTraffic: number | null;
+  }[];
+  trafficChange?: number | null;
+  keywordsChange?: number | null;
+  referringDomainRows?: {
+    domain: string;
+    backlinks: number | null;
+    country?: string;
+  }[];
+  anchors?: {
+    anchor: string;
+    domains: number | null;
+    backlinks: number | null;
+  }[];
   note: string;
-  order?: "position";
+  order?: "volume";
   version?: number;
 };
 

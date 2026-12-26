@@ -112,6 +112,21 @@ export function plainIssue(issue: Pick<OpsIssue, "id" | "title" | "detail">) {
       detail: "A short page gives visitors and Google less to understand.",
     };
   }
+  if (issue.title === "The page opened normally") {
+    return { title: "The homepage opened normally", detail: issue.detail };
+  }
+  if (issue.title === "The page has a title that fits") {
+    return { title: "The homepage title fits", detail: issue.detail };
+  }
+  if (issue.title === "The short description fits") {
+    return { title: "The homepage short description fits", detail: issue.detail };
+  }
+  if (issue.title === "The page has one main heading") {
+    return { title: "The homepage has one main heading", detail: issue.detail };
+  }
+  if (issue.title === "Google is allowed to show this page") {
+    return { title: "Google is allowed to show the homepage", detail: issue.detail };
+  }
   return { title: issue.title, detail: issue.detail };
 }
 

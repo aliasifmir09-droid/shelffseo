@@ -35,7 +35,7 @@ type RankedKeywordsResult = {
   items?: Array<{
     keyword_data?: {
       keyword?: string;
-      keyword_info?: { search_volume?: number };
+      keyword_info?: { search_volume?: number; cpc?: number };
     };
     ranked_serp_element?: {
       serp_item?: { rank_group?: number; url?: string };
@@ -47,6 +47,30 @@ type BacklinksSummary = {
   backlinks?: number;
   referring_domains?: number;
   referring_pages?: number;
+};
+
+type ReferringDomainsResult = {
+  items?: Array<{
+    domain?: string;
+    backlinks?: number;
+    country?: string;
+  }>;
+};
+
+type AnchorsResult = {
+  items?: Array<{
+    anchor?: string;
+    referring_domains?: number;
+    backlinks?: number;
+  }>;
+};
+
+type HistoryResult = {
+  items?: Array<{
+    year?: number;
+    month?: number;
+    metrics?: { organic?: { count?: number; etv?: number } };
+  }>;
 };
 
 type KeywordRow = CustomerDomainSnapshot["keywords"][number];
@@ -164,7 +188,7 @@ export function snapshotIsFresh(
   if (!snapshot) return false;
   if (snapshot.version !== DOMAIN_SNAPSHOT_VERSION) return false;
   if (hostOf(snapshot.hostname) !== hostOf(hostname)) return false;
-  if (snapshot.keywords.length > 0 && snapshot.order !== "position") return false;
+  if (snapshot.keywords.length > 0 && snapshot.order !== "volume") return false;
   const age = Date.now() - new Date(snapshot.fetchedAt).getTime();
   const hasNumbers =
     snapshot.organicKeywords != null ||
@@ -201,7 +225,7 @@ export async function loadDomainSnapshot(
     };
   }
 
-  const [overview, ranked, links] = await Promise.all([
+  const [overview, ranked, links, history, referring, anchors] = await Promise.all([
     postDataForSeo<DomainOverviewResult>(
       "dataforseo_labs/google/domain_rank_overview/live",
       { target: hostname, location_code: 2840, language_code: "en" },
@@ -213,12 +237,27 @@ export async function loadDomainSnapshot(
         location_code: 2840,
         language_code: "en",
         limit: 15,
-        order_by: ["ranked_serp_element.serp_item.rank_group,asc"],
+        order_by: ["keyword_data.keyword_info.search_volume,desc"],
       },
     ),
     postDataForSeo<BacklinksSummary>("backlinks/summary/live", {
       target: hostname,
       include_subdomains: true,
+    }),
+    postDataForSeo<HistoryResult>(
+      "dataforseo_labs/google/historical_rank_overview/live",
+      { target: hostname, location_code: 2840, language_code: "en" },
+    ),
+    postDataForSeo<ReferringDomainsResult>("backlinks/referring_domains/live", {
+      target: hostname,
+      limit: 8,
+      order_by: ["backlinks,desc"],
+      include_subdomains: true,
+    }),
+    postDataForSeo<AnchorsResult>("backlinks/anchors/live", {
+      target: hostname,
+      limit: 8,
+      order_by: ["backlinks,desc"],
     }),
   ]);
 
@@ -230,6 +269,7 @@ export async function loadDomainSnapshot(
       position: finite(item.ranked_serp_element?.serp_item?.rank_group),
       volume: finite(item.keyword_data?.keyword_info?.search_volume),
       url: item.ranked_serp_element?.serp_item?.url || "",
+      cpc: finite(item.keyword_data?.keyword_info?.cpc),
     }))
     .filter((item) => item.keyword);
   const keywords = await Promise.all(
@@ -261,6 +301,25 @@ export async function loadDomainSnapshot(
     ? laterBuckets.reduce<number>((sum, value) => sum + (value || 0), 0)
     : null;
 
+  const historyRows = (history.result?.items || [])
+    .map((item) => ({
+      month:
+        item.year && item.month
+          ? `${item.year}-${String(item.month).padStart(2, "0")}`
+          : "",
+      organicKeywords: finite(item.metrics?.organic?.count),
+      estimatedTraffic: finite(item.metrics?.organic?.etv),
+    }))
+    .filter((item) => item.month)
+    .sort((left, right) => left.month.localeCompare(right.month))
+    .slice(-12);
+  const latestMonth = historyRows[historyRows.length - 1];
+  const previousMonth = historyRows[historyRows.length - 2];
+  const change = (current: number | null | undefined, previous: number | null | undefined) => {
+    if (current == null || previous == null || previous === 0) return null;
+    return Math.round(((current - previous) / previous) * 100);
+  };
+
   const missing =
     organicKeywords == null &&
     estimatedTraffic == null &&
@@ -282,7 +341,24 @@ export async function loadDomainSnapshot(
     referringPages: finite(links.result?.referring_pages),
     backlinks: finite(links.result?.backlinks),
     keywords,
-    order: "position",
+    history: historyRows,
+    trafficChange: change(latestMonth?.estimatedTraffic, previousMonth?.estimatedTraffic),
+    keywordsChange: change(latestMonth?.organicKeywords, previousMonth?.organicKeywords),
+    referringDomainRows: (referring.result?.items || [])
+      .map((item) => ({
+        domain: item.domain || "",
+        backlinks: finite(item.backlinks),
+        country: item.country || "",
+      }))
+      .filter((item) => item.domain),
+    anchors: (anchors.result?.items || [])
+      .map((item) => ({
+        anchor: item.anchor || "",
+        domains: finite(item.referring_domains),
+        backlinks: finite(item.backlinks),
+      }))
+      .filter((item) => item.anchor),
+    order: "volume",
     version: DOMAIN_SNAPSHOT_VERSION,
     note: missing
       ? overview.statusMessage ||

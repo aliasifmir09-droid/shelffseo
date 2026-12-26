@@ -10,7 +10,7 @@ import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
 import { crawlSiteSample } from "@/lib/url-test/site-sample";
 
 /** Bump when the site check adds a signal saved reports must pick up. */
-export const PAGE_CHECK_VERSION = 5;
+export const PAGE_CHECK_VERSION = 6;
 
 function decodeEntities(value: string): string {
   return value
@@ -205,7 +205,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     passed.push({
       id: "http-ok",
       severity: "pass",
-      title: "The page opened normally",
+      title: "The homepage opened normally",
       detail: "Visitors and Google can load this page.",
     });
   }
@@ -227,7 +227,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     passed.push({
       id: "title-ok",
       severity: "pass",
-      title: "The page has a title that fits",
+      title: "The homepage title fits",
       detail: "Google can use this title as the headline in search results.",
     });
   }
@@ -249,7 +249,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     passed.push({
       id: "description-ok",
       severity: "pass",
-      title: "The short description fits",
+      title: "The homepage short description fits",
       detail: "Google can show this description under the page title.",
     });
   }
@@ -271,7 +271,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     passed.push({
       id: "h1-ok",
       severity: "pass",
-      title: "The page has one main heading",
+      title: "The homepage has one main heading",
       detail: "The main heading tells visitors and Google what the page is about.",
     });
   }
@@ -286,7 +286,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     passed.push({
       id: "index-ok",
       severity: "pass",
-      title: "Google is allowed to show this page",
+      title: "Google is allowed to show the homepage",
       detail: "The page does not ask Google to leave it out of search results.",
     });
   }
