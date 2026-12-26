@@ -83,6 +83,38 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             <h2 className="text-lg font-semibold">Pricing approach</h2>
             <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">{item.pricingNote}</p>
           </div>
+          {item.slug === "law-firms" || item.slug === "lawyers" ? (
+            <div className="space-y-4">
+              <h2 className="text-2xl font-semibold tracking-tight">
+                What law firm SEO work actually covers
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                A law firm site needs one page for each practice the firm handles,
+                attorney bios that link to those pages, and an intake form that
+                works on a phone. ShelfSEO starts with a free check of one public
+                URL. A Fix Sprint is $500–$1,500. Rankings are not guaranteed, and
+                we do not invent case results or reviews.
+              </p>
+              <p className="text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                New York firms should use the New York lawyer page. Firms outside
+                New York can use the national law firm page. The office is
+                37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550.
+              </p>
+              <p className="text-sm">
+                <Link href="/seo-for-nyc-law-firms" className="font-semibold text-[var(--ss-blue)]">
+                  SEO company for lawyers in New York
+                </Link>
+                {" · "}
+                <Link href="/seo-for-law-firms" className="font-semibold text-[var(--ss-blue)]">
+                  SEO for law firms in the United States
+                </Link>
+                {" · "}
+                <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)]">
+                  Free SEO checker
+                </Link>
+              </p>
+            </div>
+          ) : null}
         </div>
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Request an industry consultation</h2>

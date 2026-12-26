@@ -116,7 +116,28 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                   A free check of one public URL before any paid local SEO work.
                 </li>
               </ul>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                What Queens SEO work includes
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                A Queens SEO company has to match the search a nearby customer
+                actually types. That can be Queens, Jackson Heights, Astoria,
+                Flushing, or Long Island City. The work starts with one public
+                URL, then the pages, titles, and phone path that search needs.
+                Local SEO starts at $750–$2,000. A Fix Sprint is $500–$1,500. A
+                starter website starts at $1,000. Rankings are not guaranteed.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                The Google Business Profile for this office is still in
+                verification. Until Google approves it, the website keeps the
+                same name, address, and phone: ShelfSEO, {companyContact.addressLine},{" "}
+                {companyContact.phone}.
+              </p>
               <p className="mt-4 text-sm">
+                <Link href="/seo-company-nyc" className="font-medium text-[var(--ss-blue)]">
+                  SEO company NYC
+                </Link>
+                {" · "}
                 <Link href="/jackson-heights-seo" className="font-medium text-[var(--ss-blue)]">
                   Jackson Heights SEO
                 </Link>
@@ -219,7 +240,26 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                   A phone number and intake form that work on a phone.
                 </li>
               </ul>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                How a New York firm should start
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                Start with the free SEO checker on the firm homepage or one
+                practice page. The report covers that one URL. If the firm wants
+                the practice pages, bios, and intake path fixed, call{" "}
+                {companyContact.phone}. A Fix Sprint is $500–$1,500. Growth
+                websites are scoped after the check. We do not publish invented
+                case results, and we do not guarantee a place in lawyer searches.
+              </p>
               <p className="mt-4 text-sm">
+                <Link href="/industries/law-firms" className="font-medium text-[var(--ss-blue)]">
+                  SEO and websites for law firms
+                </Link>
+                {" · "}
+                <Link href="/seo-company-nyc" className="font-medium text-[var(--ss-blue)]">
+                  SEO company NYC
+                </Link>
+                {" · "}
                 <Link href="/midtown-seo" className="font-medium text-[var(--ss-blue)]">
                   Midtown SEO
                 </Link>

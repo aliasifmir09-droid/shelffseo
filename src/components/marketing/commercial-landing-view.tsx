@@ -204,6 +204,23 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                   {" — "}practice pages and a clear intake path.
                 </li>
               </ul>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                What to expect from an SEO company in NYC
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                An NYC SEO company should name its office, publish starting
+                prices, and show the work it can verify. ShelfSEO works from{" "}
+                {companyContact.addressLine}. Phone {companyContact.phone}.
+                There is no separate Manhattan office. The free checker covers
+                one public URL. Paid work starts with a Fix Sprint at
+                $500–$1,500 or local SEO at $750–$2,000. Websites start at
+                $1,000. Apps start at $8,000. Rankings are not guaranteed.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                Use this page when the search is “SEO company NYC.” Use the
+                Queens page for Queens searches, and the law firm page when the
+                search names lawyers in New York.
+              </p>
             </>
           ) : null}
           {page.path === "/manhattan-website-design" ? (

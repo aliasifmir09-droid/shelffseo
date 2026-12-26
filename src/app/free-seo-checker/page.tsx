@@ -62,6 +62,9 @@ export default function FreeSeoCheckerPage() {
             <Link href="/seo/seo-audit" className="text-[#5EEAD4]">
               Paid SEO audit
             </Link>
+            <Link href="/seo-for-nyc-law-firms" className="text-[#5EEAD4]">
+              SEO for New York law firms
+            </Link>
           </nav>
         </div>
       </section>
@@ -85,6 +88,41 @@ export default function FreeSeoCheckerPage() {
         >
           <FreeUrlTest />
         </Suspense>
+      </section>
+      <section className="border-t border-[var(--ss-border)] bg-white">
+        <div className="ss-container max-w-3xl py-10">
+          <h2 className="text-2xl font-semibold tracking-tight">What this SEO check online covers</h2>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+            The free SEO checker reads one public URL. It reports the title, description, headings,
+            canonical address, index settings, and other problems it can see on that page. It does
+            not unlock keyword research, competitor research, or rank tracking. Those tools stay
+            behind a paid package.
+          </p>
+          <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
+            <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">
+              One email gets one free report for one website.
+            </li>
+            <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">
+              A failed fetch does not use up that free report.
+            </li>
+            <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">
+              ShelfSEO is at {companyContact.addressLine}. Call {companyContact.phone} if you want the fixes done.
+            </li>
+          </ul>
+          <p className="mt-4 text-sm">
+            <Link href="/queens-seo" className="font-semibold text-[var(--ss-blue)]">
+              Queens SEO
+            </Link>
+            {" · "}
+            <Link href="/seo-company-nyc" className="font-semibold text-[var(--ss-blue)]">
+              SEO company NYC
+            </Link>
+            {" · "}
+            <Link href="/seo-for-nyc-law-firms" className="font-semibold text-[var(--ss-blue)]">
+              SEO company for lawyers in New York
+            </Link>
+          </p>
+        </div>
       </section>
       <div className="border-t border-[var(--ss-border)]">
         <FreeReportSeoBody variant="checker" />

@@ -456,6 +456,7 @@ export default function HomePage() {
           </p>
           <ul className="mt-6 flex flex-wrap gap-3 text-sm">
             {[
+              ["/seo-company-nyc", "SEO company NYC"],
               ["/queens-seo", "Queens SEO"],
               ["/jackson-heights-seo", "Jackson Heights SEO"],
               ["/astoria-seo", "Astoria SEO"],
