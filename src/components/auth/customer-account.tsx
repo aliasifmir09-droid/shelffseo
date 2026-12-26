@@ -37,11 +37,11 @@ import {
   issueBucket,
   plainIssue,
 } from "@/lib/account/result-problems";
-import {
-  DOMAIN_SNAPSHOT_VERSION,
-  type CustomerCompareScan as CompareScanResult,
-  type CustomerDomainSnapshot,
-  type CustomerReport,
+import { DOMAIN_SNAPSHOT_VERSION } from "@/lib/account/snapshot-version";
+import type {
+  CustomerCompareScan as CompareScanResult,
+  CustomerDomainSnapshot,
+  CustomerReport,
 } from "@/lib/auth/reports";
 import type { OpsCase, OpsIssue } from "@/lib/ops/types";
 import { toolCategories, tools, type ToolCategoryId } from "@/lib/tools/catalog";

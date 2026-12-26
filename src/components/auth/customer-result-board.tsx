@@ -10,11 +10,8 @@ import {
   passedChecks,
   plainIssue,
 } from "@/lib/account/result-problems";
-import {
-  DOMAIN_SNAPSHOT_VERSION,
-  type CustomerDomainSnapshot,
-  type CustomerReport,
-} from "@/lib/auth/reports";
+import { DOMAIN_SNAPSHOT_VERSION } from "@/lib/account/snapshot-version";
+import type { CustomerDomainSnapshot, CustomerReport } from "@/lib/auth/reports";
 
 function googlePlace(position: number | null) {
   if (position == null) return "Place on Google is unknown";

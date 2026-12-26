@@ -3,6 +3,9 @@ import { sql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/auth/customer";
 import type { OpsIssue } from "@/lib/ops/types";
 import type { PerformanceEvidence } from "@/lib/url-test/pagespeed";
+import { DOMAIN_SNAPSHOT_VERSION } from "@/lib/account/snapshot-version";
+
+export { DOMAIN_SNAPSHOT_VERSION };
 
 export type CustomerCompareScan = {
   website: string;
@@ -15,9 +18,6 @@ export type CustomerCompareScan = {
   phoneSpeed?: number | null;
   pageCheckVersion?: number;
 };
-
-/** Bump when a saved Google snapshot must be read again. */
-export const DOMAIN_SNAPSHOT_VERSION = 2;
 
 export type CustomerDomainSnapshot = {
   hostname: string;

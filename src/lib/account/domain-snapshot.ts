@@ -1,7 +1,5 @@
-import {
-  DOMAIN_SNAPSHOT_VERSION,
-  type CustomerDomainSnapshot,
-} from "@/lib/auth/reports";
+import { DOMAIN_SNAPSHOT_VERSION } from "@/lib/account/snapshot-version";
+import type { CustomerDomainSnapshot } from "@/lib/auth/reports";
 import { hasDataForSeoSecrets, postDataForSeo } from "@/lib/server/dataforseo";
 import { safeSameHostFetch } from "@/lib/server/safe-origin-fetch";
 import { parseIndexability } from "@/lib/url-test/page-signals";
