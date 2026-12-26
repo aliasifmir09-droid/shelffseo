@@ -16,6 +16,9 @@ export type CustomerCompareScan = {
   pageCheckVersion?: number;
 };
 
+/** Bump when a saved Google snapshot must be read again. */
+export const DOMAIN_SNAPSHOT_VERSION = 2;
+
 export type CustomerDomainSnapshot = {
   hostname: string;
   fetchedAt: string;
@@ -29,9 +32,13 @@ export type CustomerDomainSnapshot = {
     position: number | null;
     volume: number | null;
     url: string;
+    liveUrl?: string;
+    noindex?: boolean;
+    pageMentionsQuery?: boolean | null;
   }[];
   note: string;
   order?: "position";
+  version?: number;
 };
 
 export type CustomerReportDetails = {

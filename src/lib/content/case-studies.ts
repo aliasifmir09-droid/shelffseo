@@ -35,9 +35,9 @@ export const caseStudies: CaseStudy[] = [
     client: "Stevdan Prints, Inc. · Hicksville, NY",
     url: "https://www.stevdanprints.com/",
     type: "ecommerce",
-    platform: "Custom Next.js ecommerce + facility admin CMS",
+    platform: "Vite ecommerce storefront + facility admin CMS",
     scope:
-      "Product catalog, live quantity pricing, artwork upload, checkout, order tickets, local + U.S. shipping messaging, SEO foundations",
+      "Product catalog, live quantity pricing, artwork upload, cash-on-delivery and cash-at-pickup checkout, order tickets, local + U.S. shipping messaging, SEO foundations",
     teamRole: "Full build — design, front-end, checkout path, admin, SEO structure",
     launchStatus: "Live production storefront · continuous catalog iteration",
     problem:
@@ -63,7 +63,7 @@ export const caseStudies: CaseStudy[] = [
     results:
       "Shipped a production ecommerce print site: business cards, flyers, banners, stickers, and related products with 1–3 day turnaround messaging and free shipping threshold at $75.",
     evidence: [
-      "Live self-serve checkout with artwork upload (capability result)",
+      "Live checkout with artwork upload; payment is cash on delivery or cash at pickup",
       "Live quantity pricing on commercial product paths",
       "Facility admin for products, prices, shipping, and order tickets",
       "U.S. shipping + Hicksville pickup messaging on the live store",

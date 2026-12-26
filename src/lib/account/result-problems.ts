@@ -169,17 +169,27 @@ export function issuesOnlyOnLeft<T extends { id?: string; title: string; severit
   return openPageIssues(left).filter((issue) => !rightKeys.has(issueKey(issue)));
 }
 
+export function keywordLooksLikeThisSite(row: {
+  noindex?: boolean;
+  pageMentionsQuery?: boolean | null;
+}) {
+  if (row.noindex) return false;
+  if (row.pageMentionsQuery === false) return false;
+  return true;
+}
+
 export function googleProblems(snapshot: CustomerDomainSnapshot | null | undefined): ResultProblem[] {
   if (!snapshot) return [];
   const problems: ResultProblem[] = [];
   if (snapshot.top3 === 0 && (snapshot.organicKeywords ?? 0) > 0) {
     problems.push({
       id: "google-not-top3",
-      title: "This website is not in the top 3 on Google",
-      detail: `Google shows it for ${formatResultNumber(snapshot.organicKeywords)} searches, and none of those are in the top 3. Most visitors click the first few results.`,
+      title: "This website is not in the top 3 for the searches in this estimate",
+      detail: `A search-data provider estimates that Google shows this website for ${formatResultNumber(snapshot.organicKeywords)} searches, and none of those are in the top 3. That is a ranking estimate, not a page defect.`,
     });
   }
   const places = snapshot.keywords
+    .filter((row) => keywordLooksLikeThisSite(row))
     .map((row) => row.position)
     .filter((position): position is number => position != null);
   const best = places.length ? Math.min(...places) : null;
@@ -187,8 +197,8 @@ export function googleProblems(snapshot: CustomerDomainSnapshot | null | undefin
     const page = Math.ceil(best / 10);
     problems.push({
       id: "google-past-page-1",
-      title: "The best Google place in this list is still past page 1",
-      detail: `The highest place here is ${best}, about page ${page}. People rarely go past the first page.`,
+      title: "The closest matching search in this list is still past page 1",
+      detail: `The highest place among searches the live page actually mentions is ${best}, about page ${page}. People rarely go past the first page.`,
     });
   }
   if (
@@ -199,8 +209,8 @@ export function googleProblems(snapshot: CustomerDomainSnapshot | null | undefin
   ) {
     problems.push({
       id: "google-visits-low",
-      title: "Google visits are low",
-      detail: `Estimated visits from Google are about ${formatResultNumber(snapshot.estimatedTraffic)} a month, even though the website appears for ${formatResultNumber(snapshot.organicKeywords)} searches.`,
+      title: "Estimated Google visits are low",
+      detail: `Estimated visits from Google are about ${formatResultNumber(snapshot.estimatedTraffic)} a month, even though the website appears for ${formatResultNumber(snapshot.organicKeywords)} searches. These visit numbers are estimates, not Search Console clicks.`,
     });
   }
   return problems;
@@ -209,19 +219,14 @@ export function googleProblems(snapshot: CustomerDomainSnapshot | null | undefin
 export function googleProblemIssues(
   snapshot: CustomerDomainSnapshot | null | undefined,
 ): OpsIssue[] {
-  return googleProblems(snapshot).map((problem) => ({
-    id: problem.id,
-    severity: "high",
-    title: problem.title,
-    detail: problem.detail,
-    status: "open",
-  }));
+  void snapshot;
+  return [];
 }
 
 export function reportQueueIssues(
   issues: OpsIssue[],
   snapshot: CustomerDomainSnapshot | null | undefined,
 ): OpsIssue[] {
-  const pageIssues = issues.filter((issue) => issueBucket(issue.severity) !== "pass");
-  return [...googleProblemIssues(snapshot), ...pageIssues];
+  void snapshot;
+  return issues.filter((issue) => issueBucket(issue.severity) !== "pass");
 }

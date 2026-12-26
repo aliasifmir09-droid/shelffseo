@@ -1,5 +1,10 @@
-import type { CustomerDomainSnapshot } from "@/lib/auth/reports";
+import {
+  DOMAIN_SNAPSHOT_VERSION,
+  type CustomerDomainSnapshot,
+} from "@/lib/auth/reports";
 import { hasDataForSeoSecrets, postDataForSeo } from "@/lib/server/dataforseo";
+import { safeSameHostFetch } from "@/lib/server/safe-origin-fetch";
+import { parseIndexability } from "@/lib/url-test/page-signals";
 
 type DomainOverviewResult = {
   items?: Array<{
@@ -31,6 +36,22 @@ type BacklinksSummary = {
   referring_domains?: number;
 };
 
+type KeywordRow = CustomerDomainSnapshot["keywords"][number];
+
+const QUERY_STOP = new Set([
+  "the",
+  "and",
+  "for",
+  "with",
+  "from",
+  "near",
+  "what",
+  "how",
+  "vs",
+  "versus",
+  "normal",
+]);
+
 function hostOf(raw: string) {
   try {
     return new URL(raw.startsWith("http") ? raw : `https://${raw}`)
@@ -45,11 +66,90 @@ function finite(value: number | undefined) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
+function websiteUrl(website: string) {
+  return website.startsWith("http") ? website : `https://${website}`;
+}
+
+function preferLiveHost(website: string, url: string) {
+  try {
+    const site = new URL(websiteUrl(website));
+    const parsed = new URL(url.startsWith("http") ? url : `https://${url}`);
+    if (hostOf(site.hostname) === hostOf(parsed.hostname)) {
+      parsed.protocol = "https:";
+      parsed.hostname = site.hostname;
+      return parsed.toString();
+    }
+    return parsed.toString();
+  } catch {
+    return url;
+  }
+}
+
+function pageText(html: string) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+export function queryMentionedOnPage(keyword: string, haystack: string) {
+  const lower = keyword.toLowerCase();
+  const street = lower.match(
+    /\b\d{1,6}\s+([a-z0-9]+)\s+(st|street|rd|road|ave|avenue|blvd|dr|drive|ln|lane|way|pl|place)\b/,
+  );
+  if (street?.[1] && !haystack.includes(street[1])) return false;
+  const tokens = lower
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length > 2 && !QUERY_STOP.has(token));
+  if (!tokens.length) return null;
+  return tokens.every((token) => haystack.includes(token));
+}
+
+async function enrichKeyword(website: string, row: KeywordRow): Promise<KeywordRow> {
+  const fallbackUrl = row.url ? preferLiveHost(website, row.url) : "";
+  if (!row.url) {
+    return { ...row, url: fallbackUrl, liveUrl: fallbackUrl, pageMentionsQuery: null };
+  }
+  try {
+    const page = await safeSameHostFetch({
+      pageUrl: websiteUrl(website),
+      targetUrl: row.url.startsWith("http") ? row.url : `https://${row.url}`,
+      method: "GET",
+      maxBytes: 220_000,
+    });
+    const indexability = parseIndexability(page.bodyText, page.finalUrl);
+    const headerNoindex = /noindex/i.test(page.headers["x-robots-tag"] || "");
+    const liveUrl = preferLiveHost(
+      website,
+      indexability.canonical || page.finalUrl || fallbackUrl,
+    );
+    const haystack = `${pageText(page.bodyText)} ${liveUrl.toLowerCase()}`;
+    return {
+      ...row,
+      url: liveUrl,
+      liveUrl,
+      noindex: indexability.noindex || headerNoindex,
+      pageMentionsQuery: queryMentionedOnPage(row.keyword, haystack),
+    };
+  } catch {
+    return {
+      ...row,
+      url: fallbackUrl,
+      liveUrl: fallbackUrl,
+      pageMentionsQuery: null,
+    };
+  }
+}
+
 export function snapshotIsFresh(
   snapshot: CustomerDomainSnapshot | undefined,
   hostname: string,
 ) {
   if (!snapshot) return false;
+  if (snapshot.version !== DOMAIN_SNAPSHOT_VERSION) return false;
   if (hostOf(snapshot.hostname) !== hostOf(hostname)) return false;
   if (snapshot.keywords.length > 0 && snapshot.order !== "position") return false;
   const age = Date.now() - new Date(snapshot.fetchedAt).getTime();
@@ -77,6 +177,7 @@ export async function loadDomainSnapshot(
       referringDomains: null,
       backlinks: null,
       keywords: [],
+      version: DOMAIN_SNAPSHOT_VERSION,
       note: "Search numbers are not connected on this host yet. The page scan below is still the live result for this website.",
     };
   }
@@ -103,7 +204,7 @@ export async function loadDomainSnapshot(
   ]);
 
   const organic = overview.result?.items?.[0]?.metrics?.organic;
-  const keywords = (ranked.result?.items || [])
+  const rankedRows = (ranked.result?.items || [])
     .map((item) => ({
       keyword: item.keyword_data?.keyword || "",
       position: finite(item.ranked_serp_element?.serp_item?.rank_group),
@@ -111,6 +212,9 @@ export async function loadDomainSnapshot(
       url: item.ranked_serp_element?.serp_item?.url || "",
     }))
     .filter((item) => item.keyword);
+  const keywords = await Promise.all(
+    rankedRows.map((row) => enrichKeyword(website, row)),
+  );
 
   const organicKeywords = finite(organic?.count);
   const estimatedTraffic = finite(organic?.etv);
@@ -135,11 +239,12 @@ export async function loadDomainSnapshot(
     backlinks: finite(links.result?.backlinks),
     keywords,
     order: "position",
+    version: DOMAIN_SNAPSHOT_VERSION,
     note: missing
       ? overview.statusMessage ||
         ranked.statusMessage ||
         links.statusMessage ||
         "Search numbers could not be read for this website."
-      : "Live US Google estimates for this website. These are not invented figures.",
+      : "These Google figures are US estimates from a search-data provider. They are not Search Console clicks, and Google may still be showing an older copy of a page. A search can appear here even when it names another business.",
   };
 }

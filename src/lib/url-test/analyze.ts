@@ -236,8 +236,8 @@ export function mapOnPageToUrlTestResult(input: {
     summary: `Live DataForSEO On-Page${input.cached ? " (cached 24h)" : ""} for ${parsed?.hostname || input.url}.`,
     issues,
     nextSteps: [
-      "Fix the serious problems first.",
-      "Contact ShelfSEO or call (917) 460-5550 for the solution.",
+      "Fix the serious page problems first.",
+      "Contact ShelfSEO or call ShelfSEO at (917) 460-5550 for the solution.",
     ],
     estimatedCostCents: Math.round((input.costUsd || 0) * 100),
     pagePreview: buildPagePreview({

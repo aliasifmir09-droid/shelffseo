@@ -216,7 +216,7 @@ export function CustomerCompareResult({
             Request the fix
           </Link>
           <a href="tel:+19174605550" className="ss-lock-btn">
-            Call (917) 460-5550
+            Call ShelfSEO (917) 460-5550
           </a>
         </div>
       ) : null}

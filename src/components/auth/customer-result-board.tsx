@@ -10,7 +10,11 @@ import {
   passedChecks,
   plainIssue,
 } from "@/lib/account/result-problems";
-import type { CustomerDomainSnapshot, CustomerReport } from "@/lib/auth/reports";
+import {
+  DOMAIN_SNAPSHOT_VERSION,
+  type CustomerDomainSnapshot,
+  type CustomerReport,
+} from "@/lib/auth/reports";
 
 function googlePlace(position: number | null) {
   if (position == null) return "Place on Google is unknown";
@@ -28,7 +32,9 @@ function searchCopy(snapshot: CustomerDomainSnapshot | null, pending: boolean) {
     snapshot.estimatedTraffic != null ||
     snapshot.keywords.length > 0 ||
     snapshot.backlinks != null;
-  if (hasNumbers) return "The Google numbers below are live estimates for this same website.";
+  if (hasNumbers) {
+    return "The Google numbers below are estimates from a search-data provider. They are not Search Console clicks.";
+  }
   return "This is the saved page check for this website.";
 }
 
@@ -62,22 +68,22 @@ function resultSentence(
 ) {
   const problemText =
     score == null
-      ? `${host} does not have a score yet.`
+      ? `${host} does not have a page-check score yet.`
       : serious === 0
-        ? "No serious problems were found."
+        ? `The homepage page check is ${score} out of 100. No serious page problems were found.`
         : serious === 1
-          ? "1 serious problem needs a fix."
-          : `${serious} serious problems need a fix.`;
+          ? `The homepage page check is ${score} out of 100. 1 serious page problem needs a fix.`
+          : `The homepage page check is ${score} out of 100. ${serious} serious page problems need a fix.`;
   if (!snapshot || snapshot.organicKeywords == null) {
     return problemText;
   }
-  const keywordText = `Google shows this website for ${formatNumber(snapshot.organicKeywords)} searches.`;
+  const keywordText = `A search-data provider estimates that Google shows this website for ${formatNumber(snapshot.organicKeywords)} searches.`;
   const topText =
     snapshot.top3 == null
       ? ""
       : snapshot.top3 === 0
-        ? " None of those are in the top 3."
-        : ` ${formatNumber(snapshot.top3)} of those are in the top 3.`;
+        ? " None of those estimated searches are in the top 3."
+        : ` ${formatNumber(snapshot.top3)} of those estimated searches are in the top 3.`;
   const visitText =
     snapshot.estimatedTraffic == null
       ? ""
@@ -96,7 +102,9 @@ export function CustomerResultBoard({
   const [snapshot, setSnapshot] = useState<CustomerDomainSnapshot | null>(
     report.details.domainSnapshot || null,
   );
-  const [pending, setPending] = useState(!report.details.domainSnapshot);
+  const [pending, setPending] = useState(
+    report.details.domainSnapshot?.version !== DOMAIN_SNAPSHOT_VERSION,
+  );
   const [speedPending, setSpeedPending] = useState(report.details.performance?.mode !== "live");
   const [error, setError] = useState("");
   const onReportRef = useRef(onReport);
@@ -165,8 +173,8 @@ export function CustomerResultBoard({
   const mistakes = byFixPriority(
     current.issues.filter((issue) => issueBucket(issue.severity) !== "pass"),
   );
-  const visibilityProblems = pending ? [] : googleProblems(snapshot);
-  const needsFix = mistakes.length > 0 || visibilityProblems.length > 0;
+  const visibilityNotes = pending ? [] : googleProblems(snapshot);
+  const needsFix = mistakes.length > 0;
   const perf = current.details.performance;
   const host = current.hostname || current.website;
   const pageScore = current.details.pageScore ?? current.score;
@@ -183,9 +191,9 @@ export function CustomerResultBoard({
   const scannedAt = current.details.scannedAt || current.createdAt;
   const savedSteps = current.details.nextSteps || [];
   const staleSteps = savedSteps.some((step) =>
-    /indexability|implement the fixes/i.test(step),
+    /indexability|implement the fixes|fix the serious problems first/i.test(step),
   );
-  const seriousOpen = errors + (pending ? 0 : visibilityProblems.length);
+  const seriousOpen = errors;
   const nextSteps = (staleSteps
     ? [
         seriousOpen
@@ -207,9 +215,13 @@ export function CustomerResultBoard({
       return false;
     }
     return true;
-  }).map((step) =>
-    !seriousOpen && /serious/i.test(step) ? "Fix the smaller page problems." : step,
-  );
+  }).map((step) => {
+    if (!seriousOpen && /serious/i.test(step)) return "Fix the smaller page problems.";
+    if (/call \(917\) 460-5550/i.test(step) && !/shelfseo/i.test(step)) {
+      return "Contact ShelfSEO or call ShelfSEO at (917) 460-5550 for the solution.";
+    }
+    return step;
+  });
 
   return (
     <section className="ss-dash-result" aria-label="Website result">
@@ -223,23 +235,18 @@ export function CustomerResultBoard({
           <span>out of 100</span>
         </div>
         <div className="ss-dash-result-hero-copy">
-          <p className="ss-dash-crumb">Free website report</p>
+          <p className="ss-dash-crumb">Homepage page check</p>
           <h2>{host}</h2>
           <p className="ss-dash-result-lead">
-            {resultSentence(
-              host,
-              pageScore,
-              errors + (pending ? 0 : visibilityProblems.length),
-              pending ? null : snapshot,
-            )}
+            {resultSentence(host, pageScore, errors, pending ? null : snapshot)}
           </p>
           <p className="ss-dash-muted">
             Checked {new Date(scannedAt).toLocaleDateString()}. {searchCopy(snapshot, pending)}
           </p>
           <div className={`ss-dash-result-facts${showSpeed ? "" : " is-two"}`}>
             <p>
-              <strong>{pending ? "…" : errors + visibilityProblems.length}</strong>
-              <span>Serious problems</span>
+              <strong>{errors}</strong>
+              <span>Serious page problems</span>
             </p>
             <p>
               <strong>{warnings}</strong>
@@ -257,7 +264,7 @@ export function CustomerResultBoard({
             ) : null}
           </div>
           <a href="tel:+19174605550" className="ss-dash-result-cta">
-            Call (917) 460-5550
+            Call ShelfSEO (917) 460-5550
           </a>
         </div>
       </div>
@@ -267,7 +274,7 @@ export function CustomerResultBoard({
           <article>
             <span>Google searches</span>
             <strong>{formatNumber(snapshot?.organicKeywords ?? null)}</strong>
-            <em>Searches where this website appears</em>
+            <em>Estimated searches where this website appears</em>
           </article>
           <article>
             <span>Monthly visits</span>
@@ -283,7 +290,7 @@ export function CustomerResultBoard({
           >
             <span>Top 3 on Google</span>
             <strong>{formatNumber(snapshot?.top3 ?? null)}</strong>
-            <em>Searches where you are in the top 3</em>
+            <em>Estimated searches in the top 3</em>
           </article>
           <article>
             <span>Other websites</span>
@@ -305,20 +312,8 @@ export function CustomerResultBoard({
       <div className={`ss-dash-result-split${showGoogleSearches ? "" : " is-single"}`}>
         <div className={needsFix ? "ss-dash-issue-alert" : undefined}>
           <p className="ss-dash-crumb">What needs a fix</p>
-          {pending ? (
-            <p className="ss-dash-muted">Checking the Google problems for this website…</p>
-          ) : null}
-          {mistakes.length || visibilityProblems.length ? (
+          {mistakes.length ? (
             <ul className="ss-dash-issue-rows">
-              {visibilityProblems.map((problem) => (
-                <li key={problem.id}>
-                  <span className="ss-dash-sev is-hot">Serious</span>
-                  <div>
-                    <strong>{problem.title}</strong>
-                    <p><DetailText text={problem.detail} /></p>
-                  </div>
-                </li>
-              ))}
               {mistakes.map((issue) => {
                 const plain = plainIssue(issue);
                 return (
@@ -340,8 +335,8 @@ export function CustomerResultBoard({
                 );
               })}
             </ul>
-          ) : pending ? null : (
-            <p className="ss-dash-muted">This check found no problems to fix.</p>
+          ) : (
+            <p className="ss-dash-muted">This page check found no problems to fix.</p>
           )}
           {needsFix ? (
             <div className="ss-dash-result-ask">
@@ -366,9 +361,9 @@ export function CustomerResultBoard({
         ) : null}
         {showGoogleSearches ? (
         <div>
-          <p className="ss-dash-crumb">Where you show up on Google</p>
+          <p className="ss-dash-crumb">Where a search-data provider places this website</p>
           {pending ? (
-            <p className="ss-dash-muted">Checking the Google searches for this website…</p>
+            <p className="ss-dash-muted">Checking the Google estimates for this website…</p>
           ) : (
             <div className="ss-dash-keyword-table">
               <table>
@@ -387,7 +382,13 @@ export function CustomerResultBoard({
                     >
                       <td>
                         {row.keyword}
-                        {row.url ? <em>{row.url}</em> : null}
+                        {row.url ? <em>{row.liveUrl || row.url}</em> : null}
+                        {row.noindex ? (
+                          <em>This live page asks Google not to show it.</em>
+                        ) : null}
+                        {row.pageMentionsQuery === false ? (
+                          <em>The live page does not mention this search.</em>
+                        ) : null}
                       </td>
                       <td>{googlePlace(row.position)}</td>
                       <td>{formatNumber(row.volume)}</td>
@@ -399,12 +400,25 @@ export function CustomerResultBoard({
           )}
           {snapshot?.keywords.length ? (
             <p className="ss-dash-muted">
-              Place 1 is the first result. A lower place number is better.
+              Place 1 is the first result. A lower place number is better. These rows are estimates. A search can appear here even when it names another business, and a ranking address can be an older copy of the page.
             </p>
           ) : null}
         </div>
         ) : null}
       </div>
+
+      {visibilityNotes.length ? (
+        <div className="ss-dash-result-next">
+          <p className="ss-dash-crumb">Google visibility notes</p>
+          <ul>
+            {visibilityNotes.map((note) => (
+              <li key={note.id}>
+                <strong>{note.title}.</strong> {note.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {nextSteps.length ? (
         <div className="ss-dash-result-next">

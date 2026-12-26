@@ -34,14 +34,14 @@ import {
 } from "@/components/auth/customer-dash-tools";
 import {
   byFixPriority,
-  googleProblemIssues,
   issueBucket,
   plainIssue,
 } from "@/lib/account/result-problems";
-import type {
-  CustomerCompareScan as CompareScanResult,
-  CustomerDomainSnapshot,
-  CustomerReport,
+import {
+  DOMAIN_SNAPSHOT_VERSION,
+  type CustomerCompareScan as CompareScanResult,
+  type CustomerDomainSnapshot,
+  type CustomerReport,
 } from "@/lib/auth/reports";
 import type { OpsCase, OpsIssue } from "@/lib/ops/types";
 import { toolCategories, tools, type ToolCategoryId } from "@/lib/tools/catalog";
@@ -378,10 +378,7 @@ export function CustomerAccount() {
 
   const allIssues = useMemo(() => {
     if (selectedReport) {
-      return [
-        ...googleProblemIssues(selectedReport.details.domainSnapshot),
-        ...selectedReport.issues,
-      ];
+      return selectedReport.issues;
     }
     if (selected?.issues.length) return selected.issues;
     return reports.flatMap((r) => r.issues);
@@ -389,13 +386,13 @@ export function CustomerAccount() {
 
   const snapshotPending = Boolean(
     selectedReport &&
-      !selectedReport.details.domainSnapshot &&
+      selectedReport.details.domainSnapshot?.version !== DOMAIN_SNAPSHOT_VERSION &&
       snapshotSettledId !== selectedReport.id,
   );
 
   useEffect(() => {
     const report = selectedReport;
-    if (!report || report.details.domainSnapshot) return;
+    if (!report || report.details.domainSnapshot?.version === DOMAIN_SNAPSHOT_VERSION) return;
     let cancelled = false;
     fetch(`/api/account/domain-snapshot?reportId=${encodeURIComponent(report.id)}`, {
       cache: "no-store",
@@ -1087,7 +1084,7 @@ export function CustomerAccount() {
                   <p className="ss-dash-crumb">Solution</p>
                   <h2>Contact ShelfSEO for the solution</h2>
                   <p className="ss-dash-muted">
-                    The free scan shows the page problems and the Google problems on{" "}
+                    The free scan shows the page problems on{" "}
                     {selectedReport.hostname || hostOf(selectedReport.website)} and one other website.
                     ShelfSEO does not take payment online. Request the fix and we will tell you how to
                     fix the issues.
@@ -1097,7 +1094,7 @@ export function CustomerAccount() {
                       Contact ShelfSEO
                     </Link>
                     <a href="tel:+19174605550" className="ss-lock-btn">
-                      Call (917) 460-5550
+                      Call ShelfSEO (917) 460-5550
                     </a>
                   </div>
                 </section>
@@ -1361,7 +1358,7 @@ export function CustomerAccount() {
                           {nav === "local"
                             ? "This homepage scan did not check Google Business, maps, or NAP. Open a local tool to look up map listings for this website."
                             : snapshotPending
-                              ? "Checking the Google problems for this website…"
+                              ? "Checking the Google estimates for this website…"
                               : selectedReport
                                 ? "This check found no open problems."
                                 : "Nothing in this queue yet. Run the free check or contact us for a package."}
@@ -1374,7 +1371,7 @@ export function CustomerAccount() {
                           Request the fix
                         </Link>
                         <a href="tel:+19174605550" className="ss-lock-btn">
-                          Call (917) 460-5550
+                          Call ShelfSEO (917) 460-5550
                         </a>
                       </div>
                     ) : null}

@@ -9,7 +9,7 @@ import {
 import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
 
 /** Bump when the homepage check adds a signal saved reports must pick up. */
-export const PAGE_CHECK_VERSION = 2;
+export const PAGE_CHECK_VERSION = 3;
 
 function decodeEntities(value: string): string {
   return value
