@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { canOpenCustomerReport, hasFullPackageAccess } from "@/lib/auth/package-access";
 import { loadDomainSnapshot, snapshotIsFresh } from "@/lib/account/domain-snapshot";
 import {
   getCustomerReport,
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
   const report = reportId
     ? await getCustomerReport(reportId)
     : (await listCustomerReports(session.email, 1))[0] || null;
-  if (!report || report.email !== session.email) {
+  if (!report || !canOpenCustomerReport(session.email, report.email)) {
     return NextResponse.json(
       { error: "Save a free report for this website first." },
       { status: 404 },
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, snapshot: cached, cached: true });
   }
 
-  if (!await checkRateLimit(`domain-snapshot:${session.email}`, 20, 60 * 60 * 1000)) {
+  if (!await checkRateLimit(`domain-snapshot:${session.email}`, hasFullPackageAccess(session.email) ? 80 : 20, 60 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many search lookups. Try again later." },
       { status: 429 },

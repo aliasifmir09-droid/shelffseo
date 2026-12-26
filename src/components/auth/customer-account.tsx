@@ -463,7 +463,7 @@ export function CustomerAccount() {
     };
   }, [allIssues, cases, reports, selected, selectedReport]);
 
-  const simpleReport = !toolsUnlocked;
+  const simpleReport = !toolsUnlocked && !packageAccess;
   const visibleNav = simpleReport
     ? NAV.filter((item) =>
         item.id === "overview" ||
@@ -532,7 +532,7 @@ export function CustomerAccount() {
       if (data.report) {
         setReports((prev) => [data.report!, ...prev]);
         setSelectedReportId(data.report.id);
-        setLocked(true);
+        if (!packageAccess) setLocked(true);
         setNav("reports");
         setSub("latest");
         setAnalyzeMsg("Report saved to your dashboard.");
@@ -710,6 +710,7 @@ export function CustomerAccount() {
                 }}
               >
                 {report.hostname || hostOf(report.website) || "Report"}
+                {packageAccess && report.email ? ` · ${report.email}` : ""}
               </button>
             ))}
             {cases.map((c) => (
@@ -853,10 +854,15 @@ export function CustomerAccount() {
               <p className="ss-dash-hero-kicker">
                 <Sparkles size={14} aria-hidden /> Your first report
               </p>
-              <h1>Run a free check and keep it on this board</h1>
+              <h1>
+                {packageAccess
+                  ? "Scan any customer website and open every report"
+                  : "Run a free check and keep it on this board"}
+              </h1>
               <p>
-                One free SEO report for one website. The score, issues, and
-                that report stay here after you log in.
+                {packageAccess
+                  ? "This company login can scan customer sites, open every saved report, and use the research tools."
+                  : "One free SEO report for one website. The score, issues, and that report stay here after you log in."}
               </p>
               {locked ? (
                 <p className="ss-dash-error">
@@ -989,7 +995,7 @@ export function CustomerAccount() {
                         void runAnalyze(e as unknown as React.FormEvent);
                       }}
                     >
-                      {locked ? "Free check locked" : scanning ? "Scanning…" : "Run free check"}
+                      {locked ? "Free check locked" : scanning ? "Scanning…" : packageAccess ? "Scan website" : "Run free check"}
                     </button>
                   )}
                 </div>
@@ -1270,6 +1276,7 @@ export function CustomerAccount() {
                           <div>
                             <strong>
                               {report.hostname || hostOf(report.website) || "Report"}
+                              {packageAccess && report.email ? ` · ${report.email}` : ""}
                             </strong>
                             <p>
                               {new Date(report.createdAt).toLocaleString()} ·{" "}

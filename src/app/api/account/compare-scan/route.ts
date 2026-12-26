@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { canOpenCustomerReport, hasFullPackageAccess } from "@/lib/auth/package-access";
 import {
   getCustomerReport,
   listCustomerReports,
@@ -35,9 +36,10 @@ export async function POST(request: Request) {
   }
 
   const ip = clientIp(request);
+  const company = hasFullPackageAccess(session.email);
   if (
-    !await checkRateLimit(`compare-scan:${session.email}`, 4, 60 * 60 * 1000) ||
-    !await checkRateLimit(`compare-scan-ip:${ip}`, 8, 60 * 60 * 1000)
+    !await checkRateLimit(`compare-scan:${session.email}`, company ? 40 : 4, 60 * 60 * 1000) ||
+    !await checkRateLimit(`compare-scan-ip:${ip}`, company ? 60 : 8, 60 * 60 * 1000)
   ) {
     return NextResponse.json(
       { error: "Too many other-site scans. Try again in an hour." },
@@ -67,7 +69,7 @@ export async function POST(request: Request) {
   const report = reportId
     ? reports.find((item) => item.id === reportId) || (await getCustomerReport(reportId))
     : reports[0];
-  if (!report || report.email.toLowerCase() !== session.email.toLowerCase()) {
+  if (!report || !canOpenCustomerReport(session.email, report.email)) {
     return NextResponse.json(
       { error: "Save your free report first, then scan another website." },
       { status: 400 },

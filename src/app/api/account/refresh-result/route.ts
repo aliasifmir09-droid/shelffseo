@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { canOpenCustomerReport, hasFullPackageAccess } from "@/lib/auth/package-access";
 import {
   getCustomerReport,
   updateCustomerReportFix,
@@ -74,7 +75,7 @@ export async function POST(request: Request) {
   }
 
   const report = reportId ? await getCustomerReport(reportId) : null;
-  if (!report || report.email !== session.email) {
+  if (!report || !canOpenCustomerReport(session.email, report.email)) {
     return NextResponse.json(
       { error: "Save a free report for this website first." },
       { status: 404 },
@@ -95,7 +96,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, report, changed: false });
   }
 
-  if (!await checkRateLimit(`refresh-result:${session.email}`, 12, 60 * 60 * 1000)) {
+  if (!await checkRateLimit(`refresh-result:${session.email}`, hasFullPackageAccess(session.email) ? 80 : 12, 60 * 60 * 1000)) {
     return NextResponse.json(
       { error: "Too many result checks. Try again later." },
       { status: 429 },

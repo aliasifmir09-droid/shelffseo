@@ -16,7 +16,7 @@ import { LockedResearchPanel } from "@/components/tools/locked-research-panel";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
-import { listCustomerReports } from "@/lib/auth/reports";
+import { listAllCustomerReports, listCustomerReports } from "@/lib/auth/reports";
 import { pageMetadata } from "@/lib/seo/site";
 import { getTool, tools } from "@/lib/tools/catalog";
 import {
@@ -107,7 +107,9 @@ async function ToolPageBody({
     ? await readToolSubscription(session.email).catch(() => null)
     : null;
   const reports = session?.email
-    ? await listCustomerReports(session.email, 5).catch(() => [])
+    ? hasFullPackageAccess(session.email)
+      ? await listAllCustomerReports(40).catch(() => [])
+      : await listCustomerReports(session.email, 5).catch(() => [])
     : [];
   const researchUnlocked = await customerResearchUnlocked(session?.email);
   if (isPaidResearchTool(tool) && !researchUnlocked) {

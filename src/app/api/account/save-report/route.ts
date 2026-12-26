@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { saveCustomerReport } from "@/lib/auth/reports";
 import type { OpsIssue } from "@/lib/ops/types";
 import {
@@ -65,16 +66,21 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!await checkRateLimit(`save-report:${ip}`, 12)) {
-    return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
-  }
-
   const session = await readCustomerSession().catch(() => null);
   if (!session?.email) {
     return NextResponse.json(
       { error: "Login required.", code: "UNAUTHORIZED" },
       { status: 401 },
     );
+  }
+  const company = hasFullPackageAccess(session.email);
+  if (
+    !await checkRateLimit(
+      company ? `save-report-company:${session.email}` : `save-report:${ip}`,
+      company ? 60 : 12,
+    )
+  ) {
+    return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
   }
 
   let body: {

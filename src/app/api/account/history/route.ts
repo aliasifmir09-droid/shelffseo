@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
-import { listCustomerReports } from "@/lib/auth/reports";
+import { listAllCustomerReports, listCustomerReports } from "@/lib/auth/reports";
 import { refreshFailedSavedReport } from "@/lib/auth/refresh-failed-report";
 import { customerVisibleCase, listOpsCasesByEmail } from "@/lib/ops/cases";
 import { isFreeCheckLocked } from "@/lib/server/free-check-lock";
@@ -21,7 +21,9 @@ export async function GET() {
     await refreshFailedSavedReport(session.email).catch(() => null);
     const [cases, reports, lock, toolsUnlocked, subscription] = await Promise.all([
       listOpsCasesByEmail(session.email).then((rows) => rows.map(customerVisibleCase)),
-      listCustomerReports(session.email),
+      hasFullPackageAccess(session.email)
+        ? listAllCustomerReports(200)
+        : listCustomerReports(session.email),
       isFreeCheckLocked({ email: session.email }),
       customerResearchUnlocked(session.email),
       readToolSubscription(session.email).catch(() => null),

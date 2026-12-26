@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
-import { listCustomerReports } from "@/lib/auth/reports";
+import { listAllCustomerReports, listCustomerReports } from "@/lib/auth/reports";
 import { clientIp } from "@/lib/server/http-guard";
 import { checkRateLimit } from "@/lib/server/rate-limit";
 import {
@@ -75,7 +75,9 @@ async function clientResult(slug: string, website = "") {
   if (subscription?.status === "active" && (!requested || hostKey(subscription.hostname) === requested)) {
     target = subscription.website;
   } else if (requested) {
-    const reports = await listCustomerReports(session.email, 5).catch(() => []);
+    const reports = hasFullPackageAccess(session.email)
+      ? await listAllCustomerReports(40).catch(() => [])
+      : await listCustomerReports(session.email, 5).catch(() => []);
     const match = reports.find(
       (report) => hostKey(report.hostname || report.website) === requested,
     );
@@ -84,7 +86,7 @@ async function clientResult(slug: string, website = "") {
       target = normalizeWebsite(website) || "";
     }
   } else if (hasFullPackageAccess(session.email)) {
-    const reports = await listCustomerReports(session.email, 5).catch(() => []);
+    const reports = await listAllCustomerReports(1).catch(() => []);
     target = reports[0]?.website || "";
   }
   if (!target) return null;

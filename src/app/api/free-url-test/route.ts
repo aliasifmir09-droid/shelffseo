@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
+import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { listCustomerReports, saveCustomerReport } from "@/lib/auth/reports";
 import {
   isFailedCrawlReport,
@@ -130,16 +131,22 @@ export async function POST(request: Request) {
   if (blocked) return blocked;
 
   const ip = clientIp(request);
-  if (!await checkRateLimit(`free-url:${ip}`, VENDOR_RATE.freeUrl.max, VENDOR_RATE.freeUrl.windowMs)) {
+  const session = await readCustomerSession().catch(() => null);
+  if (!session?.email) return loginRequiredResponse();
+  const email = session.email;
+  const company = hasFullPackageAccess(email);
+  if (
+    !await checkRateLimit(
+      company ? `free-url-company:${email}` : `free-url:${ip}`,
+      company ? 60 : VENDOR_RATE.freeUrl.max,
+      VENDOR_RATE.freeUrl.windowMs,
+    )
+  ) {
     return NextResponse.json(
       { error: "Rate limit exceeded. Try again in an hour." },
       { status: 429 },
     );
   }
-
-  const session = await readCustomerSession().catch(() => null);
-  if (!session?.email) return loginRequiredResponse();
-  const email = session.email;
 
   const rawText = await request.text();
   if (rawText.length > MAX_BODY_BYTES) {
