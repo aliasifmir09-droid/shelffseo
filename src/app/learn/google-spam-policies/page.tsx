@@ -228,7 +228,7 @@ export default function GoogleSpamPoliciesGuide() {
           <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)]">
             free SEO checker
           </Link>{" "}
-          can show technical issues on one public URL. It does not replace this editorial check.
+          can show technical issues on one website. It does not replace this editorial check.
           Spam is often a set of pages that each look “fine” and together do not help anyone.
         </p>
       </section>

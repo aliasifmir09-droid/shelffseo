@@ -161,7 +161,7 @@ export function buildCategoryScores(issues: ScanIssueItem[]): CategoryScore[] {
   });
 }
 
-/** Passed checks from scan payloads (what competitors show as “working well”). */
+/** Passed checks from the live site check. */
 export function mapPassedChecks(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
@@ -169,18 +169,15 @@ export function mapPassedChecks(input: {
   liveEvidence?: LiveEvidenceReport | null;
   merchantFeed?: MerchantFeedReport | null;
 }): PassedCheck[] {
+  void input.agentReady;
+  void input.feed;
+  void input.merchantFeed;
   const passed: PassedCheck[] = [];
-
-  if (input.merchantFeed) {
-    for (const item of input.merchantFeed.passed) {
-      if (passed.some((p) => p.id === item.id)) continue;
-      passed.push(item);
-    }
-  }
 
   if (input.urlTest) {
     for (const issue of input.urlTest.issues) {
       if (issue.severity !== "pass") continue;
+      if (issue.id === "live-ok") continue;
       passed.push({
         id: issue.id,
         title: issue.title,
@@ -189,57 +186,16 @@ export function mapPassedChecks(input: {
     }
   }
 
-  if (input.agentReady) {
-    for (const check of input.agentReady.checks) {
-      if (check.status !== "pass") continue;
-      if (passed.some((p) => p.id === check.id)) continue;
-      passed.push({
-        id: check.id,
-        title: check.summary,
-        detail: check.evidence,
-      });
-    }
+  const speed = input.liveEvidence?.performance;
+  if (speed?.mode === "live" && speed.performanceScore != null && speed.performanceScore >= 70) {
+    passed.push({
+      id: "live_psi_pass",
+      title: "Phone speed looks fine",
+      detail: `Google measured phone speed at ${speed.performanceScore} out of 100.`,
+    });
   }
 
-  if (input.feed) {
-    for (const check of input.feed.checks) {
-      if (check.status !== "pass") continue;
-      const id = `feed_${check.id}`;
-      if (passed.some((p) => p.id === id)) continue;
-      passed.push({
-        id,
-        title: `AI feed · ${check.attribute}`,
-        detail: `${check.evidence} (${check.program})`,
-      });
-    }
-  }
-
-  if (input.liveEvidence) {
-    for (const item of input.liveEvidence.passed) {
-      if (passed.some((p) => p.id === item.id)) continue;
-      passed.push(item);
-    }
-  }
-
-  // Always show a few baseline passes so the report feels complete like modern checkers.
-  const defaults: PassedCheck[] = [
-    {
-      id: "https-assumed",
-      title: "Public HTTPS URL submitted",
-      detail: "Report ran on a public http(s) address you can share with ShelfSEO.",
-    },
-    {
-      id: "report-complete",
-      title: "Full problem list unlocked",
-      detail: "This free report is saved to your email — call us for the solution.",
-    },
-  ];
-
-  for (const item of defaults) {
-    if (!passed.some((p) => p.id === item.id)) passed.push(item);
-  }
-
-  return passed.slice(0, 8);
+  return passed;
 }
 
 /** Fix-first ordering: errors first, then warnings, then notices. */

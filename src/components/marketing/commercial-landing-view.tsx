@@ -181,7 +181,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
               <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
                 ShelfSEO is an SEO company in NYC. The office is{" "}
                 {companyContact.addressLine}. Phone {companyContact.phone}.
-                Start with a free check of one public URL, then call if you want
+                Start with a free check of one website, then call if you want
                 the titles, pages, or technical fixes done.
               </p>
               <ul className="mt-5 space-y-2 text-sm">
@@ -212,7 +212,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                 prices, and show the work it can verify. ShelfSEO works from{" "}
                 {companyContact.addressLine}. Phone {companyContact.phone}.
                 There is no separate Manhattan office. The free checker covers
-                one public URL. Paid work starts with a Fix Sprint at
+                one website. Paid work starts with a Fix Sprint at
                 $500–$1,500 or local SEO at $750–$2,000. Websites start at
                 $1,000. Apps start at $8,000. Rankings are not guaranteed.
               </p>

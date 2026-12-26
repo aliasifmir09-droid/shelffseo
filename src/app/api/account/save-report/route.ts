@@ -159,6 +159,17 @@ export async function POST(request: Request) {
       pageScore: result.score,
       pageCheckVersion: PAGE_CHECK_VERSION,
       pageCheckedAt: new Date().toISOString(),
+      pagesChecked: result.pagesChecked,
+      linksChecked: result.linksChecked,
+      sitemapPages: result.sitemapPages,
+      checkedPages: result.checkedPages,
+      pagePreview: result.pagePreview
+        ? {
+            title: result.pagePreview.title,
+            description: result.pagePreview.description,
+            displayUrl: result.pagePreview.displayUrl,
+          }
+        : undefined,
     };
     await lockFreeCheck({
       email,

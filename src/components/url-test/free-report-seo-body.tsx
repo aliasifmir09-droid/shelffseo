@@ -15,8 +15,8 @@ export function FreeReportSeoBody({
   const count = toolCount();
   const isChecker = variant === "checker";
   const heading = isChecker
-    ? "SEO checker online: test one public URL, then call for the fix"
-    : "Free SEO report: problems on the URL you submit, solution by phone";
+    ? "SEO checker online: check one website, then call for the fix"
+    : "Free SEO report: site problems and Google estimates, solution by phone";
   const intro = isChecker
     ? freeReportCluster.checkerIntro
     : freeReportCluster.reportIntro;
@@ -68,8 +68,10 @@ export function FreeReportSeoBody({
           What the free website SEO {isChecker ? "checker" : "report"} covers
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--ss-ink-soft)]">
-          The free report reads the public page and lists the problems it finds.
-          Speed numbers appear only when Google PageSpeed returns a live result.
+          The free report checks the homepage and a sample of other pages, lists
+          the site problems, and shows estimated Google searches, visits, and
+          links. Speed numbers appear only when Google PageSpeed returns a live
+          result.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {freeReportCluster.checks.map((item) => (

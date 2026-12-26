@@ -7,17 +7,17 @@ export const metadata: Metadata = pageMetadata({
   path: "/audit",
   title: "SEO audit options — free URL check and paid audit",
   description:
-    "Start with the free SEO checker for one URL, or request a paid ShelfSEO audit from $99 with a specialist review and a fix plan.",
+    "Start with the free SEO checker for one website, or request a paid ShelfSEO audit from $99 with a specialist review and a fix plan.",
 });
 
 const steps = [
   {
     title: "1. Open the free checker",
-    detail: "Submit one public URL and log in with your email. One email gets one free report.",
+    detail: "Submit one website and log in with your email. One email gets one free report.",
   },
   {
-    title: "2. See the problems on that URL",
-    detail: "The free check reads the public page you submit and lists the problems found on that URL.",
+    title: "2. See the site problems and Google estimates",
+    detail: "The free check reads the homepage and a sample of other pages, lists the site problems, and shows estimated Google searches, visits, and links.",
   },
   {
     title: "3. Go deeper if you need to",

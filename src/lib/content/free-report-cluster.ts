@@ -7,56 +7,52 @@ const count = toolCount();
 export const freeReportCluster = {
   checks: [
     {
-      t: "Title tags & meta descriptions",
-      d: "Missing, duplicate, or weak titles and descriptions reduce clicks from search results and confuse what the page is about.",
+      t: "Site score",
+      d: "A 0–100 score from the live page check. It is separate from Google visit estimates.",
     },
     {
-      t: "Headings & page structure",
-      d: "Unclear H1–H3 structure makes pages harder for people and search engines to understand.",
+      t: "Pages checked",
+      d: "The homepage and a sample of other pages, with the title, heading, and picture details found on each page.",
     },
     {
-      t: "Content depth signals",
-      d: "Thin or unclear pages struggle to rank for commercial and local queries that need real answers.",
+      t: "Titles and descriptions",
+      d: "Missing, repeated, or long titles and missing short descriptions on the pages this check opened.",
     },
     {
-      t: "Technical crawl access",
-      d: "Status codes, redirects, robots cues, and index barriers that can keep important pages out of search.",
+      t: "Headings and pictures",
+      d: "Pages with no main heading, more than one main heading, or pictures with no description.",
     },
     {
-      t: "Canonical & duplicate cues",
-      d: "Conflicting URL versions can split authority and hide the page you want ranked.",
+      t: "Sitemap and broken links",
+      d: "Whether the site has a readable sitemap, and which checked pages or internal links do not open.",
     },
     {
-      t: "Schema & structured data",
-      d: "Missing Organization, LocalBusiness, Product, FAQ, or service markup limits rich results and AI understanding.",
+      t: "Phone speed",
+      d: "Google’s phone speed score, shown only when PageSpeed returns a live measurement.",
     },
     {
-      t: "Mobile usability cues",
-      d: "Hard-to-tap layouts and mobile friction hurt engagement — and search systems notice experience quality.",
+      t: "Google searches and visits",
+      d: "Estimated US searches and monthly visits from Google. These are search-data estimates, not Search Console clicks.",
     },
     {
-      t: "Performance cues",
-      d: "Slow, heavy pages frustrate visitors and can hold back rankings when competitors load faster.",
+      t: "Top places",
+      d: "How many estimated searches sit in the top 3, on the first page, and on page 2.",
     },
     {
-      t: "Internal linking gaps",
-      d: "Important pages that are hard to reach from your own site get less crawl attention and weaker topical strength.",
+      t: "Top searches",
+      d: "The searches where this website appears, with the estimated place, monthly searches, and ranking page.",
     },
     {
-      t: "AI search readiness",
-      d: "Clarity, facts, and structure that help AI answers cite your business instead of a competitor.",
+      t: "Links to the website",
+      d: "Estimated referring domains, referring pages, and backlinks.",
     },
     {
-      t: "AI feed readiness",
-      d: "UCP/ACP discovery, /llms.txt, AI crawler access, and product feed attributes so shopping agents can find and quote you.",
+      t: "Homepage search preview",
+      d: "The title and short description Google can use for the homepage.",
     },
     {
-      t: "Local visibility cues",
-      d: "NAP consistency and local relevance signals that matter for NYC, New York, and multi-city businesses.",
-    },
-    {
-      t: "Prioritized action list",
-      d: "Errors, warnings, and notices so you know what to fix first — then call ShelfSEO for the solution.",
+      t: "Problems to fix",
+      d: "Serious problems first, then smaller ones, with the pages named in the finding.",
     },
   ],
 
@@ -100,8 +96,8 @@ export const freeReportCluster = {
 
   glossary: [
     {
-      t: "SEO score",
-      d: "A 0–100 snapshot of how healthy the checked URL looks for search and AI discovery based on the issues found.",
+      t: "Site score",
+      d: "A 0–100 snapshot of the live page check. It is not a Google ranking and it is not the estimated visit count.",
     },
     {
       t: "Errors",
@@ -195,9 +191,9 @@ export const freeReportCluster = {
     },
   ],
 
-  reportIntro: `ShelfSEO’s free full SEO report reads the public page and lists the problems in plain English. You see the score and the issue list for free. For the solution, call ${companyContact.phone}.`,
+  reportIntro: `ShelfSEO’s free SEO report checks one website, lists the site problems, and shows estimated Google searches, visits, and links. For the solution, call ${companyContact.phone}.`,
 
-  checkerIntro: `This SEO checker online reads one public URL and lists the problems on that page: missing or weak titles, headings, index blockers, and other on-page issues. Use it when you want to test a site for SEO before you pay for a larger audit. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
+  checkerIntro: `This SEO checker online reads one website: the homepage and a sample of other pages. It lists site problems, then shows estimated Google searches, visits, and links. Those Google figures are estimates, not Search Console clicks. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
 
   whyGapsMatter: [
     "Missing titles and weak copy mean people never click — even if you somehow rank.",
@@ -213,15 +209,15 @@ export const freeReportCluster = {
 export const expandedFreeReportFaqs = [
   {
     q: "Can I run an SEO check online?",
-    a: "Yes. Paste one public website URL into the SEO checker online. The check reads that page and lists the problems it finds. One email gets one free report for one website.",
+    a: "Yes. Paste one public website URL into the SEO checker online. The check reads the homepage and a sample of other pages, lists the site problems, and shows estimated Google figures for that website. One email gets one free report for one website.",
   },
   {
     q: "Can I test a site for SEO before a paid audit?",
-    a: "Yes. The free check is a first look at one public URL. A paid audit goes deeper across the site, priorities, and a fix plan.",
+    a: "Yes. The free check is a first look at one website. A paid audit goes deeper across the site, priorities, and a fix plan.",
   },
   {
     q: "Is the SEO report really free?",
-    a: "Yes. Log in with your email, paste one website, and get one free report of the problems found on that public URL — SEO score, errors, warnings, and notices.",
+    a: "Yes. Log in with your email, paste one website, and get one free report: the site score, the problems found, and estimated Google searches, visits, and links.",
   },
   {
     q: "How do I get the solution after the free report?",
@@ -229,15 +225,15 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "What does the free website SEO report check?",
-    a: "The free report reads the public page for title, headings, index signals, schema, and visible copy. Speed numbers appear only when Google PageSpeed returns a live measurement.",
+    a: "The free report checks titles, headings, picture descriptions, the sitemap, and broken internal links on the homepage and a sample of other pages. It also shows estimated Google searches, visits, and links. Speed numbers appear only when Google PageSpeed returns a live measurement.",
   },
   {
     q: "Is this a free SEO checker for any website?",
-    a: "Yes. You can paste any public website URL. Ownership verification is not required. The check reads that public URL and does not crawl the rest of the site.",
+    a: "Yes. You can paste any public website URL. Ownership verification is not required. The free check reads the homepage and a sample of other pages on that website.",
   },
   {
     q: "What is the difference between the free SEO report and a paid SEO audit?",
-    a: "The free report gives you a clear problem list on the URL you submit. A paid specialist audit goes deeper across the site, priorities, competitors, and a scoped fix plan. Start free, then call us if you want full execution.",
+    a: "The free report checks one website and lists the site problems plus estimated Google figures. A paid specialist audit goes deeper across the site, priorities, competitors, and a scoped fix plan. Start free, then call us if you want full execution.",
   },
   {
     q: "Do I need a new website if the report shows many errors?",

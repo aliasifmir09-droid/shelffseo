@@ -12,6 +12,20 @@ type DomainOverviewResult = {
         etv?: number;
         pos_1?: number;
         pos_2_3?: number;
+        pos_4_10?: number;
+        pos_11_20?: number;
+        pos_21_30?: number;
+        pos_31_40?: number;
+        pos_41_50?: number;
+        pos_51_60?: number;
+        pos_61_70?: number;
+        pos_71_80?: number;
+        pos_81_90?: number;
+        pos_91_100?: number;
+      };
+      paid?: {
+        count?: number;
+        etv?: number;
       };
     };
   }>;
@@ -32,6 +46,7 @@ type RankedKeywordsResult = {
 type BacklinksSummary = {
   backlinks?: number;
   referring_domains?: number;
+  referring_pages?: number;
 };
 
 type KeywordRow = CustomerDomainSnapshot["keywords"][number];
@@ -172,7 +187,13 @@ export async function loadDomainSnapshot(
       organicKeywords: null,
       estimatedTraffic: null,
       top3: null,
+      top10: null,
+      page2: null,
+      afterPage2: null,
+      paidKeywords: null,
+      paidTraffic: null,
       referringDomains: null,
+      referringPages: null,
       backlinks: null,
       keywords: [],
       version: DOMAIN_SNAPSHOT_VERSION,
@@ -191,7 +212,7 @@ export async function loadDomainSnapshot(
         target: hostname,
         location_code: 2840,
         language_code: "en",
-        limit: 8,
+        limit: 15,
         order_by: ["ranked_serp_element.serp_item.rank_group,asc"],
       },
     ),
@@ -201,7 +222,8 @@ export async function loadDomainSnapshot(
     }),
   ]);
 
-  const organic = overview.result?.items?.[0]?.metrics?.organic;
+  const metrics = overview.result?.items?.[0]?.metrics;
+  const organic = metrics?.organic;
   const rankedRows = (ranked.result?.items || [])
     .map((item) => ({
       keyword: item.keyword_data?.keyword || "",
@@ -220,6 +242,24 @@ export async function loadDomainSnapshot(
     organic?.pos_1 != null || organic?.pos_2_3 != null
       ? (organic.pos_1 || 0) + (organic.pos_2_3 || 0)
       : null;
+  const top10 =
+    top3 != null || organic?.pos_4_10 != null
+      ? (top3 || 0) + (organic?.pos_4_10 || 0)
+      : null;
+  const page2 = finite(organic?.pos_11_20);
+  const laterBuckets = [
+    organic?.pos_21_30,
+    organic?.pos_31_40,
+    organic?.pos_41_50,
+    organic?.pos_51_60,
+    organic?.pos_61_70,
+    organic?.pos_71_80,
+    organic?.pos_81_90,
+    organic?.pos_91_100,
+  ];
+  const afterPage2 = laterBuckets.some((value) => value != null)
+    ? laterBuckets.reduce<number>((sum, value) => sum + (value || 0), 0)
+    : null;
 
   const missing =
     organicKeywords == null &&
@@ -233,7 +273,13 @@ export async function loadDomainSnapshot(
     organicKeywords,
     estimatedTraffic,
     top3,
+    top10,
+    page2,
+    afterPage2,
+    paidKeywords: finite(metrics?.paid?.count),
+    paidTraffic: finite(metrics?.paid?.etv),
     referringDomains: finite(links.result?.referring_domains),
+    referringPages: finite(links.result?.referring_pages),
     backlinks: finite(links.result?.backlinks),
     keywords,
     order: "position",

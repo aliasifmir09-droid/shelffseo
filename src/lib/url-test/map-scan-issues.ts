@@ -233,13 +233,7 @@ function toReportSeverity(
   return "notice";
 }
 
-function feedStatusToSeverity(status: string): ReportSeverity {
-  if (status === "fail") return "error";
-  if (status === "warn" || status === "todo") return "warning";
-  return "notice";
-}
-
-/** Build free-vs-subscribe scan issues from agent readiness + feed + SEO + live. */
+/** Build the free report from the live site check. */
 export function mapScanIssues(input: {
   agentReady?: AgentReadinessReport | null;
   urlTest?: UrlTestResult | null;
@@ -247,134 +241,44 @@ export function mapScanIssues(input: {
   liveEvidence?: LiveEvidenceReport | null;
   merchantFeed?: MerchantFeedReport | null;
 }): ScanIssueItem[] {
+  void input.agentReady;
+  void input.feed;
+  void input.merchantFeed;
   const issues: ScanIssueItem[] = [];
-
-  if (input.merchantFeed) {
-    for (const issue of input.merchantFeed.issues) {
-      if (issue.status === "pass") continue;
-      if (issues.some((i) => i.id === issue.id)) continue;
-      issues.push({
-        id: issue.id,
-        title: issue.title,
-        rankingImpact: rankingImpactFor(issue.id),
-        freeSummary: issue.detail,
-        aiFixPreview: previewFor(issue.id),
-        unlockedFixText: issue.fix,
-        unlockedDevNote: `Merchant/ACP feed (${input.merchantFeed.mode})`,
-        severity: issue.severity,
-      });
-    }
-  }
-
-  if (input.agentReady) {
-    for (const check of input.agentReady.checks) {
-      if (check.status === "pass") continue;
-      const copy = merchantCopyFor(check.id);
-      issues.push({
-        id: check.id,
-        title: copy.plainTitle,
-        rankingImpact: rankingImpactFor(check.id),
-        freeSummary: copy.plainExplanation,
-        aiFixPreview: previewFor(check.id),
-        unlockedFixText: copy.merchantAction,
-        unlockedDevNote: `${check.recommendedFix} Evidence: ${check.evidence}`,
-        severity: toReportSeverity(check.severity, check.status),
-      });
-    }
-  }
-
-  if (input.liveEvidence) {
-    for (const issue of input.liveEvidence.issues) {
-      if (issue.status === "pass") continue;
-      if (issues.some((i) => i.id === issue.id)) continue;
-      issues.push({
-        id: issue.id,
-        title: issue.title,
-        rankingImpact: rankingImpactFor(issue.id),
-        freeSummary: issue.detail,
-        aiFixPreview: previewFor(issue.id),
-        unlockedFixText: issue.fix,
-        unlockedDevNote: `Live evidence ${issue.id} (${input.liveEvidence.mode})`,
-        severity: issue.severity,
-      });
-    }
-  }
-
-  if (input.feed) {
-    for (const check of input.feed.checks) {
-      if (check.status === "pass") continue;
-      const id = `feed_${check.id}`;
-      // Avoid double-counting UCP when agent readiness already covers discovery.
-      if (
-        check.id === "ucp" &&
-        issues.some((i) => i.id === "ucp_manifest" || i.id.startsWith("ucp_"))
-      ) {
-        continue;
-      }
-      if (
-        (check.id === "shipping" || check.id === "returns") &&
-        issues.some(
-          (i) => i.id === "shipping_terms" || i.id === "return_policy",
-        )
-      ) {
-        continue;
-      }
-      // Prefer live robots/llms issues over sample feed duplicates.
-      if (
-        check.id === "llms_txt" &&
-        issues.some((i) => i.id === "live_llms_txt")
-      ) {
-        continue;
-      }
-      if (
-        check.id === "robots_ai_bots" &&
-        issues.some((i) => i.id === "live_robots_ai_bots" || i.id === "live_robots")
-      ) {
-        continue;
-      }
-      if (issues.some((i) => i.id === id)) continue;
-      issues.push({
-        id,
-        title: `AI feed · ${check.attribute}`,
-        rankingImpact: rankingImpactFor(id),
-        freeSummary: `${check.evidence} (${check.program})`,
-        aiFixPreview: previewFor(id),
-        unlockedFixText: check.fix,
-        unlockedDevNote: `Feed attribute ${check.id} · program ${check.program} · status ${check.status}`,
-        severity: feedStatusToSeverity(check.status),
-      });
-    }
-  }
 
   if (input.urlTest) {
     for (const issue of input.urlTest.issues) {
       if (issue.severity === "pass") continue;
-      if (issues.some((i) => i.id === issue.id)) continue;
-      // Skip overlaps that agent readiness already covers more clearly.
-      if (
-        issue.id === "schema" ||
-        issue.id === "no-schema" ||
-        issue.id === "geo"
-      ) {
-        if (
-          issues.some(
-            (i) => i.id.startsWith("product_json") || i.id === "ucp_manifest",
-          )
-        ) {
-          continue;
-        }
-      }
       issues.push({
         id: issue.id,
         title: issue.title,
         rankingImpact: rankingImpactFor(issue.id),
         freeSummary: issue.detail,
         aiFixPreview: previewFor(issue.id),
-        unlockedFixText: `Follow ShelfSEO’s guided fix for “${issue.title}” using live product props only—never invent price, SKU, or inventory.`,
-        unlockedDevNote: `SEO/GEO issue ${issue.id} (${issue.severity}). Open ShelfSEO workspace patches after subscribe.`,
+        unlockedFixText: `Call ShelfSEO to fix “${issue.title}”.`,
+        unlockedDevNote: issue.detail,
         severity: toReportSeverity(issue.severity),
       });
     }
+  }
+
+  const speed = input.liveEvidence?.performance;
+  if (
+    speed?.mode === "live" &&
+    speed.performanceScore != null &&
+    speed.performanceScore < 70 &&
+    !issues.some((issue) => issue.id === "live_psi_score")
+  ) {
+    issues.push({
+      id: "live_psi_score",
+      title: "Phone speed is slow",
+      rankingImpact: "A slow phone page is harder for visitors to use.",
+      freeSummary: `Google measured phone speed at ${speed.performanceScore} out of 100.`,
+      aiFixPreview: previewFor("live_psi_score"),
+      unlockedFixText: "Call ShelfSEO to speed up the phone page.",
+      unlockedDevNote: `PageSpeed ${speed.performanceScore}/100`,
+      severity: speed.performanceScore < 50 ? "error" : "warning",
+    });
   }
 
   return issues;
@@ -387,16 +291,9 @@ export function combinedScanScore(input: {
   liveEvidence?: LiveEvidenceReport | null;
   merchantFeed?: MerchantFeedReport | null;
 }): number {
-  const parts: number[] = [];
-  if (input.agentReady) parts.push(input.agentReady.agentReadinessScore);
-  if (input.urlTest) parts.push(input.urlTest.score);
-  if (input.feed) parts.push(input.feed.readinessScore);
-  if (input.liveEvidence?.performance.performanceScore != null) {
-    parts.push(input.liveEvidence.performance.performanceScore);
-  }
-  if (input.merchantFeed && input.merchantFeed.format !== "none") {
-    parts.push(input.merchantFeed.score);
-  }
-  if (!parts.length) return 0;
-  return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length);
+  void input.agentReady;
+  void input.feed;
+  void input.liveEvidence;
+  void input.merchantFeed;
+  return input.urlTest?.score ?? 0;
 }

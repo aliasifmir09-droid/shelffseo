@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
-import { listCustomerReports, saveCustomerReport } from "@/lib/auth/reports";
+import {
+  listCustomerReports,
+  saveCustomerReport,
+  type CustomerReportDetails,
+} from "@/lib/auth/reports";
 import {
   isFailedCrawlReport,
   refreshFailedSavedReport,
@@ -48,6 +52,11 @@ async function finishReport(
       detail: string;
     }>;
     nextSteps?: string[];
+    pagesChecked?: number;
+    linksChecked?: number;
+    sitemapPages?: number;
+    checkedPages?: CustomerReportDetails["checkedPages"];
+    pagePreview?: { title?: string; description?: string; displayUrl?: string };
   },
   email: string,
 ) {
@@ -87,7 +96,7 @@ async function finishReport(
     const performance = await fetchPagespeedEvidence(String(body.url)).catch(
       () => null,
     );
-    await saveCustomerReport({
+    const saved = await saveCustomerReport({
       email,
       website: String(body.url),
       score: typeof body.score === "number" ? body.score : null,
@@ -109,8 +118,33 @@ async function finishReport(
         scannedAt: new Date().toISOString(),
         pageCheckVersion: PAGE_CHECK_VERSION,
         pageScore: typeof body.score === "number" ? body.score : null,
+        pagesChecked: typeof body.pagesChecked === "number" ? body.pagesChecked : undefined,
+        linksChecked: typeof body.linksChecked === "number" ? body.linksChecked : undefined,
+        sitemapPages: typeof body.sitemapPages === "number" ? body.sitemapPages : undefined,
+        checkedPages: Array.isArray(body.checkedPages)
+          ? (body.checkedPages as CustomerReportDetails["checkedPages"])
+          : undefined,
+        pagePreview:
+          body.pagePreview && typeof body.pagePreview === "object"
+            ? {
+                title: String((body.pagePreview as { title?: string }).title || ""),
+                description: String(
+                  (body.pagePreview as { description?: string }).description || "",
+                ),
+                displayUrl: String(
+                  (body.pagePreview as { displayUrl?: string }).displayUrl || "",
+                ),
+              }
+            : undefined,
       },
-    }).catch(() => undefined);
+    }).catch(() => null);
+    return NextResponse.json({
+      ...body,
+      reportId: saved?.id || "",
+      freeReportRemaining: 0,
+      freeLimitReached: true,
+      savedToEmail: true,
+    });
   }
   return NextResponse.json({
     ...body,
@@ -202,10 +236,12 @@ export async function GET() {
 
   const durable = await isFreeCheckLocked({ email: session.email });
   let savedReport: UrlTestResult | null = null;
+  let savedReportId = "";
   if (durable.locked) {
     await refreshFailedSavedReport(session.email).catch(() => null);
     const reports = await listCustomerReports(session.email, 1).catch(() => []);
     const latest = reports[0];
+    savedReportId = latest?.id || "";
     if (latest) {
       savedReport = {
         url: latest.website,
@@ -230,6 +266,29 @@ export async function GET() {
           "Open this report anytime from your dashboard.",
         ],
         estimatedCostCents: 0,
+        pagesChecked: latest.details.pagesChecked,
+        linksChecked: latest.details.linksChecked,
+        sitemapPages: latest.details.sitemapPages,
+        checkedPages: latest.details.checkedPages,
+        pagePreview: latest.details.pagePreview
+          ? {
+              title: latest.details.pagePreview.title,
+              description: latest.details.pagePreview.description,
+              displayUrl: latest.details.pagePreview.displayUrl,
+              canonical: null,
+              ogTitle: null,
+              ogDescription: null,
+              ogImage: null,
+              twitterCard: null,
+              source: "live",
+              titleChars: latest.details.pagePreview.title.length,
+              descriptionChars: latest.details.pagePreview.description.length,
+              titleOk: true,
+              descriptionOk: true,
+              ogComplete: false,
+              notes: [],
+            }
+          : undefined,
       };
     }
   }
@@ -243,6 +302,7 @@ export async function GET() {
     lockedUntil: durable.until,
     hostname: durable.hostname,
     savedReport,
+    savedReportId,
     contactPath: "/contact?intent=seo-opportunity#request-call",
     packagesPath: "/pricing",
     phone: "(917) 460-5550",

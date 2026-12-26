@@ -168,7 +168,7 @@ export const nycLandings: NycLanding[] = [
       "Intake form and click-to-call on mobile",
       "Technical and on-page SEO",
       "Growth or Corporate website scopes",
-      "A free check of one public URL before paid work",
+      "A free check of one website before paid work",
     ],
     pricing: "Free SEO checker first · Fix Sprint $500–$1,500 · Growth websites scoped after the check. No ranking guarantee.",
     cta: "Check a law firm website free",

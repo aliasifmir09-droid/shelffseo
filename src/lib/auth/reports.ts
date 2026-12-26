@@ -25,7 +25,13 @@ export type CustomerDomainSnapshot = {
   organicKeywords: number | null;
   estimatedTraffic: number | null;
   top3: number | null;
+  top10: number | null;
+  page2: number | null;
+  afterPage2: number | null;
+  paidKeywords: number | null;
+  paidTraffic: number | null;
   referringDomains: number | null;
+  referringPages: number | null;
   backlinks: number | null;
   keywords: {
     keyword: string;
@@ -52,6 +58,21 @@ export type CustomerReportDetails = {
   pageCheckedAt?: string;
   pageScore?: number | null;
   pageCheckVersion?: number;
+  pagesChecked?: number;
+  linksChecked?: number;
+  sitemapPages?: number;
+  checkedPages?: {
+    url: string;
+    status: number | null;
+    title: string | null;
+    h1Count: number;
+    missingAlt: number;
+  }[];
+  pagePreview?: {
+    title: string;
+    description: string;
+    displayUrl: string;
+  };
 };
 
 export type CustomerReport = {

@@ -28,10 +28,7 @@ import {
 import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
 import { CustomerCompareScan } from "@/components/auth/customer-compare-scan";
 import { CustomerResultBoard } from "@/components/auth/customer-result-board";
-import {
-  CustomerDashTools,
-  recommendedToolsForIssues,
-} from "@/components/auth/customer-dash-tools";
+import { CustomerDashTools } from "@/components/auth/customer-dash-tools";
 import {
   byFixPriority,
   issueBucket,
@@ -211,26 +208,6 @@ function hostOf(raw: string) {
   } catch {
     return raw || "—";
   }
-}
-
-function plainReportIssue(issue: OpsIssue) {
-  return plainIssue(issue);
-}
-
-function plainNextSteps(report: CustomerReport) {
-  const open = report.issues.some(
-    (issue) => issue.severity !== "pass" && issueStatus(issue) === "open",
-  );
-  return (report.details.nextSteps || []).filter((step) => {
-    const text = step.toLowerCase();
-    if (text.includes("compile shelfseo") || text.includes("approve patches") || text.includes("log in")) {
-      return false;
-    }
-    if (!open && (text.includes("fix critical") || text.includes("highest-severity"))) {
-      return false;
-    }
-    return true;
-  });
 }
 
 function issueStatus(issue: OpsIssue) {
@@ -781,7 +758,7 @@ export function CustomerAccount() {
           </div>
         </header>
 
-        {!loading && email && !(simpleReport && (nav === "overview" || nav === "issues")) ? (
+        {!loading && email && nav !== "overview" && !(simpleReport && nav === "issues") ? (
           <SignalStrip
             site={
               scanning && domain.trim()
@@ -953,7 +930,7 @@ export function CustomerAccount() {
           !TOOL_NAV_IDS.has(nav) &&
           !(nav === "local" && sub === "tools") ? (
             <>
-              {simpleReport && ((nav === "overview" && sub === "summary") || nav === "issues") ? null : (
+              {(nav === "overview" && sub === "summary") || (simpleReport && nav === "issues") ? null : (
               <div className="ss-dash-page-head">
                 <div>
                   <p className="ss-dash-crumb">
@@ -1011,7 +988,7 @@ export function CustomerAccount() {
                 />
               ) : null}
 
-              {nav === "overview" && (sub === "summary" || sub === "setup") && !simpleReport ? (
+              {nav === "overview" && sub === "setup" && !simpleReport ? (
                 <section className="ss-dash-setup" aria-label="Setup progress">
                   <div className="ss-dash-setup-top">
                     <h2>Dashboard setup</h2>
@@ -1096,58 +1073,6 @@ export function CustomerAccount() {
                     <a href="tel:+19174605550" className="ss-lock-btn">
                       Call ShelfSEO (917) 460-5550
                     </a>
-                  </div>
-                </section>
-              ) : null}
-
-              {nav === "overview" && sub === "summary" && !simpleReport ? (
-                <section className="ss-dash-tools">
-                  <div className="ss-dash-tools-head">
-                    <div>
-                      <p className="ss-dash-crumb">Toolkit</p>
-                      <h2>{tools.length} tools on this board</h2>
-                      <p className="ss-dash-muted">
-                        Open a tool group, or jump into All tools.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="ss-dash-tools-grid">
-                    {toolCategories.map((category) => (
-                      <button
-                        key={category.id}
-                        type="button"
-                        className="ss-dash-tool-card"
-                        onClick={() => {
-                          const navId = (
-                            [
-                              "competitive",
-                              "keywords",
-                              "tracking",
-                              "links",
-                              "content",
-                              "geo",
-                              "local",
-                              "ads",
-                            ] as NavId[]
-                          ).includes(category.id as NavId)
-                            ? (category.id as NavId)
-                            : "tools";
-                          setNav(navId);
-                          setSub(navId === "tools" ? category.id : navId === "local" ? "tools" : "all");
-                        }}
-                      >
-                        <strong>{category.title}</strong>
-                        <em>
-                          {
-                            tools.filter((tool) => tool.category === category.id)
-                              .length
-                          }{" "}
-                          tools
-                        </em>
-                        <p>{category.blurb}</p>
-                        <span>Open group</span>
-                      </button>
-                    ))}
                   </div>
                 </section>
               ) : null}
@@ -1249,14 +1174,15 @@ export function CustomerAccount() {
               ) : null}
 
               {nav === "reports" && sub === "latest" && selectedReport ? (
-                <>
-                  <DigitalReport report={selectedReport} toolsUnlocked={toolsUnlocked} />
-                  <CustomerDashTools
-                    category="onpage"
-                    site={selectedReport.hostname}
-                    unlocked={toolsUnlocked}
-                  />
-                </>
+                <CustomerResultBoard
+                  key={`saved-${selectedReport.id}`}
+                  report={selectedReport}
+                  onReport={(next) => {
+                    setReports((current) =>
+                      current.map((report) => (report.id === next.id ? next : report)),
+                    );
+                  }}
+                />
               ) : null}
 
               {nav === "reports" && (sub === "history" || !selectedReport) ? (
@@ -1302,10 +1228,7 @@ export function CustomerAccount() {
                 </section>
               ) : null}
 
-              {nav === "issues" ||
-              nav === "seo" ||
-              nav === "local" ||
-              (nav === "overview" && sub === "summary" && !simpleReport) ? (
+              {nav === "issues" || nav === "seo" || nav === "local" ? (
                 <section className="ss-dash-panels">
                   <div className={`ss-dash-panel${simpleReport ? " is-simple-problems" : ""}`}>
                     <div className="ss-dash-panel-head">
@@ -1485,170 +1408,6 @@ export function CustomerAccount() {
           onClick={() => setMobileNav(false)}
         />
       ) : null}
-    </div>
-  );
-}
-
-function DigitalReport({
-  report,
-  toolsUnlocked,
-}: {
-  report: CustomerReport;
-  toolsUnlocked: boolean;
-}) {
-  const perf = report.details?.performance;
-  const open = report.issues.filter((i) => issueStatus(i) === "open").length;
-  return (
-    <section className="ss-dash-report" aria-label="Digital SEO report">
-      <div className="ss-dash-report-score">
-        <div className="ss-dash-scope">
-          <span className="ss-dash-scope-orbit" aria-hidden />
-          <div
-            className={`ss-dash-ring is-${scoreTone(report.score)}`}
-            style={{
-              background: `conic-gradient(#38bdf8 ${Math.max(0, Math.min(100, report.score ?? 0)) * 3.6}deg, #1e293b 0)`,
-            }}
-          >
-            <strong>
-              {report.score == null ? "—" : <CountUp value={String(report.score)} />}
-            </strong>
-            <span>PAGE</span>
-          </div>
-        </div>
-        <div>
-          <p className="ss-dash-crumb">Saved report for this website</p>
-          <h2>{report.hostname || hostOf(report.website)}</h2>
-          <p className="ss-dash-muted">
-            Page setup is {report.score == null ? "not scored" : `${report.score} out of 100`}.
-            This checks the page itself. It does not mean a new website is already strong on Google.
-          </p>
-          <p className="ss-dash-muted">
-            {new Date(report.createdAt).toLocaleString()}
-          </p>
-          <p className="ss-dash-muted">
-            Website: {report.website || report.hostname}. Tools opened from this
-            dashboard use this same website, not the sample store.
-          </p>
-          {report.details.fixStatus ? (
-            <p className="ss-dash-muted">
-              Fix status: {report.details.fixStatus.replace("_", " ")}.
-              {report.details.fixNotes ? ` ${report.details.fixNotes}` : ""}
-            </p>
-          ) : null}
-        </div>
-      </div>
-      <div className="ss-dash-metrics">
-        <Metric
-          label="Open issues"
-          value={String(open)}
-          hint={`${report.issues.length} total findings`}
-          tone={open > 0 ? "bad" : "good"}
-        />
-        <Metric
-          label="PageSpeed"
-          value={
-            perf?.performanceScore != null ? String(perf.performanceScore) : "—"
-          }
-          hint={perf?.mode === "live" ? "Live mobile" : "Not measured on this scan"}
-          tone={scoreTone(perf?.performanceScore ?? null)}
-        />
-        <Metric
-          label="LCP"
-          value={perf?.lcpMs != null ? `${perf.lcpMs}ms` : "—"}
-          hint={perf?.lcpRating || "unknown"}
-          tone="neutral"
-        />
-        <Metric
-          label="Source"
-          value={report.mode === "live" ? "Live" : report.mode || "scan"}
-          hint={report.source === "live-crawl" ? "Live page crawl" : report.source}
-          tone="neutral"
-        />
-      </div>
-      <SeverityBars issues={report.issues} />
-      <ul className="ss-dash-issue-rows">
-        {report.issues.map((issue) => {
-          const plain = plainReportIssue(issue);
-          return (
-            <li key={`${issue.id}-${issue.title}`}>
-              <span
-                className={`ss-dash-sev is-${
-                  issue.severity === "critical" || issue.severity === "high"
-                    ? "hot"
-                    : "mid"
-                }`}
-              >
-                {issue.severity === "critical" || issue.severity === "high"
-                  ? "Serious"
-                  : issue.severity === "pass"
-                    ? "OK"
-                    : "Smaller"}
-              </span>
-              <div>
-                <strong>{plain.title}</strong>
-                <p>{plain.detail}</p>
-              </div>
-              <em>{issueStatus(issue)}</em>
-            </li>
-          );
-        })}
-      </ul>
-      {plainNextSteps(report).length ? (
-        <div className="ss-dash-reco">
-          <p className="ss-dash-crumb">What to do next</p>
-          <ul className="ss-dash-issue-rows">
-            {plainNextSteps(report).map((step) => (
-              <li key={step}>
-                <div>
-                  <p>{step}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      <div className="ss-dash-reco">
-        <p className="ss-dash-crumb">Open next on this website</p>
-        <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
-          {recommendedToolsForIssues(report.issues.map((issue) => issue.title)).map(
-            (tool) => (
-              <Link
-                key={tool.slug}
-                href={`/tools/${tool.slug}?site=${encodeURIComponent(report.hostname || hostOf(report.website))}`}
-              >
-                {tool.slug === "keyword-overview" && !toolsUnlocked
-                  ? "Contact for the solution"
-                  : tool.name}
-              </Link>
-            ),
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SeverityBars({ issues }: { issues: OpsIssue[] }) {
-  const buckets = [
-    { key: "critical", label: "Critical" },
-    { key: "high", label: "High" },
-    { key: "medium", label: "Medium" },
-    { key: "pass", label: "Pass" },
-  ] as const;
-  const total = Math.max(issues.length, 1);
-  return (
-    <div className="ss-dash-sev-bars" aria-label="Issue severity">
-      {buckets.map((bucket) => {
-        const count = issues.filter((issue) => issue.severity === bucket.key).length;
-        return (
-          <div key={bucket.key}>
-            <span>
-              {bucket.label} · {count}
-            </span>
-            <i style={{ width: `${Math.round((count / total) * 100)}%` }} />
-          </div>
-        );
-      })}
     </div>
   );
 }

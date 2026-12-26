@@ -85,7 +85,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                 {companyContact.phone}. Email {companyContact.email}. A Queens
                 business needs pages, Maps details, and site fixes so a nearby
                 searcher can find the company and call. The first step is a free
-                check of one public URL.
+                check of one website.
               </p>
               <div className="mt-5 space-y-4">
                 <div className="ss-card p-5">
@@ -99,7 +99,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                 <div className="ss-card p-5">
                   <h3 className="font-semibold text-[var(--ss-ink)]">How does a Queens business start?</h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-                    Run the free SEO checker on one public URL. Then call if you
+                    Run the free SEO checker on one website. Then call if you
                     want the local pages, Maps details, or site fixes done.
                     Rankings are not guaranteed.
                   </p>
@@ -113,7 +113,7 @@ export function NycLandingView({ page }: { page: NycLanding }) {
                   Service pages that say which Queens neighborhoods the business actually serves.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
-                  A free check of one public URL before any paid local SEO work.
+                  A free check of one website before any paid local SEO work.
                 </li>
               </ul>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">

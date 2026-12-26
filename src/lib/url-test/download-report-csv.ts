@@ -2,7 +2,7 @@ import type { ScanIssueItem } from "@/components/url-test/scan-results-panel";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import type { PagePreview } from "@/lib/url-test/page-preview";
-import { buildCategoryScores, rankFixFirst } from "@/lib/url-test/report-categories";
+import { rankFixFirst } from "@/lib/url-test/report-categories";
 
 function csvEscape(value: string): string {
   if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
@@ -83,12 +83,6 @@ export function downloadFreeReportCsv(input: {
       ["ai_feed_score", String(input.aiFeed.combinedScore)],
       ["agent_can_buy", String(input.aiFeed.agentCanBuy)],
     );
-  }
-
-  rows.push(["", ""]);
-  rows.push(["category", "score", "open_issues"]);
-  for (const cat of buildCategoryScores(input.issues)) {
-    rows.push([cat.label, String(cat.score), String(cat.issueCount)]);
   }
 
   rows.push(["", ""]);

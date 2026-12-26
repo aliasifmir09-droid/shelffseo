@@ -23,6 +23,16 @@ export type UrlTestResult = {
   nextSteps: string[];
   estimatedCostCents: number;
   pagePreview?: PagePreview;
+  pagesChecked?: number;
+  linksChecked?: number;
+  sitemapPages?: number;
+  checkedPages?: {
+    url: string;
+    status: number | null;
+    title: string | null;
+    h1Count: number;
+    missingAlt: number;
+  }[];
 };
 
 function isValidHttpUrl(raw: string): URL | null {

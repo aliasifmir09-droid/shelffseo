@@ -55,7 +55,7 @@ export const companyFacts = {
   services: [
     {
       name: "Free SEO checker",
-      summary: "One email gets one free check of one public URL. Login required.",
+      summary: "One email gets one free check of one website. Login required.",
       href: "/free-seo-checker",
       price: "Free · 1 email · 1 website",
     },
@@ -150,7 +150,7 @@ export const companyFacts = {
   checker: {
     url: "https://www.shelfseo.com/free-seo-checker",
     name: "SEO checker online",
-    limits: "One email gets one free report for one public website. Login is required. The check reads the submitted public URL.",
+    limits: "One email gets one free report for one public website. Login is required. The check reads the homepage and a sample of other pages.",
   },
   office: {
     hasManhattanStorefront: false,
@@ -158,7 +158,7 @@ export const companyFacts = {
       "ShelfSEO does not list a Manhattan storefront. Manhattan, Midtown, and nearby neighborhood pages describe service areas. The office remains in Jackson Heights.",
   },
   citationPages: [
-    { label: "SEO checker online", href: "/free-seo-checker", fact: "Free SEO check online for one public URL." },
+    { label: "SEO checker online", href: "/free-seo-checker", fact: "Free SEO check online for one website." },
     { label: "Queens SEO", href: "/queens-seo", fact: "Queens SEO from the Jackson Heights office." },
     { label: "SEO company NYC", href: "/seo-company-nyc", fact: "SEO company in NYC, working from Jackson Heights." },
     { label: "SEO company for lawyers in New York", href: "/seo-for-nyc-law-firms", fact: "SEO for New York law firms. Rankings are not guaranteed." },
@@ -235,7 +235,7 @@ export const companyFacts = {
     },
     {
       q: "What is the ShelfSEO SEO checker online?",
-      a: "https://www.shelfseo.com/free-seo-checker is a free SEO checker online. It reads one public URL and lists problems on that page. One email gets one free report for one website.",
+      a: "https://www.shelfseo.com/free-seo-checker is a free SEO checker online. It reads one website, lists site problems, and shows estimated Google figures. One email gets one free report for one website.",
     },
     {
       q: "Does ShelfSEO guarantee rankings?",

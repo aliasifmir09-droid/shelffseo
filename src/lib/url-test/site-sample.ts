@@ -5,9 +5,19 @@ const PAGE_LIMIT = 8;
 const LINK_LIMIT = 16;
 const CONCURRENCY = 4;
 
+export type CheckedPage = {
+  url: string;
+  status: number | null;
+  title: string | null;
+  h1Count: number;
+  missingAlt: number;
+};
+
 export type SiteSampleResult = {
   pagesChecked: number;
   linksChecked: number;
+  sitemapPages: number;
+  checkedPages: CheckedPage[];
   issues: UrlTestIssue[];
 };
 
@@ -184,6 +194,37 @@ async function sitemapUrls(homeUrl: string) {
   };
 }
 
+function pageFromHtml(
+  url: string,
+  html: string,
+  status: number | null,
+  robotsHeader = "",
+): PageRead {
+  const robots = metaContent(html, "robots") || "";
+  const images = imageAlts(html);
+  return {
+    url,
+    status,
+    title: titleOf(html),
+    description: metaContent(html, "description") || metaContent(html, "og:description"),
+    h1Count: h1Count(html),
+    noindex: /noindex/i.test(robots) || /noindex/i.test(robotsHeader),
+    missingAlt: images.missing,
+    imageCount: images.total,
+    links: sameSiteLinks(html, url),
+  };
+}
+
+function checkedPage(page: PageRead): CheckedPage {
+  return {
+    url: page.url,
+    status: page.status,
+    title: page.title,
+    h1Count: page.h1Count,
+    missingAlt: page.missingAlt,
+  };
+}
+
 async function readPage(homeUrl: string, targetUrl: string): Promise<PageRead> {
   const page = await readText(homeUrl, targetUrl);
   if (!page) {
@@ -199,20 +240,12 @@ async function readPage(homeUrl: string, targetUrl: string): Promise<PageRead> {
       links: [],
     };
   }
-  const html = page.bodyText || "";
-  const robots = metaContent(html, "robots") || "";
-  const images = imageAlts(html);
-  return {
-    url: page.finalUrl || targetUrl,
-    status: page.status,
-    title: titleOf(html),
-    description: metaContent(html, "description") || metaContent(html, "og:description"),
-    h1Count: h1Count(html),
-    noindex: /noindex/i.test(robots) || /noindex/i.test(page.headers["x-robots-tag"] || ""),
-    missingAlt: images.missing,
-    imageCount: images.total,
-    links: sameSiteLinks(html, page.finalUrl || targetUrl),
-  };
+  return pageFromHtml(
+    page.finalUrl || targetUrl,
+    page.bodyText || "",
+    page.status,
+    page.headers["x-robots-tag"] || "",
+  );
 }
 
 export async function crawlSiteSample(
@@ -260,7 +293,9 @@ export async function crawlSiteSample(
   );
   const sample = pickSpread(candidates, PAGE_LIMIT);
   const pages = await mapPool(sample, CONCURRENCY, (url) => readPage(homeUrl, url));
+  const homePage = pageFromHtml(homeUrl, homeHtml, 200);
   const pagesChecked = 1 + pages.length;
+  const checkedPages = [checkedPage(homePage), ...pages.map(checkedPage)];
 
   const brokenPages = pages.filter((page) => page.status == null || page.status >= 400);
   if (brokenPages.length) {
@@ -416,6 +451,8 @@ export async function crawlSiteSample(
   return {
     pagesChecked,
     linksChecked,
+    sitemapPages: maps.urls.length,
+    checkedPages,
     issues: [...issues, ...passed],
   };
 }

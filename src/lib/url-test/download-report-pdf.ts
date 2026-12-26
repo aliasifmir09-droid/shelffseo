@@ -4,8 +4,8 @@ import { companyContact } from "@/lib/content/company-contact";
 import type { AiFeedSummary } from "@/lib/url-test/ai-feed-summary";
 import type { LiveEvidenceReport } from "@/lib/url-test/live-evidence";
 import type { PagePreview } from "@/lib/url-test/page-preview";
+import type { CustomerDomainSnapshot } from "@/lib/auth/reports";
 import {
-  buildCategoryScores,
   rankFixFirst,
   type PassedCheck,
 } from "@/lib/url-test/report-categories";
@@ -37,6 +37,7 @@ export function downloadFreeReportPdf(input: {
   aiFeed?: AiFeedSummary | null;
   liveEvidence?: LiveEvidenceReport | null;
   pagePreview?: PagePreview | null;
+  snapshot?: CustomerDomainSnapshot | null;
 }) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
@@ -44,8 +45,6 @@ export function downloadFreeReportPdf(input: {
   const maxWidth = pageWidth - margin * 2;
   let y = 18;
 
-  const categories = buildCategoryScores(input.issues);
-  const fixFirst = rankFixFirst(input.issues).slice(0, 5);
   const passed = input.passedChecks || [];
   const errors = input.issues.filter((i) => i.severity === "error").length;
   const warnings = input.issues.filter((i) => i.severity === "warning").length;
@@ -85,7 +84,7 @@ export function downloadFreeReportPdf(input: {
   doc.setTextColor(0);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
-  doc.text(`SEO score: ${input.score}/100`, margin, y);
+  doc.text(`Site score: ${input.score}/100`, margin, y);
   y += 6;
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
@@ -101,6 +100,51 @@ export function downloadFreeReportPdf(input: {
     y,
   );
   y += 10;
+
+  if (input.snapshot) {
+    y = ensureSpace(doc, y, 24);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("Google overview", margin, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text(
+      `Estimated searches: ${input.snapshot.organicKeywords ?? "—"}  ·  Estimated visits: ${input.snapshot.estimatedTraffic ?? "—"}  ·  Top 3: ${input.snapshot.top3 ?? "—"}  ·  First page: ${input.snapshot.top10 ?? "—"}`,
+      margin,
+      y,
+    );
+    y += 5;
+    doc.text(
+      `Page 2: ${input.snapshot.page2 ?? "—"}  ·  Paid searches: ${input.snapshot.paidKeywords ?? "—"}  ·  Referring domains: ${input.snapshot.referringDomains ?? "—"}  ·  Backlinks: ${input.snapshot.backlinks ?? "—"}`,
+      margin,
+      y,
+    );
+    y += 5;
+    doc.text("These Google figures are estimates, not Search Console clicks.", margin, y);
+    y += 8;
+    if (input.snapshot.keywords.length) {
+      doc.setFont("helvetica", "bold");
+      doc.text("Top searches", margin, y);
+      y += 6;
+      doc.setFont("helvetica", "normal");
+      for (const row of input.snapshot.keywords) {
+        y = ensureSpace(doc, y, 6);
+        for (const line of wrapLines(
+          doc,
+          `${row.keyword}  ·  place ${row.position ?? "—"}  ·  ${row.volume ?? "—"} monthly searches${row.url ? `  ·  ${row.liveUrl || row.url}` : ""}`,
+          maxWidth,
+        )) {
+          y = ensureSpace(doc, y, 5);
+          doc.text(line, margin, y);
+          y += 4.5;
+        }
+        y -= 4.5;
+        y += 5;
+      }
+      y += 3;
+    }
+  }
 
   if (input.pagePreview) {
     y = ensureSpace(doc, y, 28);
@@ -137,146 +181,15 @@ export function downloadFreeReportPdf(input: {
     y += 8;
   }
 
-  if (input.liveEvidence) {
-    y = ensureSpace(doc, y, 28);
-    const perf = input.liveEvidence.performance;
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text("Live evidence · Core Web Vitals", margin, y);
-    y += 6;
+  if (input.liveEvidence?.performance.mode === "live" && input.liveEvidence.performance.performanceScore != null) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.text(
-      `Mode: ${input.liveEvidence.mode} · Perf ${perf.performanceScore ?? "—"}/100 · LCP ${perf.lcpMs ?? "—"}ms · INP ${perf.inpMs ?? "—"}ms · CLS ${perf.cls ?? "—"}`,
+      `Phone speed: ${input.liveEvidence.performance.performanceScore}/100`,
       margin,
       y,
     );
-    y += 5;
-    doc.text(
-      `robots.txt: ${input.liveEvidence.robots.found ? "found" : "missing"} · sitemap: ${input.liveEvidence.sitemap.found ? "found" : "missing"} · /llms.txt: ${input.liveEvidence.llmsTxt.found ? "found" : "missing"}`,
-      margin,
-      y,
-    );
-    y += 5;
-    if (input.liveEvidence.pageAssets) {
-      const assets = input.liveEvidence.pageAssets;
-      doc.text(
-        `Links: ${assets.brokenInternal.length} broken / ${assets.linksChecked} checked · Images: ${assets.missingAltCount} missing alt · ${assets.lazyLcpRiskCount} lazy-LCP risk`,
-        margin,
-        y,
-      );
-      y += 5;
-    }
-    if (input.liveEvidence.pageSignals) {
-      const s = input.liveEvidence.pageSignals;
-      doc.text(
-        `Security headers ${s.securityScore}/100 · Words ${s.content.wordCount} · Canonical: ${s.indexability.canonical ? "yes" : "missing"} · noindex: ${s.indexability.noindex ? "yes" : "no"}`,
-        margin,
-        y,
-      );
-      y += 5;
-    }
-    if (input.liveEvidence.miniCrawl) {
-      const c = input.liveEvidence.miniCrawl;
-      doc.text(
-        `Mini-crawl: ${c.pagesBroken} broken / ${c.pagesOk} OK / ${c.pagesChecked} checked (${c.source})`,
-        margin,
-        y,
-      );
-      y += 5;
-    }
-    if (input.liveEvidence.pageSnapshot?.title) {
-      for (const line of wrapLines(
-        doc,
-        `Snapshot title: ${input.liveEvidence.pageSnapshot.title}`,
-        maxWidth,
-      )) {
-        y = ensureSpace(doc, y, 5);
-        doc.text(line, margin, y);
-        y += 4.5;
-      }
-    }
-    y += 3;
-  }
-
-  if (input.aiFeed) {
-    y = ensureSpace(doc, y, 28);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text("AI feed readiness", margin, y);
-    y += 6;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.text(
-      `AI readiness ${input.aiFeed.agentScore}/100 · Feed ${input.aiFeed.feedScore}/100 · Site/app ${input.aiFeed.siteScore}/100 · Merchant ${input.aiFeed.merchantScore}/100 · Combined ${input.aiFeed.combinedScore}/100`,
-      margin,
-      y,
-    );
-    y += 5;
-    doc.text(
-      `Profile: ${input.aiFeed.siteKind} · Merchant format: ${input.aiFeed.merchantFormat} · Schema: ${input.aiFeed.schemaTypes.slice(0, 6).join(", ") || "none"}`,
-      margin,
-      y,
-    );
-    for (const note of input.aiFeed.parityNotes.slice(0, 3)) {
-      y = ensureSpace(doc, y, 5);
-      y += 4.5;
-      doc.text(`Parity: ${note}`, margin, y);
-    }
-    y += 5;
-    doc.text(
-      `Agents can buy: ${input.aiFeed.agentCanBuy ? "Ready" : "Blocked"} · Protocols: ${input.aiFeed.protocolTargets.join(", ")} · Gaps: ${input.aiFeed.openFeedGaps}`,
-      margin,
-      y,
-    );
-    y += 5;
-    for (const program of input.aiFeed.programs) {
-      y = ensureSpace(doc, y, 5);
-      doc.text(`${program.name}: ${program.score}/100`, margin, y);
-      y += 4.5;
-    }
-    y += 4;
-  }
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.text("Category scores", margin, y);
-  y += 6;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  for (const cat of categories) {
-    y = ensureSpace(doc, y, 6);
-    doc.text(
-      `${cat.label}: ${cat.score}/100 (${cat.issueCount} open)`,
-      margin,
-      y,
-    );
-    y += 5;
-  }
-  y += 4;
-
-  if (fixFirst.length) {
-    y = ensureSpace(doc, y, 12);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text("Fix these first", margin, y);
-    y += 6;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    fixFirst.forEach((issue, index) => {
-      const block = [
-        `${index + 1}. [${severityLabel(issue.severity)}] ${issue.title}`,
-        issue.freeSummary,
-      ].join("\n");
-      const lines = wrapLines(doc, block, maxWidth);
-      y = ensureSpace(doc, y, lines.length * 4.5 + 4);
-      for (const line of lines) {
-        doc.text(line, margin, y);
-        y += 4.5;
-      }
-      y += 2;
-    });
-    y += 2;
+    y += 8;
   }
 
   if (passed.length) {

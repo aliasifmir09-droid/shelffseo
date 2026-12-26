@@ -38,7 +38,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Separate practice pages instead of one services page",
       "Titles and headings that match the Midtown service search",
       "Technical fixes that block indexing",
-      "A free check of one public URL before paid work",
+      "A free check of one website before paid work",
     ],
     faqs: [
       {
@@ -122,7 +122,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Service pages with a real Upper West Side service area",
       "Internal links from the Manhattan page to this neighborhood page",
       "Fix Sprints for titles, headings, and mobile contact",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {
@@ -164,7 +164,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Service pages separate from the brand homepage",
       "Local details that match the real Tribeca address",
       "Technical fixes on portfolio and booking pages",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {
@@ -206,7 +206,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Offer pages for the visit people search",
       "Location and hours in text, not only in an image",
       "Mobile fixes on the pages that take the booking",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {
@@ -248,7 +248,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Service pages written for the commercial search",
       "Clear firm identity and contact details",
       "Technical fixes on the pages sales already sends",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {
@@ -290,7 +290,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Offer pages for Chelsea searches",
       "Unique neighborhood detail, not a swapped place name",
       "Mobile contact and booking fixes",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {
@@ -332,7 +332,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "Neighborhood service pages with a real service area",
       "Mobile call and visit fixes",
       "Links from the Manhattan hub to this page",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {
@@ -341,7 +341,7 @@ export const nycAreaPages: NycAreaPage[] = [
       },
       {
         q: "What is the first step?",
-        a: "Check one public URL with the free SEO checker, then decide whether the neighborhood page or a technical fix comes first.",
+        a: "Check one website with the free SEO checker, then decide whether the neighborhood page or a technical fix comes first.",
       },
     ],
     nearby: [
@@ -374,7 +374,7 @@ export const nycAreaPages: NycAreaPage[] = [
       "A Brooklyn Heights page tied to the Brooklyn hub",
       "Profession pages with a real service area",
       "Mobile call fixes",
-      "A free check of one public URL",
+      "A free check of one website",
     ],
     faqs: [
       {

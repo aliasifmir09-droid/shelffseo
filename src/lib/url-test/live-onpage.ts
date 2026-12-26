@@ -10,7 +10,7 @@ import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
 import { crawlSiteSample } from "@/lib/url-test/site-sample";
 
 /** Bump when the site check adds a signal saved reports must pick up. */
-export const PAGE_CHECK_VERSION = 4;
+export const PAGE_CHECK_VERSION = 5;
 
 function decodeEntities(value: string): string {
   return value
@@ -422,5 +422,9 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
       twitterCard: metaContent(html, "twitter:card"),
       source: "live",
     }),
+    pagesChecked: siteSample?.pagesChecked,
+    linksChecked: siteSample?.linksChecked,
+    sitemapPages: siteSample?.sitemapPages,
+    checkedPages: siteSample?.checkedPages,
   };
 }

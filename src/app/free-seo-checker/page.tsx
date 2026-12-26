@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
   title: "Free SEO checker and SEO check online",
   description:
-    "SEO checker online for one public website. Paste a URL, get an SEO check online, and see the title, heading, and index problems on that page. One email gets one free report.",
+    "SEO checker online for one website. Paste a URL, check the homepage and a sample of other pages, and see site problems plus estimated Google searches, visits, and links. One email gets one free report.",
 });
 
 export default function FreeSeoCheckerPage() {
@@ -20,7 +20,7 @@ export default function FreeSeoCheckerPage() {
     path: "/free-seo-checker",
     name: "SEO checker online — ShelfSEO",
     description:
-      "SEO checker online for the public URL you submit. Log in with one email for one report, then call ShelfSEO for the fixes.",
+      "SEO checker online for one website. Log in with one email for one report, then call ShelfSEO for the fixes.",
     faqs: freeReportFaqs,
   });
 
@@ -39,8 +39,8 @@ export default function FreeSeoCheckerPage() {
             SEO checker online
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Run an SEO check online on one public website. Paste the URL. The checker reads that
-            page and lists the problems it finds, including titles, headings, and index issues.
+            Run an SEO check on one website. The checker reads the homepage and a sample of other
+            pages, lists the site problems, and shows estimated Google searches, visits, and links.
             Log in with your email. One email gets one free report for one website.
           </p>
           <nav aria-label="Related SEO pages" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
@@ -93,10 +93,9 @@ export default function FreeSeoCheckerPage() {
         <div className="ss-container max-w-3xl py-10">
           <h2 className="text-2xl font-semibold tracking-tight">What this SEO check online covers</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
-            The free SEO checker reads one public URL. It reports the title, description, headings,
-            canonical address, index settings, and other problems it can see on that page. It does
-            not unlock keyword research, competitor research, or rank tracking. Those tools stay
-            behind a paid package.
+            The free SEO checker reads the homepage and a sample of other pages on one website. It
+            lists site problems, then shows estimated Google searches, visits, and links for that
+            website. Keyword research, competitor research, and rank tracking stay locked.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
             <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">

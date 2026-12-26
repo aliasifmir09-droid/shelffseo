@@ -116,6 +116,11 @@ export async function POST(request: Request) {
   let summary = report.summary;
   let nextSteps = report.details.nextSteps;
   let compareScan = report.details.compareScan;
+  let pagesChecked = report.details.pagesChecked;
+  let linksChecked = report.details.linksChecked;
+  let sitemapPages = report.details.sitemapPages;
+  let checkedPages = report.details.checkedPages;
+  let pagePreview = report.details.pagePreview;
 
   if (needsPageCheck) {
     try {
@@ -128,6 +133,17 @@ export async function POST(request: Request) {
         score = live.score;
         summary = live.summary || summary;
         nextSteps = live.nextSteps;
+        pagesChecked = live.pagesChecked;
+        linksChecked = live.linksChecked;
+        sitemapPages = live.sitemapPages;
+        checkedPages = live.checkedPages;
+        pagePreview = live.pagePreview
+          ? {
+              title: live.pagePreview.title,
+              description: live.pagePreview.description,
+              displayUrl: live.pagePreview.displayUrl,
+            }
+          : pagePreview;
       }
     } catch {
       // Keep the saved finding if the live page cannot be read.
@@ -205,6 +221,11 @@ export async function POST(request: Request) {
       pageScore,
       pageCheckVersion,
       nextSteps,
+      pagesChecked,
+      linksChecked,
+      sitemapPages,
+      checkedPages,
+      pagePreview,
       ...(compareScan ? { compareScan } : {}),
     },
   });

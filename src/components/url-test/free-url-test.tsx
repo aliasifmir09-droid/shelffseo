@@ -5,10 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  CompareUnlockPanel,
-  readCompareUnlocked,
-} from "@/components/url-test/compare-unlock-panel";
 import { ScanResultsPanel } from "@/components/url-test/scan-results-panel";
 import { companyContact } from "@/lib/content/company-contact";
 import { loginPathForReport, publicWebsiteUrl } from "@/lib/free-report/start";
@@ -38,7 +34,7 @@ const HOW_STEPS = [
   {
     n: "3",
     t: "Get the free report",
-    d: `Score and the problem list. Fixes start with a call to ${companyContact.phone}.`,
+    d: `Site score, problems, and Google estimates. Fixes start with a call to ${companyContact.phone}.`,
   },
 ];
 
@@ -50,6 +46,7 @@ type LimitInfo = {
   loginRequired?: boolean;
   hostname?: string | null;
   savedReport?: UrlTestResult | null;
+  savedReportId?: string;
 };
 
 export function FreeUrlTest() {
@@ -57,7 +54,6 @@ export function FreeUrlTest() {
   const searchParams = useSearchParams();
   const DEMO_URL = "https://www.petalswift.com/";
   const rawParamUrl = searchParams.get("url");
-  const rawCompareParam = searchParams.get("compare");
   const blockedHost =
     Boolean(rawParamUrl) && /stevdanprints/i.test(rawParamUrl || "");
   const hasIncomingUrl = Boolean(rawParamUrl && !blockedHost);
@@ -71,23 +67,16 @@ export function FreeUrlTest() {
     blockedHost;
 
   const [url, setUrl] = useState(initialUrl);
-  const [compareUrl, setCompareUrl] = useState(rawCompareParam || "");
   const [feedUrl, setFeedUrl] = useState(searchParams.get("feed") || "");
   const [showAdvanced, setShowAdvanced] = useState(
     Boolean(searchParams.get("feed")),
   );
-  const [compareUnlocked, setCompareUnlocked] = useState(false);
   const [result, setResult] = useState<UrlTestResult | null>(null);
+  const [reportId, setReportId] = useState("");
   const [agentReady, setAgentReady] = useState<AgentReadinessReport | null>(
     null,
   );
   const [liveEvidence, setLiveEvidence] = useState<LiveEvidenceReport | null>(
-    null,
-  );
-  const [compareResult, setCompareResult] = useState<UrlTestResult | null>(
-    null,
-  );
-  const [compareLive, setCompareLive] = useState<LiveEvidenceReport | null>(
     null,
   );
   const [merchantFeed, setMerchantFeed] = useState<MerchantFeedReport | null>(
@@ -98,7 +87,6 @@ export function FreeUrlTest() {
   const [isPending, startTransition] = useTransition();
   const [agentPending, startAgent] = useTransition();
   const [livePending, startLive] = useTransition();
-  const [comparePending, startCompare] = useTransition();
   const [feedPending, startFeed] = useTransition();
 
   const freeLimitReached = Boolean(limitInfo?.freeLimitReached);
@@ -168,8 +156,6 @@ export function FreeUrlTest() {
       return;
     }
     setError(null);
-    setCompareResult(null);
-    setCompareLive(null);
     setMerchantFeed(null);
     startTransition(async () => {
       try {
@@ -184,8 +170,10 @@ export function FreeUrlTest() {
         }
         const data = (await res.json()) as UrlTestResult & {
           freeLimitReached?: boolean;
+          reportId?: string;
         };
         setResult(data);
+        setReportId(data.reportId || "");
         markLimitReached();
       } catch (err) {
         setError(err instanceof Error ? err.message : "Test failed");
@@ -251,76 +239,9 @@ export function FreeUrlTest() {
       }
     });
 
-    /* Competitor compare stays email-gated — see runCompetitorCompare */
-  }
-
-  function runCompetitorCompare(rivalRaw = compareUrl) {
-    const rival = publicWebsiteUrl(rivalRaw);
-    if (!rival) {
-      setError(
-        rivalRaw.trim()
-          ? "Enter a valid website, for example yourbusiness.com."
-          : "Enter another website to scan.",
-      );
-      return;
-    }
-    setError(null);
-    startCompare(async () => {
-      try {
-        const res = await fetch("/api/account/compare-scan", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ website: rival }),
-        });
-        const data = (await res.json().catch(() => null)) as {
-          error?: string;
-          loginPath?: string;
-          compareScan?: {
-            website: string;
-            hostname: string;
-            score: number;
-            summary: string;
-            issues: { title: string; severity: string; detail: string }[];
-          };
-        } | null;
-        if (res.status === 401) {
-          router.push(data?.loginPath || "/login?next=/free-seo-checker");
-          return;
-        }
-        if (!res.ok || !data?.compareScan) {
-          throw new Error(data?.error || "Could not scan that website.");
-        }
-        setCompareResult({
-          url: data.compareScan.website,
-          hostname: data.compareScan.hostname,
-          source: "live-crawl",
-          score: data.compareScan.score,
-          mode: "live",
-          summary: data.compareScan.summary,
-          issues: data.compareScan.issues.map((issue, index) => ({
-            id: `compare-${index}`,
-            severity:
-              issue.severity === "critical" ||
-              issue.severity === "high" ||
-              issue.severity === "medium" ||
-              issue.severity === "pass"
-                ? issue.severity
-                : "medium",
-            title: issue.title,
-            detail: issue.detail,
-          })),
-          nextSteps: [],
-          estimatedCostCents: 0,
-        });
-        setCompareLive(null);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Could not scan that website.");
-      }
-    });
   }
 
   useEffect(() => {
-    setCompareUnlocked(readCompareUnlocked());
     let cancelled = false;
     (async () => {
       try {
@@ -339,6 +260,7 @@ export function FreeUrlTest() {
         }
         if (status.freeLimitReached) {
           if (status.savedReport) setResult(status.savedReport);
+          if (status.savedReportId) setReportId(status.savedReportId);
           return;
         }
         if (autoScan) runFreeScan(initialUrl);
@@ -353,7 +275,7 @@ export function FreeUrlTest() {
   }, []);
 
   const busy =
-    isPending || agentPending || livePending || comparePending || feedPending;
+    isPending || agentPending || livePending || feedPending;
   const guest = limitInfo == null || Boolean(limitInfo.loginRequired);
   const reportUnlocked = Boolean(limitInfo && !limitInfo.loginRequired);
   const hasResults =
@@ -374,22 +296,6 @@ export function FreeUrlTest() {
     liveEvidence,
     merchantFeed,
   });
-  const rivalScore =
-    compareResult || compareLive
-      ? combinedScanScore({
-          urlTest: compareResult,
-          liveEvidence: compareLive,
-        })
-      : null;
-
-  function hostOf(raw: string) {
-    try {
-      return new URL(raw).hostname;
-    } catch {
-      return raw || "—";
-    }
-  }
-
   const contactPath =
     limitInfo?.contactPath || "/contact?intent=seo-opportunity#request-call";
   const contactPhone = limitInfo?.phone || companyContact.phone;
@@ -609,9 +515,9 @@ export function FreeUrlTest() {
       {!hasResults ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["SEO score", "0–100 health snapshot"],
-            ["Problem list", "Errors, warnings, notices"],
-            ["Page checks", "Titles, links, speed signals"],
+            ["Site score", "0–100 from the live page check"],
+            ["Problem list", "Serious problems first"],
+            ["Google overview", "Searches, visits, and links"],
             ["Fix path", "Call ShelfSEO to ship fixes"],
           ].map(([t, d]) => (
             <div
@@ -659,29 +565,6 @@ export function FreeUrlTest() {
 
       {hasResults ? (
         <div className="mt-4 space-y-4">
-          <CompareUnlockPanel
-            yourUrl={agentReady?.url || result?.url || liveEvidence?.url || url}
-            yourScore={yourScore}
-            compareUrl={compareUrl}
-            onCompareUrlChange={setCompareUrl}
-            unlocked
-            onUnlocked={(rival) => {
-              setCompareUnlocked(true);
-              runCompetitorCompare(rival);
-            }}
-            rivalScore={rivalScore}
-            rivalHost={hostOf(compareUrl)}
-            yourPerf={liveEvidence?.performance.performanceScore ?? "—"}
-            rivalPerf={compareLive?.performance.performanceScore ?? "—"}
-            yourBroken={
-              liveEvidence?.pageAssets?.brokenInternal.length ?? "—"
-            }
-            rivalBroken={
-              compareLive?.pageAssets?.brokenInternal.length ?? "—"
-            }
-            comparePending={comparePending}
-          />
-
           <ScanResultsPanel
             url={agentReady?.url || result?.url || liveEvidence?.url || url}
             score={yourScore}
@@ -703,7 +586,11 @@ export function FreeUrlTest() {
             aiFeed={aiFeed}
             liveEvidence={liveEvidence}
             pagePreview={result?.pagePreview ?? null}
-            compareUrl={compareUnlocked ? compareUrl || null : null}
+            reportId={reportId}
+            pagesChecked={result?.pagesChecked ?? null}
+            linksChecked={result?.linksChecked ?? null}
+            sitemapPages={result?.sitemapPages ?? null}
+            checkedPages={result?.checkedPages ?? []}
             onRescanClick={() => {
               markLimitReached();
               setError(
