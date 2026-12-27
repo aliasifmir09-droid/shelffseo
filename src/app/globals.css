@@ -4719,6 +4719,18 @@
     }
   }
 
+  @media (max-width: 640px) {
+    .ss-login-shell {
+      padding-top: 11.5rem;
+      padding-bottom: 13rem;
+    }
+
+    .ss-searchdesk.is-compact .ss-searchdesk-checks,
+    .ss-searchdesk.is-compact .ss-searchdesk-status {
+      display: none;
+    }
+  }
+
   .ss-login-card {
     position: relative;
     z-index: 1;
