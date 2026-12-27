@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/sample-report",
   title: "Sample SEO report — fictional demo data",
   description:
-    "A clearly labeled fictional ShelfSEO sample report. Not a live customer workspace. Shows the site score, page list, and problems a free report uses.",
+    "A clearly labeled fictional ShelfSEO sample report. Not a live customer workspace. Shows the domain overview layout a free report uses.",
 });
 
 export default function SampleReportPage() {
@@ -21,10 +21,10 @@ export default function SampleReportPage() {
             Sample website report
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
-            This page uses invented site findings for a fictional website named sample.example.
-            It is not a customer workspace and does not contain live client information. Google
-            visit numbers are left blank here so the sample does not invent search results. A real
-            report needs an email login. One email gets one free report for one website.
+            This page uses invented site findings and invented Google figures for a fictional
+            website named sample.example. It is not a customer workspace and does not contain live
+            client information. A real report needs an email login. One email gets one free report
+            for one website.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

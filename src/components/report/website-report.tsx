@@ -43,6 +43,20 @@ function placeLabel(position: number | null) {
   return String(position);
 }
 
+function placeTone(position: number | null) {
+  if (position == null) return "unknown";
+  if (position <= 3) return "top";
+  if (position <= 10) return "page";
+  if (position <= 20) return "second";
+  return "later";
+}
+
+function statusTone(status: number | null) {
+  if (status == null || status >= 400) return "bad";
+  if (status >= 300) return "mid";
+  return "good";
+}
+
 function pagePath(url: string) {
   try {
     const parsed = new URL(url);
@@ -61,23 +75,97 @@ function TrafficChart({
   const max = Math.max(...values, 1);
   const width = 640;
   const height = 180;
-  const points = values
-    .map((value, index) => {
-      const x = values.length === 1 ? width / 2 : (index / (values.length - 1)) * width;
-      const y = height - (value / max) * (height - 16) - 8;
-      return `${x},${y}`;
-    })
-    .join(" ");
+  const coords = values.map((value, index) => {
+    const x = values.length === 1 ? width / 2 : (index / (values.length - 1)) * width;
+    const y = height - (value / max) * (height - 28) - 10;
+    return { x, y };
+  });
+  const line = coords.map((point) => `${point.x},${point.y}`).join(" ");
+  const area = `${coords[0]?.x ?? 0},${height} ${line} ${coords[coords.length - 1]?.x ?? width},${height}`;
 
   return (
     <div className="ss-overview-chart">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Estimated organic traffic by month">
-        <polyline fill="none" stroke="#1d4f91" strokeWidth="3" points={points} />
+        <defs>
+          <linearGradient id="ss-traffic-fill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#2563eb" stopOpacity="0.04" />
+          </linearGradient>
+        </defs>
+        <polygon fill="url(#ss-traffic-fill)" points={area} />
+        <polyline fill="none" stroke="#6d28d9" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" points={line} />
       </svg>
       <div className="ss-overview-chart-labels">
         <span>{history[0]?.month}</span>
         <span>{history[history.length - 1]?.month}</span>
       </div>
+    </div>
+  );
+}
+
+function PositionDonut({
+  top3,
+  placesFourToTen,
+  page2,
+  afterPage2,
+}: {
+  top3: number;
+  placesFourToTen: number;
+  page2: number;
+  afterPage2: number;
+}) {
+  const slices = [
+    { label: "Top 3", value: top3, color: "#f5b400" },
+    { label: "Places 4–10", value: placesFourToTen, color: "#2563eb" },
+    { label: "Page 2", value: page2, color: "#38bdf8" },
+    { label: "After page 2", value: afterPage2, color: "#94a3b8" },
+  ];
+  const total = slices.reduce((sum, slice) => sum + slice.value, 0);
+  const radius = 42;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+
+  return (
+    <div className="ss-overview-donut">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Share of estimated Google places">
+        <circle cx="60" cy="60" r={radius} fill="none" stroke="#e8eef8" strokeWidth="14" />
+        {total > 0
+          ? slices.map((slice) => {
+              const length = (slice.value / total) * circumference;
+              const circle = (
+                <circle
+                  key={slice.label}
+                  cx="60"
+                  cy="60"
+                  r={radius}
+                  fill="none"
+                  stroke={slice.color}
+                  strokeWidth="14"
+                  strokeDasharray={`${length} ${circumference - length}`}
+                  strokeDashoffset={-offset}
+                  transform="rotate(-90 60 60)"
+                />
+              );
+              offset += length;
+              return circle;
+            })
+          : null}
+        <text x="60" y="56" textAnchor="middle" className="ss-overview-donut-total">
+          {total}
+        </text>
+        <text x="60" y="72" textAnchor="middle" className="ss-overview-donut-label">
+          searches
+        </text>
+      </svg>
+      <ul>
+        {slices.map((slice) => (
+          <li key={slice.label}>
+            <i style={{ background: slice.color }} />
+            <span>{slice.label}</span>
+            <strong>{slice.value}</strong>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -125,6 +213,8 @@ export function WebsiteReport({
   const top10 = snapshot?.top10 ?? null;
   const page2 = snapshot?.page2 ?? null;
   const afterPage2 = snapshot?.afterPage2 ?? null;
+  const firstPageOnly =
+    top10 == null && top3 == null ? 0 : Math.max((top10 || 0) - (top3 || 0), 0);
   const barMax = Math.max(top3 || 0, top10 || 0, page2 || 0, afterPage2 || 0, 1);
 
   return (
@@ -157,12 +247,12 @@ export function WebsiteReport({
       {snapshotError ? <p className="ss-site-report-note">{snapshotError}</p> : null}
 
       <div className="ss-overview-kpis">
-        <div className={`ss-overview-kpi is-${scoreTone(score)}`}>
+        <div className={`ss-overview-kpi is-score is-${scoreTone(score)}`}>
           <span>Site score</span>
           <strong>{score == null ? "—" : score}</strong>
           <em>Out of 100</em>
         </div>
-        <div className="ss-overview-kpi">
+        <div className="ss-overview-kpi is-traffic">
           <span>Organic traffic</span>
           <strong>
             {formatNumber(snapshot?.estimatedTraffic ?? null)}
@@ -174,7 +264,7 @@ export function WebsiteReport({
           </strong>
           <em>Estimated visits</em>
         </div>
-        <div className="ss-overview-kpi">
+        <div className="ss-overview-kpi is-keywords">
           <span>Organic keywords</span>
           <strong>
             {formatNumber(snapshot?.organicKeywords ?? null)}
@@ -186,22 +276,22 @@ export function WebsiteReport({
           </strong>
           <em>Ranked searches</em>
         </div>
-        <div className="ss-overview-kpi">
+        <div className="ss-overview-kpi is-refs">
           <span>Ref. domains</span>
           <strong>{formatNumber(snapshot?.referringDomains ?? null)}</strong>
           <em>Linking websites</em>
         </div>
-        <div className="ss-overview-kpi">
+        <div className="ss-overview-kpi is-links">
           <span>Backlinks</span>
           <strong>{formatNumber(snapshot?.backlinks ?? null)}</strong>
           <em>Inbound links</em>
         </div>
-        <div className="ss-overview-kpi">
+        <div className="ss-overview-kpi is-paid">
           <span>Paid traffic</span>
           <strong>{formatNumber(snapshot?.paidTraffic ?? null)}</strong>
           <em>Estimated visits</em>
         </div>
-        <div className="ss-overview-kpi">
+        <div className="ss-overview-kpi is-paidkw">
           <span>Paid keywords</span>
           <strong>{formatNumber(snapshot?.paidKeywords ?? null)}</strong>
           <em>Paid searches</em>
@@ -209,36 +299,44 @@ export function WebsiteReport({
       </div>
 
       <div className="ss-overview-split">
-        <section className="ss-overview-panel">
+        <section className="ss-overview-panel is-positions">
           <h3>Google positions</h3>
           {top3 == null && top10 == null && page2 == null && afterPage2 == null ? (
             <p className="ss-site-report-note">Position counts appear when Google estimates are available.</p>
           ) : (
+          <>
+          <PositionDonut
+            top3={top3 || 0}
+            placesFourToTen={firstPageOnly}
+            page2={page2 || 0}
+            afterPage2={afterPage2 || 0}
+          />
           <div className="ss-site-report-bars" aria-label="Estimated Google places">
-            <div>
+            <div className="is-top">
               <span>Top 3</span>
               <i><b style={{ width: `${Math.round(((top3 || 0) / barMax) * 100)}%` }} /></i>
               <strong>{formatNumber(top3)}</strong>
             </div>
-            <div>
+            <div className="is-page">
               <span>First page</span>
               <i><b style={{ width: `${Math.round(((top10 || 0) / barMax) * 100)}%` }} /></i>
               <strong>{formatNumber(top10)}</strong>
             </div>
-            <div>
+            <div className="is-second">
               <span>Page 2</span>
               <i><b style={{ width: `${Math.round(((page2 || 0) / barMax) * 100)}%` }} /></i>
               <strong>{formatNumber(page2)}</strong>
             </div>
-            <div>
+            <div className="is-later">
               <span>After page 2</span>
               <i><b style={{ width: `${Math.round(((afterPage2 || 0) / barMax) * 100)}%` }} /></i>
               <strong>{formatNumber(afterPage2)}</strong>
             </div>
           </div>
+          </>
           )}
         </section>
-        <section className="ss-overview-panel">
+        <section className="ss-overview-panel is-traffic">
           <h3>Organic traffic</h3>
           {history.length ? (
             <TrafficChart history={history} />
@@ -250,7 +348,7 @@ export function WebsiteReport({
         </section>
       </div>
 
-      <section className="ss-overview-panel">
+      <section className="ss-overview-panel is-keywords">
         <h3>Top organic keywords</h3>
         {snapshot?.keywords.length ? (
           <table className="ss-site-report-table">
@@ -276,7 +374,9 @@ export function WebsiteReport({
                   </td>
                   <td>
                     <span className="ss-site-report-cell-label">Pos.</span>
-                    {placeLabel(row.position)}
+                    <span className={`ss-place-pill is-${placeTone(row.position)}`}>
+                      {placeLabel(row.position)}
+                    </span>
                   </td>
                   <td>
                     <span className="ss-site-report-cell-label">Volume</span>
@@ -300,7 +400,7 @@ export function WebsiteReport({
       </section>
 
       <div className="ss-overview-split">
-        <section className="ss-overview-panel">
+        <section className="ss-overview-panel is-anchors">
           <h3>Top anchors</h3>
           {snapshot?.anchors?.length ? (
             <table className="ss-site-report-table">
@@ -334,7 +434,7 @@ export function WebsiteReport({
             <p className="ss-site-report-note">No anchor rows were returned.</p>
           )}
         </section>
-        <section className="ss-overview-panel">
+        <section className="ss-overview-panel is-refs">
           <h3>Referring domains</h3>
           {snapshot?.referringDomainRows?.length ? (
             <table className="ss-site-report-table">
@@ -370,31 +470,31 @@ export function WebsiteReport({
         </section>
       </div>
 
-      <section className="ss-overview-panel">
+      <section className="ss-overview-panel is-check">
         <h3>Site check</h3>
         <div className="ss-overview-health">
-          <div>
+          <div className="is-pages">
             <span>Pages checked</span>
             <strong>{formatNumber(pagesChecked ?? (checkedPages.length || null))}</strong>
           </div>
-          <div>
+          <div className="is-sitemap">
             <span>Sitemap pages</span>
             <strong>{formatNumber(sitemapPages ?? null)}</strong>
           </div>
-          <div>
+          <div className="is-links">
             <span>Links checked</span>
             <strong>{formatNumber(linksChecked ?? null)}</strong>
           </div>
-          <div>
+          <div className={problems.length ? "is-warn" : "is-ok"}>
             <span>Problems</span>
             <strong>{problems.length}</strong>
           </div>
-          <div>
+          <div className={serious ? "is-bad" : "is-ok"}>
             <span>Serious</span>
             <strong>{serious}</strong>
           </div>
           {phoneSpeed != null ? (
-            <div>
+            <div className="is-speed">
               <span>Phone speed</span>
               <strong>{phoneSpeed}</strong>
             </div>
@@ -457,7 +557,9 @@ export function WebsiteReport({
                     </td>
                     <td>
                       <span className="ss-site-report-cell-label">Status</span>
-                      {page.status == null ? "Did not open" : page.status}
+                      <span className={`ss-status-pill is-${statusTone(page.status)}`}>
+                        {page.status == null ? "Did not open" : page.status}
+                      </span>
                     </td>
                   </tr>
                 ))}

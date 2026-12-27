@@ -7,7 +7,7 @@ export function SampleReportBoard() {
     <WebsiteReport
       host="sample.example"
       checkedLabel="Fictional sample"
-      summary="This sample uses invented site findings so you can see the report layout. It is not a live customer report, and it does not invent Google visit numbers."
+      summary="This sample uses invented site findings and invented Google figures so you can see the report layout. It is not a live customer report."
       score={72}
       phoneSpeed={null}
       pagesChecked={3}
@@ -62,9 +62,80 @@ export function SampleReportBoard() {
         },
       ]}
       passed={["The site has a sitemap", "The homepage opens at one address"]}
-      snapshot={null}
+      snapshot={{
+        hostname: "sample.example",
+        fetchedAt: "2026-12-26T00:00:00.000Z",
+        organicKeywords: 46,
+        estimatedTraffic: 120,
+        top3: 2,
+        top10: 9,
+        page2: 11,
+        afterPage2: 26,
+        paidKeywords: 0,
+        paidTraffic: 0,
+        referringDomains: 6,
+        referringPages: 11,
+        backlinks: 14,
+        trafficChange: 8,
+        keywordsChange: -8,
+        history: [
+          { month: "2026-07", organicKeywords: 39, estimatedTraffic: 86 },
+          { month: "2026-08", organicKeywords: 41, estimatedTraffic: 94 },
+          { month: "2026-09", organicKeywords: 44, estimatedTraffic: 101 },
+          { month: "2026-10", organicKeywords: 46, estimatedTraffic: 108 },
+          { month: "2026-11", organicKeywords: 50, estimatedTraffic: 111 },
+          { month: "2026-12", organicKeywords: 46, estimatedTraffic: 120 },
+        ],
+        keywords: [
+          {
+            keyword: "sample retail shop",
+            position: 3,
+            volume: 210,
+            cpc: 1.4,
+            url: "https://sample.example/",
+            liveUrl: "https://sample.example/",
+          },
+          {
+            keyword: "sample sale collection",
+            position: 8,
+            volume: 140,
+            cpc: 0.9,
+            url: "https://sample.example/collections/sale",
+            liveUrl: "https://sample.example/collections/sale",
+          },
+          {
+            keyword: "sample store hours",
+            position: 14,
+            volume: 90,
+            cpc: 0.4,
+            url: "https://sample.example/",
+            liveUrl: "https://sample.example/",
+          },
+          {
+            keyword: "sample product guide",
+            position: 27,
+            volume: 70,
+            cpc: 0.6,
+            url: "https://sample.example/products/missing",
+            liveUrl: "https://sample.example/products/missing",
+          },
+        ],
+        anchors: [
+          { anchor: "sample retail", domains: 3, backlinks: 6 },
+          { anchor: "sample.example", domains: 2, backlinks: 4 },
+          { anchor: "visit sample shop", domains: 1, backlinks: 2 },
+        ],
+        referringDomainRows: [
+          { domain: "directory.example", backlinks: 5, country: "US" },
+          { domain: "localguide.example", backlinks: 4, country: "US" },
+          { domain: "shopnotes.example", backlinks: 3, country: "CA" },
+        ],
+        order: "volume",
+        version: 5,
+        note: "These sample Google figures are invented for the layout. A live report uses US estimates from a search-data provider. They are not Search Console clicks.",
+      }}
       snapshotPending={false}
-      snapshotError="A live report shows estimated Google searches, visits, places, and links for the website you submit. This sample leaves those figures blank."
+      snapshotError=""
     />
   );
 }
