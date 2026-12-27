@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { LoginBackdrop } from "@/components/auth/login-backdrop";
 import { safeLoginNext } from "@/lib/auth/login-next";
 
 type Step = "start" | "code" | "checking" | "verified" | "welcome";
@@ -246,23 +247,7 @@ export function CustomerLogin() {
 
   return (
     <div className="ss-login-shell">
-      <div className="ss-login-grid" aria-hidden />
-      <div className="ss-login-hex" aria-hidden />
-      <div className="ss-login-radar" aria-hidden>
-        <span className="ss-login-radar-ring" />
-        <span className="ss-login-radar-ring" />
-        <span className="ss-login-radar-ring" />
-        <span className="ss-login-radar-ring" />
-        <span className="ss-login-radar-sweep" />
-        <span className="ss-login-radar-cross" />
-        <span className="ss-login-radar-blip" />
-        <span className="ss-login-radar-blip" />
-        <span className="ss-login-radar-blip" />
-      </div>
-      <div className="ss-login-orb ss-login-orb-a" aria-hidden />
-      <div className="ss-login-orb ss-login-orb-b" aria-hidden />
-      <div className="ss-login-orb ss-login-orb-c" aria-hidden />
-      <div className="ss-login-scan" aria-hidden />
+      <LoginBackdrop />
 
       <div className="ss-login-card">
         <span className="ss-login-frame" aria-hidden />
