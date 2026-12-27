@@ -4740,9 +4740,52 @@
     color: #101828;
   }
 
-  .ss-dash.is-toolkit .ss-dash-fx,
-  .ss-dash.is-toolkit .ss-dash-rail {
+  .ss-dash.is-toolkit .ss-dash-rail,
+  .ss-dash.is-toolkit .ss-dash-hex,
+  .ss-dash.is-toolkit .ss-dash-floor,
+  .ss-dash.is-toolkit .ss-dash-orb,
+  .ss-dash.is-toolkit .ss-dash-radar-bg,
+  .ss-dash.is-toolkit .ss-dash-glow {
     display: none;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-grid {
+    background-image:
+      linear-gradient(rgba(23, 92, 211, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 92, 211, 0.07) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at 70% 0%, #000 8%, transparent 72%);
+  }
+
+  .ss-dash.is-toolkit .ss-dash-scan {
+    background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.08), transparent);
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side-link {
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side-link:hover {
+    transform: translateX(2px);
+  }
+
+  .ss-dash.is-toolkit .ss-seo-toolkit.is-motion,
+  .ss-dash.is-toolkit .ss-dash-toolstrip button {
+    animation: ss-dash-rise 0.45s ease both;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-toolstrip button:nth-child(2) { animation-delay: 0.04s; }
+  .ss-dash.is-toolkit .ss-dash-toolstrip button:nth-child(3) { animation-delay: 0.08s; }
+  .ss-dash.is-toolkit .ss-dash-toolstrip button:nth-child(4) { animation-delay: 0.12s; }
+  .ss-dash.is-toolkit .ss-dash-toolstrip button:nth-child(5) { animation-delay: 0.16s; }
+  .ss-dash.is-toolkit .ss-dash-toolstrip button:nth-child(6) { animation-delay: 0.2s; }
+
+  .ss-dash.is-toolkit .ss-dash-toolstrip button {
+    transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-toolstrip button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(23, 92, 211, 0.12);
   }
 
   .ss-dash.is-toolkit .ss-dash-side {
@@ -4854,6 +4897,20 @@
   @media (min-width: 900px) {
     .ss-seo-split {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ss-dash.is-toolkit .ss-dash-grid,
+    .ss-dash.is-toolkit .ss-dash-scan,
+    .ss-dash.is-toolkit .ss-seo-toolkit.is-motion,
+    .ss-dash.is-toolkit .ss-dash-toolstrip button {
+      animation: none;
+    }
+
+    .ss-dash.is-toolkit .ss-dash-side-link:hover,
+    .ss-dash.is-toolkit .ss-dash-toolstrip button:hover {
+      transform: none;
     }
   }
 

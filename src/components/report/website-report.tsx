@@ -83,6 +83,11 @@ function monthLabel(month: string) {
   return `${name} ${year.slice(2)}`;
 }
 
+function barWidth(value: number | null, total: number | null) {
+  if (value == null || value <= 0 || total == null || total <= 0) return "0%";
+  return `${Math.max(6, Math.min(100, Math.round((value / total) * 100)))}%`;
+}
+
 function pagePath(url: string) {
   try {
     const parsed = new URL(url);
@@ -165,8 +170,18 @@ function TrafficChart({
         })}
         <polygon className="ss-chart-area" fill="url(#ss-traffic-fill)" points={area} />
         <polyline className="ss-chart-line" pathLength={1} fill="none" stroke="#0284c7" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
-        {coords.map((point) => (
-          <circle key={point.month} cx={point.x} cy={point.y} r="4.5" fill="#fff" stroke="#0284c7" strokeWidth="2.5" />
+        {coords.map((point, index) => (
+          <circle
+            className="ss-chart-dot"
+            key={point.month}
+            cx={point.x}
+            cy={point.y}
+            r="4.5"
+            fill="#fff"
+            stroke="#0284c7"
+            strokeWidth="2.5"
+            style={{ animationDelay: `${0.35 + index * 0.08}s` }}
+          />
         ))}
         </svg>
       </div>
@@ -202,10 +217,12 @@ function ScoreRing({ score }: { score: number | null }) {
           strokeWidth="7"
           strokeLinecap="round"
           strokeDasharray={`${(value / 100) * circumference} ${circumference}`}
+          strokeDashoffset={0}
           transform="rotate(-90 36 36)"
+          style={{ ["--ring" as string]: `${(value / 100) * circumference}` }}
         />
       </svg>
-      <strong>{score == null ? "—" : score}</strong>
+      <strong><CountUp value={score} /></strong>
     </div>
   );
 }
@@ -252,6 +269,7 @@ function PositionDonut({
                   strokeDasharray={`${length} ${circumference - length}`}
                   strokeDashoffset={-offset}
                   transform="rotate(-90 64 64)"
+                  style={{ ["--slice" as string]: `${length}`, animationDelay: `${offset / circumference * 0.45}s` }}
                 />
               );
               offset += length;
@@ -400,6 +418,7 @@ export function WebsiteReport({
   return (
     <section className="ss-site-report is-motion" aria-label="Domain overview">
       <div className="ss-site-report-top">
+        <span className="ss-report-scan" aria-hidden="true" />
         <div>
           <p className="ss-site-report-kicker">Domain Overview</p>
           <h2>{host}</h2>
@@ -489,23 +508,28 @@ export function WebsiteReport({
         <ul className="ss-overview-findings">
           <li>
             <span>Top 3</span>
-            <strong>{formatNumber(top3)}</strong>
+            <strong><CountUp value={top3} /></strong>
+            <i style={{ width: barWidth(top3, snapshot.organicKeywords) }} />
           </li>
           <li>
             <span>First page, places 1 to 10</span>
-            <strong>{formatNumber(top10)}</strong>
+            <strong><CountUp value={top10} /></strong>
+            <i style={{ width: barWidth(top10, snapshot.organicKeywords) }} />
           </li>
           <li>
             <span>Page 2</span>
-            <strong>{formatNumber(page2)}</strong>
+            <strong><CountUp value={page2} /></strong>
+            <i style={{ width: barWidth(page2, snapshot.organicKeywords) }} />
           </li>
           <li className={noindexShown > 0 ? "is-warn" : undefined}>
             <span>Hidden from Google</span>
-            <strong>{noindexShown}</strong>
+            <strong><CountUp value={noindexShown} /></strong>
+            <i style={{ width: barWidth(noindexShown, shownKeywordRows.length) }} />
           </li>
           <li className={failedKeywordPages > 0 ? "is-bad" : undefined}>
             <span>Ranking page did not open</span>
-            <strong>{failedKeywordPages}</strong>
+            <strong><CountUp value={failedKeywordPages} /></strong>
+            <i style={{ width: barWidth(failedKeywordPages, shownKeywordRows.length) }} />
           </li>
         </ul>
       ) : null}

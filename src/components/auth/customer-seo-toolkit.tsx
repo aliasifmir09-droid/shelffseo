@@ -134,7 +134,7 @@ export function CustomerSeoToolkit({
   const openIssues = report.issues.filter((issue) => issue.severity !== "pass" && issue.severity !== "info");
 
   return (
-    <section className="ss-dash-panel ss-seo-toolkit" aria-label="SEO toolkit">
+    <section key={view} className="ss-dash-panel ss-seo-toolkit is-motion" aria-label="SEO toolkit">
       <p className="ss-dash-crumb">SEO toolkit · {site}</p>
       {view === "overview" || view === "domain" ? (
         <>
