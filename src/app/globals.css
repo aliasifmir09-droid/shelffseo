@@ -4734,6 +4734,21 @@
 }
 
 @layer components {
+  .ss-dash.is-toolkit {
+    grid-template-columns: 56px 248px minmax(0, 1fr);
+  }
+
+  .ss-seo-tree {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .ss-seo-tree .ss-dash-side-link {
+    width: 100%;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.86rem;
+  }
+
   .ss-dash {
     --dash-bg: #040914;
     --dash-panel: rgba(7, 16, 32, 0.78);

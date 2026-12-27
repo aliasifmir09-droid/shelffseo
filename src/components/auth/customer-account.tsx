@@ -81,30 +81,42 @@ const CUSTOMER_TOOLKIT_NAV: {
 }[] = [
   {
     id: "overview",
-    label: "Report",
+    label: "SEO",
     icon: LayoutDashboard,
     items: [{ id: "summary", label: "Domain Overview" }],
   },
   {
+    id: "audit",
+    label: "On page",
+    icon: Search,
+    items: [{ id: "audit", label: "Site Audit" }],
+  },
+  {
+    id: "tracking",
+    label: "Tracking",
+    icon: Radar,
+    items: [{ id: "tracking", label: "Position Tracking" }],
+  },
+  {
     id: "competitive",
-    label: "Competitive research",
+    label: "Competitive Analysis",
     icon: Target,
     items: [
       { id: "domain", label: "Domain Overview" },
-      { id: "compare", label: "Compare Domains" },
       { id: "rankings", label: "Organic Rankings" },
       { id: "pages", label: "Top Pages" },
+      { id: "compare", label: "Compare Domains" },
       { id: "gap", label: "Keyword Gap" },
       { id: "links-gap", label: "Backlink Gap" },
     ],
   },
   {
     id: "keywords",
-    label: "Keyword research",
+    label: "Keywords",
     icon: KeyRound,
     items: [
-      { id: "find", label: "Find keywords" },
-      { id: "tracking", label: "Position Tracking" },
+      { id: "keyword-overview", label: "Keyword Overview" },
+      { id: "magic", label: "Keyword Magic Tool" },
     ],
   },
   {
@@ -114,22 +126,16 @@ const CUSTOMER_TOOLKIT_NAV: {
     items: [{ id: "backlinks", label: "Backlink Analytics" }],
   },
   {
-    id: "audit",
-    label: "Site Audit",
-    icon: Search,
-    items: [{ id: "audit", label: "Site Audit" }],
-  },
-  {
     id: "issues",
-    label: "Problems",
+    label: "Site check",
     icon: Wrench,
     items: [{ id: "open", label: "Problems to fix" }],
   },
   {
     id: "reports",
-    label: "Saved report",
+    label: "Reports",
     icon: Activity,
-    items: [{ id: "latest", label: "Latest report" }],
+    items: [{ id: "latest", label: "Saved report" }],
   },
   {
     id: "settings",
@@ -618,7 +624,7 @@ export function CustomerAccount() {
   return (
     <div
       ref={boardRef}
-      className={scanning ? "ss-dash is-scanning" : "ss-dash"}
+      className={`${scanning ? "ss-dash is-scanning" : "ss-dash"}${simpleReport ? " is-toolkit" : ""}`}
     >
       <div className="ss-dash-fx" aria-hidden>
         <span className="ss-dash-grid" />
@@ -676,39 +682,69 @@ export function CustomerAccount() {
             <X size={18} />
           </button>
         </div>
-        <p className="ss-dash-side-title">{simpleReport ? "SEO toolkit" : "Workspace"}</p>
-        <nav className="ss-dash-side-nav ss-dash-side-sections" aria-label="Dashboard sections">
-          {visibleNav.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={
-                nav === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"
-              }
-              onClick={() => switchNav(item.id)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-        <p className="ss-dash-side-title">{activeNav.label}</p>
-        <nav className="ss-dash-side-nav">
-          {activeNav.items.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={
-                sub === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"
-              }
-              onClick={() => {
-                setSub(item.id);
-                setMobileNav(false);
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
+        {simpleReport ? (
+          <nav className="ss-seo-tree" aria-label="SEO tools">
+            {CUSTOMER_TOOLKIT_NAV.map((group) => (
+              <div key={group.id} className="ss-seo-tree-group">
+                <p className="ss-dash-side-title">{group.label}</p>
+                {group.items.map((item) => (
+                  <button
+                    key={`${group.id}-${item.id}`}
+                    type="button"
+                    className={
+                      nav === group.id && sub === item.id
+                        ? "ss-dash-side-link is-active"
+                        : "ss-dash-side-link"
+                    }
+                    onClick={() => {
+                      setNav(group.id);
+                      setSub(item.id);
+                      setMobileNav(false);
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
+        ) : (
+          <>
+            <p className="ss-dash-side-title">Workspace</p>
+            <nav className="ss-dash-side-nav ss-dash-side-sections" aria-label="Dashboard sections">
+              {visibleNav.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={
+                    nav === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"
+                  }
+                  onClick={() => switchNav(item.id)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+            <p className="ss-dash-side-title">{activeNav.label}</p>
+            <nav className="ss-dash-side-nav">
+              {activeNav.items.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={
+                    sub === item.id ? "ss-dash-side-link is-active" : "ss-dash-side-link"
+                  }
+                  onClick={() => {
+                    setSub(item.id);
+                    setMobileNav(false);
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </>
+        )}
         {reports.length > 0 || cases.length > 0 ? (
           <div className="ss-dash-projects">
             <p className="ss-dash-side-title">Sites</p>

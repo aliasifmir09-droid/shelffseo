@@ -154,9 +154,9 @@ export function CustomerSeoToolkit({
         </>
       ) : null}
 
-      {view === "keywords" || view === "find" ? (
+      {view === "keywords" || view === "find" || view === "magic" || view === "keyword-overview" ? (
         <>
-          <h2>Find keywords</h2>
+          <h2>{view === "magic" ? "Keyword Magic Tool" : "Keyword Overview"}</h2>
           <p className="ss-dash-muted">
             Type a phrase a customer might search. The free login can run 10 keyword searches a day. Results are US Google estimates.
           </p>
