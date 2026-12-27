@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { LoginBackdrop } from "@/components/auth/login-backdrop";
 import { CustomerLogin } from "@/components/auth/customer-login";
 import { pageMetadata } from "@/lib/seo/site";
 
@@ -16,7 +17,10 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="ss-login-shell">
-          <p className="ss-login-copy">Loading login…</p>
+          <LoginBackdrop />
+          <div className="ss-login-card">
+            <p className="ss-login-copy">Loading login…</p>
+          </div>
         </div>
       }
     >

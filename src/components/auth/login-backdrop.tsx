@@ -1,69 +1,194 @@
-export function LoginBackdrop() {
+"use client";
+
+import { useEffect, useState } from "react";
+
+const QUERIES = ["seo audit", "local seo", "title tags", "site speed"];
+const CHECKS = ["Title tags", "Headings", "Internal links", "Mobile layout"];
+
+type Phase = "typing" | "searching" | "analyzing" | "done";
+
+function statusLabel(phase: Phase) {
+  if (phase === "typing") return "Typing a search";
+  if (phase === "searching") return "Searching";
+  if (phase === "analyzing") return "Analyzing data";
+  return "Analysis ready";
+}
+
+function SearchDesk({
+  typed,
+  phase,
+  doneCount,
+  compact = false,
+}: {
+  typed: string;
+  phase: Phase;
+  doneCount: number;
+  compact?: boolean;
+}) {
   return (
-    <>
-      <div className="ss-login-grid" aria-hidden />
-      <svg
-        className="ss-login-circuit"
-        viewBox="0 0 1200 800"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden
-      >
-        <path className="ss-login-wire" d="M40 120 H260 V250 H470" />
-        <path className="ss-login-wire" d="M1160 90 H900 V210 H700" />
-        <path className="ss-login-wire" d="M30 640 H220 V500 H430" />
-        <path className="ss-login-wire" d="M1170 680 H940 V540 H730" />
-        <path className="ss-login-wire" d="M180 40 V180" />
-        <path className="ss-login-wire" d="M1020 760 V560" />
-        <path className="ss-login-wire ss-login-wire-b" d="M80 360 H300 V430 H560" />
-        <path className="ss-login-wire ss-login-wire-b" d="M1120 340 H860 V410 H640" />
-        <path className="ss-login-wire" d="M20 730 H340 V610" />
-        <path className="ss-login-wire" d="M1180 745 H860 V620" />
-        <path className="ss-login-pulse" d="M40 120 H260 V250 H470" />
-        <path className="ss-login-pulse" d="M1160 90 H900 V210 H700" />
-        <path className="ss-login-pulse" d="M30 640 H220 V500 H430" />
-        <path className="ss-login-pulse" d="M1170 680 H940 V540 H730" />
-        <path className="ss-login-pulse ss-login-pulse-b" d="M80 360 H300 V430 H560" />
-        <path className="ss-login-pulse ss-login-pulse-b" d="M1120 340 H860 V410 H640" />
-        <path className="ss-login-pulse" d="M20 730 H340 V610" />
-        <path className="ss-login-pulse" d="M1180 745 H860 V620" />
-        <circle className="ss-login-node" cx="260" cy="120" r="5" />
-        <circle className="ss-login-node" cx="260" cy="250" r="5" />
-        <circle className="ss-login-node" cx="900" cy="90" r="5" />
-        <circle className="ss-login-node" cx="900" cy="210" r="5" />
-        <circle className="ss-login-node" cx="220" cy="640" r="5" />
-        <circle className="ss-login-node" cx="220" cy="500" r="5" />
-        <circle className="ss-login-node" cx="940" cy="680" r="5" />
-        <circle className="ss-login-node" cx="940" cy="540" r="5" />
-        <circle className="ss-login-node" cx="300" cy="360" r="5" />
-        <circle className="ss-login-node" cx="860" cy="340" r="5" />
-        <circle className="ss-login-node" cx="340" cy="730" r="5" />
-        <circle className="ss-login-node" cx="860" cy="745" r="5" />
-      </svg>
-      <svg
-        className="ss-login-circuit ss-login-circuit-phone"
-        viewBox="0 0 390 844"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden
-      >
-        <path className="ss-login-wire" d="M16 470 H120 V560 H250" />
-        <path className="ss-login-wire" d="M374 500 H280 V590 H150" />
-        <path className="ss-login-wire ss-login-wire-b" d="M24 680 H170 V760" />
-        <path className="ss-login-wire ss-login-wire-b" d="M366 700 H230 V790" />
-        <path className="ss-login-pulse" d="M16 470 H120 V560 H250" />
-        <path className="ss-login-pulse" d="M374 500 H280 V590 H150" />
-        <path className="ss-login-pulse ss-login-pulse-b" d="M24 680 H170 V760" />
-        <path className="ss-login-pulse ss-login-pulse-b" d="M366 700 H230 V790" />
-        <circle className="ss-login-node" cx="120" cy="470" r="5" />
-        <circle className="ss-login-node" cx="120" cy="560" r="5" />
-        <circle className="ss-login-node" cx="280" cy="500" r="5" />
-        <circle className="ss-login-node" cx="280" cy="590" r="5" />
-        <circle className="ss-login-node" cx="170" cy="680" r="5" />
-        <circle className="ss-login-node" cx="230" cy="700" r="5" />
-      </svg>
-      <div className="ss-login-orb ss-login-orb-a" aria-hidden />
-      <div className="ss-login-orb ss-login-orb-b" aria-hidden />
-      <div className="ss-login-orb ss-login-orb-c" aria-hidden />
-      <div className="ss-login-scan" aria-hidden />
-    </>
+    <div className={compact ? "ss-searchdesk is-compact" : "ss-searchdesk"}>
+      <p className="ss-searchdesk-kicker">Search analysis</p>
+      <div className={`ss-searchbox${phase === "typing" ? "" : " is-live"}`}>
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16.5 20.5 21" />
+        </svg>
+        <span className="ss-searchbox-text">{typed || " "}</span>
+        <span className="ss-searchbox-caret" />
+      </div>
+      <p className="ss-searchdesk-status">{statusLabel(phase)}</p>
+      <ul className="ss-searchdesk-checks">
+        {CHECKS.map((label, index) => {
+          const state =
+            index < doneCount
+              ? "is-done"
+              : phase === "analyzing" && index === doneCount
+                ? "is-active"
+                : "";
+          return (
+            <li key={label} className={state}>
+              <span>{label}</span>
+              <span className="ss-searchdesk-bar">
+                <i />
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function DataDesk({
+  typed,
+  phase,
+  doneCount,
+}: {
+  typed: string;
+  phase: Phase;
+  doneCount: number;
+}) {
+  const rows = [
+    { key: "Query", value: typed || "Waiting" },
+    {
+      key: "Titles",
+      value: doneCount > 0 ? "Read" : phase === "analyzing" ? "Reading" : "Waiting",
+    },
+    {
+      key: "Headings",
+      value: doneCount > 1 ? "Read" : doneCount === 1 ? "Reading" : "Waiting",
+    },
+    {
+      key: "Links",
+      value: doneCount > 2 ? "Mapped" : doneCount === 2 ? "Mapping" : "Waiting",
+    },
+    {
+      key: "Mobile",
+      value: doneCount > 3 ? "Checked" : doneCount === 3 ? "Checking" : "Waiting",
+    },
+  ];
+
+  return (
+    <div className="ss-searchdesk ss-datadesk">
+      <p className="ss-searchdesk-kicker">Page data</p>
+      <ul className="ss-datadesk-rows">
+        {rows.map((row, index) => {
+          const active = phase === "analyzing" && index === doneCount + 1;
+          const ready = index === 0 ? typed.length > 0 : index <= doneCount;
+          return (
+            <li
+              key={row.key}
+              className={`${active ? "is-active" : ""}${ready ? " is-ready" : ""}`}
+            >
+              <span>{row.key}</span>
+              <strong>{row.value}</strong>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+export function LoginBackdrop() {
+  const [typed, setTyped] = useState("");
+  const [phase, setPhase] = useState<Phase>("typing");
+  const [doneCount, setDoneCount] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    const timers: number[] = [];
+
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        const id = window.setTimeout(() => resolve(), ms);
+        timers.push(id);
+      });
+
+    async function run() {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        setTyped(QUERIES[0]);
+        setPhase("done");
+        setDoneCount(CHECKS.length);
+        return;
+      }
+
+      let index = 0;
+      while (!cancelled) {
+        const query = QUERIES[index % QUERIES.length];
+        setPhase("typing");
+        setDoneCount(0);
+        setTyped("");
+
+        for (let i = 1; i <= query.length; i += 1) {
+          await wait(90);
+          if (cancelled) return;
+          setTyped(query.slice(0, i));
+        }
+
+        await wait(380);
+        if (cancelled) return;
+        setPhase("searching");
+        await wait(780);
+        if (cancelled) return;
+        setPhase("analyzing");
+
+        for (let step = 1; step <= CHECKS.length; step += 1) {
+          await wait(640);
+          if (cancelled) return;
+          setDoneCount(step);
+        }
+
+        setPhase("done");
+        await wait(1500);
+        index += 1;
+      }
+    }
+
+    void run();
+    return () => {
+      cancelled = true;
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
+
+  return (
+    <div className="ss-login-analyze" aria-hidden>
+      <div className="ss-login-grid" />
+      <div className="ss-searchdesk-slot ss-searchdesk-left">
+        <SearchDesk typed={typed} phase={phase} doneCount={doneCount} />
+      </div>
+      <div className="ss-searchdesk-slot ss-searchdesk-right">
+        <DataDesk typed={typed} phase={phase} doneCount={doneCount} />
+      </div>
+      <div className="ss-searchdesk-phone">
+        <SearchDesk typed={typed} phase={phase} doneCount={doneCount} compact />
+      </div>
+      <div className="ss-login-chip ss-login-chip-a">title</div>
+      <div className="ss-login-chip ss-login-chip-b">h1</div>
+      <div className="ss-login-chip ss-login-chip-c">link</div>
+      <div className="ss-login-chip ss-login-chip-d">meta</div>
+    </div>
   );
 }
