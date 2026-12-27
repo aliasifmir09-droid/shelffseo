@@ -278,7 +278,7 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? `Copy the 6-digit code sent to ${email}, then paste it into the box.`
+              ? "Paste the code from your email."
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}

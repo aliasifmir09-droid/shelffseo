@@ -228,133 +228,67 @@ export function buildLoginOtpEmail(input: {
   firstTime: boolean;
 }) {
   const code = input.code.replace(/\D/g, "").slice(0, 6);
-  const subject = input.firstTime
-    ? `Welcome to ShelfSEO — your login code: ${code}`
-    : `Your ShelfSEO login code: ${code}`;
-  const heading = input.firstTime ? "Welcome to ShelfSEO" : "Your login code";
-  const intro = input.firstTime
-    ? "Your account is ready. Tap Copy code, then paste it on the login page."
-    : "Tap Copy code, then paste it on the login page to open your dashboard.";
-  const safeEmail = escapeHtml(input.email);
-  const preheader = `Your ShelfSEO login code is ${code}. Tap Copy code, then paste it on the login page. It expires in 10 minutes.`;
+  const subject = "ShelfSEO verification code";
+  const preheader = `Your ShelfSEO verification code is ${code}.`;
+  const copyUrl = `https://www.shelfseo.com/copy-code?code=${code}`;
 
   return {
     subject,
     text: [
-      input.firstTime ? "Welcome to ShelfSEO." : "ShelfSEO login code.",
+      "ShelfSEO verification code",
       "",
-      intro,
+      "Your verification code is:",
       "",
-      `Your login code: ${code}`,
+      code,
       "",
-      "Tap Copy code, then paste it on the login page:",
-      `https://www.shelfseo.com/copy-code?code=${code}#${code}`,
-      "https://www.shelfseo.com/login",
-      "",
+      "Copy this code and paste it on the login page.",
       "This code expires in 10 minutes.",
-      "Do not share this code. ShelfSEO will never ask you for it by phone, chat, or email.",
-      "If you did not request it, ignore this email.",
       "",
-      "ShelfSEO",
-      "37-68 74th St, Jackson Heights, NY 11372",
-      "(917) 460-5550",
-      "",
-      `@www.shelfseo.com #${code}`,
+      "If you did not request this code, ignore this email.",
     ].join("\n"),
     html: `
       <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0;padding:0;background:#e8eef6;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0;padding:0;background:#f6f8fc;">
         <tr>
           <td align="center" style="padding:28px 12px;">
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #d7e2f0;border-radius:20px;overflow:hidden;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#ffffff;border:1px solid #e3e8f0;border-radius:16px;">
               <tr>
-                <td style="padding:22px 28px;background:#0b1220;">
-                  <table role="presentation" cellspacing="0" cellpadding="0">
-                    <tr>
-                      <td valign="middle" style="padding:0 12px 0 0;">
-                        <img src="https://www.shelfseo.com/brand/icon-180.png" width="40" height="40" alt="ShelfSEO" style="display:block;width:40px;height:40px;border:0;border-radius:10px;" />
-                      </td>
-                      <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#ffffff;">Shelf<span style="color:#7db4ff;">SEO</span></td>
-                    </tr>
-                  </table>
+                <td style="padding:28px 28px 8px;font-family:Arial,Helvetica,sans-serif;color:#0b1220;">
+                  <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:#5f6368;">ShelfSEO verification code</p>
+                  <h1 style="margin:0;font-size:26px;line-height:1.25;font-weight:700;color:#0b1220;">Code requested</h1>
                 </td>
               </tr>
               <tr>
-                <td style="padding:26px 28px 8px;font-family:Arial,Helvetica,sans-serif;color:#0b1220;">
-                  <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#2563eb;">${
-                    input.firstTime ? "Welcome" : "Login code"
-                  }</p>
-                  <h1 style="margin:0 0 10px;font-size:28px;line-height:1.2;font-weight:700;color:#0b1220;">${heading}</h1>
-                  <p style="margin:0;font-size:16px;line-height:1.55;color:#334155;">${intro}</p>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:20px 28px 8px;">
-                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f8ff;border:1px solid #d6e4fb;border-radius:16px;">
+                <td style="padding:18px 28px 8px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f1f3f4;border-radius:16px;">
                     <tr>
-                      <td align="center" style="padding:18px 16px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#175cd3;">Copy this code</td>
+                      <td align="center" style="padding:22px 16px 8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5f6368;">Your verification code is</td>
                     </tr>
                     <tr>
-                      <td align="center" style="padding:8px 16px 4px;">
-                        <table role="presentation" cellspacing="0" cellpadding="0" style="background:#0b1220;border-radius:14px;">
-                          <tr>
-                            <td align="center" style="padding:16px 28px;font-family:Consolas,Monaco,monospace;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:0.28em;color:#ffffff;-webkit-user-select:all;-moz-user-select:all;user-select:all;">${code}</td>
-                          </tr>
-                        </table>
-                      </td>
+                      <td align="center" style="padding:4px 16px 8px;font-family:Arial,Helvetica,sans-serif;font-size:40px;line-height:1.1;font-weight:700;letter-spacing:0.28em;color:#0b1220;-webkit-user-select:all;user-select:all;">${code}</td>
                     </tr>
                     <tr>
-                      <td align="center" style="padding:14px 16px 6px;">
+                      <td align="center" style="padding:12px 16px 22px;">
                         <table role="presentation" cellspacing="0" cellpadding="0">
                           <tr>
-                            <td align="center" bgcolor="#175cd3" style="background:#175cd3;border-radius:999px;">
-                              <a href="https://www.shelfseo.com/copy-code?code=${code}#${code}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Copy code</a>
+                            <td align="center" bgcolor="#1a73e8" style="background:#1a73e8;border-radius:999px;">
+                              <a href="${copyUrl}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Copy code</a>
                             </td>
                           </tr>
                         </table>
                       </td>
                     </tr>
-                    <tr>
-                      <td align="center" style="padding:8px 20px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#334155;">Tap Copy code, then paste it into the code box on the login page.</td>
-                    </tr>
                   </table>
                 </td>
               </tr>
               <tr>
-                <td align="center" style="padding:18px 28px 6px;">
-                  <table role="presentation" cellspacing="0" cellpadding="0">
-                    <tr>
-                      <td align="center" bgcolor="#175cd3" style="background:#175cd3;border-radius:999px;">
-                        <a href="https://www.shelfseo.com/login" style="display:inline-block;padding:13px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Open login page</a>
-                      </td>
-                    </tr>
-                  </table>
+                <td style="padding:16px 28px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#334155;">
+                  Copy this code, then paste it on the login page.
                 </td>
               </tr>
               <tr>
-                <td align="center" style="padding:10px 28px 4px;">
-                  <table role="presentation" cellspacing="0" cellpadding="0">
-                    <tr>
-                      <td style="padding:6px 10px;background:#eef4ff;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;color:#175cd3;">Expires in 10 minutes</td>
-                      <td width="8" style="width:8px;font-size:0;line-height:0;">&nbsp;</td>
-                      <td style="padding:6px 10px;background:#f8fafc;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;color:#475569;">One-time use</td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:14px 28px 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#475569;">
-                  Sent to ${safeEmail}.
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:0 28px 22px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55;color:#64748b;">
-                  Do not share this code. ShelfSEO will never ask you for it by phone, chat, or email. If you did not request it, you can ignore this email.
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:16px 28px 22px;border-top:1px solid #e2e8f0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.55;color:#94a3b8;">
-                  ShelfSEO · 37-68 74th St, Jackson Heights, NY 11372 · (917) 460-5550
+                <td style="padding:0 28px 24px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#5f6368;">
+                  This code expires in 10 minutes. If you did not request it, ignore this email.
                 </td>
               </tr>
             </table>
@@ -391,6 +325,9 @@ export async function sendLoginOtpEmail(input: {
       subject: message.subject,
       text: message.text,
       html: message.html,
+      headers: {
+        "OTP-Token": `"${input.code.replace(/\D/g, "").slice(0, 6)}"; origin="https://www.shelfseo.com"`,
+      },
     });
     if (result.error) {
       console.error("[auth:otp:error]", result.error);

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LoginBackdrop } from "@/components/auth/login-backdrop";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { copyText, loginCodeFromLocation } from "@/lib/auth/login-code";
 
@@ -32,11 +31,10 @@ export function CopyLoginCode() {
   }
 
   return (
-    <div className="ss-login-shell">
-      <LoginBackdrop />
+    <div className="ss-login-shell ss-copy-shell">
       <div className="ss-login-card">
         <BrandLogo href="/" size="sm" />
-        <p className="ss-login-kicker">Login code</p>
+        <p className="ss-login-kicker">Verification code</p>
         <h1>
           {code === null
             ? "Opening your code"
@@ -50,15 +48,12 @@ export function CopyLoginCode() {
           {code === null
             ? "One moment."
             : code
-              ? copied
-                ? "The code is copied. Open the login page and paste it into the box."
-                : "Tap Copy code, then open the login page and paste it into the box."
-              : "Open the login email and tap Copy code."}
+              ? "Paste this code on the login page."
+              : "Open the login email and copy the 6-digit code."}
         </p>
 
         {code ? (
           <div className="ss-copy-code-panel">
-            <p className="ss-copy-code-label">Your login code</p>
             <button
               type="button"
               className="ss-copy-code-value"
@@ -69,19 +64,17 @@ export function CopyLoginCode() {
             <button type="button" className="ss-otp-paste" onClick={() => void copyCode()}>
               {copied ? "Copied" : "Copy code"}
             </button>
-            <Link className="ss-otp-paste ss-copy-code-login" href="/login">
-              Open login page
+            <Link className="ss-copy-code-back" href="/login">
+              Back to login
             </Link>
           </div>
-        ) : null}
-
-        {error ? <p className="ss-login-error">{error}</p> : null}
-
-        {code ? null : (
+        ) : (
           <p className="ss-login-foot">
             <Link href="/login">Back to login</Link>
           </p>
         )}
+
+        {error ? <p className="ss-login-error">{error}</p> : null}
       </div>
     </div>
   );

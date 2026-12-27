@@ -5180,6 +5180,18 @@
     text-decoration: none;
   }
 
+  .ss-copy-shell {
+    justify-content: center;
+    padding-top: 2rem;
+    padding-bottom: 6rem;
+  }
+
+  .ss-copy-code-back {
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
   .ss-otp-boxes.is-error .ss-otp-box {
     border-color: #fb7185;
     background: rgba(127, 29, 29, 0.28);
