@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { LoginBackdrop } from "@/components/auth/login-backdrop";
+import { loginCodeFromText } from "@/lib/auth/login-code";
 import { safeLoginNext } from "@/lib/auth/login-next";
 
 type Step = "start" | "code" | "checking" | "verified" | "welcome";
@@ -38,6 +39,7 @@ export function CustomerLogin() {
   const [seconds, setSeconds] = useState(0);
   const [shake, setShake] = useState(false);
   const [redirectTo, setRedirectTo] = useState(nextPath || "/account");
+  const [rejected, setRejected] = useState(false);
   const [error, setError] = useState(
     errorParam && ERROR_COPY[errorParam]
       ? ERROR_COPY[errorParam]
@@ -46,6 +48,7 @@ export function CustomerLogin() {
         : "",
   );
   const pasteField = useRef<HTMLInputElement | null>(null);
+  const verifying = useRef(false);
 
   useEffect(() => {
     fetch("/api/auth/providers")
@@ -79,25 +82,18 @@ export function CustomerLogin() {
   useEffect(() => {
     if (step !== "code") return;
 
-    function codeFromClipboard(text: string) {
-      const trimmed = text.trim();
-      if (/^\d{6}$/.test(trimmed)) return trimmed;
-      const match = trimmed.match(/(?:^|[^\d])(\d{6})(?:[^\d]|$)/);
-      return match?.[1] || "";
-    }
-
     async function fillFromClipboard() {
       try {
         const text = await navigator.clipboard.readText();
-        const code = codeFromClipboard(text);
+        const code = loginCodeFromText(text);
         if (code && digits.join("") !== code) fillCode(code);
       } catch {
-        // Clipboard reads need a tap in some browsers. Paste code stays available.
+        // Some browsers only allow paste from the box itself.
       }
     }
 
     function onPasteAnywhere(event: ClipboardEvent) {
-      const code = codeFromClipboard(event.clipboardData?.getData("text") || "");
+      const code = loginCodeFromText(event.clipboardData?.getData("text") || "");
       if (!code) return;
       event.preventDefault();
       fillCode(code);
@@ -149,7 +145,10 @@ export function CustomerLogin() {
   }
 
   async function verifyCode(code: string) {
+    if (verifying.current) return;
+    verifying.current = true;
     setStep("checking");
+    setRejected(false);
     setError("");
     try {
       const res = await fetch("/api/auth/otp/verify", {
@@ -167,7 +166,9 @@ export function CustomerLogin() {
         redirect?: string;
       };
       if (!res.ok) {
+        verifying.current = false;
         setShake(true);
+        setRejected(true);
         setError(data.error || "That code isn't right.");
         setDigits(["", "", "", "", "", ""]);
         setStep("code");
@@ -187,6 +188,7 @@ export function CustomerLogin() {
         }, 900);
       }
     } catch {
+      verifying.current = false;
       setError("Network error. Try again.");
       setStep("code");
     }
@@ -201,7 +203,8 @@ export function CustomerLogin() {
   }
 
   function fillCode(raw: string) {
-    const clean = raw.replace(/\D/g, "").slice(0, 6);
+    const extracted = loginCodeFromText(raw);
+    const clean = (extracted || raw.replace(/\D/g, "")).slice(0, 6);
     const next = ["", "", "", "", "", ""];
     clean.split("").forEach((char, i) => {
       next[i] = char;
@@ -212,20 +215,29 @@ export function CustomerLogin() {
 
   function onPaste(event: React.ClipboardEvent<HTMLInputElement>) {
     event.preventDefault();
-    fillCode(event.clipboardData.getData("text"));
+    const text = event.clipboardData.getData("text");
+    const code = loginCodeFromText(text);
+    if (!code) {
+      setError("Paste the 6-digit code from the email.");
+      return;
+    }
+    setError("");
+    fillCode(code);
   }
 
   async function pasteCode() {
     try {
       const text = await navigator.clipboard.readText();
-      fillCode(text);
-      if (text.replace(/\D/g, "").length < 6) {
-        setError("Paste the 6-digit code from the email.");
-      } else {
-        setError("");
+      const code = loginCodeFromText(text);
+      if (!code) {
+        setError("Copy the 6-digit code, then tap Paste code again.");
+        pasteField.current?.focus();
+        return;
       }
+      setError("");
+      fillCode(code);
     } catch {
-      setError("Copy the code from the email, then paste it into the box.");
+      setError("Tap the box, then paste the code.");
       pasteField.current?.focus();
     }
   }
@@ -240,7 +252,7 @@ export function CustomerLogin() {
         : step === "checking"
           ? "Checking your code"
           : step === "code"
-            ? error
+            ? rejected
               ? "Let's try again"
               : "Check your email"
             : "Log in";
@@ -266,7 +278,7 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? `Tap Copy code in the email sent to ${email}, then paste it into the box below.`
+              ? `Copy the 6-digit code sent to ${email}, then paste it into the box.`
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}
@@ -318,7 +330,7 @@ export function CustomerLogin() {
         {step === "code" || step === "checking" ? (
           <div className="ss-otp-panel">
             {step === "code" ? (
-              <div className={`ss-otp-mail${error ? " is-error" : ""}`} aria-hidden>
+              <div className={`ss-otp-mail${rejected ? " is-error" : ""}`} aria-hidden>
                 <span />
               </div>
             ) : null}
@@ -327,11 +339,10 @@ export function CustomerLogin() {
               <input
                 ref={pasteField}
                 id="customer-otp-code"
-                className={`ss-otp-paste-field${shake ? " is-shake" : ""}${error ? " is-error" : ""}`}
+                className={`ss-otp-paste-field${shake ? " is-shake" : ""}${rejected ? " is-error" : ""}`}
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 autoFocus
-                maxLength={6}
                 placeholder="Paste 6-digit code"
                 value={digits.join("")}
                 disabled={step === "checking"}
@@ -368,6 +379,7 @@ export function CustomerLogin() {
               className="ss-login-switch"
               onClick={() => {
                 setStep("start");
+                setRejected(false);
                 setError("");
               }}
             >

@@ -248,7 +248,7 @@ export function buildLoginOtpEmail(input: {
       `Your login code: ${code}`,
       "",
       "Tap Copy code, then paste it on the login page:",
-      `https://www.shelfseo.com/copy-code#${code}`,
+      `https://www.shelfseo.com/copy-code?code=${code}#${code}`,
       "https://www.shelfseo.com/login",
       "",
       "This code expires in 10 minutes.",
@@ -308,7 +308,7 @@ export function buildLoginOtpEmail(input: {
                         <table role="presentation" cellspacing="0" cellpadding="0">
                           <tr>
                             <td align="center" bgcolor="#175cd3" style="background:#175cd3;border-radius:999px;">
-                              <a href="https://www.shelfseo.com/copy-code#${code}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Copy code</a>
+                              <a href="https://www.shelfseo.com/copy-code?code=${code}#${code}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Copy code</a>
                             </td>
                           </tr>
                         </table>

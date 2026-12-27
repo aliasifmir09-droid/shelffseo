@@ -4,31 +4,31 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LoginBackdrop } from "@/components/auth/login-backdrop";
 import { BrandLogo } from "@/components/brand/brand-logo";
-
-function codeFromHash() {
-  const raw = window.location.hash.replace(/^#/, "");
-  const match = raw.match(/(\d{6})/);
-  return match?.[1] || "";
-}
+import { copyText, loginCodeFromLocation } from "@/lib/auth/login-code";
 
 export function CopyLoginCode() {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setCode(codeFromHash());
+    const next = loginCodeFromLocation(window.location);
+    setCode(next);
+    if (!next) return;
+    void copyText(next).then((ok) => {
+      if (ok) setCopied(true);
+    });
   }, []);
 
   async function copyCode() {
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
+    const ok = await copyText(code);
+    if (ok) {
       setCopied(true);
       setError("");
-    } catch {
-      setError("Select the code, then copy it.");
+      return;
     }
+    setError("Press and hold the code, then tap Copy.");
   }
 
   return (
@@ -37,31 +37,51 @@ export function CopyLoginCode() {
       <div className="ss-login-card">
         <BrandLogo href="/" size="sm" />
         <p className="ss-login-kicker">Login code</p>
-        <h1>{code ? "Copy your code" : "No code on this page"}</h1>
+        <h1>
+          {code === null
+            ? "Opening your code"
+            : code
+              ? copied
+                ? "Code copied"
+                : "Copy your code"
+              : "No code on this page"}
+        </h1>
         <p className="ss-login-copy">
-          {code
-            ? "Tap Copy code, then return to the login page and paste it into the code box."
-            : "Open the login email and tap Copy code. The code stays in this page link and is not stored here."}
+          {code === null
+            ? "One moment."
+            : code
+              ? copied
+                ? "The code is copied. Open the login page and paste it into the box."
+                : "Tap Copy code, then open the login page and paste it into the box."
+              : "Open the login email and tap Copy code."}
         </p>
 
         {code ? (
           <div className="ss-copy-code-panel">
             <p className="ss-copy-code-label">Your login code</p>
-            <p className="ss-copy-code-value">{code}</p>
+            <button
+              type="button"
+              className="ss-copy-code-value"
+              onClick={() => void copyCode()}
+            >
+              {code}
+            </button>
             <button type="button" className="ss-otp-paste" onClick={() => void copyCode()}>
               {copied ? "Copied" : "Copy code"}
             </button>
+            <Link className="ss-otp-paste ss-copy-code-login" href="/login">
+              Open login page
+            </Link>
           </div>
         ) : null}
 
         {error ? <p className="ss-login-error">{error}</p> : null}
-        {copied ? (
-          <p className="ss-login-copy">The code is copied. Paste it on the login page.</p>
-        ) : null}
 
-        <p className="ss-login-foot">
-          <Link href="/login">Back to login</Link>
-        </p>
+        {code ? null : (
+          <p className="ss-login-foot">
+            <Link href="/login">Back to login</Link>
+          </p>
+        )}
       </div>
     </div>
   );

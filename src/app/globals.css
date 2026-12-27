@@ -4687,7 +4687,7 @@
     .ss-login-shell {
       justify-content: flex-start;
       padding-top: 19.4rem;
-      padding-bottom: 9.5rem;
+      padding-bottom: 12.5rem;
     }
 
     .ss-searchdesk-slot,
@@ -5157,7 +5157,15 @@
     font-weight: 800;
     letter-spacing: 0.28em;
     user-select: all;
+    cursor: pointer;
     animation: ss-login-field-glow 2.4s ease-in-out infinite;
+  }
+
+  .ss-copy-code-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
   }
 
   .ss-otp-boxes.is-error .ss-otp-box {
