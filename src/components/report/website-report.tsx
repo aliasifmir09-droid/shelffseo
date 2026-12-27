@@ -370,7 +370,7 @@ export function WebsiteReport({
     <section className="ss-site-report" aria-label="Domain overview">
       <div className="ss-site-report-top">
         <div>
-          <p className="ss-site-report-kicker">Domain overview</p>
+          <p className="ss-site-report-kicker">Domain Overview</p>
           <h2>{host}</h2>
           <div className="ss-site-report-meta">
             <span>United States</span>
@@ -457,11 +457,11 @@ export function WebsiteReport({
             <span>First page, places 1 to 10</span>
             <strong>{formatNumber(top10)}</strong>
           </li>
-          <li>
+          <li className={noindexShown > 0 ? "is-warn" : undefined}>
             <span>Searches on this report whose pages Google is asked to hide</span>
             <strong>{noindexShown}</strong>
           </li>
-          <li>
+          <li className={failedKeywordPages > 0 ? "is-bad" : undefined}>
             <span>Searches on this report that land on a page that did not open</span>
             <strong>{failedKeywordPages}</strong>
           </li>

@@ -672,7 +672,7 @@ export function CustomerAccount() {
         aria-label="Section"
       >
         <div className="ss-dash-side-head">
-          <BrandLogo href="/" size="sm" tone="dark" />
+          <BrandLogo href="/" size="sm" tone={simpleReport ? "light" : "dark"} />
           <button
             type="button"
             className="ss-dash-side-close"

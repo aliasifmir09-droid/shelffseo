@@ -4735,7 +4735,72 @@
 
 @layer components {
   .ss-dash.is-toolkit {
-    grid-template-columns: 56px 248px minmax(0, 1fr);
+    grid-template-columns: 248px minmax(0, 1fr);
+    background: #f4f6f8;
+    color: #101828;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-fx,
+  .ss-dash.is-toolkit .ss-dash-rail {
+    display: none;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side {
+    background: #fff;
+    border-right: 1px solid #e4e7ec;
+    color: #101828;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side-title {
+    color: #667085;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side-link {
+    color: #344054;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side-link:hover,
+  .ss-dash.is-toolkit .ss-dash-side-link.is-active {
+    background: #eff4ff;
+    color: #175cd3;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-side-link.is-active {
+    box-shadow: inset 2px 0 0 #175cd3;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-main,
+  .ss-dash.is-toolkit .ss-dash-top {
+    background: #f4f6f8;
+    color: #101828;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-top {
+    border-bottom: 1px solid #e4e7ec;
+    background: #fff;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-user,
+  .ss-dash.is-toolkit .ss-dash-muted,
+  .ss-dash.is-toolkit .ss-dash-top button {
+    color: #344054;
+  }
+
+  .ss-dash.is-toolkit .ss-seo-toolkit,
+  .ss-dash.is-toolkit .ss-dash-panel {
+    background: #fff;
+    color: #101828;
+    border-color: #e4e7ec;
+  }
+
+  .ss-dash.is-toolkit .ss-seo-form input {
+    background: #fff;
+    color: #101828;
+    border-color: #d0d5dd;
+  }
+
+  .ss-dash.is-toolkit .ss-dash-body {
+    padding: 1rem 1.1rem 1.5rem;
   }
 
   .ss-seo-tree {
@@ -6486,6 +6551,15 @@
   @media (max-width: 980px) {
     .ss-dash {
       grid-template-columns: 56px minmax(0, 1fr);
+    }
+    .ss-dash.is-toolkit {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ss-dash.is-toolkit .ss-dash-side {
+      inset: 0 auto 0 0;
+    }
+    .ss-dash.is-toolkit .ss-dash-menu {
+      display: grid;
     }
     .ss-dash-side {
       position: fixed;
