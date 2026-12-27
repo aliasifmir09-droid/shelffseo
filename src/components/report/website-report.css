@@ -202,6 +202,7 @@
 .ss-overview-kpi.is-page1 { --kpi: #2563eb; }
 .ss-overview-kpi.is-page2 { --kpi: #0284c7; }
 .ss-overview-kpi.is-pages { --kpi: #0f766e; }
+.ss-overview-kpi.is-after { --kpi: #64748b; }
 
 .ss-overview-kpi strong {
   display: flex;
@@ -537,6 +538,10 @@
   gap: 0.5rem;
   align-items: center;
   font-size: 0.86rem;
+}
+
+.ss-overview-donut li span {
+  white-space: nowrap;
 }
 
 .ss-overview-donut i {

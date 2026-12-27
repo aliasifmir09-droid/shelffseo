@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CustomerResultBoard } from "@/components/auth/customer-result-board";
 import type { CustomerDomainSnapshot, CustomerReport } from "@/lib/auth/reports";
 
 type KeywordHit = { keyword: string; volume: number | null; cpc?: number | null; position?: number | null };
@@ -21,7 +22,6 @@ function pathOf(url: string) {
 export function CustomerSeoToolkit({
   view,
   report,
-  onOpenReport,
   onOpenProblems,
 }: {
   view: string;
@@ -128,72 +128,29 @@ export function CustomerSeoToolkit({
     }
   }
 
-  const closest = snapshot?.closestKeywords?.length
-    ? snapshot.closestKeywords
-    : [...(snapshot?.keywords || [])].sort((a, b) => (a.position || 999) - (b.position || 999)).slice(0, 10);
+  const closest = (
+    snapshot?.closestKeywords?.length
+      ? snapshot.closestKeywords
+      : [...(snapshot?.keywords || [])].sort((a, b) => (a.position || 999) - (b.position || 999))
+  ).slice(0, 10);
+  const failedPaths = new Set(
+    (report.details.checkedPages || [])
+      .filter((page) => page.status == null || page.status >= 400)
+      .map((page) => pathOf(page.url)),
+  );
   const openIssues = report.issues.filter((issue) => issue.severity !== "pass" && issue.severity !== "info");
+
+  if (view === "overview" || view === "domain") {
+    return (
+      <section key={view} className="ss-seo-toolkit is-motion" aria-label="Domain overview">
+        <CustomerResultBoard report={report} />
+      </section>
+    );
+  }
 
   return (
     <section key={view} className="ss-dash-panel ss-seo-toolkit is-motion" aria-label="SEO toolkit">
       <p className="ss-dash-crumb">SEO toolkit · {site}</p>
-      {view === "overview" || view === "domain" ? (
-        <>
-          <h2>Domain Overview</h2>
-          <p className="ss-dash-muted">
-            US Google estimates for this website, from the saved report. These are not Search Console clicks.
-          </p>
-          <div className="ss-seo-metrics">
-            <div><span>Organic keywords</span><strong>{num(snapshot?.organicKeywords)}</strong></div>
-            <div><span>Estimated visits</span><strong>{num(snapshot?.estimatedTraffic)}</strong></div>
-            <div><span>Top 3</span><strong>{num(snapshot?.top3)}</strong></div>
-            <div><span>First page</span><strong>{num(snapshot?.top10)}</strong></div>
-            <div><span>Page 2</span><strong>{num(snapshot?.page2)}</strong></div>
-            <div><span>After page 2</span><strong>{num(snapshot?.afterPage2)}</strong></div>
-            <div><span>Linking sites</span><strong>{num(snapshot?.referringDomains)}</strong></div>
-            <div><span>Backlinks</span><strong>{num(snapshot?.backlinks)}</strong></div>
-          </div>
-          <div className="ss-seo-split">
-            <div>
-              <h3>Closest to the first page</h3>
-              <KeywordTable rows={closest} />
-            </div>
-            <div>
-              <h3>Highest-volume searches</h3>
-              <KeywordTable rows={(snapshot?.keywords || []).slice(0, 10)} />
-            </div>
-          </div>
-          <div className="ss-seo-split">
-            <div>
-              <h3>Linking sites</h3>
-              <table className="ss-seo-table">
-                <thead><tr><th>Site</th><th>Links</th></tr></thead>
-                <tbody>
-                  {(snapshot?.referringDomainRows || []).slice(0, 8).map((row) => (
-                    <tr key={row.domain}>
-                      <td>{row.domain}</td>
-                      <td>{num(row.backlinks)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div>
-              <h3>Anchor text</h3>
-              <ul className="ss-seo-anchors">
-                {(snapshot?.anchors || []).slice(0, 8).map((row) => (
-                  <li key={row.anchor}>
-                    <strong>{row.anchor.length > 90 ? `${row.anchor.slice(0, 90)}…` : row.anchor}</strong>
-                    <span>{num(row.domains)} sites · {num(row.backlinks)} links</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          <button type="button" className="ss-dash-btn-primary" onClick={onOpenReport}>
-            Open the full report
-          </button>
-        </>
-      ) : null}
 
       {view === "keywords" || view === "find" || view === "magic" || view === "keyword-overview" ? (
         <>
@@ -346,7 +303,7 @@ export function CustomerSeoToolkit({
               ? "These are the positions from the latest check. This free view does not store a daily rank."
               : "Searches this website ranks for, closest to Google’s first page first."}
           </p>
-          <KeywordTable rows={closest} />
+          <KeywordTable rows={closest} failedPaths={failedPaths} />
         </>
       ) : null}
 
@@ -386,29 +343,43 @@ export function CustomerSeoToolkit({
           <p className="ss-dash-muted">
             {num(snapshot?.backlinks)} inbound links from {num(snapshot?.referringDomains)} websites, from the saved report.
           </p>
-          <table className="ss-seo-table">
-            <thead><tr><th>Linking site</th><th>Backlinks</th></tr></thead>
-            <tbody>
-              {(snapshot?.referringDomainRows || []).slice(0, 8).map((row) => (
-                <tr key={row.domain}>
-                  <td>{row.domain}</td>
-                  <td>{num(row.backlinks)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <h3>Anchor text</h3>
-          <ul className="ss-seo-anchors">
-            {(snapshot?.anchors || []).slice(0, 8).map((row) => (
-              <li key={row.anchor}>
-                <strong>{row.anchor.length > 90 ? `${row.anchor.slice(0, 90)}…` : row.anchor}</strong>
-                <span>{num(row.domains)} sites · {num(row.backlinks)} links</span>
-                {/seo links|dofollow|link building|trust flow/i.test(row.anchor) ? (
-                  <em>This anchor looks like a paid-link message.</em>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+          <div className="ss-seo-metrics">
+            <div><span>Backlinks</span><strong>{num(snapshot?.backlinks)}</strong></div>
+            <div><span>Linking sites</span><strong>{num(snapshot?.referringDomains)}</strong></div>
+            <div><span>Linking pages</span><strong>{num(snapshot?.referringPages)}</strong></div>
+            <div><span>Anchors shown</span><strong>{num(Math.min(snapshot?.anchors?.length || 0, 8))}</strong></div>
+          </div>
+          <div className="ss-seo-split">
+            <table className="ss-seo-table">
+              <thead><tr><th>Linking site</th><th>Country</th><th>Backlinks</th></tr></thead>
+              <tbody>
+                {(snapshot?.referringDomainRows || []).slice(0, 8).map((row) => (
+                  <tr key={row.domain}>
+                    <td>{row.domain}</td>
+                    <td>{row.country || "—"}</td>
+                    <td>{num(row.backlinks)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <table className="ss-seo-table">
+              <thead><tr><th>Anchor</th><th>Sites</th><th>Links</th></tr></thead>
+              <tbody>
+                {(snapshot?.anchors || []).slice(0, 8).map((row) => (
+                  <tr key={row.anchor}>
+                    <td>
+                      {row.anchor.length > 90 ? `${row.anchor.slice(0, 90)}…` : row.anchor}
+                      {/seo links|dofollow|link building|trust flow/i.test(row.anchor) ? (
+                        <em>This anchor looks like a paid-link message.</em>
+                      ) : null}
+                    </td>
+                    <td>{num(row.domains)}</td>
+                    <td>{num(row.backlinks)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       ) : null}
 
@@ -439,34 +410,39 @@ export function CustomerSeoToolkit({
 
 function KeywordTable({
   rows,
+  failedPaths,
 }: {
   rows: {
     keyword: string;
     position: number | null;
     volume: number | null;
+    cpc?: number | null;
     url: string;
     liveUrl?: string;
     noindex?: boolean;
   }[];
+  failedPaths: Set<string>;
 }) {
   if (!rows.length) {
     return <p className="ss-dash-muted">No ranked searches are saved on this report yet. Open the report and wait for the Google estimates.</p>;
   }
   return (
     <table className="ss-seo-table">
-      <thead><tr><th>Keyword</th><th>Pos.</th><th>Volume</th><th>Page</th></tr></thead>
+      <thead><tr><th>Keyword</th><th>Pos.</th><th>Volume</th><th>CPC</th><th>Page</th></tr></thead>
       <tbody>
         {rows.map((row) => {
           const path = pathOf(row.liveUrl || row.url || "");
+          const failed = path.includes("404") || failedPaths.has(path);
           return (
             <tr key={row.keyword}>
               <td>
                 {row.keyword}
-                {path.includes("404") ? <em className="ss-seo-flag is-bad">Ranking page is a 404</em> : null}
+                {failed ? <em className="ss-seo-flag is-bad">Ranking page is a 404</em> : null}
                 {row.noindex ? <em className="ss-seo-flag is-warn">Page is marked noindex</em> : null}
               </td>
               <td>{row.position ?? "—"}</td>
               <td>{num(row.volume)}</td>
+              <td>{row.cpc == null ? "—" : `$${row.cpc.toFixed(2)}`}</td>
               <td>{path}</td>
             </tr>
           );

@@ -534,6 +534,11 @@ export function WebsiteReport({
           <strong><CountUp value={snapshot?.referringPages ?? null} /></strong>
           <em>Pages that link here</em>
         </div>
+        <div className="ss-overview-kpi is-after">
+          <span>After page 2</span>
+          <strong><CountUp value={afterPage2} /></strong>
+          <em>Places 21 and later</em>
+        </div>
       </div>
 
       {snapshot ? (

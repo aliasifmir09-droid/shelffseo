@@ -94,10 +94,14 @@ export function SampleReportBoard() {
         closestKeywords: [
           { keyword: "sample retail shop", position: 3, volume: 210, cpc: 1.4, url: "https://sample.example/", liveUrl: "https://sample.example/" },
           { keyword: "sample sale collection", position: 8, volume: 140, cpc: 0.9, url: "https://sample.example/collections/sale", liveUrl: "https://sample.example/collections/sale" },
+          { keyword: "sample contact", position: 9, volume: 36, cpc: 0.2, url: "https://sample.example/", liveUrl: "https://sample.example/" },
           { keyword: "sample gift wrap", position: 11, volume: 80, cpc: 0.7, url: "https://sample.example/", liveUrl: "https://sample.example/" },
           { keyword: "sample store hours", position: 14, volume: 90, cpc: 0.4, url: "https://sample.example/", liveUrl: "https://sample.example/" },
           { keyword: "sample return policy", position: 16, volume: 60, cpc: 0.3, url: "https://sample.example/", liveUrl: "https://sample.example/", noindex: true },
+          { keyword: "sample shipping cost", position: 19, volume: 55, cpc: 0.5, url: "https://sample.example/", liveUrl: "https://sample.example/" },
+          { keyword: "sample size chart", position: 22, volume: 48, cpc: 0.4, url: "https://sample.example/collections/sale", liveUrl: "https://sample.example/collections/sale" },
           { keyword: "sample product guide", position: 27, volume: 70, cpc: 0.6, url: "https://sample.example/products/missing", liveUrl: "https://sample.example/products/missing" },
+          { keyword: "sample wholesale", position: 31, volume: 40, cpc: 1.1, url: "https://sample.example/", liveUrl: "https://sample.example/" },
         ],
         keywords: [
           { keyword: "sample retail shop", position: 3, volume: 210, cpc: 1.4, url: "https://sample.example/", liveUrl: "https://sample.example/" },

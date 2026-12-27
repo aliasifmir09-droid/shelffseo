@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MarketingShell } from "@/components/marketing/marketing-shell";
-import { SampleReportBoard } from "@/components/report/sample-report-board";
+import { SampleToolkitShell } from "@/components/report/sample-toolkit-shell";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -41,7 +41,7 @@ export default function SampleReportPage() {
       </section>
 
       <section className="ss-container ss-sample-board py-4">
-        <SampleReportBoard />
+        <SampleToolkitShell />
         <p className="mt-6 max-w-3xl text-sm text-[var(--ss-ink-soft)]">
           Client dashboards stay private after login. This public sample exists so you can see the
           report layout without opening a customer account.
