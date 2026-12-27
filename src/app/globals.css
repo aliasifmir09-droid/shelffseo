@@ -4657,6 +4657,14 @@
     justify-items: center;
   }
 
+  .ss-otp-autofill {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
   .ss-otp-boxes {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));

@@ -75,6 +75,47 @@ export function CustomerLogin() {
     return () => window.clearTimeout(timer);
   }, [seconds]);
 
+  useEffect(() => {
+    if (step !== "code") return;
+
+    function codeFromClipboard(text: string) {
+      const trimmed = text.trim();
+      if (/^\d{6}$/.test(trimmed)) return trimmed;
+      const match = trimmed.match(/(?:^|[^\d])(\d{6})(?:[^\d]|$)/);
+      return match?.[1] || "";
+    }
+
+    async function fillFromClipboard() {
+      try {
+        const text = await navigator.clipboard.readText();
+        const code = codeFromClipboard(text);
+        if (code && digits.join("") !== code) fillCode(code);
+      } catch {
+        // Clipboard reads need a tap in some browsers. Paste code stays available.
+      }
+    }
+
+    function onPasteAnywhere(event: ClipboardEvent) {
+      const code = codeFromClipboard(event.clipboardData?.getData("text") || "");
+      if (!code) return;
+      event.preventDefault();
+      fillCode(code);
+    }
+
+    function onReturn() {
+      if (document.visibilityState === "visible") void fillFromClipboard();
+    }
+
+    document.addEventListener("paste", onPasteAnywhere);
+    window.addEventListener("focus", onReturn);
+    document.addEventListener("visibilitychange", onReturn);
+    return () => {
+      document.removeEventListener("paste", onPasteAnywhere);
+      window.removeEventListener("focus", onReturn);
+      document.removeEventListener("visibilitychange", onReturn);
+    };
+  }, [step, digits]);
+
   async function sendCode(e?: React.FormEvent) {
     e?.preventDefault();
     setPending(true);
@@ -257,7 +298,7 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? `Copy the code from the email sent to ${email}, then paste it here.`
+              ? `Copy the 6-digit code from the email sent to ${email}, then paste it here.`
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}
@@ -313,6 +354,19 @@ export function CustomerLogin() {
                 <span />
               </div>
             ) : null}
+            <label className="ss-otp-autofill" htmlFor="customer-otp-code">
+              Login code
+              <input
+                id="customer-otp-code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={digits.join("")}
+                disabled={step === "checking"}
+                onChange={(e) => fillCode(e.target.value)}
+                onPaste={onPaste}
+              />
+            </label>
             <div
               className={`ss-otp-boxes${shake ? " is-shake" : ""}${error ? " is-error" : ""}${step === "checking" ? " is-checking" : ""}`}
             >

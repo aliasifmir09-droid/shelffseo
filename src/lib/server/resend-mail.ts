@@ -233,17 +233,10 @@ export function buildLoginOtpEmail(input: {
     : `Your ShelfSEO login code: ${code}`;
   const heading = input.firstTime ? "Welcome to ShelfSEO" : "Your login code";
   const intro = input.firstTime
-    ? "Your account is ready. Use this login code to open your dashboard."
-    : "Use this login code to open your ShelfSEO dashboard.";
+    ? "Your account is ready. Copy this code and paste it on the login page."
+    : "Copy this code and paste it on the login page to open your dashboard.";
   const safeEmail = escapeHtml(input.email);
-  const preheader = `Your ShelfSEO login code is ${code}. It expires in 10 minutes.`;
-  const digits = code
-    .split("")
-    .map(
-      (digit) =>
-        `<td align="center" valign="middle" width="48" height="58" style="width:48px;height:58px;border:1px solid #d5deea;border-radius:10px;background:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:30px;line-height:58px;font-weight:700;color:#0b1220;">${digit}</td>`,
-    )
-    .join('<td width="8" style="width:8px;font-size:0;line-height:0;">&nbsp;</td>');
+  const preheader = `Your ShelfSEO login code is ${code}. Tap the code to copy it. It expires in 10 minutes.`;
 
   return {
     subject,
@@ -252,10 +245,9 @@ export function buildLoginOtpEmail(input: {
       "",
       intro,
       "",
-      "Your login code:",
-      code,
+      `Your login code: ${code}`,
       "",
-      "Copy the code, then paste it on the login page:",
+      "Copy the 6-digit code, then paste it on the login page:",
       "https://www.shelfseo.com/login",
       "",
       "This code expires in 10 minutes.",
@@ -270,76 +262,77 @@ export function buildLoginOtpEmail(input: {
     ].join("\n"),
     html: `
       <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">${escapeHtml(preheader)}</div>
-      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0;padding:0;background:#eef3f8;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:0;padding:0;background:#e8eef6;">
         <tr>
           <td align="center" style="padding:28px 12px;">
-            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;">
+            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#ffffff;border:1px solid #d7e2f0;border-radius:20px;overflow:hidden;">
               <tr>
-                <td style="padding:28px 28px 8px;font-family:Arial,Helvetica,sans-serif;">
+                <td style="padding:22px 28px;background:#0b1220;">
                   <table role="presentation" cellspacing="0" cellpadding="0">
                     <tr>
-                      <td valign="middle" style="padding:0 10px 0 0;">
+                      <td valign="middle" style="padding:0 12px 0 0;">
                         <img src="https://www.shelfseo.com/brand/icon-180.png" width="40" height="40" alt="ShelfSEO" style="display:block;width:40px;height:40px;border:0;border-radius:10px;" />
                       </td>
-                      <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#0b1220;">Shelf<span style="color:#2563eb;">SEO</span></td>
+                      <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#ffffff;">Shelf<span style="color:#7db4ff;">SEO</span></td>
                     </tr>
                   </table>
                 </td>
               </tr>
               <tr>
-                <td style="padding:18px 28px 8px;font-family:Arial,Helvetica,sans-serif;color:#0b1220;">
-                  <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#2563eb;">${
+                <td style="padding:26px 28px 8px;font-family:Arial,Helvetica,sans-serif;color:#0b1220;">
+                  <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#2563eb;">${
                     input.firstTime ? "Welcome" : "Login code"
                   }</p>
-                  <h1 style="margin:0 0 10px;font-size:28px;line-height:1.25;font-weight:700;color:#0b1220;">${heading}</h1>
+                  <h1 style="margin:0 0 10px;font-size:28px;line-height:1.2;font-weight:700;color:#0b1220;">${heading}</h1>
                   <p style="margin:0;font-size:16px;line-height:1.55;color:#334155;">${intro}</p>
                 </td>
               </tr>
               <tr>
-                <td style="padding:18px 28px 8px;">
-                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f6f8fb;border:1px solid #e2e8f0;border-radius:14px;">
+                <td style="padding:20px 28px 8px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f8ff;border:1px solid #d6e4fb;border-radius:16px;">
                     <tr>
-                      <td align="center" style="padding:22px 16px 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b;">Code requested</td>
+                      <td align="center" style="padding:18px 16px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#175cd3;">Your 6-digit code</td>
                     </tr>
                     <tr>
-                      <td align="center" style="padding:8px 12px 6px;">
-                        <table role="presentation" cellspacing="0" cellpadding="0" align="center">
-                          <tr>${digits}</tr>
-                        </table>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td align="center" style="padding:16px 16px 4px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;color:#334155;">Copy this code</td>
-                    </tr>
-                    <tr>
-                      <td align="center" style="padding:6px 16px 6px;">
-                        <table role="presentation" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;">
+                      <td align="center" style="padding:8px 16px 4px;">
+                        <table role="presentation" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1px solid #bfd3f5;border-radius:14px;">
                           <tr>
-                            <td align="center" style="padding:12px 18px 12px 24px;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:0.18em;color:#0b1220;-webkit-user-select:all;user-select:all;">${code}</td>
+                            <td align="center" style="padding:16px 22px;font-family:Arial,Helvetica,sans-serif;font-size:36px;line-height:1.1;font-weight:700;letter-spacing:0.22em;color:#0b1220;-webkit-user-select:all;-moz-user-select:all;user-select:all;">${code}</td>
                           </tr>
                         </table>
                       </td>
                     </tr>
                     <tr>
-                      <td align="center" style="padding:8px 18px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#475569;">Select the code, copy it, then paste it on the login page.</td>
+                      <td align="center" style="padding:12px 20px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#334155;">Tap the code once to select all 6 digits, then copy it. On the login page, paste it or use Paste code.</td>
                     </tr>
                   </table>
                 </td>
               </tr>
               <tr>
-                <td align="center" style="padding:18px 28px 8px;">
+                <td align="center" style="padding:18px 28px 6px;">
                   <table role="presentation" cellspacing="0" cellpadding="0">
                     <tr>
-                      <td align="center" bgcolor="#1a73e8" style="background:#1a73e8;border-radius:999px;">
-                        <a href="https://www.shelfseo.com/login" style="display:inline-block;padding:13px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Open login page</a>
+                      <td align="center" bgcolor="#175cd3" style="background:#175cd3;border-radius:999px;">
+                        <a href="https://www.shelfseo.com/login" style="display:inline-block;padding:13px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Open login page</a>
                       </td>
                     </tr>
                   </table>
                 </td>
               </tr>
               <tr>
-                <td style="padding:16px 28px 8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#475569;">
-                  Sent to ${safeEmail}. This code expires in 10 minutes.
+                <td align="center" style="padding:10px 28px 4px;">
+                  <table role="presentation" cellspacing="0" cellpadding="0">
+                    <tr>
+                      <td style="padding:6px 10px;background:#eef4ff;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;color:#175cd3;">Expires in 10 minutes</td>
+                      <td width="8" style="width:8px;font-size:0;line-height:0;">&nbsp;</td>
+                      <td style="padding:6px 10px;background:#f8fafc;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;color:#475569;">One-time use</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:14px 28px 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.55;color:#475569;">
+                  Sent to ${safeEmail}.
                 </td>
               </tr>
               <tr>
