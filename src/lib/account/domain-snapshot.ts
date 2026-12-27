@@ -103,6 +103,11 @@ function finite(value: number | undefined) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
 
+function whole(value: number | undefined) {
+  const next = finite(value);
+  return next == null ? null : Math.round(next);
+}
+
 function websiteUrl(website: string) {
   return website.startsWith("http") ? website : `https://${website}`;
 }
@@ -276,8 +281,8 @@ export async function loadDomainSnapshot(
     rankedRows.map((row) => enrichKeyword(website, row)),
   );
 
-  const organicKeywords = finite(organic?.count);
-  const estimatedTraffic = finite(organic?.etv);
+  const organicKeywords = whole(organic?.count);
+  const estimatedTraffic = whole(organic?.etv);
   const top3 =
     organic?.pos_1 != null || organic?.pos_2_3 != null
       ? (organic.pos_1 || 0) + (organic.pos_2_3 || 0)
@@ -307,8 +312,8 @@ export async function loadDomainSnapshot(
         item.year && item.month
           ? `${item.year}-${String(item.month).padStart(2, "0")}`
           : "",
-      organicKeywords: finite(item.metrics?.organic?.count),
-      estimatedTraffic: finite(item.metrics?.organic?.etv),
+      organicKeywords: whole(item.metrics?.organic?.count),
+      estimatedTraffic: whole(item.metrics?.organic?.etv),
     }))
     .filter((item) => item.month)
     .sort((left, right) => left.month.localeCompare(right.month))
@@ -335,8 +340,8 @@ export async function loadDomainSnapshot(
     top10,
     page2,
     afterPage2,
-    paidKeywords: finite(metrics?.paid?.count),
-    paidTraffic: finite(metrics?.paid?.etv),
+    paidKeywords: whole(metrics?.paid?.count),
+    paidTraffic: whole(metrics?.paid?.etv),
     referringDomains: finite(links.result?.referring_domains),
     referringPages: finite(links.result?.referring_pages),
     backlinks: finite(links.result?.backlinks),

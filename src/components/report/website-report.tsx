@@ -38,6 +38,13 @@ function changeLabel(value: number | null | undefined) {
   return `${value}%`;
 }
 
+function monthTickVisible(index: number, total: number) {
+  if (total <= 7) return true;
+  if (index === 0 || index === total - 1) return true;
+  const step = total <= 9 ? 2 : 3;
+  return index % step === 0 && total - 1 - index >= 2;
+}
+
 function placeLabel(position: number | null) {
   if (position == null) return "—";
   return String(position);
@@ -79,7 +86,7 @@ function TrafficChart({
 }: {
   history: NonNullable<CustomerDomainSnapshot["history"]>;
 }) {
-  const values = history.map((row) => row.estimatedTraffic || 0);
+  const values = history.map((row) => Math.round(row.estimatedTraffic || 0));
   const max = Math.max(...values, 1);
   const width = 640;
   const height = 200;
@@ -102,8 +109,8 @@ function TrafficChart({
     <div className="ss-overview-chart">
       <div className="ss-overview-chart-plot">
         <div className="ss-overview-chart-y" aria-hidden="true">
-          {ticks.map((tick) => (
-            <span key={tick}>{tick}</span>
+          {ticks.map((tick, index) => (
+            <span key={`${tick}-${index}`}>{formatNumber(tick)}</span>
           ))}
         </div>
         <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label="Estimated organic traffic by month">
@@ -113,20 +120,22 @@ function TrafficChart({
             <stop offset="100%" stopColor="#2563eb" stopOpacity="0.02" />
           </linearGradient>
         </defs>
-        {ticks.map((tick) => {
+        {ticks.map((tick, index) => {
           const y = top + plotH - (tick / max) * plotH;
-          return <line key={tick} x1={left} x2={width - right} y1={y} y2={y} stroke="#e6edf7" strokeWidth="1" />;
+          return <line key={`${tick}-${index}`} x1={left} x2={width - right} y1={y} y2={y} stroke="#d7e4f5" strokeWidth="1" />;
         })}
         <polygon fill="url(#ss-traffic-fill)" points={area} />
-        <polyline fill="none" stroke="#2563eb" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
+        <polyline fill="none" stroke="#0284c7" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
         {coords.map((point) => (
-          <circle key={point.month} cx={point.x} cy={point.y} r="4.5" fill="#fff" stroke="#2563eb" strokeWidth="2.5" />
+          <circle key={point.month} cx={point.x} cy={point.y} r="4.5" fill="#fff" stroke="#0284c7" strokeWidth="2.5" />
         ))}
         </svg>
       </div>
       <div className="ss-overview-chart-x">
-        {history.map((row) => (
-          <span key={row.month}>{monthLabel(row.month)}</span>
+        {history.map((row, index) => (
+          <span key={row.month} className={monthTickVisible(index, history.length) ? undefined : "is-quiet"}>
+            {monthLabel(row.month)}
+          </span>
         ))}
       </div>
     </div>
@@ -284,7 +293,7 @@ export function WebsiteReport({
             <span>Google estimates</span>
             <span>{checkedLabel}</span>
           </div>
-          <p className="ss-site-report-note">{summary}</p>
+          <p className="ss-site-report-note">{summary.replace(/^Checked\s+/i, "")}</p>
         </div>
         <div className="ss-site-report-actions">
           {onDownloadPdf ? (

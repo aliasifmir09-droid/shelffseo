@@ -10,7 +10,7 @@ import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
 import { crawlSiteSample } from "@/lib/url-test/site-sample";
 
 /** Bump when the site check adds a signal saved reports must pick up. */
-export const PAGE_CHECK_VERSION = 6;
+export const PAGE_CHECK_VERSION = 7;
 
 function decodeEntities(value: string): string {
   return value
@@ -402,7 +402,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     score: scoreFromIssues(issues),
     mode: "live",
     summary: siteSample
-      ? `Checked ${siteSample.pagesChecked} pages and ${siteSample.linksChecked} internal links on ${parsed.hostname}. Titles, headings, pictures, sitemap, and broken links were read from the live site.`
+      ? `${siteSample.pagesChecked} pages and ${siteSample.linksChecked} internal links were read on ${parsed.hostname}. Titles, headings, pictures, sitemap, and broken links came from the live site.`
       : `Live on-page crawl of ${parsed.hostname}. Title, headings, canonical, pictures, indexability, and schema were read from the page response.`,
     issues,
     nextSteps: [
