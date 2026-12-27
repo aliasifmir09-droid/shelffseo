@@ -142,6 +142,9 @@ export function fixAction(issue: Pick<OpsIssue, "id" | "title">) {
   if (id === "site-long-title" || id === "title-length" || title.includes("title")) {
     return "Keep the title short enough to show in full, and make each page title different.";
   }
+  if (id === "site-missing-alt" || id === "missing-alt" || title.includes("picture")) {
+    return "Add a short description to each picture that has none.";
+  }
   if (id === "site-missing-description" || id === "no-description" || title.includes("description")) {
     return "Write one short description for each listed page, in plain words a customer would search.";
   }
@@ -151,8 +154,8 @@ export function fixAction(issue: Pick<OpsIssue, "id" | "title">) {
   if (id === "site-multi-h1" || id === "dup-h1" || title.includes("more than one")) {
     return "Keep one main heading on the page and turn the extra headings into normal section headings.";
   }
-  if (id === "site-missing-alt" || id === "missing-alt" || title.includes("picture")) {
-    return "Add a short description to each picture that has none.";
+  if (id === "duplicate-home" || title.includes("second address")) {
+    return "Keep one homepage address and redirect the other address, such as index.html, to that homepage.";
   }
   if (id === "site-no-sitemap" || title.includes("sitemap")) {
     return "Publish a sitemap that lists the pages customers should find, and keep blocked pages out of it.";

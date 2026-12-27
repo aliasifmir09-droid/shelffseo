@@ -1,6 +1,10 @@
 "use client";
 
 import "./website-report.css";
+import {
+  CUSTOMER_REPORT_KEYWORD_ROWS,
+  CUSTOMER_REPORT_LINK_ROWS,
+} from "@/lib/account/report-cap";
 import { formatResultNumber as formatNumber } from "@/lib/account/result-problems";
 import type { CustomerDomainSnapshot } from "@/lib/auth/reports";
 
@@ -33,8 +37,13 @@ function scoreTone(score: number | null) {
   return "low";
 }
 
-function changeLabel(value: number | null | undefined) {
+function changeLabel(
+  value: number | null | undefined,
+  previous: number | null | undefined,
+) {
   if (value == null) return "";
+  if (previous == null || previous < 10) return "";
+  if (Math.abs(value) > 200) return "";
   if (value > 0) return `+${value}%`;
   return `${value}%`;
 }
@@ -279,6 +288,28 @@ export function WebsiteReport({
 }) {
   const serious = problems.filter((problem) => problem.serious).length;
   const history = snapshot?.history || [];
+  const chartHistory =
+    history.length && snapshot?.estimatedTraffic != null
+      ? history.map((row, index) =>
+          index === history.length - 1
+            ? { ...row, estimatedTraffic: snapshot.estimatedTraffic }
+            : row,
+        )
+      : history;
+  const previousHistory = history.length >= 2 ? history[history.length - 2] : null;
+  const keywordRows = (snapshot?.keywords || []).slice(0, CUSTOMER_REPORT_KEYWORD_ROWS);
+  const anchorRows = (snapshot?.anchors || []).slice(0, CUSTOMER_REPORT_LINK_ROWS);
+  const referringRows = (snapshot?.referringDomainRows || []).slice(0, CUSTOMER_REPORT_LINK_ROWS);
+  const failedPaths = new Set(
+    checkedPages
+      .filter((page) => page.status == null || page.status >= 400)
+      .map((page) => pagePath(page.url)),
+  );
+  const noindexShown = keywordRows.filter((row) => row.noindex).length;
+  const failedKeywordPages = keywordRows.filter((row) => {
+    const path = pagePath(row.liveUrl || row.url || "");
+    return path.includes("404") || failedPaths.has(path);
+  }).length;
   const top3 = snapshot?.top3 ?? null;
   const top10 = snapshot?.top10 ?? null;
   const page2 = snapshot?.page2 ?? null;
@@ -328,9 +359,9 @@ export function WebsiteReport({
           <span>Organic traffic</span>
           <strong>
             {formatNumber(snapshot?.estimatedTraffic ?? null)}
-            {changeLabel(snapshot?.trafficChange) ? (
+            {changeLabel(snapshot?.trafficChange, previousHistory?.estimatedTraffic) ? (
               <small className={snapshot && (snapshot.trafficChange || 0) < 0 ? "is-down" : "is-up"}>
-                {changeLabel(snapshot?.trafficChange)}
+                {changeLabel(snapshot?.trafficChange, previousHistory?.estimatedTraffic)}
               </small>
             ) : null}
           </strong>
@@ -340,9 +371,9 @@ export function WebsiteReport({
           <span>Organic keywords</span>
           <strong>
             {formatNumber(snapshot?.organicKeywords ?? null)}
-            {changeLabel(snapshot?.keywordsChange) ? (
+            {changeLabel(snapshot?.keywordsChange, previousHistory?.organicKeywords) ? (
               <small className={snapshot && (snapshot.keywordsChange || 0) < 0 ? "is-down" : "is-up"}>
-                {changeLabel(snapshot?.keywordsChange)}
+                {changeLabel(snapshot?.keywordsChange, previousHistory?.organicKeywords)}
               </small>
             ) : null}
           </strong>
@@ -370,6 +401,23 @@ export function WebsiteReport({
         </div>
       </div>
 
+      {snapshot ? (
+        <ul className="ss-overview-findings">
+          <li>
+            <span>First page, places 1 to 10</span>
+            <strong>{formatNumber(top10)}</strong>
+          </li>
+          <li>
+            <span>Shown searches on pages Google is asked to hide</span>
+            <strong>{noindexShown}</strong>
+          </li>
+          <li>
+            <span>Shown searches that land on a page that did not open</span>
+            <strong>{failedKeywordPages}</strong>
+          </li>
+        </ul>
+      ) : null}
+
       <div className="ss-overview-split">
         <section className="ss-overview-panel is-positions">
           <h3>Google positions</h3>
@@ -392,8 +440,8 @@ export function WebsiteReport({
         </section>
         <section className="ss-overview-panel is-traffic">
           <h3>Organic traffic</h3>
-          {history.length ? (
-            <TrafficChart history={history} />
+          {chartHistory.length ? (
+            <TrafficChart history={chartHistory} />
           ) : (
             <p className="ss-site-report-note">
               Monthly traffic appears when the search-data provider returns history for this website.
@@ -406,7 +454,7 @@ export function WebsiteReport({
         <h3>Top organic keywords</h3>
         {snapshot?.keywords.length ? (
           <p className="ss-site-report-note">
-            Showing {snapshot.keywords.length}
+            Showing {keywordRows.length}
             {snapshot.organicKeywords != null ? ` of ${formatNumber(snapshot.organicKeywords)}` : ""} ranked searches, highest volume first.
           </p>
         ) : null}
@@ -422,7 +470,7 @@ export function WebsiteReport({
               </tr>
             </thead>
             <tbody>
-              {snapshot.keywords.map((row) => (
+              {keywordRows.map((row) => (
                 <tr key={row.keyword}>
                   <td>
                     <span className="ss-site-report-cell-label">Keyword</span>
@@ -462,7 +510,7 @@ export function WebsiteReport({
       <div className="ss-overview-split">
         <section className="ss-overview-panel is-anchors">
           <h3>Top anchors</h3>
-          {snapshot?.anchors?.length ? (
+          {anchorRows.length ? (
             <table className="ss-site-report-table">
               <thead>
                 <tr>
@@ -472,7 +520,7 @@ export function WebsiteReport({
                 </tr>
               </thead>
               <tbody>
-                {snapshot.anchors.map((row) => (
+                {anchorRows.map((row) => (
                   <tr key={row.anchor}>
                     <td>
                       <span className="ss-site-report-cell-label">Anchor</span>
@@ -496,7 +544,7 @@ export function WebsiteReport({
         </section>
         <section className="ss-overview-panel is-refs">
           <h3>Referring domains</h3>
-          {snapshot?.referringDomainRows?.length ? (
+          {referringRows.length ? (
             <table className="ss-site-report-table">
               <thead>
                 <tr>
@@ -506,7 +554,7 @@ export function WebsiteReport({
                 </tr>
               </thead>
               <tbody>
-                {snapshot.referringDomainRows.map((row) => (
+                {referringRows.map((row) => (
                   <tr key={row.domain}>
                     <td>
                       <span className="ss-site-report-cell-label">Domain</span>
@@ -590,8 +638,8 @@ export function WebsiteReport({
         )}
 
         {checkedPages.length ? (
-          <>
-            <h3>Pages this check opened</h3>
+          <details className="ss-site-report-pages">
+            <summary>Show the {checkedPages.length} pages this check opened</summary>
             <table className="ss-site-report-table">
               <thead>
                 <tr>
@@ -626,7 +674,7 @@ export function WebsiteReport({
                 ))}
               </tbody>
             </table>
-          </>
+          </details>
         ) : null}
 
         {passed.length ? (

@@ -835,7 +835,7 @@ export function CustomerAccount() {
               <p>
                 {packageAccess
                   ? "This company login can scan customer sites, open every saved report, and use the research tools."
-                  : "One website per email. The free report checks up to 40 pages, shows 25 top searches, and can be run 4 times in 30 days."}
+                  : "One website per email. The free report checks up to 40 pages, shows 10 top searches, and can be run 4 times in 30 days."}
               </p>
               {locked ? (
                 <p className="ss-dash-error">

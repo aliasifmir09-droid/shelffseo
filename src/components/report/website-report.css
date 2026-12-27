@@ -223,6 +223,46 @@
   font-size: 1.35rem;
 }
 
+.ss-overview-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0.75rem 1.15rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-overview-findings li {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #d5e0ee;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ss-overview-findings span {
+  display: block;
+  color: #475467;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ss-overview-findings strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.ss-site-report-pages {
+  margin-top: 1.05rem;
+}
+
+.ss-site-report-pages summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
 .ss-overview-split {
   display: grid;
   gap: 0.75rem;
@@ -634,6 +674,10 @@
 }
 
 @container report (max-width: 719px) {
+  .ss-overview-findings {
+    grid-template-columns: 1fr;
+  }
+
   .ss-overview-kpis .ss-overview-kpi:last-child {
     grid-column: 1 / -1;
   }
