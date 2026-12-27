@@ -10,6 +10,41 @@ import { safeLoginNext } from "@/lib/auth/login-next";
 
 type Step = "start" | "code" | "checking" | "verified" | "welcome";
 
+const LOGIN_STEP_KEY = "shelfseo-login-code";
+const LOGIN_STEP_MS = 10 * 60 * 1000;
+
+function readPendingLogin() {
+  try {
+    const raw =
+      window.sessionStorage.getItem(LOGIN_STEP_KEY) ||
+      window.localStorage.getItem(LOGIN_STEP_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw) as { email?: string; until?: number };
+    const email = String(saved.email || "").trim().toLowerCase();
+    if (!email.includes("@") || !saved.until || saved.until < Date.now()) {
+      clearPendingLogin();
+      return null;
+    }
+    return email;
+  } catch {
+    return null;
+  }
+}
+
+function savePendingLogin(email: string) {
+  const value = JSON.stringify({
+    email: email.trim().toLowerCase(),
+    until: Date.now() + LOGIN_STEP_MS,
+  });
+  window.sessionStorage.setItem(LOGIN_STEP_KEY, value);
+  window.localStorage.setItem(LOGIN_STEP_KEY, value);
+}
+
+function clearPendingLogin() {
+  window.sessionStorage.removeItem(LOGIN_STEP_KEY);
+  window.localStorage.removeItem(LOGIN_STEP_KEY);
+}
+
 const ERROR_COPY: Record<string, string> = {
   invalid: "Use Google or an email code to open the dashboard.",
   store: "Login is not ready on this host yet.",
@@ -31,6 +66,7 @@ export function CustomerLogin() {
   const welcomeParam = params.get("welcome") === "1";
 
   const [step, setStep] = useState<Step>(welcomeParam ? "welcome" : "start");
+  const [ready, setReady] = useState(welcomeParam);
   const [email, setEmail] = useState("");
   const [digits, setDigits] = useState(["", "", "", "", "", ""]);
   const [pending, setPending] = useState(false);
@@ -49,6 +85,16 @@ export function CustomerLogin() {
   );
   const pasteField = useRef<HTMLInputElement | null>(null);
   const verifying = useRef(false);
+
+  useEffect(() => {
+    if (welcomeParam) return;
+    const pending = readPendingLogin();
+    if (pending) {
+      setEmail(pending);
+      setStep("code");
+    }
+    setReady(true);
+  }, [welcomeParam]);
 
   useEffect(() => {
     fetch("/api/auth/providers")
@@ -81,13 +127,18 @@ export function CustomerLogin() {
 
   async function sendCode(e?: React.FormEvent) {
     e?.preventDefault();
+    const nextEmail = email.trim().toLowerCase();
+    if (!nextEmail.includes("@")) {
+      setError("Enter your email address first.");
+      return;
+    }
     setPending(true);
     setError("");
     try {
       const res = await fetch("/api/auth/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: nextEmail }),
       });
       const data = (await res.json()) as {
         error?: string;
@@ -99,6 +150,8 @@ export function CustomerLogin() {
         if (data.retryAfter) setSeconds(data.retryAfter);
         return;
       }
+      setEmail(nextEmail);
+      savePendingLogin(nextEmail);
       setDigits(["", "", "", "", "", ""]);
       setStep("code");
       setSeconds(data.retryAfter || 30);
@@ -144,6 +197,7 @@ export function CustomerLogin() {
         }, 560);
         return;
       }
+      clearPendingLogin();
       setFirstTime(Boolean(data.firstTime));
       setRedirectTo(data.redirect || "/account");
       setStep(data.firstTime ? "welcome" : "verified");
@@ -214,11 +268,13 @@ export function CustomerLogin() {
         <span className="ss-login-frame" aria-hidden />
         <BrandLogo href="/" size="sm" />
         <p className="ss-login-kicker">
-          {step === "start" ? "No password" : "Email code"}
+          {!ready || step === "start" ? "No password" : "Email code"}
         </p>
-        <h1>{title}</h1>
+        <h1>{ready ? title : "Log in"}</h1>
         <p className="ss-login-copy">
-          {step === "start"
+          {!ready
+            ? "Loading login…"
+            : step === "start"
             ? reportLogin
               ? googleReady
                 ? "Continue with Google, or get a code by email. One email covers one website and 4 free checks in 30 days."
@@ -227,13 +283,13 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? "Enter the 6-digit code from your email."
+              ? `Enter the 6-digit code sent to ${email}.`
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}
         </p>
 
-        {step === "start" ? (
+        {ready && step === "start" ? (
           <div className="ss-login-step">
             {googleReady ? (
               <>
@@ -255,9 +311,10 @@ export function CustomerLogin() {
             ) : null}
 
             <form onSubmit={sendCode} className="ss-login-form">
-              <label htmlFor="customer-email-otp">Email</label>
+              <label htmlFor="customer-email">Email</label>
               <input
-                id="customer-email-otp"
+                id="customer-email"
+                name="email"
                 type="email"
                 autoComplete="email"
                 required
@@ -276,7 +333,7 @@ export function CustomerLogin() {
           </div>
         ) : null}
 
-        {step === "code" || step === "checking" ? (
+        {ready && (step === "code" || step === "checking") ? (
           <div className="ss-otp-panel">
             {step === "code" ? (
               <div className={`ss-otp-mail${rejected ? " is-error" : ""}`} aria-hidden>
@@ -288,6 +345,7 @@ export function CustomerLogin() {
               <input
                 ref={pasteField}
                 id="customer-otp-code"
+                name="one-time-code"
                 className={`ss-otp-paste-field${shake ? " is-shake" : ""}${rejected ? " is-error" : ""}`}
                 inputMode="numeric"
                 autoComplete="one-time-code"
@@ -322,9 +380,11 @@ export function CustomerLogin() {
               type="button"
               className="ss-login-switch"
               onClick={() => {
+                clearPendingLogin();
                 setStep("start");
                 setRejected(false);
                 setError("");
+                setDigits(["", "", "", "", "", ""]);
               }}
             >
               Use a different email
@@ -332,7 +392,7 @@ export function CustomerLogin() {
           </div>
         ) : null}
 
-        {step === "verified" || step === "welcome" ? (
+        {ready && (step === "verified" || step === "welcome") ? (
           <div className="ss-otp-success">
             <div className="ss-otp-badge" aria-hidden>
               <span className="ss-otp-burst" />
