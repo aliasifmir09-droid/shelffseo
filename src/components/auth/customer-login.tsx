@@ -248,7 +248,17 @@ export function CustomerLogin() {
     <div className="ss-login-shell">
       <div className="ss-login-grid" aria-hidden />
       <div className="ss-login-hex" aria-hidden />
-      <div className="ss-login-radar" aria-hidden />
+      <div className="ss-login-radar" aria-hidden>
+        <span className="ss-login-radar-ring" />
+        <span className="ss-login-radar-ring" />
+        <span className="ss-login-radar-ring" />
+        <span className="ss-login-radar-ring" />
+        <span className="ss-login-radar-sweep" />
+        <span className="ss-login-radar-cross" />
+        <span className="ss-login-radar-blip" />
+        <span className="ss-login-radar-blip" />
+        <span className="ss-login-radar-blip" />
+      </div>
       <div className="ss-login-orb ss-login-orb-a" aria-hidden />
       <div className="ss-login-orb ss-login-orb-b" aria-hidden />
       <div className="ss-login-orb ss-login-orb-c" aria-hidden />
