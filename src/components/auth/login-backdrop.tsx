@@ -26,8 +26,14 @@ function SearchDesk({
   compact?: boolean;
 }) {
   return (
-    <div className={compact ? "ss-searchdesk is-compact" : "ss-searchdesk"}>
-      <p className="ss-searchdesk-kicker">Search analysis</p>
+    <div className={`ss-searchdesk is-${phase}${compact ? " is-compact" : ""}`}>
+      <div className="ss-searchdesk-head">
+        <p className="ss-searchdesk-kicker">Search analysis</p>
+        <span className="ss-searchdesk-live">
+          <i />
+          Live
+        </span>
+      </div>
       <div className={`ss-searchbox${phase === "typing" ? "" : " is-live"}`}>
         <svg viewBox="0 0 24 24" aria-hidden>
           <circle cx="11" cy="11" r="6.5" />
@@ -35,8 +41,9 @@ function SearchDesk({
         </svg>
         <span className="ss-searchbox-text">{typed || " "}</span>
         <span className="ss-searchbox-caret" />
+        {compact ? null : <span className="ss-searchbox-go">Search</span>}
       </div>
-      <p className="ss-searchdesk-status">{statusLabel(phase)}</p>
+      <p className={`ss-searchdesk-status is-${phase}`}>{statusLabel(phase)}</p>
       <ul className="ss-searchdesk-checks">
         {CHECKS.map((label, index) => {
           const state =
@@ -47,6 +54,7 @@ function SearchDesk({
                 : "";
           return (
             <li key={label} className={state}>
+              <span className="ss-searchdesk-mark" />
               <span>{label}</span>
               <span className="ss-searchdesk-bar">
                 <i />
@@ -89,8 +97,14 @@ function DataDesk({
   ];
 
   return (
-    <div className="ss-searchdesk ss-datadesk">
-      <p className="ss-searchdesk-kicker">Page data</p>
+    <div className={`ss-searchdesk ss-datadesk is-${phase}`}>
+      <div className="ss-searchdesk-head">
+        <p className="ss-searchdesk-kicker">Page data</p>
+        <span className="ss-searchdesk-live">
+          <i />
+          Reading
+        </span>
+      </div>
       <ul className="ss-datadesk-rows">
         {rows.map((row, index) => {
           const active = phase === "analyzing" && index === doneCount + 1;
@@ -174,8 +188,12 @@ export function LoginBackdrop() {
   }, []);
 
   return (
-    <div className="ss-login-analyze" aria-hidden>
+    <div className={`ss-login-analyze is-${phase}`} aria-hidden>
+      <div className="ss-login-aurora ss-login-aurora-a" />
+      <div className="ss-login-aurora ss-login-aurora-b" />
+      <div className="ss-login-aurora ss-login-aurora-c" />
       <div className="ss-login-grid" />
+      <div className="ss-login-halo" />
       <div className="ss-searchdesk-slot ss-searchdesk-left">
         <SearchDesk typed={typed} phase={phase} doneCount={doneCount} />
       </div>
