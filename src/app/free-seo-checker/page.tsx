@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/free-seo-checker",
   title: "Free SEO checker and SEO check online",
   description:
-    "SEO checker online for one website. Paste a URL, check the homepage and a sample of other pages, and see site problems plus estimated Google searches, visits, and links. One email gets one free report.",
+    "SEO checker online for one website. Paste a URL, check up to 40 pages, and see site problems plus estimated Google searches, visits, and links. One email covers one website and 4 checks in 30 days.",
 });
 
 export default function FreeSeoCheckerPage() {
@@ -41,7 +41,7 @@ export default function FreeSeoCheckerPage() {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
             Run an SEO check on one website. The checker reads the homepage and a sample of other
             pages, lists the site problems, and shows estimated Google searches, visits, and links.
-            Log in with your email. One email gets one free report for one website.
+            Log in with your email. One email covers one website and 4 free checks in 30 days.
           </p>
           <nav aria-label="Related SEO pages" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
             <Link href="/queens-seo" className="text-[#5EEAD4]">
@@ -73,7 +73,7 @@ export default function FreeSeoCheckerPage() {
           <div className="ss-card mb-5 p-5 text-sm text-[var(--ss-ink)]">
             <p className="font-semibold">The free checker needs JavaScript and an email login.</p>
             <p className="mt-2 text-[var(--ss-ink-soft)]">
-              One email gets one free report for one website. Call {companyContact.phone} or request a
+              One email covers one website and 4 free checks in 30 days. Call {companyContact.phone} or request a
               call-back from the contact page.
             </p>
           </div>
@@ -99,7 +99,7 @@ export default function FreeSeoCheckerPage() {
           </p>
           <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
             <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">
-              One email gets one free report for one website.
+              One email covers one website and 4 free checks in 30 days.
             </li>
             <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">
               A failed fetch does not use up that free report.

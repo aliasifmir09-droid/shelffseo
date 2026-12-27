@@ -1,5 +1,6 @@
 "use client";
 
+import { CUSTOMER_REPORT_CAP_NOTE } from "@/lib/account/report-cap";
 import { WebsiteReport } from "@/components/report/website-report";
 
 export function SampleReportBoard() {
@@ -41,24 +42,28 @@ export function SampleReportBoard() {
         description: "A fictional homepage description used only to show the report layout.",
         displayUrl: "sample.example",
       }}
+      capNote={CUSTOMER_REPORT_CAP_NOTE}
       problems={[
         {
           id: "sample-broken",
           title: "Some listed pages do not open",
           detail: "1 of 3 checked pages failed to open: https://sample.example/products/missing.",
           serious: true,
+          fix: "Open each listed address and restore the page, or point the link at a page that loads.",
         },
         {
           id: "sample-h1",
           title: "Some pages have more than one main heading",
           detail: "1 checked page has more than one main heading: https://sample.example/collections/sale.",
           serious: false,
+          fix: "Keep one main heading on the page and turn the extra headings into normal section headings.",
         },
         {
           id: "sample-alt",
           title: "Some pictures on other pages have no description",
           detail: "3 pictures on 1 checked page have no description: https://sample.example/collections/sale.",
           serious: false,
+          fix: "Add a short description to each picture that has none.",
         },
       ]}
       passed={["The site has a sitemap", "The homepage opens at one address"]}

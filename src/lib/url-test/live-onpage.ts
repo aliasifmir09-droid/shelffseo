@@ -10,7 +10,7 @@ import type { UrlTestIssue, UrlTestResult } from "@/lib/url-test/analyze";
 import { crawlSiteSample } from "@/lib/url-test/site-sample";
 
 /** Bump when the site check adds a signal saved reports must pick up. */
-export const PAGE_CHECK_VERSION = 7;
+export const PAGE_CHECK_VERSION = 8;
 
 function decodeEntities(value: string): string {
   return value

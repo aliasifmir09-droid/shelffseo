@@ -4,7 +4,7 @@ import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import { saveCustomerReport } from "@/lib/auth/reports";
 import type { OpsIssue } from "@/lib/ops/types";
 import {
-  isFreeCheckLocked,
+  customerScanGate,
   lockFreeCheck,
 } from "@/lib/server/free-check-lock";
 import { freeLimitPayload } from "@/lib/server/free-report-quota";
@@ -108,11 +108,15 @@ export async function POST(request: Request) {
   const website = parsed.toString();
 
   try {
-    const locked = await isFreeCheckLocked({ email });
-    if (locked.locked) {
-      return NextResponse.json(freeLimitPayload(locked.until, locked.hostname), {
-        status: 429,
-      });
+    if (!company) {
+      const gate = await customerScanGate(email, parsed.hostname);
+      if (!gate.allowed) {
+        const payload = freeLimitPayload(gate.lock.until, gate.lock.hostname);
+        if (gate.reason === "other-site" && gate.lock.hostname) {
+          payload.error = `This email already has a free report for ${gate.lock.hostname}. One email covers one website.`;
+        }
+        return NextResponse.json(payload, { status: 429 });
+      }
     }
 
     let result;

@@ -1,9 +1,14 @@
+import {
+  CUSTOMER_REPORT_LINKS,
+  CUSTOMER_REPORT_PAGES,
+} from "@/lib/account/report-cap";
 import { safeSameHostFetch, sameSiteHost } from "@/lib/server/safe-origin-fetch";
 import type { UrlTestIssue } from "@/lib/url-test/analyze";
 
-const PAGE_LIMIT = 8;
-const LINK_LIMIT = 16;
-const CONCURRENCY = 4;
+const PAGE_LIMIT = CUSTOMER_REPORT_PAGES - 1;
+const LINK_LIMIT = CUSTOMER_REPORT_LINKS;
+const CONCURRENCY = 6;
+const CRAWL_BUDGET_MS = 24_000;
 
 export type CheckedPage = {
   url: string;
@@ -292,7 +297,12 @@ export async function crawlSiteSample(
     (url) => url.replace(/\/+$/, "") !== homeKey.replace(/\/+$/, ""),
   );
   const sample = pickSpread(candidates, PAGE_LIMIT);
-  const pages = await mapPool(sample, CONCURRENCY, (url) => readPage(homeUrl, url));
+  const crawlStarted = Date.now();
+  const pages: PageRead[] = [];
+  await mapPool(sample, CONCURRENCY, async (url) => {
+    if (Date.now() - crawlStarted > CRAWL_BUDGET_MS) return;
+    pages.push(await readPage(homeUrl, url));
+  });
   const homePage = pageFromHtml(homeUrl, homeHtml, 200);
   const pagesChecked = 1 + pages.length;
   const checkedPages = [checkedPage(homePage), ...pages.map(checkedPage)];

@@ -116,7 +116,7 @@ export function openCompanionScanWindow(ip: string, urlHost?: string) {
 export function freeLimitPayload(untilIso?: string | null, hostname?: string | null) {
   const site = hostname ? ` for ${hostname}` : "";
   return {
-    error: `This email already used its one free SEO report${site}. Log in to open that report, or buy a package or contact ShelfSEO for another scan.`,
+    error: `This email has reached the free report limit${site}. One website, up to 4 checks in 30 days. Log in to open the saved report, or buy a package or contact ShelfSEO.`,
     code: "FREE_LIMIT_REACHED" as const,
     lockedDays: null,
     lockedUntil: untilIso || null,

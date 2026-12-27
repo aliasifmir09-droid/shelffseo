@@ -1,7 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
+import { CUSTOMER_REPORT_CHECKS_PER_30_DAYS } from "@/lib/account/report-cap";
 import { sql } from "@/lib/db";
 import { normalizeEmail } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
+import { listCustomerReports } from "@/lib/auth/reports";
 
 export const FREE_CHECK_LOCK_DAYS = 30;
 const ONE_TIME_UNTIL = "9999-12-31T00:00:00.000Z";
@@ -49,6 +51,31 @@ export async function isFreeCheckLocked(input: {
     // Store unavailable — fall back to the signed-in email check only.
     return { locked: false, until: null, hostname: null };
   }
+}
+
+function hostKey(value: string) {
+  return value.replace(/^www\./, "").toLowerCase();
+}
+
+export async function customerChecksInWindow(email: string) {
+  const reports = await listCustomerReports(email, 20).catch(() => []);
+  const since = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  return reports.filter((report) => new Date(report.createdAt).getTime() >= since).length;
+}
+
+export async function customerScanGate(email: string, hostname: string) {
+  const lock = await isFreeCheckLocked({ email });
+  const used = await customerChecksInWindow(email);
+  const remaining = Math.max(0, CUSTOMER_REPORT_CHECKS_PER_30_DAYS - used);
+  const lockedHost = hostKey(lock.hostname || "");
+  const requested = hostKey(hostname);
+  if (lock.locked && lockedHost && requested && lockedHost !== requested) {
+    return { allowed: false as const, reason: "other-site" as const, lock, remaining, used };
+  }
+  if (remaining <= 0) {
+    return { allowed: false as const, reason: "cap" as const, lock, remaining, used };
+  }
+  return { allowed: true as const, reason: "ok" as const, lock, remaining, used };
 }
 
 export async function lockFreeCheck(input: {

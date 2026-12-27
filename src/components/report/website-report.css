@@ -267,6 +267,20 @@
   color: #c5d4e8;
 }
 
+.ss-site-report-cap {
+  margin: 0.55rem 0 0;
+  color: #bae6fd;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ss-site-report-fix {
+  margin: 0.35rem 0 0;
+  color: #0f3d2e;
+  font-weight: 700;
+}
+
 .ss-overview-chart {
   display: grid;
   gap: 0.4rem;

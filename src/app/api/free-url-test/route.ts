@@ -13,6 +13,7 @@ import {
 import { fetchPagespeedEvidence } from "@/lib/url-test/pagespeed";
 import { loginRequiredResponse } from "@/lib/server/free-report-access";
 import {
+  customerScanGate,
   isFreeCheckLocked,
   lockFreeCheck,
 } from "@/lib/server/free-check-lock";
@@ -28,14 +29,6 @@ import type { UrlTestResult } from "@/lib/url-test/analyze";
 import { analyzeUrlLive, PAGE_CHECK_VERSION } from "@/lib/url-test/live-onpage";
 
 const MAX_BODY_BYTES = 8_000;
-
-function hostOf(raw: string) {
-  try {
-    return new URL(raw).hostname.replace(/^www\./, "");
-  } catch {
-    return "";
-  }
-}
 
 async function finishReport(
   ip: string,
@@ -200,15 +193,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const durable = await isFreeCheckLocked({ email });
-  if (durable.locked) {
-    const requested = hostOf(parsedUrl.toString());
-    const saved = durable.hostname ? durable.hostname.replace(/^www\./, "") : "";
-    const payload = freeLimitPayload(durable.until, durable.hostname);
-    if (saved && requested && saved !== requested) {
-      payload.error = `This email already used its one free SEO report for ${durable.hostname}. Log in to open that report.`;
+  if (!company) {
+    const gate = await customerScanGate(email, parsedUrl.hostname);
+    if (!gate.allowed) {
+      const payload = freeLimitPayload(gate.lock.until, gate.lock.hostname);
+      if (gate.reason === "other-site" && gate.lock.hostname) {
+        payload.error = `This email already has a free report for ${gate.lock.hostname}. One email covers one website.`;
+      }
+      return NextResponse.json(payload, { status: 429 });
     }
-    return NextResponse.json(payload, { status: 429 });
   }
 
   const { resolveScanUrl } = await import("@/lib/url-test/resolve-scan-url");
@@ -230,11 +223,15 @@ export async function GET() {
       contactPath: "/contact?intent=seo-opportunity#request-call",
       packagesPath: "/pricing",
       phone: "(917) 460-5550",
-      hint: "Log in with one email to get one free SEO report for one website.",
+      hint: "Log in with one email for one website. The free report checks up to 40 pages and can be run 4 times in 30 days.",
     });
   }
 
   const durable = await isFreeCheckLocked({ email: session.email });
+  const company = hasFullPackageAccess(session.email);
+  const gate = company
+    ? { remaining: 4, allowed: true }
+    : await customerScanGate(session.email, durable.hostname || "");
   let savedReport: UrlTestResult | null = null;
   let savedReportId = "";
   if (durable.locked) {
@@ -297,8 +294,8 @@ export async function GET() {
     ok: true,
     loginRequired: false,
     email: session.email,
-    freeReportRemaining: durable.locked ? 0 : 1,
-    freeLimitReached: durable.locked,
+    freeReportRemaining: company ? 4 : gate.remaining,
+    freeLimitReached: !company && gate.remaining <= 0,
     lockedUntil: durable.until,
     hostname: durable.hostname,
     savedReport,
@@ -314,7 +311,7 @@ export async function GET() {
         process.env.GOOGLE_PSI_API_KEY?.trim(),
     ),
     hint: durable.locked
-      ? "This email already used its one free SEO report. Open the saved report, or buy a package or contact ShelfSEO for another scan."
-      : "One email gets one free SEO report for one website.",
+      ? "This email has used its 4 free checks for this 30-day window. Open the saved report, or buy a package or contact ShelfSEO."
+      : "One email covers one website. The free report checks up to 40 pages and can be run 4 times in 30 days.",
   });
 }

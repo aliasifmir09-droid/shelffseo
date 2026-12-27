@@ -4,19 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { WebsiteReport } from "@/components/report/website-report";
 import {
   byFixPriority,
+  fixAction,
   issueBucket,
   passedChecks,
   plainIssue,
 } from "@/lib/account/result-problems";
+import { CUSTOMER_REPORT_CAP_NOTE } from "@/lib/account/report-cap";
 import { DOMAIN_SNAPSHOT_VERSION } from "@/lib/account/snapshot-version";
 import type { CustomerDomainSnapshot, CustomerReport } from "@/lib/auth/reports";
 
 export function CustomerResultBoard({
   report,
   onReport,
+  showCap = true,
 }: {
   report: CustomerReport;
   onReport?: (report: CustomerReport) => void;
+  showCap?: boolean;
 }) {
   const [current, setCurrent] = useState(report);
   const [snapshot, setSnapshot] = useState<CustomerDomainSnapshot | null>(
@@ -93,6 +97,7 @@ export function CustomerResultBoard({
       title: plain.title,
       detail: plain.detail,
       serious: issueBucket(issue.severity) === "error",
+      fix: fixAction(issue),
     };
   });
   const perf = current.details.performance;
@@ -117,6 +122,7 @@ export function CustomerResultBoard({
       snapshot={snapshot}
       snapshotPending={pending}
       snapshotError={error}
+      capNote={showCap ? CUSTOMER_REPORT_CAP_NOTE : undefined}
     />
   );
 }

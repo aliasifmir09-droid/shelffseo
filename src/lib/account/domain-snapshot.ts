@@ -1,3 +1,8 @@
+import {
+  CUSTOMER_REPORT_ANCHORS,
+  CUSTOMER_REPORT_KEYWORDS,
+  CUSTOMER_REPORT_REFERRING_DOMAINS,
+} from "@/lib/account/report-cap";
 import { DOMAIN_SNAPSHOT_VERSION } from "@/lib/account/snapshot-version";
 import type { CustomerDomainSnapshot } from "@/lib/auth/reports";
 import { hasDataForSeoSecrets, postDataForSeo } from "@/lib/server/dataforseo";
@@ -241,7 +246,7 @@ export async function loadDomainSnapshot(
         target: hostname,
         location_code: 2840,
         language_code: "en",
-        limit: 15,
+        limit: CUSTOMER_REPORT_KEYWORDS,
         order_by: ["keyword_data.keyword_info.search_volume,desc"],
       },
     ),
@@ -255,13 +260,13 @@ export async function loadDomainSnapshot(
     ),
     postDataForSeo<ReferringDomainsResult>("backlinks/referring_domains/live", {
       target: hostname,
-      limit: 8,
+      limit: CUSTOMER_REPORT_REFERRING_DOMAINS,
       order_by: ["backlinks,desc"],
       include_subdomains: true,
     }),
     postDataForSeo<AnchorsResult>("backlinks/anchors/live", {
       target: hostname,
-      limit: 8,
+      limit: CUSTOMER_REPORT_ANCHORS,
       order_by: ["backlinks,desc"],
     }),
   ]);

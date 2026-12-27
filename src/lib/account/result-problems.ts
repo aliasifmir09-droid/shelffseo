@@ -130,6 +130,54 @@ export function plainIssue(issue: Pick<OpsIssue, "id" | "title" | "detail">) {
   return { title: issue.title, detail: issue.detail };
 }
 
+export function fixAction(issue: Pick<OpsIssue, "id" | "title">) {
+  const id = issue.id || "";
+  const title = issue.title.toLowerCase();
+  if (id === "site-broken-pages" || id === "site-broken-links" || id === "http-status" || title.includes("do not open") || title.includes("broken")) {
+    return "Open each listed address and restore the page, or point the link at a page that loads.";
+  }
+  if (id === "site-missing-title" || title.includes("no title")) {
+    return "Give each listed page its own title that names the service and the place.";
+  }
+  if (id === "site-long-title" || id === "title-length" || title.includes("title")) {
+    return "Keep the title short enough to show in full, and make each page title different.";
+  }
+  if (id === "site-missing-description" || id === "no-description" || title.includes("description")) {
+    return "Write one short description for each listed page, in plain words a customer would search.";
+  }
+  if (id === "site-missing-h1" || id === "no-h1" || title.includes("no main heading")) {
+    return "Add one main heading that says what the page is about.";
+  }
+  if (id === "site-multi-h1" || id === "dup-h1" || title.includes("more than one")) {
+    return "Keep one main heading on the page and turn the extra headings into normal section headings.";
+  }
+  if (id === "site-missing-alt" || id === "missing-alt" || title.includes("picture")) {
+    return "Add a short description to each picture that has none.";
+  }
+  if (id === "site-no-sitemap" || title.includes("sitemap")) {
+    return "Publish a sitemap that lists the pages customers should find, and keep blocked pages out of it.";
+  }
+  if (id === "site-no-robots") {
+    return "Add a robots.txt file that lets Google crawl the public pages.";
+  }
+  if (id === "site-noindex-sitemap" || id === "noindex" || title.includes("noindex")) {
+    return "Remove the noindex tag from pages that should appear in Google, or take those pages out of the sitemap.";
+  }
+  if (id === "site-duplicate-title") {
+    return "Give each page a different title so Google can tell the pages apart.";
+  }
+  if (id === "no-schema" || title.includes("business details") || title.includes("structured data")) {
+    return "Add the business name, address, phone, and page type in the hidden details Google reads.";
+  }
+  if (id === "no-canonical" || id === "canonical-mismatch" || title.includes("canonical") || title.includes("main address")) {
+    return "Set one main address for the page and make the other copies point to it.";
+  }
+  if (id === "thin-content" || title.includes("little text")) {
+    return "Add the facts a customer needs on this page: what you do, where, and how to reach you.";
+  }
+  return "Fix this on the listed page, then run the check again.";
+}
+
 export function openPageIssues<T extends { severity: string }>(issues: T[]) {
   return issues.filter((issue) => issueBucket(issue.severity) !== "pass");
 }

@@ -151,7 +151,7 @@ export function FreeUrlTest() {
     }
     if (freeLimitReached) {
       setError(
-        "This email already used its one free report. Open the saved report, or buy a package or contact ShelfSEO.",
+        "This email has used its 4 free checks for this 30-day window. Open the saved report, or buy a package or contact ShelfSEO.",
       );
       return;
     }
@@ -537,8 +537,8 @@ export function FreeUrlTest() {
             One free report used
           </p>
           <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
-            This email already used its one free report for one website. Open it
-            again from your dashboard. Another scan needs a package or a call.
+            This email has used its 4 free checks for this 30-day window. Open the
+            saved report from your dashboard. Another scan needs a package or a call.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link

@@ -495,7 +495,7 @@ export function CustomerAccount() {
         setLocked(true);
         setAnalyzeMsg(
           data.error ||
-            "This email already used its one free report. Buy a package or contact us.",
+            "This email has used its 4 free checks for this 30-day window. Buy a package or contact us.",
         );
         return;
       }
@@ -506,7 +506,6 @@ export function CustomerAccount() {
       if (data.report) {
         setReports((prev) => [data.report!, ...prev]);
         setSelectedReportId(data.report.id);
-        if (!packageAccess) setLocked(true);
         setNav("reports");
         setSub("latest");
         setAnalyzeMsg("Report saved to your dashboard.");
@@ -836,11 +835,11 @@ export function CustomerAccount() {
               <p>
                 {packageAccess
                   ? "This company login can scan customer sites, open every saved report, and use the research tools."
-                  : "One free SEO report for one website. The score, issues, and that report stay here after you log in."}
+                  : "One website per email. The free report checks up to 40 pages, shows 25 top searches, and can be run 4 times in 30 days."}
               </p>
               {locked ? (
                 <p className="ss-dash-error">
-                  This email already used its one free report.{" "}
+                  This email has used its 4 free checks for this 30-day window.{" "}
                   <Link href="/pricing">See packages</Link> or{" "}
                   <Link href="/contact">contact ShelfSEO</Link>.
                 </p>
@@ -980,6 +979,7 @@ export function CustomerAccount() {
                 <CustomerResultBoard
                   key={`result-${selectedReport.id}`}
                   report={selectedReport}
+                  showCap={!packageAccess}
                   onReport={(next) => {
                     setReports((current) =>
                       current.map((report) => (report.id === next.id ? next : report)),
@@ -1177,6 +1177,7 @@ export function CustomerAccount() {
                 <CustomerResultBoard
                   key={`saved-${selectedReport.id}`}
                   report={selectedReport}
+                  showCap={!packageAccess}
                   onReport={(next) => {
                     setReports((current) =>
                       current.map((report) => (report.id === next.id ? next : report)),
@@ -1356,8 +1357,8 @@ export function CustomerAccount() {
                         {packageAccess
                           ? "Full package is on for this email. Run a scan, open the tools, then use the fix list: audit, Fix Sprint, and a rescan."
                           : locked
-                            ? "This email already used its one free report. Buy a package or contact ShelfSEO for another scan. The saved report stays open."
-                            : "Run one free scan from the top bar. After that, another check needs a package or Contact."}
+                            ? "This email has used its 4 free checks for this 30-day window. The saved report stays open."
+                            : "Run the free check for this one website. You can run it 4 times in 30 days."}
                       </p>
                     )}
                     <div className="ss-dash-flow">

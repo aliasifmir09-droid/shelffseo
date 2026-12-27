@@ -9,6 +9,7 @@ export type WebsiteReportProblem = {
   title: string;
   detail: string;
   serious: boolean;
+  fix?: string;
 };
 
 export type WebsiteReportPage = {
@@ -253,6 +254,7 @@ export function WebsiteReport({
   snapshot,
   snapshotPending,
   snapshotError,
+  capNote,
   onDownloadPdf,
   onDownloadCsv,
 }: {
@@ -271,6 +273,7 @@ export function WebsiteReport({
   snapshot: CustomerDomainSnapshot | null;
   snapshotPending: boolean;
   snapshotError: string;
+  capNote?: string;
   onDownloadPdf?: () => void;
   onDownloadCsv?: () => void;
 }) {
@@ -294,6 +297,7 @@ export function WebsiteReport({
             <span>{checkedLabel}</span>
           </div>
           <p className="ss-site-report-note">{summary.replace(/^Checked\s+/i, "")}</p>
+          {capNote ? <p className="ss-site-report-cap">{capNote}</p> : null}
         </div>
         <div className="ss-site-report-actions">
           {onDownloadPdf ? (
@@ -400,6 +404,12 @@ export function WebsiteReport({
 
       <section className="ss-overview-panel is-keywords">
         <h3>Top organic keywords</h3>
+        {snapshot?.keywords.length ? (
+          <p className="ss-site-report-note">
+            Showing {snapshot.keywords.length}
+            {snapshot.organicKeywords != null ? ` of ${formatNumber(snapshot.organicKeywords)}` : ""} ranked searches, highest volume first.
+          </p>
+        ) : null}
         {snapshot?.keywords.length ? (
           <table className="ss-site-report-table">
             <thead>
@@ -570,6 +580,7 @@ export function WebsiteReport({
                 <div>
                   <strong>{problem.title}</strong>
                   <p>{problem.detail}</p>
+                  {problem.fix ? <p className="ss-site-report-fix">Do this: {problem.fix}</p> : null}
                 </div>
               </li>
             ))}

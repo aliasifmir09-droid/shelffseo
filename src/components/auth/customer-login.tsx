@@ -251,8 +251,8 @@ export function CustomerLogin() {
           {step === "start"
             ? reportLogin
               ? googleReady
-                ? "Continue with Google, or get a code by email. One email gets one free report for one website."
-                : "Get a code by email. One email gets one free report for one website."
+                ? "Continue with Google, or get a code by email. One email covers one website and 4 free checks in 30 days."
+                : "Get a code by email. One email covers one website and 4 free checks in 30 days."
               : googleReady
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
