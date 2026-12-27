@@ -33,8 +33,11 @@ export function CopyLoginCode() {
   return (
     <div className="ss-login-shell">
       <div className="ss-login-grid" aria-hidden />
+      <div className="ss-login-orb ss-login-orb-a" aria-hidden />
+      <div className="ss-login-orb ss-login-orb-b" aria-hidden />
+      <div className="ss-login-orb ss-login-orb-c" aria-hidden />
       <div className="ss-login-card">
-        <BrandLogo href="/" size="sm" tone="dark" />
+        <BrandLogo href="/" size="sm" />
         <p className="ss-login-kicker">Login code</p>
         <h1>{code ? "Copy your code" : "No code on this page"}</h1>
         <p className="ss-login-copy">

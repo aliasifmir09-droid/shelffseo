@@ -251,11 +251,12 @@ export function CustomerLogin() {
       <div className="ss-login-radar" aria-hidden />
       <div className="ss-login-orb ss-login-orb-a" aria-hidden />
       <div className="ss-login-orb ss-login-orb-b" aria-hidden />
+      <div className="ss-login-orb ss-login-orb-c" aria-hidden />
       <div className="ss-login-scan" aria-hidden />
 
       <div className="ss-login-card">
         <span className="ss-login-frame" aria-hidden />
-        <BrandLogo href="/" size="sm" tone="dark" />
+        <BrandLogo href="/" size="sm" />
         <p className="ss-login-kicker">
           {step === "start" ? "No password" : "Email code"}
         </p>
