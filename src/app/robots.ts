@@ -44,6 +44,7 @@ export default function robots(): MetadataRoute.Robots {
         ...privateAppRoutes,
         "/ops",
         "/login",
+        "/copy-code",
         "/account",
         "/api/",
         "/thank-you",

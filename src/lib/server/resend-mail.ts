@@ -233,10 +233,10 @@ export function buildLoginOtpEmail(input: {
     : `Your ShelfSEO login code: ${code}`;
   const heading = input.firstTime ? "Welcome to ShelfSEO" : "Your login code";
   const intro = input.firstTime
-    ? "Your account is ready. Copy this code and paste it on the login page."
-    : "Copy this code and paste it on the login page to open your dashboard.";
+    ? "Your account is ready. Tap Copy code, then paste it on the login page."
+    : "Tap Copy code, then paste it on the login page to open your dashboard.";
   const safeEmail = escapeHtml(input.email);
-  const preheader = `Your ShelfSEO login code is ${code}. Tap the code to copy it. It expires in 10 minutes.`;
+  const preheader = `Your ShelfSEO login code is ${code}. Tap Copy code, then paste it on the login page. It expires in 10 minutes.`;
 
   return {
     subject,
@@ -247,7 +247,8 @@ export function buildLoginOtpEmail(input: {
       "",
       `Your login code: ${code}`,
       "",
-      "Copy the 6-digit code, then paste it on the login page:",
+      "Tap Copy code, then paste it on the login page:",
+      `https://www.shelfseo.com/copy-code#${code}`,
       "https://www.shelfseo.com/login",
       "",
       "This code expires in 10 minutes.",
@@ -291,19 +292,30 @@ export function buildLoginOtpEmail(input: {
                 <td style="padding:20px 28px 8px;">
                   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f4f8ff;border:1px solid #d6e4fb;border-radius:16px;">
                     <tr>
-                      <td align="center" style="padding:18px 16px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#175cd3;">Your 6-digit code</td>
+                      <td align="center" style="padding:18px 16px 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#175cd3;">Copy this code</td>
                     </tr>
                     <tr>
                       <td align="center" style="padding:8px 16px 4px;">
-                        <table role="presentation" cellspacing="0" cellpadding="0" style="background:#ffffff;border:1px solid #bfd3f5;border-radius:14px;">
+                        <table role="presentation" cellspacing="0" cellpadding="0" style="background:#0b1220;border-radius:14px;">
                           <tr>
-                            <td align="center" style="padding:16px 22px;font-family:Arial,Helvetica,sans-serif;font-size:36px;line-height:1.1;font-weight:700;letter-spacing:0.22em;color:#0b1220;-webkit-user-select:all;-moz-user-select:all;user-select:all;">${code}</td>
+                            <td align="center" style="padding:16px 28px;font-family:Consolas,Monaco,monospace;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:0.28em;color:#ffffff;-webkit-user-select:all;-moz-user-select:all;user-select:all;">${code}</td>
                           </tr>
                         </table>
                       </td>
                     </tr>
                     <tr>
-                      <td align="center" style="padding:12px 20px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#334155;">Tap the code once to select all 6 digits, then copy it. On the login page, paste it or use Paste code.</td>
+                      <td align="center" style="padding:14px 16px 6px;">
+                        <table role="presentation" cellspacing="0" cellpadding="0">
+                          <tr>
+                            <td align="center" bgcolor="#175cd3" style="background:#175cd3;border-radius:999px;">
+                              <a href="https://www.shelfseo.com/copy-code#${code}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Copy code</a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td align="center" style="padding:8px 20px 18px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#334155;">Tap Copy code, then paste it into the code box on the login page.</td>
                     </tr>
                   </table>
                 </td>

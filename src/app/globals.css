@@ -4749,6 +4749,83 @@
     cursor: pointer;
   }
 
+  .ss-otp-paste-label {
+    display: grid;
+    gap: 0.4rem;
+    width: 100%;
+    color: #b7c5d8;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .ss-otp-paste-field {
+    width: 100%;
+    min-height: 3.4rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 14px;
+    background: rgba(2, 8, 23, 0.55);
+    color: #f8fbff;
+    text-align: center;
+    font: inherit;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+  }
+
+  .ss-otp-paste-field::placeholder {
+    letter-spacing: 0.04em;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .ss-otp-paste-field:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+  }
+
+  @media (max-width: 480px) {
+    .ss-otp-paste-field {
+      font-size: 1.35rem;
+      letter-spacing: 0.18em;
+      padding: 0 0.7rem;
+    }
+  }
+
+  .ss-otp-paste-field.is-error,
+  .ss-otp-paste-field.is-shake {
+    border-color: #fb7185;
+  }
+
+  .ss-copy-code-panel {
+    display: grid;
+    gap: 0.7rem;
+    justify-items: center;
+    margin-top: 1rem;
+  }
+
+  .ss-copy-code-label {
+    margin: 0;
+    color: #9fb0c7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ss-copy-code-value {
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    background: #0b1220;
+    color: #fff;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    user-select: all;
+  }
+
   .ss-otp-boxes.is-error .ss-otp-box {
     border-color: #fb7185;
     background: rgba(127, 29, 29, 0.28);

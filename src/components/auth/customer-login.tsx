@@ -44,7 +44,7 @@ export function CustomerLogin() {
         ? "Sign-in did not complete. Try again."
         : "",
   );
-  const inputs = useRef<Array<HTMLInputElement | null>>([]);
+  const pasteField = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/providers")
@@ -139,7 +139,7 @@ export function CustomerLogin() {
       setDigits(["", "", "", "", "", ""]);
       setStep("code");
       setSeconds(data.retryAfter || 30);
-      window.setTimeout(() => inputs.current[0]?.focus(), 50);
+      window.setTimeout(() => pasteField.current?.focus(), 50);
     } catch {
       setError("Network error. Try again.");
     } finally {
@@ -172,7 +172,7 @@ export function CustomerLogin() {
         setStep("code");
         window.setTimeout(() => {
           setShake(false);
-          inputs.current[0]?.focus();
+          pasteField.current?.focus();
         }, 560);
         return;
       }
@@ -199,42 +199,14 @@ export function CustomerLogin() {
     }
   }
 
-  function onDigit(index: number, value: string) {
-    const clean = value.replace(/\D/g, "");
-    if (clean.length > 1) {
-      const chars = clean.slice(0, 6).split("");
-      const next = ["", "", "", "", "", ""];
-      chars.forEach((char, i) => {
-        next[i] = char;
-      });
-      applyDigits(next);
-      inputs.current[Math.min(chars.length, 5)]?.focus();
-      return;
-    }
-    const next = [...digits];
-    next[index] = clean.slice(-1);
-    applyDigits(next);
-    if (clean && index < 5) inputs.current[index + 1]?.focus();
-  }
-
-  function onKey(index: number, key: string) {
-    if (key === "Backspace" && !digits[index] && index > 0) {
-      const next = [...digits];
-      next[index - 1] = "";
-      setDigits(next);
-      inputs.current[index - 1]?.focus();
-    }
-  }
-
   function fillCode(raw: string) {
     const clean = raw.replace(/\D/g, "").slice(0, 6);
-    if (!clean) return;
     const next = ["", "", "", "", "", ""];
     clean.split("").forEach((char, i) => {
       next[i] = char;
     });
     applyDigits(next);
-    inputs.current[Math.min(clean.length, 5)]?.focus();
+    pasteField.current?.focus();
   }
 
   function onPaste(event: React.ClipboardEvent<HTMLInputElement>) {
@@ -252,8 +224,8 @@ export function CustomerLogin() {
         setError("");
       }
     } catch {
-      setError("Copy the code from the email, then paste it into the boxes.");
-      inputs.current[0]?.focus();
+      setError("Copy the code from the email, then paste it into the box.");
+      pasteField.current?.focus();
     }
   }
 
@@ -298,7 +270,7 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? `Copy the 6-digit code from the email sent to ${email}, then paste it here.`
+              ? `Tap Copy code in the email sent to ${email}, then paste it into the box below.`
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}
@@ -354,42 +326,23 @@ export function CustomerLogin() {
                 <span />
               </div>
             ) : null}
-            <label className="ss-otp-autofill" htmlFor="customer-otp-code">
-              Login code
+            <label className="ss-otp-paste-label" htmlFor="customer-otp-code">
+              Paste code
               <input
+                ref={pasteField}
                 id="customer-otp-code"
+                className={`ss-otp-paste-field${shake ? " is-shake" : ""}${error ? " is-error" : ""}`}
                 inputMode="numeric"
                 autoComplete="one-time-code"
+                autoFocus
                 maxLength={6}
+                placeholder="Paste 6-digit code"
                 value={digits.join("")}
                 disabled={step === "checking"}
                 onChange={(e) => fillCode(e.target.value)}
                 onPaste={onPaste}
               />
             </label>
-            <div
-              className={`ss-otp-boxes${shake ? " is-shake" : ""}${error ? " is-error" : ""}${step === "checking" ? " is-checking" : ""}`}
-            >
-              {digits.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={(node) => {
-                    inputs.current[index] = node;
-                  }}
-                  className={`ss-otp-box${digit ? " is-filled" : ""}`}
-                  style={{ ["--i" as string]: index }}
-                  inputMode="numeric"
-                  autoComplete={index === 0 ? "one-time-code" : "off"}
-                  aria-label={`Digit ${index + 1}`}
-                  maxLength={6}
-                  value={digit}
-                  disabled={step === "checking"}
-                  onChange={(e) => onDigit(index, e.target.value)}
-                  onKeyDown={(e) => onKey(index, e.key)}
-                  onPaste={onPaste}
-                />
-              ))}
-            </div>
             {step === "code" ? (
               <button type="button" className="ss-otp-paste" onClick={() => void pasteCode()}>
                 Paste code
