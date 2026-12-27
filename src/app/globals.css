@@ -95,6 +95,35 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
   }
 
+  .ss-container.ss-sample-board {
+    max-width: 92rem;
+  }
+
+  .ss-sample-hero h1 {
+    color: #fff;
+  }
+
+  .ss-page-hero.ss-sample-hero,
+  .ss-page-hero.ss-sample-hero.ss-story-hero {
+    min-height: 0;
+  }
+
+  .ss-page-hero.ss-sample-hero.ss-story-hero > .ss-container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .ss-sample-hero .ss-story-back,
+  .ss-sample-hero .ss-story-front,
+  .ss-sample-hero .ss-story-hud,
+  .ss-sample-hero .ss-story-chapter,
+  .ss-sample-hero .ss-hud-corner,
+  .ss-sample-hero .ss-story-stage,
+  .ss-sample-hero .ss-hero-machine-slot,
+  .ss-sample-hero .ss-hero-machine {
+    display: none !important;
+  }
+
   .ss-tap {
     @apply inline-flex min-h-11 items-center justify-center;
   }

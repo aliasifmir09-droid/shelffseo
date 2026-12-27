@@ -38,6 +38,10 @@ export function HeroMachineMount() {
       const next: HostState[] = [];
 
       for (const container of containers) {
+        if (container.closest(".ss-sample-hero")) {
+          container.querySelector("[data-ss-hero-machine-slot]")?.remove();
+          continue;
+        }
         let slot = container.querySelector<HTMLElement>("[data-ss-hero-machine-slot]");
         if (!slot) {
           slot = document.createElement("div");

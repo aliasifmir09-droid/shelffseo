@@ -125,12 +125,20 @@ function CountUp({ value }: { value: number | null | undefined }) {
   return <>{formatNumber(shown ?? value)}</>;
 }
 
-function TrafficChart({
+function HistoryChart({
   history,
+  field,
+  label,
+  color,
+  fillId,
 }: {
   history: NonNullable<CustomerDomainSnapshot["history"]>;
+  field: "estimatedTraffic" | "organicKeywords";
+  label: string;
+  color: string;
+  fillId: string;
 }) {
-  const values = history.map((row) => Math.round(row.estimatedTraffic || 0));
+  const values = history.map((row) => Math.round(row[field] || 0));
   const max = Math.max(...values, 1);
   const width = 640;
   const height = 200;
@@ -157,19 +165,19 @@ function TrafficChart({
             <span key={`${tick}-${index}`}>{formatNumber(tick)}</span>
           ))}
         </div>
-        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label="Estimated organic traffic by month">
+        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label={label}>
         <defs>
-          <linearGradient id="ss-traffic-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#2563eb" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#2563eb" stopOpacity="0.02" />
+          <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor={color} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={color} stopOpacity="0.02" />
           </linearGradient>
         </defs>
         {ticks.map((tick, index) => {
           const y = top + plotH - (tick / max) * plotH;
           return <line key={`${tick}-${index}`} x1={left} x2={width - right} y1={y} y2={y} stroke="#d7e4f5" strokeWidth="1" />;
         })}
-        <polygon className="ss-chart-area" fill="url(#ss-traffic-fill)" points={area} />
-        <polyline className="ss-chart-line" pathLength={1} fill="none" stroke="#0284c7" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
+        <polygon className="ss-chart-area" fill={`url(#${fillId})`} points={area} />
+        <polyline className="ss-chart-line" pathLength={1} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
         {coords.map((point, index) => (
           <circle
             className="ss-chart-dot"
@@ -178,7 +186,7 @@ function TrafficChart({
             cy={point.y}
             r="4.5"
             fill="#fff"
-            stroke="#0284c7"
+            stroke={color}
             strokeWidth="2.5"
             style={{ animationDelay: `${0.35 + index * 0.08}s` }}
           />
@@ -384,10 +392,14 @@ export function WebsiteReport({
   const serious = problems.filter((problem) => problem.serious).length;
   const history = snapshot?.history || [];
   const chartHistory =
-    history.length && snapshot?.estimatedTraffic != null
+    history.length && snapshot
       ? history.map((row, index) =>
           index === history.length - 1
-            ? { ...row, estimatedTraffic: snapshot.estimatedTraffic }
+            ? {
+                ...row,
+                estimatedTraffic: snapshot.estimatedTraffic ?? row.estimatedTraffic,
+                organicKeywords: snapshot.organicKeywords ?? row.organicKeywords,
+              }
             : row,
         )
       : history;
@@ -502,25 +514,30 @@ export function WebsiteReport({
           <strong><CountUp value={snapshot?.paidKeywords ?? null} /></strong>
           <em>Paid searches</em>
         </div>
+        <div className="ss-overview-kpi is-top3">
+          <span>Top 3</span>
+          <strong><CountUp value={top3} /></strong>
+          <em>Places 1 to 3</em>
+        </div>
+        <div className="ss-overview-kpi is-page1">
+          <span>First page</span>
+          <strong><CountUp value={top10} /></strong>
+          <em>Places 1 to 10</em>
+        </div>
+        <div className="ss-overview-kpi is-page2">
+          <span>Page 2</span>
+          <strong><CountUp value={page2} /></strong>
+          <em>Places 11 to 20</em>
+        </div>
+        <div className="ss-overview-kpi is-pages">
+          <span>Linking pages</span>
+          <strong><CountUp value={snapshot?.referringPages ?? null} /></strong>
+          <em>Pages that link here</em>
+        </div>
       </div>
 
       {snapshot ? (
         <ul className="ss-overview-findings">
-          <li>
-            <span>Top 3</span>
-            <strong><CountUp value={top3} /></strong>
-            <i style={{ width: barWidth(top3, snapshot.organicKeywords) }} />
-          </li>
-          <li>
-            <span>First page, places 1 to 10</span>
-            <strong><CountUp value={top10} /></strong>
-            <i style={{ width: barWidth(top10, snapshot.organicKeywords) }} />
-          </li>
-          <li>
-            <span>Page 2</span>
-            <strong><CountUp value={page2} /></strong>
-            <i style={{ width: barWidth(page2, snapshot.organicKeywords) }} />
-          </li>
           <li className={noindexShown > 0 ? "is-warn" : undefined}>
             <span>Hidden from Google</span>
             <strong><CountUp value={noindexShown} /></strong>
@@ -531,10 +548,15 @@ export function WebsiteReport({
             <strong><CountUp value={failedKeywordPages} /></strong>
             <i style={{ width: barWidth(failedKeywordPages, shownKeywordRows.length) }} />
           </li>
+          <li>
+            <span>After page 2</span>
+            <strong><CountUp value={afterPage2} /></strong>
+            <i style={{ width: barWidth(afterPage2, snapshot.organicKeywords) }} />
+          </li>
         </ul>
       ) : null}
 
-      <div className="ss-overview-split">
+      <div className="ss-overview-split is-charts">
         <section className="ss-overview-panel is-positions">
           <h3>Google positions</h3>
           {top3 == null && top10 == null && page2 == null && afterPage2 == null ? (
@@ -557,10 +579,32 @@ export function WebsiteReport({
         <section className="ss-overview-panel is-traffic">
           <h3>Organic traffic</h3>
           {chartHistory.length ? (
-            <TrafficChart history={chartHistory} />
+            <HistoryChart
+              history={chartHistory}
+              field="estimatedTraffic"
+              label="Estimated organic traffic by month"
+              color="#0284c7"
+              fillId="ss-traffic-fill"
+            />
           ) : (
             <p className="ss-site-report-note">
               Monthly traffic appears when the search-data provider returns history for this website.
+            </p>
+          )}
+        </section>
+        <section className="ss-overview-panel is-keyword-history">
+          <h3>Organic keywords</h3>
+          {chartHistory.length ? (
+            <HistoryChart
+              history={chartHistory}
+              field="organicKeywords"
+              label="Ranked organic keywords by month"
+              color="#7c3aed"
+              fillId="ss-keyword-fill"
+            />
+          ) : (
+            <p className="ss-site-report-note">
+              Monthly keyword counts appear when the search-data provider returns history for this website.
             </p>
           )}
         </section>

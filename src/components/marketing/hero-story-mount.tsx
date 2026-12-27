@@ -149,6 +149,11 @@ export function HeroStoryMount() {
       const next: HostState[] = [];
 
       for (const hero of heroes) {
+        if (hero.classList.contains("ss-sample-hero")) {
+          hero.classList.remove("ss-story-hero");
+          hero.querySelectorAll("[data-ss-story-back], [data-ss-story-front], .ss-hud-corner").forEach((node) => node.remove());
+          continue;
+        }
         const eyebrow =
           hero.querySelector(".ss-page-hero-eyebrow, .ss-eyebrow")?.textContent ?? "";
         const headline = hero.querySelector("h1")?.textContent ?? "";
