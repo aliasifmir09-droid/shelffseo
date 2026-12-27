@@ -541,7 +541,7 @@
 }
 
 .ss-overview-donut li span {
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .ss-overview-donut i {
@@ -910,7 +910,7 @@
   }
 
   .ss-overview-split.is-charts {
-    grid-template-columns: 0.9fr 1.15fr 1.15fr;
+    grid-template-columns: 1.2fr 1fr 1fr;
   }
 
   .ss-overview-health {
@@ -925,6 +925,21 @@
 
   .ss-overview-health {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@container report (max-width: 1180px) {
+  .ss-overview-donut {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+
+  .ss-overview-donut svg {
+    justify-self: start;
+  }
+
+  .ss-overview-donut ul {
+    width: 100%;
   }
 }
 
