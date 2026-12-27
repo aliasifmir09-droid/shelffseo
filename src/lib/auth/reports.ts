@@ -43,6 +43,16 @@ export type CustomerDomainSnapshot = {
     noindex?: boolean;
     pageMentionsQuery?: boolean | null;
   }[];
+  closestKeywords?: {
+    keyword: string;
+    position: number | null;
+    volume: number | null;
+    cpc?: number | null;
+    url: string;
+    liveUrl?: string;
+    noindex?: boolean;
+    pageMentionsQuery?: boolean | null;
+  }[];
   history?: {
     month: string;
     organicKeywords: number | null;

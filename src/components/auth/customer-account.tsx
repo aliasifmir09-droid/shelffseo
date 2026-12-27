@@ -29,6 +29,7 @@ import { BrandLogo, BrandMark } from "@/components/brand/brand-logo";
 import { CustomerCompareScan } from "@/components/auth/customer-compare-scan";
 import { CustomerResultBoard } from "@/components/auth/customer-result-board";
 import { CustomerDashTools } from "@/components/auth/customer-dash-tools";
+import { CustomerSeoToolkit } from "@/components/auth/customer-seo-toolkit";
 import {
   byFixPriority,
   issueBucket,
@@ -51,6 +52,7 @@ type NavId =
   | "keywords"
   | "tracking"
   | "links"
+  | "audit"
   | "content"
   | "geo"
   | "local"
@@ -64,11 +66,78 @@ const TOOL_NAV_IDS = new Set<NavId>([
   "keywords",
   "tracking",
   "links",
+  "audit",
   "content",
   "geo",
   "ads",
   "tools",
 ]);
+
+const CUSTOMER_TOOLKIT_NAV: {
+  id: NavId;
+  label: string;
+  icon: typeof LayoutDashboard;
+  items: { id: string; label: string }[];
+}[] = [
+  {
+    id: "overview",
+    label: "Report",
+    icon: LayoutDashboard,
+    items: [{ id: "summary", label: "Domain Overview" }],
+  },
+  {
+    id: "competitive",
+    label: "Competitive research",
+    icon: Target,
+    items: [
+      { id: "domain", label: "Domain Overview" },
+      { id: "compare", label: "Compare Domains" },
+      { id: "rankings", label: "Organic Rankings" },
+      { id: "pages", label: "Top Pages" },
+      { id: "gap", label: "Keyword Gap" },
+      { id: "links-gap", label: "Backlink Gap" },
+    ],
+  },
+  {
+    id: "keywords",
+    label: "Keyword research",
+    icon: KeyRound,
+    items: [
+      { id: "find", label: "Find keywords" },
+      { id: "tracking", label: "Position Tracking" },
+    ],
+  },
+  {
+    id: "links",
+    label: "Backlinks",
+    icon: Link2,
+    items: [{ id: "backlinks", label: "Backlink Analytics" }],
+  },
+  {
+    id: "audit",
+    label: "Site Audit",
+    icon: Search,
+    items: [{ id: "audit", label: "Site Audit" }],
+  },
+  {
+    id: "issues",
+    label: "Problems",
+    icon: Wrench,
+    items: [{ id: "open", label: "Problems to fix" }],
+  },
+  {
+    id: "reports",
+    label: "Saved report",
+    icon: Activity,
+    items: [{ id: "latest", label: "Latest report" }],
+  },
+  {
+    id: "settings",
+    label: "Account",
+    icon: Settings,
+    items: [{ id: "account", label: "Account" }],
+  },
+];
 
 const STATUS_LABEL: Record<string, string> = {
   detected: "Detected",
@@ -438,32 +507,7 @@ export function CustomerAccount() {
   }, [allIssues, cases, reports, selected, selectedReport]);
 
   const simpleReport = !toolsUnlocked && !packageAccess;
-  const visibleNav = simpleReport
-    ? NAV.filter((item) =>
-        item.id === "overview" ||
-        item.id === "issues" ||
-        item.id === "reports" ||
-        item.id === "settings",
-      ).map((item) => ({
-        ...item,
-        label:
-          item.id === "overview"
-            ? "Report"
-            : item.id === "issues"
-              ? "Problems"
-              : item.id === "reports"
-                ? "Saved report"
-                : "Account",
-        items:
-          item.id === "overview"
-            ? [{ id: "summary", label: "Your result" }]
-            : item.id === "issues"
-              ? [{ id: "open", label: "Problems to fix" }]
-              : item.id === "reports"
-                ? [{ id: "latest", label: "Latest report" }]
-                : [{ id: "account", label: "Account" }],
-      }))
-    : NAV;
+  const visibleNav = simpleReport ? CUSTOMER_TOOLKIT_NAV : NAV;
   const activeNav = visibleNav.find((n) => n.id === nav) || visibleNav[0] || NAV[0];
   const hasData = cases.length > 0 || reports.length > 0;
   const latestPerf = selectedReport?.details?.performance || null;
@@ -525,7 +569,9 @@ export function CustomerAccount() {
   function switchNav(id: NavId) {
     setAnalyzeMsg("");
     setNav(id);
-    const first = NAV.find((n) => n.id === id)?.items[0]?.id || "summary";
+    const first =
+      (simpleReport ? CUSTOMER_TOOLKIT_NAV : NAV).find((n) => n.id === id)?.items[0]?.id ||
+      "summary";
     setSub(first);
     setMobileNav(false);
   }
@@ -630,7 +676,7 @@ export function CustomerAccount() {
             <X size={18} />
           </button>
         </div>
-        <p className="ss-dash-side-title">{simpleReport ? "Your report" : "Workspace"}</p>
+        <p className="ss-dash-side-title">{simpleReport ? "SEO toolkit" : "Workspace"}</p>
         <nav className="ss-dash-side-nav ss-dash-side-sections" aria-label="Dashboard sections">
           {visibleNav.map((item) => (
             <button
@@ -864,7 +910,22 @@ export function CustomerAccount() {
             </section>
           ) : null}
 
-          {!loading && !error && TOOL_NAV_IDS.has(nav) ? (
+          {!loading && !error && simpleReport && selectedReport && TOOL_NAV_IDS.has(nav) ? (
+            <CustomerSeoToolkit
+              view={sub}
+              report={selectedReport}
+              onOpenReport={() => {
+                setNav("overview");
+                setSub("summary");
+              }}
+              onOpenProblems={() => {
+                setNav("issues");
+                setSub("open");
+              }}
+            />
+          ) : null}
+
+          {!loading && !error && !simpleReport && TOOL_NAV_IDS.has(nav) ? (
             <CustomerDashTools
               category={
                 nav === "tools"

@@ -91,6 +91,40 @@ export function SampleReportBoard() {
           { month: "2026-11", organicKeywords: 50, estimatedTraffic: 111 },
           { month: "2026-12", organicKeywords: 46, estimatedTraffic: 120 },
         ],
+        closestKeywords: [
+          {
+            keyword: "sample retail shop",
+            position: 3,
+            volume: 210,
+            cpc: 1.4,
+            url: "https://sample.example/",
+            liveUrl: "https://sample.example/",
+          },
+          {
+            keyword: "sample sale collection",
+            position: 8,
+            volume: 140,
+            cpc: 0.9,
+            url: "https://sample.example/collections/sale",
+            liveUrl: "https://sample.example/collections/sale",
+          },
+          {
+            keyword: "sample store hours",
+            position: 14,
+            volume: 90,
+            cpc: 0.4,
+            url: "https://sample.example/",
+            liveUrl: "https://sample.example/",
+          },
+          {
+            keyword: "sample product guide",
+            position: 27,
+            volume: 70,
+            cpc: 0.6,
+            url: "https://sample.example/products/missing",
+            liveUrl: "https://sample.example/products/missing",
+          },
+        ],
         keywords: [
           {
             keyword: "sample retail shop",

@@ -204,6 +204,7 @@ export function snapshotIsFresh(
     snapshot.organicKeywords != null ||
     snapshot.estimatedTraffic != null ||
     snapshot.keywords.length > 0 ||
+    (snapshot.closestKeywords?.length || 0) > 0 ||
     snapshot.backlinks != null;
   const ttl = hasNumbers ? 24 * 60 * 60 * 1000 : 15 * 60 * 1000;
   return Number.isFinite(age) && age >= 0 && age < ttl;
@@ -235,7 +236,7 @@ export async function loadDomainSnapshot(
     };
   }
 
-  const [overview, ranked, links, history, referring, anchors] = await Promise.all([
+  const [overview, ranked, closest, links, history, referring, anchors] = await Promise.all([
     postDataForSeo<DomainOverviewResult>(
       "dataforseo_labs/google/domain_rank_overview/live",
       { target: hostname, location_code: 2840, language_code: "en" },
@@ -248,6 +249,16 @@ export async function loadDomainSnapshot(
         language_code: "en",
         limit: CUSTOMER_REPORT_KEYWORDS,
         order_by: ["keyword_data.keyword_info.search_volume,desc"],
+      },
+    ),
+    postDataForSeo<RankedKeywordsResult>(
+      "dataforseo_labs/google/ranked_keywords/live",
+      {
+        target: hostname,
+        location_code: 2840,
+        language_code: "en",
+        limit: 10,
+        order_by: ["ranked_serp_element.serp_item.rank_group,asc"],
       },
     ),
     postDataForSeo<BacklinksSummary>("backlinks/summary/live", {
@@ -284,6 +295,18 @@ export async function loadDomainSnapshot(
     .filter((item) => item.keyword);
   const keywords = await Promise.all(
     rankedRows.map((row) => enrichKeyword(website, row)),
+  );
+  const closestRows = (closest.result?.items || [])
+    .map((item) => ({
+      keyword: item.keyword_data?.keyword || "",
+      position: finite(item.ranked_serp_element?.serp_item?.rank_group),
+      volume: finite(item.keyword_data?.keyword_info?.search_volume),
+      url: item.ranked_serp_element?.serp_item?.url || "",
+      cpc: finite(item.keyword_data?.keyword_info?.cpc),
+    }))
+    .filter((item) => item.keyword);
+  const closestKeywords = await Promise.all(
+    closestRows.map((row) => enrichKeyword(website, row)),
   );
 
   const organicKeywords = whole(organic?.count);
@@ -351,6 +374,7 @@ export async function loadDomainSnapshot(
     referringPages: finite(links.result?.referring_pages),
     backlinks: finite(links.result?.backlinks),
     keywords,
+    closestKeywords,
     history: historyRows,
     trafficChange: change(latestMonth?.estimatedTraffic, previousMonth?.estimatedTraffic),
     keywordsChange: change(latestMonth?.organicKeywords, previousMonth?.organicKeywords),

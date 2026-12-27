@@ -247,6 +247,52 @@ function PositionDonut({
   );
 }
 
+function KeywordReportRow({
+  row,
+  failedPaths,
+  showCpc,
+}: {
+  row: CustomerDomainSnapshot["keywords"][number];
+  failedPaths: Set<string>;
+  showCpc: boolean;
+}) {
+  const path = pagePath(row.liveUrl || row.url || "");
+  const failed = path.includes("404") || failedPaths.has(path);
+  return (
+    <tr>
+      <td>
+        <span className="ss-site-report-cell-label">Keyword</span>
+        <span className="ss-keyword-name">{row.keyword}</span>
+        {failed ? <strong className="ss-rank-flag is-bad">Ranking page is a 404</strong> : null}
+        {row.noindex ? <strong className="ss-rank-flag is-warn">Page is marked noindex</strong> : null}
+        {row.pageMentionsQuery === false ? (
+          <em>This page does not mention this search.</em>
+        ) : null}
+      </td>
+      <td>
+        <span className="ss-site-report-cell-label">Pos.</span>
+        <span className={`ss-place-pill is-${placeTone(row.position)}`}>
+          {placeLabel(row.position)}
+        </span>
+      </td>
+      <td>
+        <span className="ss-site-report-cell-label">Volume</span>
+        {formatNumber(row.volume)}
+      </td>
+      {showCpc ? (
+        <td>
+          <span className="ss-site-report-cell-label">CPC</span>
+          {row.cpc == null ? "—" : `$${row.cpc.toFixed(2)}`}
+        </td>
+      ) : null}
+      <td>
+        <span className="ss-site-report-cell-label">Page</span>
+        {path || "—"}
+      </td>
+    </tr>
+  );
+}
+
 export function WebsiteReport({
   host,
   checkedLabel,
@@ -298,6 +344,10 @@ export function WebsiteReport({
       : history;
   const previousHistory = history.length >= 2 ? history[history.length - 2] : null;
   const keywordRows = (snapshot?.keywords || []).slice(0, CUSTOMER_REPORT_KEYWORD_ROWS);
+  const closestRows = (snapshot?.closestKeywords || []).slice(0, 10);
+  const shownKeywordRows = [...closestRows, ...keywordRows].filter(
+    (row, index, rows) => rows.findIndex((item) => item.keyword === row.keyword) === index,
+  );
   const anchorRows = (snapshot?.anchors || []).slice(0, CUSTOMER_REPORT_LINK_ROWS);
   const referringRows = (snapshot?.referringDomainRows || []).slice(0, CUSTOMER_REPORT_LINK_ROWS);
   const failedPaths = new Set(
@@ -305,8 +355,8 @@ export function WebsiteReport({
       .filter((page) => page.status == null || page.status >= 400)
       .map((page) => pagePath(page.url)),
   );
-  const noindexShown = keywordRows.filter((row) => row.noindex).length;
-  const failedKeywordPages = keywordRows.filter((row) => {
+  const noindexShown = shownKeywordRows.filter((row) => row.noindex).length;
+  const failedKeywordPages = shownKeywordRows.filter((row) => {
     const path = pagePath(row.liveUrl || row.url || "");
     return path.includes("404") || failedPaths.has(path);
   }).length;
@@ -408,11 +458,11 @@ export function WebsiteReport({
             <strong>{formatNumber(top10)}</strong>
           </li>
           <li>
-            <span>Shown searches on pages Google is asked to hide</span>
+            <span>Searches on this report whose pages Google is asked to hide</span>
             <strong>{noindexShown}</strong>
           </li>
           <li>
-            <span>Shown searches that land on a page that did not open</span>
+            <span>Searches on this report that land on a page that did not open</span>
             <strong>{failedKeywordPages}</strong>
           </li>
         </ul>
@@ -450,6 +500,35 @@ export function WebsiteReport({
         </section>
       </div>
 
+      {closestRows.length ? (
+        <section className="ss-overview-panel is-keywords">
+          <h3>Closest to the first page</h3>
+          <p className="ss-site-report-note">
+            These are the searches where this website ranks nearest to Google’s first page.
+          </p>
+          <table className="ss-site-report-table">
+            <thead>
+              <tr>
+                <th>Keyword</th>
+                <th>Pos.</th>
+                <th>Volume</th>
+                <th>Page</th>
+              </tr>
+            </thead>
+            <tbody>
+              {closestRows.map((row) => (
+                <KeywordReportRow
+                  key={row.keyword}
+                  row={row}
+                  failedPaths={failedPaths}
+                  showCpc={false}
+                />
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ) : null}
+
       <section className="ss-overview-panel is-keywords">
         <h3>Top organic keywords</h3>
         {snapshot?.keywords.length ? (
@@ -471,34 +550,12 @@ export function WebsiteReport({
             </thead>
             <tbody>
               {keywordRows.map((row) => (
-                <tr key={row.keyword}>
-                  <td>
-                    <span className="ss-site-report-cell-label">Keyword</span>
-                    <span className="ss-keyword-name">{row.keyword}</span>
-                    {row.noindex ? <em>This page asks Google not to show it.</em> : null}
-                    {row.pageMentionsQuery === false ? (
-                      <em>This page does not mention this search.</em>
-                    ) : null}
-                  </td>
-                  <td>
-                    <span className="ss-site-report-cell-label">Pos.</span>
-                    <span className={`ss-place-pill is-${placeTone(row.position)}`}>
-                      {placeLabel(row.position)}
-                    </span>
-                  </td>
-                  <td>
-                    <span className="ss-site-report-cell-label">Volume</span>
-                    {formatNumber(row.volume)}
-                  </td>
-                  <td>
-                    <span className="ss-site-report-cell-label">CPC</span>
-                    {row.cpc == null ? "—" : `$${row.cpc.toFixed(2)}`}
-                  </td>
-                  <td>
-                    <span className="ss-site-report-cell-label">Page</span>
-                    {pagePath(row.liveUrl || row.url || "") || "—"}
-                  </td>
-                </tr>
+                <KeywordReportRow
+                  key={row.keyword}
+                  row={row}
+                  failedPaths={failedPaths}
+                  showCpc
+                />
               ))}
             </tbody>
           </table>
@@ -524,7 +581,10 @@ export function WebsiteReport({
                   <tr key={row.anchor}>
                     <td>
                       <span className="ss-site-report-cell-label">Anchor</span>
-                      {row.anchor}
+                      {row.anchor.length > 88 ? `${row.anchor.slice(0, 88)}…` : row.anchor}
+                      {/seo links|dofollow|link building|trust flow/i.test(row.anchor) ? (
+                        <em>This anchor looks like a paid-link message.</em>
+                      ) : null}
                     </td>
                     <td>
                       <span className="ss-site-report-cell-label">Domains</span>
