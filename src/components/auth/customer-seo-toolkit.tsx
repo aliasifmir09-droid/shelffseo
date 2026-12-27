@@ -140,13 +140,54 @@ export function CustomerSeoToolkit({
         <>
           <h2>Domain Overview</h2>
           <p className="ss-dash-muted">
-            Organic keywords, estimated visits, rankings, and links for this website. These are the same figures as the saved report.
+            US Google estimates for this website, from the saved report. These are not Search Console clicks.
           </p>
           <div className="ss-seo-metrics">
             <div><span>Organic keywords</span><strong>{num(snapshot?.organicKeywords)}</strong></div>
             <div><span>Estimated visits</span><strong>{num(snapshot?.estimatedTraffic)}</strong></div>
+            <div><span>Top 3</span><strong>{num(snapshot?.top3)}</strong></div>
             <div><span>First page</span><strong>{num(snapshot?.top10)}</strong></div>
+            <div><span>Page 2</span><strong>{num(snapshot?.page2)}</strong></div>
+            <div><span>After page 2</span><strong>{num(snapshot?.afterPage2)}</strong></div>
             <div><span>Linking sites</span><strong>{num(snapshot?.referringDomains)}</strong></div>
+            <div><span>Backlinks</span><strong>{num(snapshot?.backlinks)}</strong></div>
+          </div>
+          <div className="ss-seo-split">
+            <div>
+              <h3>Closest to the first page</h3>
+              <KeywordTable rows={closest} />
+            </div>
+            <div>
+              <h3>Highest-volume searches</h3>
+              <KeywordTable rows={(snapshot?.keywords || []).slice(0, 10)} />
+            </div>
+          </div>
+          <div className="ss-seo-split">
+            <div>
+              <h3>Linking sites</h3>
+              <table className="ss-seo-table">
+                <thead><tr><th>Site</th><th>Links</th></tr></thead>
+                <tbody>
+                  {(snapshot?.referringDomainRows || []).slice(0, 8).map((row) => (
+                    <tr key={row.domain}>
+                      <td>{row.domain}</td>
+                      <td>{num(row.backlinks)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h3>Anchor text</h3>
+              <ul className="ss-seo-anchors">
+                {(snapshot?.anchors || []).slice(0, 8).map((row) => (
+                  <li key={row.anchor}>
+                    <strong>{row.anchor.length > 90 ? `${row.anchor.slice(0, 90)}…` : row.anchor}</strong>
+                    <span>{num(row.domains)} sites · {num(row.backlinks)} links</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <button type="button" className="ss-dash-btn-primary" onClick={onOpenReport}>
             Open the full report

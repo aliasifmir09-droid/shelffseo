@@ -810,7 +810,7 @@ export function CustomerAccount() {
                   ? hostOf(domain)
                   : "Add your website"}
             </strong>
-            {simpleReport ? null : <em className="ss-dash-live">Live</em>}
+            <em className="ss-dash-live">Live</em>
           </div>
           {simpleReport ? null : (
             <form className="ss-dash-top-search" onSubmit={runAnalyze}>
@@ -1071,6 +1071,17 @@ export function CustomerAccount() {
                 </div>
               </div>
               )}
+
+              {simpleReport && nav === "overview" && sub === "summary" && selectedReport ? (
+                <div className="ss-dash-toolstrip" aria-label="Research tools">
+                  <button type="button" onClick={() => { setNav("keywords"); setSub("magic"); }}>Find keywords</button>
+                  <button type="button" onClick={() => { setNav("competitive"); setSub("compare"); }}>Compare domains</button>
+                  <button type="button" onClick={() => { setNav("competitive"); setSub("gap"); }}>Keyword gap</button>
+                  <button type="button" onClick={() => { setNav("competitive"); setSub("links-gap"); }}>Backlink gap</button>
+                  <button type="button" onClick={() => { setNav("links"); setSub("backlinks"); }}>Backlinks</button>
+                  <button type="button" onClick={() => { setNav("audit"); setSub("audit"); }}>Site audit</button>
+                </div>
+              ) : null}
 
               {nav === "overview" && sub === "summary" && selectedReport ? (
                 <CustomerResultBoard

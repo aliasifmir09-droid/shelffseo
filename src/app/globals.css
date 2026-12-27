@@ -4793,6 +4793,25 @@
     border-color: #e4e7ec;
   }
 
+  .ss-dash.is-toolkit .ss-seo-metrics div,
+  .ss-dash.is-toolkit .ss-seo-table th,
+  .ss-dash.is-toolkit .ss-seo-table td,
+  .ss-dash.is-toolkit .ss-seo-anchors li {
+    border-color: #e4e7ec;
+    color: #101828;
+  }
+
+  .ss-dash.is-toolkit .ss-seo-metrics span,
+  .ss-dash.is-toolkit .ss-seo-anchors span {
+    color: #475467;
+  }
+
+  .ss-dash.is-toolkit .ss-seo-metrics strong,
+  .ss-dash.is-toolkit .ss-seo-toolkit h2,
+  .ss-dash.is-toolkit .ss-seo-toolkit h3 {
+    color: #101828;
+  }
+
   .ss-dash.is-toolkit .ss-seo-form input {
     background: #fff;
     color: #101828;
@@ -4801,6 +4820,41 @@
 
   .ss-dash.is-toolkit .ss-dash-body {
     padding: 1rem 1.1rem 1.5rem;
+  }
+
+  .ss-dash-toolstrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 0.85rem;
+  }
+
+  .ss-dash-toolstrip button {
+    min-height: 36px;
+    padding: 0 0.75rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 999px;
+    background: #fff;
+    color: #175cd3;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ss-dash-toolstrip button:hover {
+    background: #eff4ff;
+  }
+
+  .ss-seo-split {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+  }
+
+  @media (min-width: 900px) {
+    .ss-seo-split {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .ss-seo-tree {

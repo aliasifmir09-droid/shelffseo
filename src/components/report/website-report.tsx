@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import "./website-report.css";
 import {
   CUSTOMER_REPORT_KEYWORD_ROWS,
@@ -91,6 +92,34 @@ function pagePath(url: string) {
   }
 }
 
+function CountUp({ value }: { value: number | null | undefined }) {
+  const [shown, setShown] = useState(value ?? null);
+
+  useEffect(() => {
+    if (value == null) {
+      setShown(null);
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(value);
+      return;
+    }
+    const started = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - started) / 720);
+      const eased = 1 - (1 - progress) ** 3;
+      setShown(Math.round(value * eased));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+
+  if (value == null) return <>—</>;
+  return <>{formatNumber(shown ?? value)}</>;
+}
+
 function TrafficChart({
   history,
 }: {
@@ -134,8 +163,8 @@ function TrafficChart({
           const y = top + plotH - (tick / max) * plotH;
           return <line key={`${tick}-${index}`} x1={left} x2={width - right} y1={y} y2={y} stroke="#d7e4f5" strokeWidth="1" />;
         })}
-        <polygon fill="url(#ss-traffic-fill)" points={area} />
-        <polyline fill="none" stroke="#0284c7" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
+        <polygon className="ss-chart-area" fill="url(#ss-traffic-fill)" points={area} />
+        <polyline className="ss-chart-line" pathLength={1} fill="none" stroke="#0284c7" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
         {coords.map((point) => (
           <circle key={point.month} cx={point.x} cy={point.y} r="4.5" fill="#fff" stroke="#0284c7" strokeWidth="2.5" />
         ))}
@@ -164,6 +193,7 @@ function ScoreRing({ score }: { score: number | null }) {
       <svg viewBox="0 0 72 72" aria-hidden="true">
         <circle cx="36" cy="36" r={radius} fill="none" stroke="#e8eef8" strokeWidth="7" />
         <circle
+          className="ss-score-ring-value"
           cx="36"
           cy="36"
           r={radius}
@@ -211,6 +241,7 @@ function PositionDonut({
               const length = (slice.value / total) * circumference;
               const circle = (
                 <circle
+                  className="ss-donut-slice"
                   key={slice.label}
                   cx="64"
                   cy="64"
@@ -367,7 +398,7 @@ export function WebsiteReport({
   const firstPageOnly =
     top10 == null && top3 == null ? 0 : Math.max((top10 || 0) - (top3 || 0), 0);
   return (
-    <section className="ss-site-report" aria-label="Domain overview">
+    <section className="ss-site-report is-motion" aria-label="Domain overview">
       <div className="ss-site-report-top">
         <div>
           <p className="ss-site-report-kicker">Domain Overview</p>
@@ -408,7 +439,7 @@ export function WebsiteReport({
         <div className="ss-overview-kpi is-traffic">
           <span>Organic traffic</span>
           <strong>
-            {formatNumber(snapshot?.estimatedTraffic ?? null)}
+            <CountUp value={snapshot?.estimatedTraffic ?? null} />
             {changeLabel(snapshot?.trafficChange, previousHistory?.estimatedTraffic) ? (
               <small className={snapshot && (snapshot.trafficChange || 0) < 0 ? "is-down" : "is-up"}>
                 {changeLabel(snapshot?.trafficChange, previousHistory?.estimatedTraffic)}
@@ -420,7 +451,7 @@ export function WebsiteReport({
         <div className="ss-overview-kpi is-keywords">
           <span>Organic keywords</span>
           <strong>
-            {formatNumber(snapshot?.organicKeywords ?? null)}
+            <CountUp value={snapshot?.organicKeywords ?? null} />
             {changeLabel(snapshot?.keywordsChange, previousHistory?.organicKeywords) ? (
               <small className={snapshot && (snapshot.keywordsChange || 0) < 0 ? "is-down" : "is-up"}>
                 {changeLabel(snapshot?.keywordsChange, previousHistory?.organicKeywords)}
@@ -431,22 +462,25 @@ export function WebsiteReport({
         </div>
         <div className="ss-overview-kpi is-refs">
           <span>Ref. domains</span>
-          <strong>{formatNumber(snapshot?.referringDomains ?? null)}</strong>
-          <em>Linking websites</em>
+          <strong><CountUp value={snapshot?.referringDomains ?? null} /></strong>
+          <em>
+            Linking websites
+            {snapshot?.referringPages != null ? ` · ${formatNumber(snapshot.referringPages)} pages` : ""}
+          </em>
         </div>
         <div className="ss-overview-kpi is-links">
           <span>Backlinks</span>
-          <strong>{formatNumber(snapshot?.backlinks ?? null)}</strong>
+          <strong><CountUp value={snapshot?.backlinks ?? null} /></strong>
           <em>Inbound links</em>
         </div>
         <div className="ss-overview-kpi is-paid">
           <span>Paid traffic</span>
-          <strong>{formatNumber(snapshot?.paidTraffic ?? null)}</strong>
+          <strong><CountUp value={snapshot?.paidTraffic ?? null} /></strong>
           <em>Estimated visits</em>
         </div>
         <div className="ss-overview-kpi is-paidkw">
           <span>Paid keywords</span>
-          <strong>{formatNumber(snapshot?.paidKeywords ?? null)}</strong>
+          <strong><CountUp value={snapshot?.paidKeywords ?? null} /></strong>
           <em>Paid searches</em>
         </div>
       </div>
@@ -454,15 +488,23 @@ export function WebsiteReport({
       {snapshot ? (
         <ul className="ss-overview-findings">
           <li>
+            <span>Top 3</span>
+            <strong>{formatNumber(top3)}</strong>
+          </li>
+          <li>
             <span>First page, places 1 to 10</span>
             <strong>{formatNumber(top10)}</strong>
           </li>
+          <li>
+            <span>Page 2</span>
+            <strong>{formatNumber(page2)}</strong>
+          </li>
           <li className={noindexShown > 0 ? "is-warn" : undefined}>
-            <span>Searches on this report whose pages Google is asked to hide</span>
+            <span>Hidden from Google</span>
             <strong>{noindexShown}</strong>
           </li>
           <li className={failedKeywordPages > 0 ? "is-bad" : undefined}>
-            <span>Searches on this report that land on a page that did not open</span>
+            <span>Ranking page did not open</span>
             <strong>{failedKeywordPages}</strong>
           </li>
         </ul>
@@ -500,69 +542,71 @@ export function WebsiteReport({
         </section>
       </div>
 
-      {closestRows.length ? (
-        <section className="ss-overview-panel is-keywords">
-          <h3>Closest to the first page</h3>
-          <p className="ss-site-report-note">
-            These are the searches where this website ranks nearest to Google’s first page.
-          </p>
-          <table className="ss-site-report-table">
-            <thead>
-              <tr>
-                <th>Keyword</th>
-                <th>Pos.</th>
-                <th>Volume</th>
-                <th>Page</th>
-              </tr>
-            </thead>
-            <tbody>
-              {closestRows.map((row) => (
-                <KeywordReportRow
-                  key={row.keyword}
-                  row={row}
-                  failedPaths={failedPaths}
-                  showCpc={false}
-                />
-              ))}
-            </tbody>
-          </table>
-        </section>
-      ) : null}
-
-      <section className="ss-overview-panel is-keywords">
-        <h3>Top organic keywords</h3>
-        {snapshot?.keywords.length ? (
-          <p className="ss-site-report-note">
-            Showing {keywordRows.length}
-            {snapshot.organicKeywords != null ? ` of ${formatNumber(snapshot.organicKeywords)}` : ""} ranked searches, highest volume first.
-          </p>
+      <div className="ss-overview-split">
+        {closestRows.length ? (
+          <section className="ss-overview-panel is-keywords">
+            <h3>Closest to the first page</h3>
+            <p className="ss-site-report-note">
+              Searches nearest to Google’s first page. A 404 or noindex mark means that ranking page needs a fix.
+            </p>
+            <table className="ss-site-report-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Pos.</th>
+                  <th>Volume</th>
+                  <th>Page</th>
+                </tr>
+              </thead>
+              <tbody>
+                {closestRows.map((row) => (
+                  <KeywordReportRow
+                    key={row.keyword}
+                    row={row}
+                    failedPaths={failedPaths}
+                    showCpc={false}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </section>
         ) : null}
-        {snapshot?.keywords.length ? (
-          <table className="ss-site-report-table">
-            <thead>
-              <tr>
-                <th>Keyword</th>
-                <th>Pos.</th>
-                <th>Volume</th>
-                <th>CPC</th>
-                <th>Page</th>
-              </tr>
-            </thead>
-            <tbody>
-              {keywordRows.map((row) => (
-                <KeywordReportRow
-                  key={row.keyword}
-                  row={row}
-                  failedPaths={failedPaths}
-                  showCpc
-                />
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p className="ss-site-report-note">No ranked searches were returned for this website.</p>
-        )}
-      </section>
+
+        <section className="ss-overview-panel is-keywords">
+          <h3>Top organic keywords</h3>
+          {snapshot?.keywords.length ? (
+            <p className="ss-site-report-note">
+              Showing {keywordRows.length}
+              {snapshot.organicKeywords != null ? ` of ${formatNumber(snapshot.organicKeywords)}` : ""} ranked searches, highest volume first.
+            </p>
+          ) : null}
+          {snapshot?.keywords.length ? (
+            <table className="ss-site-report-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Pos.</th>
+                  <th>Volume</th>
+                  <th>CPC</th>
+                  <th>Page</th>
+                </tr>
+              </thead>
+              <tbody>
+                {keywordRows.map((row) => (
+                  <KeywordReportRow
+                    key={row.keyword}
+                    row={row}
+                    failedPaths={failedPaths}
+                    showCpc
+                  />
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className="ss-site-report-note">No ranked searches were returned for this website.</p>
+          )}
+        </section>
+      </div>
 
       <div className="ss-overview-split">
         <section className="ss-overview-panel is-anchors">
@@ -696,6 +740,20 @@ export function WebsiteReport({
         ) : (
           <p className="ss-site-report-note">This check found no site problems to fix.</p>
         )}
+
+        {checkedPages.some((page) => page.status == null || page.status >= 400) ? (
+          <ul className="ss-site-report-broken">
+            {checkedPages
+              .filter((page) => page.status == null || page.status >= 400)
+              .map((page) => (
+                <li key={page.url}>
+                  <span className="ss-status-pill is-bad">{page.status == null ? "Did not open" : page.status}</span>
+                  <strong>{pagePath(page.url)}</strong>
+                  <em>{page.url}</em>
+                </li>
+              ))}
+          </ul>
+        ) : null}
 
         {checkedPages.length ? (
           <details className="ss-site-report-pages">
