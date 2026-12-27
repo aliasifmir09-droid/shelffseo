@@ -79,40 +79,6 @@ export function CustomerLogin() {
     return () => window.clearTimeout(timer);
   }, [seconds]);
 
-  useEffect(() => {
-    if (step !== "code") return;
-
-    async function fillFromClipboard() {
-      try {
-        const text = await navigator.clipboard.readText();
-        const code = loginCodeFromText(text);
-        if (code && digits.join("") !== code) fillCode(code);
-      } catch {
-        // Some browsers only allow paste from the box itself.
-      }
-    }
-
-    function onPasteAnywhere(event: ClipboardEvent) {
-      const code = loginCodeFromText(event.clipboardData?.getData("text") || "");
-      if (!code) return;
-      event.preventDefault();
-      fillCode(code);
-    }
-
-    function onReturn() {
-      if (document.visibilityState === "visible") void fillFromClipboard();
-    }
-
-    document.addEventListener("paste", onPasteAnywhere);
-    window.addEventListener("focus", onReturn);
-    document.addEventListener("visibilitychange", onReturn);
-    return () => {
-      document.removeEventListener("paste", onPasteAnywhere);
-      window.removeEventListener("focus", onReturn);
-      document.removeEventListener("visibilitychange", onReturn);
-    };
-  }, [step, digits]);
-
   async function sendCode(e?: React.FormEvent) {
     e?.preventDefault();
     setPending(true);
@@ -218,28 +184,11 @@ export function CustomerLogin() {
     const text = event.clipboardData.getData("text");
     const code = loginCodeFromText(text);
     if (!code) {
-      setError("Paste the 6-digit code from the email.");
+      setError("Enter the 6-digit code from the email.");
       return;
     }
     setError("");
     fillCode(code);
-  }
-
-  async function pasteCode() {
-    try {
-      const text = await navigator.clipboard.readText();
-      const code = loginCodeFromText(text);
-      if (!code) {
-        setError("Copy the 6-digit code, then tap Paste code again.");
-        pasteField.current?.focus();
-        return;
-      }
-      setError("");
-      fillCode(code);
-    } catch {
-      setError("Tap the box, then paste the code.");
-      pasteField.current?.focus();
-    }
   }
 
   const title =
@@ -278,7 +227,7 @@ export function CustomerLogin() {
                 ? "Continue with Google, or we send a 6-digit code to your email."
                 : "We send a 6-digit code to your email."
             : step === "code" || step === "checking"
-              ? "Paste the code from your email."
+              ? "Enter the 6-digit code from your email."
               : step === "welcome"
                 ? "Your dashboard is ready. Past reports stay here after you log in."
                 : "Your email is confirmed."}
@@ -335,7 +284,7 @@ export function CustomerLogin() {
               </div>
             ) : null}
             <label className="ss-otp-paste-label" htmlFor="customer-otp-code">
-              Paste code
+              Code
               <input
                 ref={pasteField}
                 id="customer-otp-code"
@@ -343,18 +292,13 @@ export function CustomerLogin() {
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 autoFocus
-                placeholder="Paste 6-digit code"
+                placeholder="6-digit code"
                 value={digits.join("")}
                 disabled={step === "checking"}
                 onChange={(e) => fillCode(e.target.value)}
                 onPaste={onPaste}
               />
             </label>
-            {step === "code" ? (
-              <button type="button" className="ss-otp-paste" onClick={() => void pasteCode()}>
-                Paste code
-              </button>
-            ) : null}
             {step === "checking" ? (
               <div className="ss-otp-spinner" aria-hidden>
                 <span />

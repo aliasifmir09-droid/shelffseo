@@ -230,7 +230,6 @@ export function buildLoginOtpEmail(input: {
   const code = input.code.replace(/\D/g, "").slice(0, 6);
   const subject = "ShelfSEO verification code";
   const preheader = `Your ShelfSEO verification code is ${code}.`;
-  const copyUrl = `https://www.shelfseo.com/copy-code?code=${code}`;
 
   return {
     subject,
@@ -241,7 +240,7 @@ export function buildLoginOtpEmail(input: {
       "",
       code,
       "",
-      "Copy this code and paste it on the login page.",
+      "Enter this code on the login page.",
       "This code expires in 10 minutes.",
       "",
       "If you did not request this code, ignore this email.",
@@ -265,25 +264,14 @@ export function buildLoginOtpEmail(input: {
                       <td align="center" style="padding:22px 16px 8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5f6368;">Your verification code is</td>
                     </tr>
                     <tr>
-                      <td align="center" style="padding:4px 16px 8px;font-family:Arial,Helvetica,sans-serif;font-size:40px;line-height:1.1;font-weight:700;letter-spacing:0.28em;color:#0b1220;-webkit-user-select:all;user-select:all;">${code}</td>
-                    </tr>
-                    <tr>
-                      <td align="center" style="padding:12px 16px 22px;">
-                        <table role="presentation" cellspacing="0" cellpadding="0">
-                          <tr>
-                            <td align="center" bgcolor="#1a73e8" style="background:#1a73e8;border-radius:999px;">
-                              <a href="${copyUrl}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">Copy code</a>
-                            </td>
-                          </tr>
-                        </table>
-                      </td>
+                      <td align="center" style="padding:4px 16px 22px;font-family:Arial,Helvetica,sans-serif;font-size:40px;line-height:1.1;font-weight:700;letter-spacing:0.28em;color:#0b1220;-webkit-user-select:all;user-select:all;">${code}</td>
                     </tr>
                   </table>
                 </td>
               </tr>
               <tr>
                 <td style="padding:16px 28px 8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#334155;">
-                  Copy this code, then paste it on the login page.
+                  Enter this code on the login page.
                 </td>
               </tr>
               <tr>
