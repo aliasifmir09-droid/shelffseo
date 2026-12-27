@@ -57,6 +57,14 @@ function statusTone(status: number | null) {
   return "good";
 }
 
+function monthLabel(month: string) {
+  const [year, mon] = month.split("-");
+  const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const name = names[Number(mon) - 1];
+  if (!name || !year) return month;
+  return `${name} ${year.slice(2)}`;
+}
+
 function pagePath(url: string) {
   try {
     const parsed = new URL(url);
@@ -74,31 +82,81 @@ function TrafficChart({
   const values = history.map((row) => row.estimatedTraffic || 0);
   const max = Math.max(...values, 1);
   const width = 640;
-  const height = 180;
+  const height = 200;
+  const left = 8;
+  const right = 8;
+  const top = 12;
+  const bottom = 12;
+  const plotW = width - left - right;
+  const plotH = height - top - bottom;
   const coords = values.map((value, index) => {
-    const x = values.length === 1 ? width / 2 : (index / (values.length - 1)) * width;
-    const y = height - (value / max) * (height - 28) - 10;
-    return { x, y };
+    const x = values.length === 1 ? left + plotW / 2 : left + (index / (values.length - 1)) * plotW;
+    const y = top + plotH - (value / max) * plotH;
+    return { x, y, value, month: history[index]?.month || "" };
   });
   const line = coords.map((point) => `${point.x},${point.y}`).join(" ");
-  const area = `${coords[0]?.x ?? 0},${height} ${line} ${coords[coords.length - 1]?.x ?? width},${height}`;
+  const area = `${coords[0]?.x ?? left},${top + plotH} ${line} ${coords[coords.length - 1]?.x ?? left + plotW},${top + plotH}`;
+  const ticks = [max, Math.round(max / 2), 0];
 
   return (
     <div className="ss-overview-chart">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Estimated organic traffic by month">
+      <div className="ss-overview-chart-plot">
+        <div className="ss-overview-chart-y" aria-hidden="true">
+          {ticks.map((tick) => (
+            <span key={tick}>{tick}</span>
+          ))}
+        </div>
+        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" role="img" aria-label="Estimated organic traffic by month">
         <defs>
           <linearGradient id="ss-traffic-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#2563eb" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#2563eb" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#2563eb" stopOpacity="0.02" />
           </linearGradient>
         </defs>
+        {ticks.map((tick) => {
+          const y = top + plotH - (tick / max) * plotH;
+          return <line key={tick} x1={left} x2={width - right} y1={y} y2={y} stroke="#e6edf7" strokeWidth="1" />;
+        })}
         <polygon fill="url(#ss-traffic-fill)" points={area} />
-        <polyline fill="none" stroke="#6d28d9" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" points={line} />
-      </svg>
-      <div className="ss-overview-chart-labels">
-        <span>{history[0]?.month}</span>
-        <span>{history[history.length - 1]?.month}</span>
+        <polyline fill="none" stroke="#2563eb" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" points={line} />
+        {coords.map((point) => (
+          <circle key={point.month} cx={point.x} cy={point.y} r="4.5" fill="#fff" stroke="#2563eb" strokeWidth="2.5" />
+        ))}
+        </svg>
       </div>
+      <div className="ss-overview-chart-x">
+        {history.map((row) => (
+          <span key={row.month}>{monthLabel(row.month)}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ScoreRing({ score }: { score: number | null }) {
+  const radius = 28;
+  const circumference = 2 * Math.PI * radius;
+  const value = score == null ? 0 : Math.max(0, Math.min(100, score));
+  const tone = scoreTone(score);
+  const color = tone === "good" ? "#16a34a" : tone === "mid" ? "#d97706" : tone === "low" ? "#dc2626" : "#94a3b8";
+
+  return (
+    <div className="ss-score-ring">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <circle cx="36" cy="36" r={radius} fill="none" stroke="#e8eef8" strokeWidth="7" />
+        <circle
+          cx="36"
+          cy="36"
+          r={radius}
+          fill="none"
+          stroke={color}
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray={`${(value / 100) * circumference} ${circumference}`}
+          transform="rotate(-90 36 36)"
+        />
+      </svg>
+      <strong>{score == null ? "—" : score}</strong>
     </div>
   );
 }
@@ -121,39 +179,39 @@ function PositionDonut({
     { label: "After page 2", value: afterPage2, color: "#94a3b8" },
   ];
   const total = slices.reduce((sum, slice) => sum + slice.value, 0);
-  const radius = 42;
+  const radius = 46;
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
 
   return (
     <div className="ss-overview-donut">
-      <svg viewBox="0 0 120 120" role="img" aria-label="Share of estimated Google places">
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="#e8eef8" strokeWidth="14" />
+      <svg viewBox="0 0 128 128" role="img" aria-label="Share of estimated Google places">
+        <circle cx="64" cy="64" r={radius} fill="none" stroke="#e8eef8" strokeWidth="16" />
         {total > 0
           ? slices.map((slice) => {
               const length = (slice.value / total) * circumference;
               const circle = (
                 <circle
                   key={slice.label}
-                  cx="60"
-                  cy="60"
+                  cx="64"
+                  cy="64"
                   r={radius}
                   fill="none"
                   stroke={slice.color}
-                  strokeWidth="14"
+                  strokeWidth="16"
                   strokeDasharray={`${length} ${circumference - length}`}
                   strokeDashoffset={-offset}
-                  transform="rotate(-90 60 60)"
+                  transform="rotate(-90 64 64)"
                 />
               );
               offset += length;
               return circle;
             })
           : null}
-        <text x="60" y="56" textAnchor="middle" className="ss-overview-donut-total">
+        <text x="64" y="60" textAnchor="middle" className="ss-overview-donut-total">
           {total}
         </text>
-        <text x="60" y="72" textAnchor="middle" className="ss-overview-donut-label">
+        <text x="64" y="78" textAnchor="middle" className="ss-overview-donut-label">
           searches
         </text>
       </svg>
@@ -215,17 +273,18 @@ export function WebsiteReport({
   const afterPage2 = snapshot?.afterPage2 ?? null;
   const firstPageOnly =
     top10 == null && top3 == null ? 0 : Math.max((top10 || 0) - (top3 || 0), 0);
-  const barMax = Math.max(top3 || 0, top10 || 0, page2 || 0, afterPage2 || 0, 1);
-
   return (
     <section className="ss-site-report" aria-label="Domain overview">
       <div className="ss-site-report-top">
         <div>
           <p className="ss-site-report-kicker">Domain overview</p>
           <h2>{host}</h2>
-          <p className="ss-site-report-note">
-            {checkedLabel}. US Google estimates, United States. {summary}
-          </p>
+          <div className="ss-site-report-meta">
+            <span>United States</span>
+            <span>Google estimates</span>
+            <span>{checkedLabel}</span>
+          </div>
+          <p className="ss-site-report-note">{summary}</p>
         </div>
         <div className="ss-site-report-actions">
           {onDownloadPdf ? (
@@ -249,8 +308,8 @@ export function WebsiteReport({
       <div className="ss-overview-kpis">
         <div className={`ss-overview-kpi is-score is-${scoreTone(score)}`}>
           <span>Site score</span>
-          <strong>{score == null ? "—" : score}</strong>
-          <em>Out of 100</em>
+          <ScoreRing score={score} />
+          <em>Live page check, out of 100</em>
         </div>
         <div className="ss-overview-kpi is-traffic">
           <span>Organic traffic</span>
@@ -311,27 +370,9 @@ export function WebsiteReport({
             page2={page2 || 0}
             afterPage2={afterPage2 || 0}
           />
-          <div className="ss-site-report-bars" aria-label="Estimated Google places">
-            <div className="is-top">
-              <span>Top 3</span>
-              <i><b style={{ width: `${Math.round(((top3 || 0) / barMax) * 100)}%` }} /></i>
-              <strong>{formatNumber(top3)}</strong>
-            </div>
-            <div className="is-page">
-              <span>First page</span>
-              <i><b style={{ width: `${Math.round(((top10 || 0) / barMax) * 100)}%` }} /></i>
-              <strong>{formatNumber(top10)}</strong>
-            </div>
-            <div className="is-second">
-              <span>Page 2</span>
-              <i><b style={{ width: `${Math.round(((page2 || 0) / barMax) * 100)}%` }} /></i>
-              <strong>{formatNumber(page2)}</strong>
-            </div>
-            <div className="is-later">
-              <span>After page 2</span>
-              <i><b style={{ width: `${Math.round(((afterPage2 || 0) / barMax) * 100)}%` }} /></i>
-              <strong>{formatNumber(afterPage2)}</strong>
-            </div>
+          <div className="ss-overview-firstpage">
+            <span>First page, places 1 to 10</span>
+            <strong>{formatNumber(top10)}</strong>
           </div>
           </>
           )}
@@ -366,7 +407,7 @@ export function WebsiteReport({
                 <tr key={row.keyword}>
                   <td>
                     <span className="ss-site-report-cell-label">Keyword</span>
-                    {row.keyword}
+                    <span className="ss-keyword-name">{row.keyword}</span>
                     {row.noindex ? <em>This page asks Google not to show it.</em> : null}
                     {row.pageMentionsQuery === false ? (
                       <em>This page does not mention this search.</em>

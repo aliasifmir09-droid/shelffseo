@@ -15,18 +15,17 @@ export default function SampleReportPage() {
   return (
     <MarketingShell>
       <section className="ss-page-hero">
-        <div className="ss-container py-14">
+        <div className="ss-container py-8">
           <p className="ss-eyebrow">Public product sample · fictional data</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="mt-3 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">
             Sample website report
           </h1>
-          <p className="mt-5 max-w-2xl text-lg text-[var(--ss-ink-soft)]">
+          <p className="mt-4 max-w-2xl text-base text-[var(--ss-ink-soft)]">
             This page uses invented site findings and invented Google figures for a fictional
-            website named sample.example. It is not a customer workspace and does not contain live
-            client information. A real report needs an email login. One email gets one free report
-            for one website.
+            website named sample.example. It is not a customer workspace. A real report needs an
+            email login.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/free-seo-checker"
               className="rounded-md bg-[var(--ss-blue)] px-4 py-2.5 text-sm font-semibold text-white"
@@ -43,7 +42,7 @@ export default function SampleReportPage() {
         </div>
       </section>
 
-      <section className="ss-container py-10">
+      <section className="ss-container py-6">
         <SampleReportBoard />
         <p className="mt-6 max-w-3xl text-sm text-[var(--ss-ink-soft)]">
           Client dashboards stay private after login. This public sample exists so you can see the
