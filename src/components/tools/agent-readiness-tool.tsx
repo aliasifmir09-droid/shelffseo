@@ -87,7 +87,7 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
     <div className="space-y-4 text-[#0B1220]">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E8EAF2] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
           <p className="text-sm text-[#6B7C94]">
-            Live store scan. Log in first. One email gets one free report.
+            Live store scan. Log in first. One email covers one website and 4 free checks in 30 days.
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Badge

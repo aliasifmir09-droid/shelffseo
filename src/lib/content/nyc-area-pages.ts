@@ -215,7 +215,7 @@ export const nycAreaPages: NycAreaPage[] = [
       },
       {
         q: "Where do I start?",
-        a: "Run the free SEO checker on the page a customer would open from search. One email gets one free report for one website.",
+        a: "Run the free SEO checker on the page a customer would open from search. One email covers one website and 4 free checks in 30 days.",
       },
     ],
     nearby: [

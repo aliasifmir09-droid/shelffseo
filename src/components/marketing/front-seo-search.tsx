@@ -32,7 +32,7 @@ export function FrontSeoSearch() {
   return (
     <div className="mx-auto mb-8 w-full max-w-3xl sm:mb-10">
       <p className="text-center text-sm text-white/75">
-        Log in with your email. One free report for one website.
+        Log in with your email. One email covers one website and 4 free checks in 30 days.
       </p>
       <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-3 sm:flex-row">
         <label className="sr-only" htmlFor="front-seo-url">

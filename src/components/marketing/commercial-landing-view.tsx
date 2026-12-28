@@ -189,7 +189,7 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
                   <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)]">
                     SEO checker online
                   </Link>
-                  {" — "}one email, one free report, one website.
+                  {" — "}one email, one website, 4 free checks in 30 days.
                 </li>
                 <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
                   <Link href="/queens-seo" className="font-semibold text-[var(--ss-blue)]">

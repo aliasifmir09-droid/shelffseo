@@ -18,7 +18,7 @@ export const nycLandings: NycLanding[] = [
     title: "NYC SEO services and NYC SEO agency | ShelfSEO",
     headline: "NYC SEO services from an NYC SEO agency",
     description:
-      "NYC SEO services from ShelfSEO in Jackson Heights. Log in for one free report, then Fix Sprints, websites from $1,000, and apps from $8,000.",
+      "NYC SEO services from ShelfSEO in Jackson Heights. One email covers one website and 4 free checks in 30 days, then Fix Sprints, websites from $1,000, and apps from $8,000.",
     audience:
       "NYC law firms, medical/dental practices, real estate, financial services, contractors, and growing B2B companies that need to beat other NYC SEO agencies and directory noise for page-one visibility.",
     behavior:

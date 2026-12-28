@@ -8,7 +8,7 @@ import { freeReportSlogans } from "@/lib/marketing/slogans";
 
 const steps = [
   { n: "01", title: "Paste your website", detail: "Any public URL" },
-  { n: "02", title: "Log in with your email", detail: "One report, one website" },
+  { n: "02", title: "Log in with your email", detail: "4 checks, one website" },
   { n: "03", title: "Call us to fix it", detail: "We ship the fixes" },
 ];
 
@@ -113,7 +113,7 @@ export function SiteCheckBand({
               Free SEO checker
             </p>
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#93C5FD]">
-              Login · one email · one report
+              Login · one email · 4 checks
             </p>
           </div>
 

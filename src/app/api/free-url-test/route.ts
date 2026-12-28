@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CUSTOMER_REPORT_CHECKS_PER_30_DAYS } from "@/lib/account/report-cap";
 import { readCustomerSession } from "@/lib/auth/customer";
 import { hasFullPackageAccess } from "@/lib/auth/package-access";
 import {
@@ -13,6 +14,7 @@ import {
 import { fetchPagespeedEvidence } from "@/lib/url-test/pagespeed";
 import { loginRequiredResponse } from "@/lib/server/free-report-access";
 import {
+  customerChecksInWindow,
   customerScanGate,
   isFreeCheckLocked,
   lockFreeCheck,
@@ -29,6 +31,12 @@ import type { UrlTestResult } from "@/lib/url-test/analyze";
 import { analyzeUrlLive, PAGE_CHECK_VERSION } from "@/lib/url-test/live-onpage";
 
 const MAX_BODY_BYTES = 8_000;
+
+async function freeChecksRemaining(email: string) {
+  if (hasFullPackageAccess(email)) return CUSTOMER_REPORT_CHECKS_PER_30_DAYS;
+  const used = await customerChecksInWindow(email);
+  return Math.max(0, CUSTOMER_REPORT_CHECKS_PER_30_DAYS - used);
+}
 
 async function finishReport(
   ip: string,
@@ -57,7 +65,7 @@ async function finishReport(
     return NextResponse.json(
       {
         ...body,
-        freeReportRemaining: 1,
+        freeReportRemaining: await freeChecksRemaining(email),
         freeLimitReached: false,
         savedToEmail: false,
         error:
@@ -131,18 +139,20 @@ async function finishReport(
             : undefined,
       },
     }).catch(() => null);
+    const remaining = await freeChecksRemaining(email);
     return NextResponse.json({
       ...body,
       reportId: saved?.id || "",
-      freeReportRemaining: 0,
-      freeLimitReached: true,
+      freeReportRemaining: remaining,
+      freeLimitReached: remaining <= 0 && !hasFullPackageAccess(email),
       savedToEmail: true,
     });
   }
+  const remaining = await freeChecksRemaining(email);
   return NextResponse.json({
     ...body,
-    freeReportRemaining: 0,
-    freeLimitReached: true,
+    freeReportRemaining: remaining,
+    freeLimitReached: remaining <= 0 && !hasFullPackageAccess(email),
     savedToEmail: true,
   });
 }
@@ -218,12 +228,12 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       loginRequired: true,
-      freeReportRemaining: 1,
+      freeReportRemaining: 4,
       freeLimitReached: false,
       contactPath: "/contact?intent=seo-opportunity#request-call",
       packagesPath: "/pricing",
       phone: "(917) 460-5550",
-      hint: "Log in with one email for one website. The free report checks up to 40 pages and can be run 4 times in 30 days.",
+      hint: "Log in with one email for one website and 4 free checks in 30 days.",
     });
   }
 
@@ -310,8 +320,9 @@ export async function GET() {
       process.env.PAGESPEED_API_KEY?.trim() ||
         process.env.GOOGLE_PSI_API_KEY?.trim(),
     ),
-    hint: durable.locked
-      ? "This email has used its 4 free checks for this 30-day window. Open the saved report, or buy a package or contact ShelfSEO."
-      : "One email covers one website. The free report checks up to 40 pages and can be run 4 times in 30 days.",
+    hint:
+      !company && gate.remaining <= 0
+        ? "This email has used its 4 free checks for this 30-day window. Open the saved report, or buy a package or contact ShelfSEO."
+        : "One email covers one website and 4 free checks in 30 days.",
   });
 }

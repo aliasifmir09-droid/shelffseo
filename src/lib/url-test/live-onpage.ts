@@ -408,7 +408,7 @@ export async function analyzeUrlLive(rawUrl: string): Promise<UrlTestResult> {
     nextSteps: [
       "Fix the serious page problems first, then the smaller ones.",
       "Ask ShelfSEO to make the fixes if you want them done for you.",
-      "Log in to reopen this report. Each email gets one free report for one website.",
+      "Log in to reopen this report. One email covers one website and 4 free checks in 30 days.",
     ],
     estimatedCostCents: 0,
     pagePreview: buildPagePreview({

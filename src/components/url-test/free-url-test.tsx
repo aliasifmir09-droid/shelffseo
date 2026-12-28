@@ -29,7 +29,7 @@ const HOW_STEPS = [
   {
     n: "2",
     t: "Log in with your email",
-    d: "One email gets one free report.",
+    d: "One email covers one website and 4 free checks in 30 days.",
   },
   {
     n: "3",
@@ -170,11 +170,20 @@ export function FreeUrlTest() {
         }
         const data = (await res.json()) as UrlTestResult & {
           freeLimitReached?: boolean;
+          freeReportRemaining?: number;
           reportId?: string;
         };
         setResult(data);
         setReportId(data.reportId || "");
-        markLimitReached();
+        setLimitInfo((current) => ({
+          freeLimitReached: Boolean(data.freeLimitReached),
+          freeReportRemaining: data.freeReportRemaining ?? 0,
+          contactPath:
+            current?.contactPath ||
+            "/contact?intent=seo-opportunity#request-call",
+          phone: current?.phone || companyContact.phone,
+          hostname: current?.hostname,
+        }));
       } catch (err) {
         setError(err instanceof Error ? err.message : "Test failed");
       }
@@ -308,10 +317,10 @@ export function FreeUrlTest() {
             Free limit reached
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            One free report already used
+            4 free checks already used
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70">
-            This email already used its one free SEO report
+            This email already used its 4 free checks in 30 days
             {limitInfo?.hostname ? ` for ${limitInfo.hostname}` : ""}. Open the
             saved report on your dashboard, or buy a package or contact ShelfSEO
             for another scan.
@@ -365,7 +374,10 @@ export function FreeUrlTest() {
               {freeReportSlogans.chip}
             </p>
             <p className="ss-scan-live inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#86EFAC]">
-              <i aria-hidden /> {freeLimitReached ? "Free limit used" : "1 free report"}
+              <i aria-hidden />{" "}
+              {freeLimitReached
+                ? "4 checks used"
+                : `${limitInfo?.freeReportRemaining ?? 4} free checks left`}
             </p>
           </div>
           <label
@@ -419,7 +431,7 @@ export function FreeUrlTest() {
             ) : null}
             {guest ? (
               <p className="text-sm text-white/70">
-                Log in with your email to get this report. One email gets one free report for one website.{" "}
+                Log in with your email to get this report. One email covers one website and 4 free checks in 30 days.{" "}
                 <Link
                   href={
                     publicWebsiteUrl(url || initialUrl)
@@ -534,7 +546,7 @@ export function FreeUrlTest() {
       {hasResults && freeLimitReached ? (
         <div className="rounded-xl border border-[var(--ss-border)] bg-white p-4 sm:p-5">
           <p className="text-sm font-semibold text-[var(--ss-ink)]">
-            One free report used
+            4 free checks used
           </p>
           <p className="mt-1 text-sm text-[var(--ss-ink-soft)]">
             This email has used its 4 free checks for this 30-day window. Open the

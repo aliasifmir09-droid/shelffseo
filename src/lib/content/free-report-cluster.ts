@@ -190,7 +190,7 @@ export const freeReportCluster = {
 
   reportIntro: `ShelfSEO’s free SEO report checks one website, lists the site problems, and shows estimated Google searches, visits, and links. For the solution, call ${companyContact.phone}.`,
 
-  checkerIntro: `This SEO checker online reads one website: the homepage and a sample of other pages. It lists site problems, then shows estimated Google searches, visits, and links. Those Google figures are estimates, not Search Console clicks. Speed numbers appear only when Google PageSpeed returns a live result. Log in with one email for one free report, then call ${companyContact.phone} if you want the fixes done.`,
+  checkerIntro: `This SEO checker online reads one website: the homepage and a sample of other pages. It lists site problems, then shows estimated Google searches, visits, and links. Those Google figures are estimates, not Search Console clicks. Speed numbers appear only when Google PageSpeed returns a live result. One email covers one website and 4 free checks in 30 days. Call ${companyContact.phone} if you want the fixes done.`,
 
   whyGapsMatter: [
     "Missing titles and weak copy mean people never click — even if you somehow rank.",
@@ -206,7 +206,7 @@ export const freeReportCluster = {
 export const expandedFreeReportFaqs = [
   {
     q: "Can I run an SEO check online?",
-    a: "Yes. Paste one public website URL into the SEO checker online. The check reads the homepage and a sample of other pages, lists the site problems, and shows estimated Google figures for that website. One email gets one free report for one website.",
+    a: "Yes. Paste one public website URL into the SEO checker online. The check reads the homepage and a sample of other pages, lists the site problems, and shows estimated Google figures for that website. One email covers one website and 4 free checks in 30 days.",
   },
   {
     q: "Can I test a site for SEO before a paid audit?",
@@ -214,7 +214,7 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "Is the SEO report really free?",
-    a: "Yes. Log in with your email, paste one website, and get one free report: the site score, the problems found, and estimated Google searches, visits, and links.",
+    a: "Yes. Log in with your email, paste one website, and get up to 4 free checks in 30 days: the site score, the problems found, and estimated Google searches, visits, and links.",
   },
   {
     q: "How do I get the solution after the free report?",
@@ -254,7 +254,7 @@ export const expandedFreeReportFaqs = [
   },
   {
     q: "Is there a limit to how many free reports I can run?",
-    a: "One email gets one free report, one time, for one website. If you need another scan, multi-location audits, or ongoing work, call us for a service plan.",
+    a: "One email covers one website and 4 free checks in 30 days. After that, or for another website, call us for a service plan.",
   },
   {
     q: "Where is ShelfSEO based?",

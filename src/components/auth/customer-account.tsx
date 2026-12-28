@@ -1546,8 +1546,8 @@ function SettingsView({
           <dt>Free check</dt>
           <dd>
             {locked
-              ? "One free report used"
-              : "1 free report available"}
+              ? "4 free checks used in 30 days"
+              : "4 free checks in 30 days, one website"}
           </dd>
         </div>
         <div>

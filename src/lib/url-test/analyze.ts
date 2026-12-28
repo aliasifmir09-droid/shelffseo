@@ -139,7 +139,7 @@ export function analyzeUrlDemo(rawUrl: string): UrlTestResult {
     nextSteps: [
       "Fix the highest-severity issues first: titles, headings, and missing schema.",
       "Ask ShelfSEO to implement the fixes if you want them done for you.",
-      "Log in anytime to reopen this report. Each email gets one free report for one website.",
+      "Log in anytime to reopen this report. One email covers one website and 4 free checks in 30 days.",
     ],
     estimatedCostCents: 0,
     pagePreview: samplePagePreview(parsed.toString()),

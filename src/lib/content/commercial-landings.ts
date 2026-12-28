@@ -474,7 +474,7 @@ export const commercialLandings: CommercialLanding[] = [
       },
       {
         q: "How does an NYC business start?",
-        a: "Run the free SEO checker on one website. One email gets one free report for one website. Then call (917) 460-5550 if you want the fixes.",
+        a: "Run the free SEO checker on one website. One email covers one website and 4 free checks in 30 days. Then call (917) 460-5550 if you want the fixes.",
       },
       {
         q: "Are you an SEO company in NYC?",

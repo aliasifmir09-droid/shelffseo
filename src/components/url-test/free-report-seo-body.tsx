@@ -92,7 +92,7 @@ export function FreeReportSeoBody({
             <strong className="font-semibold text-[var(--ss-ink)]">
               Paste your URL
             </strong>{" "}
-            after you log in with your email. One email gets one free report for one website.
+            after you log in with your email. One email covers one website and 4 free checks in 30 days.
           </li>
           <li>
             <strong className="font-semibold text-[var(--ss-ink)]">

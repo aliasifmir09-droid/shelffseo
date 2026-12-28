@@ -20,7 +20,7 @@ export default function FreeSeoCheckerPage() {
     path: "/free-seo-checker",
     name: "SEO checker online — ShelfSEO",
     description:
-      "SEO checker online for one website. Log in with one email for one report, then call ShelfSEO for the fixes.",
+      "SEO checker online for one website. One email covers one website and 4 free checks in 30 days, then call ShelfSEO for the fixes.",
     faqs: freeReportFaqs,
   });
 
@@ -95,7 +95,7 @@ export default function FreeSeoCheckerPage() {
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
             The free SEO checker reads the homepage and a sample of other pages on one website. It
             lists site problems, then shows estimated Google searches, visits, and links for that
-            website. Keyword research, competitor research, and rank tracking stay locked.
+            website. After login, keyword search, a competitor lookup, and the latest rank positions are included. Daily rank history stays with a package.
           </p>
           <ul className="mt-5 space-y-2 text-sm text-[var(--ss-ink-soft)]">
             <li className="rounded-xl border border-[var(--ss-border)] bg-[var(--ss-bg)] px-4 py-3">

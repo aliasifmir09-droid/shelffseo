@@ -128,7 +128,7 @@ export function NycAreaView({ page }: { page: NycAreaPage }) {
         <aside className="ss-card h-fit p-6">
           <h2 className="text-lg font-semibold">Start with one URL</h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            One email gets one free report for one website. Then call {companyContact.phone} if you want the fixes.
+            One email covers one website and 4 free checks in 30 days. Then call {companyContact.phone} if you want the fixes.
           </p>
           <Link
             href="/free-seo-checker"

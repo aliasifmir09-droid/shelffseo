@@ -55,9 +55,9 @@ export const companyFacts = {
   services: [
     {
       name: "Free SEO checker",
-      summary: "One email gets one free check of one website. Login required.",
+      summary: "One email covers one website and 4 free checks in 30 days. Login required.",
       href: "/free-seo-checker",
-      price: "Free · 1 email · 1 website",
+      price: "Free · 1 email · 1 website · 4 checks",
     },
     {
       name: "SEO audit",
@@ -150,7 +150,7 @@ export const companyFacts = {
   checker: {
     url: "https://www.shelfseo.com/free-seo-checker",
     name: "SEO checker online",
-    limits: "One email gets one free report for one public website. Login is required. The check reads the homepage and a sample of other pages.",
+    limits: "One email covers one public website and 4 free checks in 30 days. Login is required. The check reads the homepage and a sample of other pages.",
   },
   office: {
     hasManhattanStorefront: false,
@@ -235,7 +235,7 @@ export const companyFacts = {
     },
     {
       q: "What is the ShelfSEO SEO checker online?",
-      a: "https://www.shelfseo.com/free-seo-checker is a free SEO checker online. It reads one website, lists site problems, and shows estimated Google figures. One email gets one free report for one website.",
+      a: "https://www.shelfseo.com/free-seo-checker is a free SEO checker online. It reads one website, lists site problems, and shows estimated Google figures. One email covers one website and 4 free checks in 30 days.",
     },
     {
       q: "Does ShelfSEO guarantee rankings?",

@@ -38,10 +38,10 @@ export function AuditIntake() {
             Free website and SEO check
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-            Log in and get one free SEO report
+            Log in and get 4 free SEO checks
           </h2>
           <p className="mt-2 text-sm text-[var(--ss-ink-soft)]">
-            One email gets one free report for one website. The report lists the problems found on
+            One email covers one website and 4 free checks in 30 days. The report lists the problems found on
             that site. A second scan needs a package or a call.
           </p>
         </div>

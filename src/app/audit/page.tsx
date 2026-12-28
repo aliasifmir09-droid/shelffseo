@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 const steps = [
   {
     title: "1. Open the free checker",
-    detail: "Submit one website and log in with your email. One email gets one free report.",
+    detail: "Submit one website and log in with your email. One email covers one website and 4 free checks in 30 days.",
   },
   {
     title: "2. See the site problems and Google estimates",
