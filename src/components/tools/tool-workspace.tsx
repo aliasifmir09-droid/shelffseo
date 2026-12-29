@@ -68,7 +68,7 @@ export function ToolWorkspace({
                 ? "sample data"
                 : payload.source === "live-crawl"
                   ? "live page"
-                  : "DataForSEO"}
+                  : "Search data"}
             </Badge>
             <Button
               size="sm"
@@ -129,7 +129,7 @@ export function ToolWorkspace({
                 <tr>
                   {payload.table.columns.map((col) => (
                     <th key={col} className="px-4 py-2 font-semibold">
-                      {col}
+                      {col === "Code hook" ? "Fix" : col}
                     </th>
                   ))}
                 </tr>
@@ -177,18 +177,10 @@ export function ToolWorkspace({
               What to fix
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#4A5B73]">
-              {payload.codeHook}
+              {clientSite
+                ? `These findings are for ${clientSite}. Call ShelfSEO if you want the fixes done.`
+                : "These rows are sample data, not your website. Run the free check to see the problems on your own pages. Call ShelfSEO if you want the fixes done."}
             </p>
-            <div className="mt-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#008CA3]">
-                DataForSEO endpoints
-              </p>
-              <ul className="mt-2 space-y-1 font-mono text-[11px] text-[#4A5B73]">
-                {tool.dataforseo.map((endpoint) => (
-                  <li key={endpoint}>{endpoint}</li>
-                ))}
-              </ul>
-            </div>
             <Link
               href="/contact"
               className={cn(

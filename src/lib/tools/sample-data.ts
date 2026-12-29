@@ -47,7 +47,7 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
       subtitle: `Sample overview for ${domain}`,
       estimatedCostCents: 3,
       metrics: [
-        { label: "Authority proxy", value: "42", hint: "DataForSEO rank" },
+        { label: "Authority proxy", value: "42", hint: "Sample rank" },
         { label: "Organic keywords", value: "1,284" },
         { label: "Est. organic traffic", value: "18.4k" },
         { label: "Referring domains", value: "312" },

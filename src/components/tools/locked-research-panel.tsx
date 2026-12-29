@@ -13,9 +13,11 @@ export function LockedResearchPanel({
       <p className="ss-dash-crumb">Contact for the solution</p>
       <h2>{toolName} is not part of the free scan</h2>
       <p className="ss-dash-muted">
-        The free scan shows the mistakes
-        {site ? ` on ${site}` : " on the website"}, and you can scan one other
-        site. ShelfSEO does not take payment online. Contact us for the solution.
+        One email covers one website and 4 free checks in 30 days. Log in and run
+        the free check to see the mistakes
+        {site ? ` on ${site}` : " on that website"}. After the report is saved,
+        the account can search keywords and compare another domain. This public
+        page stays locked. Call ShelfSEO if you want this research done for you.
       </p>
       <div className="ss-dash-hero-links" style={{ justifyContent: "flex-start" }}>
         <Link href="/contact" className="ss-lock-btn ss-lock-btn-primary">

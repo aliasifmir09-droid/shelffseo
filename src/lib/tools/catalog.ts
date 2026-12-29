@@ -285,7 +285,7 @@ export const tools: ShelfSeoTool[] = [
     suiteEquivalent: "— (ShelfSEO exclusive)",
     category: "geo",
     summary:
-      "Can an AI shopping agent buy here? UCP/ACP discovery, payment handlers, policies, bot walls — then Agent-Ready Diffs.",
+      "Check whether an AI shopping agent can find the store, the policies, and a way to buy.",
     dataforseo: ["on_page/instant_pages"],
     codeHook:
       "Generate /.well-known/ucp, MerchantReturnPolicy, OfferShippingDetails, and verified-agent allowlist patches.",
@@ -980,11 +980,11 @@ export const tools: ShelfSeoTool[] = [
   },
   {
     slug: "prospect-pitch",
-    name: "Free Prospect Pitch Workspace",
+    name: "Free Prospect Pitch",
     suiteEquivalent: "— (agency magnet · Before vs After)",
     category: "competitive",
     summary:
-      "Instant shareable Before vs After audit + live diff preview on any prospect domain — viral GEO agency growth engine.",
+      "Sample before-and-after pitch for a prospect website. The scores are a preview, not a customer report.",
     dataforseo: ["on_page/instant_pages", "dataforseo_labs/google/domain_rank_overview"],
     codeHook: "Open /prospect-pitch with sample before/after diffs; unlock Autopilot after subscribe.",
   },

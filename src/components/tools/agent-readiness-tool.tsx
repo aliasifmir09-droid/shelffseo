@@ -186,8 +186,8 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
                 : "Show developer Pre-UCP checklist"}
             </Button>
             <p className="text-xs text-[#4A5B73]">
-              Merchants use the plain-English view above; developers can open
-              structural UCP checks and workspace diffs.
+              The findings above are the plain-English view. Call ShelfSEO if you
+              want the store fixes done.
             </p>
           </div>
         ) : null}
@@ -209,8 +209,8 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
               {report.patches.length === 1 ? "" : "es"}
             </h2>
             <p className="mt-1 text-sm text-[#4A5B73]">
-              Copy a “Fix for Developer” brief above, or open the workspace
-              diffs. Missing payment IDs and keys stay TODO—never invented.
+              Copy a fix brief for your developer, or call ShelfSEO to do the
+              work. Missing payment IDs and keys stay blank. They are never invented.
             </p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {report.patches.map((p) => (
