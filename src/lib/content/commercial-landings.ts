@@ -1000,33 +1000,46 @@ export const commercialLandings: CommercialLanding[] = [
   },
   {
     path: "/jackson-heights-seo",
-    title: "Jackson Heights SEO",
-    headline: "Jackson Heights SEO from the neighborhood we work in",
+    title: "Jackson Heights SEO company",
+    headline: "Jackson Heights SEO company at 37-68 74th St",
     description:
-      "Local SEO and websites for Jackson Heights and Queens businesses—delivered by ShelfSEO at 37-68 74th St.",
-    eyebrow: "Jackson Heights SEO · home turf",
+      "ShelfSEO is the Jackson Heights SEO company at 37-68 74th St, NY 11372. Local SEO, websites, and a free check of one website. Call (917) 460-5550.",
+    eyebrow: "Jackson Heights SEO · office on 74th St",
     bullets: [
-      "Hyperlocal service pages",
-      "GBP alignment",
-      "Bilingual considerations when relevant",
+      "Service pages that name Jackson Heights and the service",
+      "Google Business Profile details that match the website",
+      "Titles, pages, and technical fixes for local searches",
       "Starter websites from $1,000",
-      "Fast weekday call-backs",
+      "Call (917) 460-5550 for a weekday call-back",
     ],
     context:
-      "We are physically based in Jackson Heights. Nearby businesses get a local partner without a Manhattan markup narrative.",
-    pricing: "Local SEO and Starter website floors apply.",
+      "ShelfSEO works from 37-68 74th St, Jackson Heights, NY 11372. The phone is (917) 460-5550. Nearby shops, clinics, and restaurants can start with a free check of one website, then call if they want the fixes done. There is no separate Manhattan office.",
+    pricing:
+      "Free checker · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · websites from $1,000. Rankings are not guaranteed.",
     examples: [
-      "Storefronts with strong foot traffic and weak Maps presence",
-      "Clinics serving multiple languages",
-      "Restaurants relying only on delivery apps",
+      "A Jackson Heights storefront with foot traffic and a weak Maps listing",
+      "A clinic whose site never names the neighborhood or the service",
+      "A restaurant that relies on delivery apps and has no clear menu page",
     ],
     faqs: [
       {
+        q: "Where is the ShelfSEO office?",
+        a: "37-68 74th St, Jackson Heights, NY 11372. Phone (917) 460-5550.",
+      },
+      {
         q: "Do you only serve Jackson Heights?",
-        a: "No—this page is for local intent. We serve NYC, New York, and nationwide clients.",
+        a: "No. This page is for Jackson Heights searches. We also serve Queens, New York City, New York, and clients nationwide.",
+      },
+      {
+        q: "How does a Jackson Heights business start?",
+        a: "Run the free SEO checker on one website. One email covers one website and 4 free checks in 30 days. Then call (917) 460-5550 if you want the fixes.",
+      },
+      {
+        q: "Do you guarantee Jackson Heights rankings?",
+        a: "No. We fix the pages and technical issues we can verify. Rankings depend on Google and on the other businesses in the results.",
       },
     ],
-    related: ["/queens-seo", "/local-seo-nyc", "/contact"],
+    related: ["/queens-seo", "/seo-company-nyc", "/free-seo-checker", "/contact"],
     intent: "local",
   },
   {

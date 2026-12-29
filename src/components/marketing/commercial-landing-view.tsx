@@ -173,6 +173,48 @@ export function CommercialLandingView({ page }: { page: CommercialLanding }) {
 
           <h2 className="mt-10 text-2xl font-semibold tracking-tight">Why this page exists</h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">{page.context}</p>
+          {page.path === "/jackson-heights-seo" ? (
+            <>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                SEO from the Jackson Heights office
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                ShelfSEO is at {companyContact.addressLine}. Phone{" "}
+                {companyContact.phone}. A local business can start with the free
+                checker on one website. The check lists page problems and
+                estimated Google figures. It does not promise a ranking.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm">
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/free-seo-checker" className="font-semibold text-[var(--ss-blue)]">
+                    Free SEO checker
+                  </Link>
+                  {" — "}one email, one website, 4 free checks in 30 days.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/queens-seo" className="font-semibold text-[var(--ss-blue)]">
+                    Queens SEO
+                  </Link>
+                  {" — "}the borough page for Queens searches.
+                </li>
+                <li className="rounded-xl border border-[var(--ss-border)] bg-white px-4 py-3">
+                  <Link href="/seo-company-nyc" className="font-semibold text-[var(--ss-blue)]">
+                    SEO company NYC
+                  </Link>
+                  {" — "}the city page when the search says New York City.
+                </li>
+              </ul>
+              <h2 className="mt-10 text-2xl font-semibold tracking-tight">
+                What a Jackson Heights business can hire
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ss-ink-soft)]">
+                Fix Sprints start at $500–$1,500. Local SEO starts at
+                $750–$2,000. Websites start at $1,000. Apps start at $8,000.
+                The office address and phone on this page should match the
+                Google Business Profile. We do not publish invented reviews.
+              </p>
+            </>
+          ) : null}
           {page.path === "/seo-company-nyc" ? (
             <>
               <h2 className="mt-10 text-2xl font-semibold tracking-tight">

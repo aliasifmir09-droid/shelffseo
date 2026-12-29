@@ -19,9 +19,9 @@ export const company = {
   supporting:
     "Start with a free SEO report, a website from $1,000, or an application from $8,000.",
   heroHeadline:
-    "SEO, websites, and apps from New York",
+    "SEO company in Jackson Heights, New York",
   heroSubheadline:
-    "Free SEO report, Fix Sprints, website development from $1,000, and applications from $8,000 for New York and U.S. businesses.",
+    "ShelfSEO is the SEO company at 37-68 74th St, Jackson Heights. Start with a free website check, or call (917) 460-5550.",
   coreMessage:
     "SEO for New York and U.S. businesses, website development from $1,000, and mobile apps and custom software from $8,000.",
   developmentSupportMessage:

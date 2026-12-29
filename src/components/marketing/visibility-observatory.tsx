@@ -291,7 +291,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
             <span className="ss-dual-pill ss-dual-pill-ai">Nationwide</span>
           </div>
           <p className="mt-4 text-sm font-medium text-white/70 sm:hidden">
-            SEO, websites, and apps from NYC
+            Jackson Heights office · (917) 460-5550
           </p>
           <p className="mt-4 hidden font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45 sm:block">
             SEO, websites, and apps for New York and U.S. businesses
@@ -301,7 +301,7 @@ export function VisibilityObservatory({ headline, subheadline }: Props) {
           </h1>
           <p className="ss-obs-subhead mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/70 sm:mt-5 sm:text-lg sm:text-white/65">
             <span className="sm:hidden">
-              SEO, websites from $1,000, and apps from $8,000 for New York and U.S. businesses.
+              SEO company at 37-68 74th St. Free website check, or call (917) 460-5550.
             </span>
             <span className="hidden sm:inline">{subheadline}</span>
           </p>

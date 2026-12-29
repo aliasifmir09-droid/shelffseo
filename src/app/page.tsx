@@ -22,8 +22,9 @@ const toolkitCount = toolCount();
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
-  title: "ShelfSEO — SEO, websites, and apps from NYC",
-  description: company.heroSubheadline,
+  title: "ShelfSEO — SEO company in Jackson Heights, NYC",
+  description:
+    "SEO company at 37-68 74th St, Jackson Heights. Free website check, Fix Sprints, websites from $1,000. Call (917) 460-5550.",
 });
 
 const premiumMetrics = [
