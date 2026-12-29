@@ -28,9 +28,9 @@ const features = [
     href: "/tools#agentic",
   },
   {
-    title: "Workspace & Autopilot",
-    body: "No-code fixes for store owners + Cursor-style studio for builders. Auto-approve stays OFF.",
-    href: "/workspace",
+    title: "Fixes after the report",
+    body: "The free check lists the problems. Call ShelfSEO if you want those fixes done.",
+    href: "/contact",
   },
   {
     title: "One-click Shopify / GitHub",

@@ -109,13 +109,13 @@ export function AgenticFeedTool({ tool }: { tool: ShelfSeoTool }) {
             Push Shopify / GitHub diff
           </Link>
           <Link
-            href="/workspace"
+            href="/contact"
             className={cn(
               buttonVariants({ size: "sm", variant: "outline" }),
               "rounded-md",
             )}
           >
-            Workspace
+            Call for the fix
           </Link>
         </div>
       </div>

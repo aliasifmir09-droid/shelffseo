@@ -80,13 +80,13 @@ export function ToolWorkspace({
               {isPending ? "Refreshing…" : "Refresh"}
             </Button>
             <Link
-              href="/workspace"
+              href="/contact"
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "rounded-md bg-[#0B1220] text-[#7AD4E4] hover:bg-[#152036]",
               )}
             >
-              Open code workspace
+              Call for the fix
             </Link>
           </div>
       </div>
@@ -190,13 +190,13 @@ export function ToolWorkspace({
               </ul>
             </div>
             <Link
-              href="/workspace"
+              href="/contact"
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "mt-4 inline-flex rounded-md bg-[#00B8D4] font-bold text-[#04131A] hover:bg-[#33CBE0]",
               )}
             >
-              Turn this into a grounded diff
+              Call for the fix
             </Link>
           </section>
         </div>

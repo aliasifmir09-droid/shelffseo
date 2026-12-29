@@ -946,6 +946,21 @@ export function CustomerAccount() {
             </section>
           ) : null}
 
+          {!loading && !error && simpleReport && !selectedReport && nav !== "overview" && nav !== "settings" ? (
+            <section className="ss-dash-hero">
+              <p className="ss-dash-hero-kicker">Free check first</p>
+              <h1>Run the free check before this tool</h1>
+              <p>
+                Keyword search, compare, and the other report tools open after the first saved report.
+                One email covers one website and 4 free checks in 30 days.
+              </p>
+              <div className="ss-dash-hero-links">
+                <Link href="/free-seo-checker">Open free SEO checker</Link>
+                <Link href="/contact">Call for the fix</Link>
+              </div>
+            </section>
+          ) : null}
+
           {!loading && !error && simpleReport && selectedReport && TOOL_NAV_IDS.has(nav) ? (
             <CustomerSeoToolkit
               view={sub}

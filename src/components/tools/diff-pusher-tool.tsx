@@ -97,10 +97,10 @@ export function DiffPusherTool({ tool }: { tool: ShelfSeoTool }) {
 
         <div className="mt-8 flex flex-wrap gap-2">
           <Link
-            href="/workspace?tab=autopilot"
+            href="/contact"
             className={cn(buttonVariants({ size: "sm" }), "rounded-md")}
           >
-            Open Autopilot
+            Call for the fix
           </Link>
           <Link
             href="/tools/agentic-feed-validator"

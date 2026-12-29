@@ -120,12 +120,7 @@ export function FreeUrlTest() {
     return err;
   }
 
-  const isSampleScan =
-    result?.mode === "demo" ||
-    result?.source === "sample" ||
-    agentReady?.mode === "demo" ||
-    liveEvidence?.mode === "demo" ||
-    (merchantFeed?.mode === "demo" && merchantFeed.format !== "none");
+  const isSampleScan = result?.mode === "demo" || result?.source === "sample";
 
   async function runFreeScan(nextUrl = url) {
     const checked = publicWebsiteUrl(nextUrl);
@@ -184,10 +179,14 @@ export function FreeUrlTest() {
           phone: current?.phone || companyContact.phone,
           hostname: current?.hostname,
         }));
+        startCompanionScans(nextUrl);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Test failed");
       }
     });
+  }
+
+  function startCompanionScans(nextUrl: string) {
     startAgent(async () => {
       try {
         const res = await fetch("/api/agent-ready", {
@@ -287,9 +286,7 @@ export function FreeUrlTest() {
     isPending || agentPending || livePending || feedPending;
   const guest = limitInfo == null || Boolean(limitInfo.loginRequired);
   const reportUnlocked = Boolean(limitInfo && !limitInfo.loginRequired);
-  const hasResults =
-    reportUnlocked &&
-    Boolean(result || agentReady || liveEvidence || merchantFeed);
+  const hasResults = reportUnlocked && Boolean(result);
   const feedReport = null;
   const aiFeed = buildAiFeedSummary({
     agentReady,

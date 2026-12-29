@@ -18,14 +18,14 @@ export const platformLinks: NavLink[] = [
     blurb: "Named method: diagnose, ship diffs, re-scan",
   },
   {
-    href: "/free-url-test",
-    label: "Free URL test",
+    href: "/free-seo-checker",
+    label: "Free SEO checker",
     blurb: "Log in, paste one website, get 4 free checks",
   },
   {
-    href: "/projects",
-    label: "Trial dashboard",
-    blurb: "Labeled sample workspace (noindex)",
+    href: "/sample-report",
+    label: "Sample report",
+    blurb: "Labeled sample data, not a customer report",
   },
 ];
 

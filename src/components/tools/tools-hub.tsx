@@ -53,8 +53,8 @@ function ToolsHubBody() {
           specialist SEO audit
         </Link>{" "}
         and{" "}
-        <Link href="/workspace" className="font-semibold text-[var(--ss-blue)] hover:underline">
-          ShelfSEO workspace
+        <Link href="/contact" className="font-semibold text-[var(--ss-blue)] hover:underline">
+          call ShelfSEO for the fix
         </Link>
         .
       </p>

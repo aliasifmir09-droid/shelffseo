@@ -377,7 +377,7 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
         ],
       },
       insights: [
-        "Schema gaps on PDPs are the fastest ShelfSEO wins — open workspace audit next.",
+        "Schema gaps on product pages are a common fix. Call ShelfSEO if you want them done.",
       ],
     }),
 
@@ -401,7 +401,7 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
         ],
       },
       insights: [
-        "All approved recommendations map 1:1 to workspace patches already generated.",
+        "These sample rows are not your website. The free checker reads your own pages.",
       ],
     }),
 
@@ -472,7 +472,7 @@ const builders: Record<string, (tool: ShelfSeoTool) => ToolPayload> = {
         ],
       },
       insights: [
-        "Ship JSON-LD + citation-ready specs via workspace patches to improve GEO.",
+        "Clear product facts help search and AI answers. Call ShelfSEO if you want the fixes.",
       ],
     }),
 

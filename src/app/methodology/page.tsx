@@ -48,8 +48,8 @@ export default function MethodologyPage() {
       </ol>
       <p className="text-sm text-[#6B7C94]">
         Synthetic demos on{" "}
-        <Link href="/projects" className="font-semibold text-[#008CA3]">
-          /projects
+        <Link href="/sample-report" className="font-semibold text-[#008CA3]">
+          the sample report
         </Link>{" "}
         are labeled sample data and are noindex for search.
       </p>

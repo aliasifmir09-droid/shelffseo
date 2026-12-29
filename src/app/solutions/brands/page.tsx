@@ -15,7 +15,7 @@ export default function BrandsSolutionPage() {
       eyebrow="Solutions · DTC brands"
       title="Own Google and AI answers without a full SEO team"
       description="Get research-suite breadth, AI Visibility across 10+ engines, and Autopilot that ships grounded fixes — Auto-approve OFF so brand ops stay in control."
-      primaryCta={{ href: "/workspace", label: "Open brand workspace" }}
+      primaryCta={{ href: "/contact", label: "Call for the fix" }}
     >
       <ul className="space-y-3 text-sm text-[#4A5B73]">
         <li className="rounded-xl border border-[#D7E0EE] bg-white px-4 py-3 shadow-[0_1px_0_rgba(15,23,42,0.04)]">

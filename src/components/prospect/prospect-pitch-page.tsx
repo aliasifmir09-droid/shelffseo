@@ -161,13 +161,13 @@ export function ProspectPitchPage() {
             One-click Shopify / GitHub
           </Link>
           <Link
-            href="/workspace"
+            href="/contact"
             className={cn(
               buttonVariants({ size: "sm", variant: "outline" }),
               "rounded-md border-[#C5D3E8] bg-white",
             )}
           >
-            Unlock Autopilot
+            Call for the fix
           </Link>
         </div>
     </div>

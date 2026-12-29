@@ -78,7 +78,7 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
     } catch {
       // ignore
     }
-    router.push("/workspace?from=agent-ready");
+    router.push("/contact");
   }
 
   const checklist = report ? reportToChecklistProps(report) : null;
@@ -97,7 +97,7 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
               {report?.mode ?? "demo"} · UCP + ACP
             </Badge>
             <Link
-              href="/workspace?from=agent-ready"
+              href="/contact"
               className={cn(
                 buttonVariants({ size: "sm" }),
                 "rounded-md bg-[#0B1220] text-[#7AD4E4] hover:bg-[#152036]",
@@ -118,7 +118,7 @@ export function AgentReadinessTool({ tool }: { tool: ShelfSeoTool }) {
                 }
               }}
             >
-              Open code workspace
+              Call for the fix
             </Link>
           </div>
       </div>

@@ -60,7 +60,7 @@ export async function checkRateLimit(
 
 /** Stricter hourly caps for paid-vendor routes. */
 export const VENDOR_RATE = {
-  freeUrl: { max: 3, windowMs: 60 * 60 * 1000 },
+  freeUrl: { max: 8, windowMs: 60 * 60 * 1000 },
   liveEvidence: { max: 4, windowMs: 60 * 60 * 1000 },
   agentReady: { max: 4, windowMs: 60 * 60 * 1000 },
   aiFeed: { max: 4, windowMs: 60 * 60 * 1000 },
