@@ -16,10 +16,10 @@ export type NationalLanding = {
 export const nationalLandings: NationalLanding[] = [
   {
     path: "/national-seo",
-    title: "National SEO company from New York",
-    headline: "National SEO company for brands competing across the United States",
+    title: "National SEO company in Jackson Heights, NYC",
+    headline: "National SEO company working from Jackson Heights, New York",
     description:
-      "National SEO company based in New York City. National keyword plans, Fix Sprints, multi-location SEO, and AI search visibility for U.S. brands.",
+      "National SEO company at 37-68 74th St, Jackson Heights, NY 11372. National keyword plans, Fix Sprints, multi-location SEO, and AI search visibility for U.S. brands. Call (917) 460-5550.",
     bullets: [
       "National keyword and topic architecture by market",
       "Technical SEO and Fix Sprints that ship",
@@ -28,7 +28,7 @@ export const nationalLandings: NationalLanding[] = [
       "Detected → Verified executive reporting",
     ],
     localContext:
-      "Nationwide SEO still needs prioritization by market, intent, and capacity. Programs cover New York and other U.S. metros, including Los Angeles, Chicago, Texas, and Florida. Method: /how-we-rank-nationwide. USA hub: /usa-seo-services. Hire path: /hire-seo-agency.",
+      "ShelfSEO has one office: 37-68 74th St, Jackson Heights, NY 11372. National SEO work is done from that office for brands that sell across the United States. There is no second headquarters. Programs still need a market order, because a national keyword and a city search are different jobs. Method: /how-we-rank-nationwide. USA hub: /usa-seo-services. Hire path: /hire-seo-agency.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · National assessments then monthly retainers by market scope · Website development from $1,000 · apps from $8,000",
     ctaHref: "/free-seo-checker",
@@ -94,9 +94,9 @@ export const nationalLandings: NationalLanding[] = [
   {
     path: "/usa-seo-services",
     title: "USA SEO Services · Nationwide SEO Company",
-    headline: "USA SEO services from a nationwide SEO company based in NYC",
+    headline: "USA SEO services from the Jackson Heights office",
     description:
-      "ShelfSEO delivers USA SEO services for companies that need national programs, priority-metro local SEO, AI search visibility, audits, and Fix Sprints — from our New York City headquarters. Use this hub for U.S.-wide organic growth; use /national-seo for the national program offer.",
+      "ShelfSEO delivers USA SEO services for companies that need national programs, priority-metro local SEO, AI search visibility, audits, and Fix Sprints from 37-68 74th St, Jackson Heights, NY 11372. Use this hub for U.S.-wide organic growth; use /national-seo for the national program offer.",
     bullets: [
       "National SEO programs across the United States",
       "Local SEO for priority metros (LA, Chicago, Texas, Florida…)",
@@ -105,7 +105,7 @@ export const nationalLandings: NationalLanding[] = [
       "Monthly growth with Detected → Verified proof",
     ],
     localContext:
-      "USA SEO services = national head terms + priority metros + AI reach. We are a nationwide SEO company based in NYC — not a Manhattan-only shop. Start with a free report, then a national assessment or Fix Sprint. City pages under /seo/{city} support metro intent; /how-we-rank-nationwide explains the method.",
+      "USA SEO services = national head terms + priority metros + AI reach. We are a nationwide SEO company based in Jackson Heights — not a Manhattan-only shop. Start with a free report, then a national assessment or Fix Sprint. City pages under /seo/{city} support metro intent; /how-we-rank-nationwide explains the method.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · National retainers after market map",
     ctaHref: "/free-seo-checker",
@@ -166,7 +166,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Multi-location SEO · Nationwide SEO Company",
     headline: "Multi-location SEO for U.S. brands expanding city by city",
     description:
-      "ShelfSEO runs multi-location SEO for U.S. brands with many offices or service areas: location template standards, NAP consistency, priority-market rollout, and Detected → Verified reporting — from a nationwide SEO company based in NYC.",
+      "ShelfSEO runs multi-location SEO for U.S. brands with many offices or service areas: location template standards, NAP consistency, priority-market rollout, and Detected → Verified reporting — from the ShelfSEO office in Jackson Heights.",
     bullets: [
       "Location template standards (no thin clones)",
       "Priority market rollout across the U.S.",
@@ -579,10 +579,10 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/new-york",
-    title: "New York SEO Agency — statewide rankings from NYC HQ",
-    headline: "New York SEO agency for businesses that need to beat NY competition",
+    title: "New York SEO agency in Jackson Heights",
+    headline: "New York SEO agency at 37-68 74th St, Jackson Heights",
     description:
-      "ShelfSEO is a New York SEO agency based in NYC. We help New York businesses with local, category, and statewide search using Fix Sprints and Detected → Verified proof.",
+      "ShelfSEO is a New York SEO agency at 37-68 74th St, Jackson Heights, NY 11372. Local, category, and statewide search work, Fix Sprints, and a free check. Call (917) 460-5550.",
     bullets: [
       "Local and category SEO for New York (primary)",
       "Technical and on-page remediation",
@@ -615,7 +615,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Los Angeles SEO services",
     headline: "Los Angeles SEO services for metro and neighborhood search",
     description:
-      "Los Angeles SEO services from ShelfSEO in New York. Local pages, technical fixes, and mobile calls for Los Angeles businesses.",
+      "Los Angeles SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and mobile calls for Los Angeles businesses.",
     bullets: [
       "Local and category SEO for Los Angeles",
       "Technical SEO and Fix Sprints that ship",
@@ -643,7 +643,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Chicago SEO services",
     headline: "Chicago SEO services for neighborhood and suburb search",
     description:
-      "Chicago SEO services from ShelfSEO in New York. Neighborhood pages, technical fixes, and local search for Chicago businesses.",
+      "Chicago SEO services from the ShelfSEO office in Jackson Heights. Neighborhood pages, technical fixes, and local search for Chicago businesses.",
     bullets: [
       "Local and category SEO for Chicago",
       "Technical SEO and Fix Sprints that ship",
@@ -671,7 +671,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Houston SEO services",
     headline: "Houston SEO services for a wide metro and its suburbs",
     description:
-      "Houston SEO services from ShelfSEO in New York. Service-area pages, technical fixes, and suburb search for Houston businesses.",
+      "Houston SEO services from the ShelfSEO office in Jackson Heights. Service-area pages, technical fixes, and suburb search for Houston businesses.",
     bullets: [
       "Local and category SEO for Houston",
       "Technical SEO and Fix Sprints that ship",
@@ -699,7 +699,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Phoenix SEO services",
     headline: "Phoenix SEO services for local services across the metro",
     description:
-      "Phoenix SEO services from ShelfSEO in New York. Local pages, technical fixes, and seasonal search for Phoenix businesses.",
+      "Phoenix SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and seasonal search for Phoenix businesses.",
     bullets: [
       "Local and category SEO for Phoenix",
       "Technical SEO and Fix Sprints that ship",
@@ -727,7 +727,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Philadelphia SEO services",
     headline: "Philadelphia SEO services for city and suburb searches",
     description:
-      "Philadelphia SEO services from ShelfSEO in New York. City and suburb pages, technical fixes, and local search for Philadelphia businesses.",
+      "Philadelphia SEO services from the ShelfSEO office in Jackson Heights. City and suburb pages, technical fixes, and local search for Philadelphia businesses.",
     bullets: [
       "Local and category SEO for Philadelphia",
       "Technical SEO and Fix Sprints that ship",
@@ -755,7 +755,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "San Antonio SEO services",
     headline: "San Antonio SEO services for local and healthcare searches",
     description:
-      "San Antonio SEO services from ShelfSEO in New York. Local pages, technical fixes, and careful bilingual scope for San Antonio businesses.",
+      "San Antonio SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and careful bilingual scope for San Antonio businesses.",
     bullets: [
       "Local and category SEO for San Antonio",
       "Technical SEO and Fix Sprints that ship",
@@ -783,7 +783,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "San Diego SEO services",
     headline: "San Diego SEO services for resident and neighborhood search",
     description:
-      "San Diego SEO services from ShelfSEO in New York. Neighborhood pages, technical fixes, and local search for San Diego businesses.",
+      "San Diego SEO services from the ShelfSEO office in Jackson Heights. Neighborhood pages, technical fixes, and local search for San Diego businesses.",
     bullets: [
       "Local and category SEO for San Diego",
       "Technical SEO and Fix Sprints that ship",
@@ -811,7 +811,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Dallas SEO services",
     headline: "Dallas SEO services for Dallas-Fort Worth service areas",
     description:
-      "Dallas SEO services from ShelfSEO in New York. DFW service-area pages, technical fixes, and local search for Dallas businesses.",
+      "Dallas SEO services from the ShelfSEO office in Jackson Heights. DFW service-area pages, technical fixes, and local search for Dallas businesses.",
     bullets: [
       "Local and category SEO for Dallas",
       "Technical SEO and Fix Sprints that ship",
@@ -839,7 +839,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "San Jose SEO services",
     headline: "San Jose SEO services for commercial and local searches",
     description:
-      "San Jose SEO services from ShelfSEO in New York. Commercial pages, technical fixes, and local search for San Jose businesses.",
+      "San Jose SEO services from the ShelfSEO office in Jackson Heights. Commercial pages, technical fixes, and local search for San Jose businesses.",
     bullets: [
       "Local and category SEO for San Jose",
       "Technical SEO and Fix Sprints that ship",
@@ -867,7 +867,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Austin SEO services",
     headline: "Austin SEO services for startups and local businesses",
     description:
-      "Austin SEO services from ShelfSEO in New York. Service pages, technical fixes, and mobile search for Austin businesses.",
+      "Austin SEO services from the ShelfSEO office in Jackson Heights. Service pages, technical fixes, and mobile search for Austin businesses.",
     bullets: [
       "Local and category SEO for Austin",
       "Technical SEO and Fix Sprints that ship",
@@ -895,7 +895,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Jacksonville SEO services",
     headline: "Jacksonville SEO services for home services and clinics",
     description:
-      "Jacksonville SEO services from ShelfSEO in New York. Local pages, technical fixes, and Maps search for Jacksonville businesses.",
+      "Jacksonville SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and Maps search for Jacksonville businesses.",
     bullets: [
       "Local and category SEO for Jacksonville",
       "Technical SEO and Fix Sprints that ship",
@@ -923,7 +923,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "San Francisco SEO services",
     headline: "San Francisco SEO services for a high-competition market",
     description:
-      "San Francisco SEO services from ShelfSEO in New York. Technical fixes, clear service pages, and local search for San Francisco businesses.",
+      "San Francisco SEO services from the ShelfSEO office in Jackson Heights. Technical fixes, clear service pages, and local search for San Francisco businesses.",
     bullets: [
       "Local and category SEO for San Francisco",
       "Technical SEO and Fix Sprints that ship",
@@ -951,7 +951,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Columbus SEO services",
     headline: "Columbus SEO services for healthcare and local searches",
     description:
-      "Columbus SEO services from ShelfSEO in New York. Local pages, technical fixes, and nearby search for Columbus businesses.",
+      "Columbus SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and nearby search for Columbus businesses.",
     bullets: [
       "Local and category SEO for Columbus",
       "Technical SEO and Fix Sprints that ship",
@@ -979,7 +979,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Indianapolis SEO services",
     headline: "Indianapolis SEO services for city and suburb queries",
     description:
-      "Indianapolis SEO services from ShelfSEO in New York. City and suburb pages, technical fixes, and local search for Indianapolis businesses.",
+      "Indianapolis SEO services from the ShelfSEO office in Jackson Heights. City and suburb pages, technical fixes, and local search for Indianapolis businesses.",
     bullets: [
       "Local and category SEO for Indianapolis",
       "Technical SEO and Fix Sprints that ship",
@@ -1007,7 +1007,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Charlotte SEO services",
     headline: "Charlotte SEO services for professional and local firms",
     description:
-      "Charlotte SEO services from ShelfSEO in New York. Service pages, technical fixes, and local search for Charlotte businesses.",
+      "Charlotte SEO services from the ShelfSEO office in Jackson Heights. Service pages, technical fixes, and local search for Charlotte businesses.",
     bullets: [
       "Local and category SEO for Charlotte",
       "Technical SEO and Fix Sprints that ship",
@@ -1035,7 +1035,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Seattle SEO services",
     headline: "Seattle SEO services for technical and local search",
     description:
-      "Seattle SEO services from ShelfSEO in New York. Technical SEO, service pages, and local search for Seattle businesses.",
+      "Seattle SEO services from the ShelfSEO office in Jackson Heights. Technical SEO, service pages, and local search for Seattle businesses.",
     bullets: [
       "Local and category SEO for Seattle",
       "Technical SEO and Fix Sprints that ship",
@@ -1063,7 +1063,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Denver SEO services",
     headline: "Denver SEO services for Front Range service areas",
     description:
-      "Denver SEO services from ShelfSEO in New York. Multi-city pages, technical fixes, and local search for Denver businesses.",
+      "Denver SEO services from the ShelfSEO office in Jackson Heights. Multi-city pages, technical fixes, and local search for Denver businesses.",
     bullets: [
       "Local and category SEO for Denver",
       "Technical SEO and Fix Sprints that ship",
@@ -1088,18 +1088,18 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/washington-dc",
-    title: "Washington DC SEO services",
-    headline: "Washington DC SEO services for DC, Maryland, and Virginia",
+    title: "Washington DC SEO from the Jackson Heights office",
+    headline: "Washington DC SEO for organizations that need DC, Maryland, and Virginia pages",
     description:
-      "Washington DC SEO services from ShelfSEO in New York. DC, Maryland, and Virginia search pages and technical fixes for local organizations.",
+      "Washington DC SEO from ShelfSEO at 37-68 74th St, Jackson Heights, NY 11372. There is no DC office. DC, Maryland, and Virginia pages, technical fixes, and a free check. Call (917) 460-5550.",
     bullets: [
-      "Local and category SEO for Washington, D.C.",
-      "Technical SEO and Fix Sprints that ship",
-      "AI search visibility review",
-      "Monthly SEO with Detected → Verified reporting",
-      "Website development from $1,000 and apps from $8,000",
+      "Separate pages for DC, Maryland, and Virginia searches when the offer changes by place",
+      "Association and professional-service pages that name the practice and the next step",
+      "Technical fixes for titles, indexation, and slow mobile pages",
+      "Free SEO checker for one website before any paid work",
+      "Call (917) 460-5550 from the Jackson Heights office",
     ],
-    localContext: "ShelfSEO serves Washington, D.C. businesses remotely from its New York headquarters. There is no D.C. office and no published D.C. client result. Search demand often covers associations, professional services, and the wider DC, Maryland, and Virginia metro. Typical fit: associations, professional services, healthcare, and B2B.",
+    localContext: "ShelfSEO serves Washington, D.C. businesses from 37-68 74th St, Jackson Heights, NY 11372. There is no D.C. office and no published D.C. client result. A DC search often covers the District plus Maryland and Virginia, so one generic city page is usually too thin. Associations, professional services, healthcare, and B2B firms are the usual fit. Start with the free checker, then call if you want the fixes done.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
     ctaHref: "/free-seo-checker",
@@ -1107,10 +1107,10 @@ export const nationalLandings: NationalLanding[] = [
     formPath: "seo",
     examples: ["Association site with weak topic clusters", "Professional firm with outdated practice pages", "Healthcare group with inconsistent location templates"],
     serviceDetails: [
-      "Local and category SEO for Washington, D.C.",
-      "Technical and on-page remediation",
-      "AI search visibility review",
-      "Monthly SEO with Detected → Verified reporting",
+      "Washington DC SEO served from the Jackson Heights office",
+      "DC, Maryland, and Virginia page plan when those searches differ",
+      "Technical and on-page fixes on the pages Google already shows",
+      "Free check of one website, then a call if you want the work done",
       "Website development from $1,000 and apps from $8,000",
     ],
   },
@@ -1119,7 +1119,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Nashville SEO services",
     headline: "Nashville SEO services for healthcare and local demand",
     description:
-      "Nashville SEO services from ShelfSEO in New York. Local pages, technical fixes, and nearby search for Nashville businesses.",
+      "Nashville SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and nearby search for Nashville businesses.",
     bullets: [
       "Local and category SEO for Nashville",
       "Technical SEO and Fix Sprints that ship",
@@ -1147,7 +1147,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Boston SEO services",
     headline: "Boston SEO services for healthcare and professional firms",
     description:
-      "Boston SEO services from ShelfSEO in New York. Practice pages, technical fixes, and local search for Boston businesses.",
+      "Boston SEO services from the ShelfSEO office in Jackson Heights. Practice pages, technical fixes, and local search for Boston businesses.",
     bullets: [
       "Local and category SEO for Boston",
       "Technical SEO and Fix Sprints that ship",
@@ -1175,7 +1175,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Miami SEO services",
     headline: "Miami SEO services for residents and local customers",
     description:
-      "Miami SEO services from ShelfSEO in New York. Mobile pages, technical fixes, and local search for Miami businesses.",
+      "Miami SEO services from the ShelfSEO office in Jackson Heights. Mobile pages, technical fixes, and local search for Miami businesses.",
     bullets: [
       "Local and category SEO for Miami",
       "Technical SEO and Fix Sprints that ship",
@@ -1203,7 +1203,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Atlanta SEO services",
     headline: "Atlanta SEO services for multi-county service areas",
     description:
-      "Atlanta SEO services from ShelfSEO in New York. Service-area pages, technical fixes, and local search for Atlanta businesses.",
+      "Atlanta SEO services from the ShelfSEO office in Jackson Heights. Service-area pages, technical fixes, and local search for Atlanta businesses.",
     bullets: [
       "Local and category SEO for Atlanta",
       "Technical SEO and Fix Sprints that ship",
@@ -1231,7 +1231,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Minneapolis SEO services",
     headline: "Minneapolis SEO services for the Twin Cities market",
     description:
-      "Minneapolis SEO services from ShelfSEO in New York. Minneapolis and St. Paul pages, technical fixes, and local search.",
+      "Minneapolis SEO services from the ShelfSEO office in Jackson Heights. Minneapolis and St. Paul pages, technical fixes, and local search.",
     bullets: [
       "Local and category SEO for Minneapolis",
       "Technical SEO and Fix Sprints that ship",
@@ -1256,18 +1256,18 @@ export const nationalLandings: NationalLanding[] = [
   },
   {
     path: "/seo/detroit",
-    title: "Detroit SEO services",
-    headline: "Detroit SEO services for metro and suburb searches",
+    title: "Detroit SEO from the Jackson Heights office",
+    headline: "Detroit SEO for metro searches and the suburbs around them",
     description:
-      "Detroit SEO services from ShelfSEO in New York. Metro and suburb pages, technical fixes, and local search for Detroit businesses.",
+      "Detroit SEO from ShelfSEO at 37-68 74th St, Jackson Heights, NY 11372. There is no Detroit office. Metro and suburb pages, technical fixes, and a free check. Call (917) 460-5550.",
     bullets: [
-      "Local and category SEO for Detroit",
-      "Technical SEO and Fix Sprints that ship",
-      "AI search visibility review",
-      "Monthly SEO with Detected → Verified reporting",
-      "Website development from $1,000 and apps from $8,000",
+      "Detroit pages kept separate from suburb pages when the search intent changes",
+      "Service pages for professional firms, clinics, suppliers, and home services",
+      "Technical fixes for titles, indexation, and slow mobile pages",
+      "Free SEO checker for one website before any paid work",
+      "Call (917) 460-5550 from the Jackson Heights office",
     ],
-    localContext: "ShelfSEO serves Detroit businesses remotely from its New York headquarters. There is no Detroit office and no published Detroit client result. Local search in Detroit often mixes metro and suburb intent, with automotive-adjacent B2B and local services. Typical fit: professional services, healthcare, B2B, and home services.",
+    localContext: "ShelfSEO serves Detroit businesses from 37-68 74th St, Jackson Heights, NY 11372. There is no Detroit office and no published Detroit client result. A Detroit search often mixes the city with nearby suburbs, so one page that only repeats the city name will not match both. Professional services, healthcare, B2B suppliers, and home services are the usual fit. Start with the free checker, then call if you want the fixes done.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
     ctaHref: "/free-seo-checker",
@@ -1275,27 +1275,27 @@ export const nationalLandings: NationalLanding[] = [
     formPath: "seo",
     examples: ["Professional firm with outdated site", "Clinic with weak Maps presence", "B2B supplier with thin solution pages"],
     serviceDetails: [
-      "Local and category SEO for Detroit",
-      "Technical and on-page remediation",
-      "AI search visibility review",
-      "Monthly SEO with Detected → Verified reporting",
+      "Detroit SEO served from the Jackson Heights office",
+      "Metro and suburb pages when those searches are different",
+      "Technical and on-page fixes on the pages Google already shows",
+      "Free check of one website, then a call if you want the work done",
       "Website development from $1,000 and apps from $8,000",
     ],
   },
   {
     path: "/seo/tampa",
-    title: "Tampa SEO services",
-    headline: "Tampa SEO services for Tampa and St. Petersburg search",
+    title: "Tampa SEO from the Jackson Heights office",
+    headline: "Tampa SEO for Tampa and St. Petersburg searches",
     description:
-      "Tampa SEO services from ShelfSEO in New York. Tampa Bay pages, technical fixes, and local search for Tampa businesses.",
+      "Tampa SEO from ShelfSEO at 37-68 74th St, Jackson Heights, NY 11372. There is no Tampa office. Tampa Bay pages, technical fixes, and a free check. Call (917) 460-5550.",
     bullets: [
-      "Local and category SEO for Tampa",
-      "Technical SEO and Fix Sprints that ship",
-      "AI search visibility review",
-      "Monthly SEO with Detected → Verified reporting",
-      "Website development from $1,000 and apps from $8,000",
+      "Tampa and St. Petersburg pages kept separate when the search is local",
+      "Service pages for healthcare, home services, and professional firms",
+      "Technical fixes for titles, indexation, and slow mobile pages",
+      "Free SEO checker for one website before any paid work",
+      "Call (917) 460-5550 from the Jackson Heights office",
     ],
-    localContext: "ShelfSEO serves Tampa businesses remotely from its New York headquarters. There is no Tampa office and no published Tampa client result. Tampa Bay coverage often needs separate Tampa and St. Petersburg service pages. Typical fit: healthcare, home services, and professional services.",
+    localContext: "ShelfSEO serves Tampa businesses from 37-68 74th St, Jackson Heights, NY 11372. There is no Tampa office and no published Tampa client result. Tampa Bay searches often split between Tampa and St. Petersburg, so one shared page can miss the place the customer typed. Healthcare, home services, and professional services are the usual fit. Start with the free checker, then call if you want the fixes done.",
     pricing:
       "Free SEO report · Fix Sprint $500–$1,500 · Local SEO $750–$2,000 · Monthly SEO $750–$2,500+ · Website development from $1,000 · apps from $8,000",
     ctaHref: "/free-seo-checker",
@@ -1303,10 +1303,10 @@ export const nationalLandings: NationalLanding[] = [
     formPath: "seo",
     examples: ["Dental group across Tampa Bay", "Contractor with thin city pages", "Professional firm with slow mobile UX"],
     serviceDetails: [
-      "Local and category SEO for Tampa",
-      "Technical and on-page remediation",
-      "AI search visibility review",
-      "Monthly SEO with Detected → Verified reporting",
+      "Tampa SEO served from the Jackson Heights office",
+      "Tampa and St. Petersburg pages when those searches differ",
+      "Technical and on-page fixes on the pages Google already shows",
+      "Free check of one website, then a call if you want the work done",
       "Website development from $1,000 and apps from $8,000",
     ],
   },
@@ -1315,7 +1315,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Orlando SEO services",
     headline: "Orlando SEO services for residents and local services",
     description:
-      "Orlando SEO services from ShelfSEO in New York. Local pages, technical fixes, and nearby search for Orlando businesses.",
+      "Orlando SEO services from the ShelfSEO office in Jackson Heights. Local pages, technical fixes, and nearby search for Orlando businesses.",
     bullets: [
       "Local and category SEO for Orlando",
       "Technical SEO and Fix Sprints that ship",
@@ -1343,7 +1343,7 @@ export const nationalLandings: NationalLanding[] = [
     title: "Las Vegas SEO services",
     headline: "Las Vegas SEO services for local customers on mobile",
     description:
-      "Las Vegas SEO services from ShelfSEO in New York. Mobile calls, technical fixes, and local search for Las Vegas businesses.",
+      "Las Vegas SEO services from the ShelfSEO office in Jackson Heights. Mobile calls, technical fixes, and local search for Las Vegas businesses.",
     bullets: [
       "Local and category SEO for Las Vegas",
       "Technical SEO and Fix Sprints that ship",

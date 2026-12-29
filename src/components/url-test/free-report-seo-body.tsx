@@ -13,7 +13,7 @@ export function FreeReportSeoBody({
 }) {
   const isChecker = variant === "checker";
   const heading = isChecker
-    ? "SEO checker online: check one website, then call for the fix"
+    ? "Free SEO checker: check one website, then call for the fix"
     : "Free SEO report: site problems and Google estimates, solution by phone";
   const intro = isChecker
     ? freeReportCluster.checkerIntro
@@ -177,7 +177,7 @@ export function FreeReportSeoBody({
 
       <section className="max-w-3xl space-y-4">
         <h2 className="text-2xl font-semibold tracking-tight">
-          NYC HQ · nationwide free report path
+          Jackson Heights office · nationwide free report path
         </h2>
         <p className="text-base leading-relaxed text-[var(--ss-ink-soft)]">
           {freeReportCluster.nycBlock}

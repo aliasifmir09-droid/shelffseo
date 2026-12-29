@@ -114,16 +114,16 @@ export function NationalLandingView({
       <PageHero
         eyebrow={
           isNewYork
-            ? "New York SEO company · NYC headquarters"
+            ? "New York SEO company · Jackson Heights office"
             : isCitySeo
-              ? "Nationwide SEO company · city SEO from NYC HQ"
+              ? "SEO from the Jackson Heights office"
               : isNationwide
-                ? "Nationwide SEO company · NYC headquarters"
-                : "Nationwide U.S. · NYC headquarters"
+                ? "Nationwide SEO · Jackson Heights office"
+                : "Nationwide U.S. · Jackson Heights office"
         }
         title={page.headline}
         description={page.description}
-        note={`Nationwide SEO agency based in NYC.${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
+        note={`ShelfSEO office: 37-68 74th St, Jackson Heights, NY 11372.${hasLivePhone() ? ` · ${companyContact.phone}` : ""}`}
         showBuildCue={showBuildCue || isWebsitePath}
         primaryCta={{ href: page.ctaHref, label: page.ctaLabel }}
         secondaryCta={{ href: "/free-seo-checker", label: "Free SEO checker" }}

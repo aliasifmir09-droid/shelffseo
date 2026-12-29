@@ -33,15 +33,16 @@ export default function FreeSeoCheckerPage() {
       <section className="border-b border-[var(--ss-border)] bg-[var(--ss-near-black)] text-white">
         <div className="ss-container py-5 sm:py-6">
           <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">
-            SEO checker online · 1 email · 1 website
+            Free SEO checker · 1 email · 1 website
           </p>
           <h1 className="mt-2 max-w-3xl text-2xl font-semibold tracking-tight sm:text-4xl">
-            SEO checker online
+            Free SEO checker
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
-            Run an SEO check on one website. The checker reads the homepage and a sample of other
+            Use this free SEO checker on one website. It reads the homepage and a sample of other
             pages, lists the site problems, and shows estimated Google searches, visits, and links.
             Log in with your email. One email covers one website and 4 free checks in 30 days.
+            ShelfSEO runs this checker from 37-68 74th St, Jackson Heights, NY 11372.
           </p>
           <nav aria-label="Related SEO pages" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
             <Link href="/queens-seo" className="text-[#5EEAD4]">
